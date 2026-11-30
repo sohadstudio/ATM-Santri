@@ -383,6 +383,27 @@
       cursor: not-allowed;
     }
 
+    .btn-logout-profil {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #fecaca;
+      border-radius: 13px;
+      background: #fef2f2;
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-logout-profil:hover {
+      background: #fee2e2;
+    }
+
     .profile-top {
       display: flex;
       align-items: center;
@@ -1160,7 +1181,6 @@
             <div class="brand-sub">Tahun Ajaran 2026-2027</div>
           </div>
         </div>
-        <button id="btnLogout" class="btn-ghost-sm" type="button">Keluar</button>
       </div>
 
       <div class="greeting-box">
@@ -1209,14 +1229,14 @@
         <button id="btnGoTopup" class="btn-outline-green" type="button">Isi Saldo</button>
       </div>
 
-      <!-- ================= MENU CEPAT (TANPA STATUS TOP-UP) ================= -->
+      <!-- ================= MENU CEPAT ================= -->
       <div class="card">
         <div class="quick-menu-header">
           <span class="quick-menu-title">Menu Cepat</span>
           <span class="quick-menu-tag">Wali Santri</span>
         </div>
         <div class="quick-menu-grid">
-          <button class="quick-item active" data-quick="transaksi" type="button">
+          <button class="quick-item" data-quick="transaksi" type="button">
             <span class="quick-icon-box q-indigo"><i class="fa-solid fa-clock-rotate-left"></i></span>
             <span class="quick-label">Riwayat Transaksi</span>
           </button>
@@ -1252,7 +1272,7 @@
       </div>
 
       <!-- ================= PANEL TRANSAKSI ================= -->
-      <div id="panelTransaksi" class="card">
+      <div id="panelTransaksi" class="card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h2 style="font-size: 14px; font-weight: 800;">Riwayat Transaksi Terakhir</h2>
           <button id="btnRefresh" class="btn-ghost-sm" style="color:var(--green-dark); background:var(--green-light); border-color:var(--green-border);" type="button">Muat Ulang</button>
@@ -1363,10 +1383,10 @@
       <div id="panelTagihan" class="card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <h2 style="font-size: 14px; font-weight: 800;">Daftar Kas Bulanan (Januari – Desember)</h2>
-          <span class="badge-soft">2026</span>
+          <span id="tagihanTahunBadge" class="badge-soft">2026</span>
         </div>
         <p style="font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px;">
-          Total tunggakan tercatat saat ini: <strong id="tagihanInfoNominal" style="color:var(--ink);">Rp 0</strong>. Klik tombol <strong>Bukti</strong> untuk melihat foto bukti transfer.
+          Tunggakan s.d. bulan berjalan (<strong id="tagihanPeriodeLabel">Desember</strong>): <strong id="tagihanInfoNominal" style="color:var(--ink);">Rp 0</strong>. Klik tombol <strong>Bukti</strong> untuk melihat foto bukti transfer.
         </p>
         <div id="listKasBulanan"></div>
       </div>
@@ -1425,10 +1445,16 @@
             <span class="item-sub">Status Kartu</span>
             <span id="detailStatus" class="item-title">AKTIF</span>
           </div>
+
+          <div id="profilLogoutWrap" class="hidden" style="margin-top:16px;">
+            <button id="btnLogoutProfil" class="btn-logout-profil" type="button">
+              <i class="fa-solid fa-right-from-bracket"></i> Keluar dari Akun
+            </button>
+          </div>
         </div>
 
-        <hr id="limitSectionDivider" class="settings-divider" />
-        <div id="limitSection">
+        <hr id="limitSectionDivider" class="settings-divider hidden" />
+        <div id="limitSection" class="hidden">
           <h3 style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">Pengaturan Limit Jajan Harian</h3>
           <form id="limitForm">
             <div class="field-group">
@@ -1440,8 +1466,8 @@
           <div id="limitAlert" class="alert-box"></div>
         </div>
 
-        <hr id="pinSectionDivider" class="settings-divider" />
-        <div id="pinSection">
+        <hr id="pinSectionDivider" class="settings-divider hidden" />
+        <div id="pinSection" class="hidden">
           <h3 style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">Pengaturan Ubah PIN Santri</h3>
           <form id="pinForm">
             <div class="field-group">
@@ -1507,7 +1533,6 @@
       </button>
     </nav>
   </div>
-
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WA_PENGURUS = '6285111311421';
@@ -1524,7 +1549,7 @@
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
 
-    /* KONFIGURASI & GENERATOR QRIS DINAMIS (DARI SOHAD STUDIO) */
+    /* KONFIGURASI & GENERATOR QRIS DINAMIS */
     const QRIS_STATIS_SOHAD =
       "00020101021126610016ID.CO.SHOPEE.WWW01189360091800242119780208242119780303UMI" +
       "51440014ID.CO.QRIS.WWW0215ID10266420735340303UMI5204733853033605802ID" +
@@ -1622,6 +1647,54 @@
       return kelipatan50rb * 2500;
     }
 
+    // Hitung tunggakan HANYA sampai bulan berjalan (bulan berikutnya tidak dimasukkan)
+    function hitungTunggakanBerjalan(data) {
+      const now = new Date();
+      const tahunSekarang = now.getFullYear();
+      const indexBulanSekarang = now.getMonth(); // 0 = Januari ... 11 = Desember
+      const namaBulanSekarang = DAFTAR_BULAN[indexBulanSekarang] || 'Desember';
+
+      const rawList = Array.isArray(data.kas_bulanan) ? data.kas_bulanan : [];
+      if (!rawList.length) {
+        return {
+          total: Number((data.santri && data.santri.tunggakan) || 0),
+          jumlahBulan: 0,
+          bulanBerjalan: namaBulanSekarang,
+          tahun: tahunSekarang
+        };
+      }
+
+      const kasMap = {};
+      rawList.forEach((row) => {
+        const th = Number(row.tahun || tahunSekarang);
+        if (th !== tahunSekarang) return;
+        const bKey = String(row.bulan || '').trim().toLowerCase();
+        if (bKey) kasMap[bKey] = row;
+      });
+
+      let totalTunggakan = 0;
+      let bulanMenunggak = 0;
+
+      for (let i = 0; i <= indexBulanSekarang; i++) {
+        const namaBulan = DAFTAR_BULAN[i];
+        const row = kasMap[namaBulan.toLowerCase()];
+        if (row) {
+          const isLunas = String(row.status || 'Belum').trim().toLowerCase() === 'lunas';
+          if (!isLunas) {
+            totalTunggakan += Number(row.nominal || 50000);
+            bulanMenunggak++;
+          }
+        }
+      }
+
+      return {
+        total: totalTunggakan,
+        jumlahBulan: bulanMenunggak,
+        bulanBerjalan: namaBulanSekarang,
+        tahun: tahunSekarang
+      };
+    }
+
     function clearQRISWali() {
       if (qrisCountdownInterval) {
         clearInterval(qrisCountdownInterval);
@@ -1640,7 +1713,6 @@
       if (!qrisContainer || !paySelect) return;
 
       clearQRISWali();
-
       if (paySelect.value !== 'QRIS') return;
 
       const total = Math.max(0, Math.round(Number(angkaTotal || 0)));
@@ -1902,15 +1974,16 @@
 
     function setQuickActive(quickKey) {
       document.querySelectorAll('.quick-item').forEach((q) => {
-        q.classList.toggle('active', q.dataset.quick === quickKey);
+        q.classList.toggle('active', Boolean(quickKey) && q.dataset.quick === quickKey);
       });
     }
 
+    // tabName: 'none' (beranda bersih tanpa panel bawah), 'transaksi', 'jajan', 'topup', 'tagihan', 'bantuan', 'profil'
     function switchTab(tabName, options = {}) {
       document.querySelectorAll('.nav-item').forEach((n) => {
         const navTarget = n.dataset.nav;
         const isActive =
-          ((tabName === 'transaksi' || tabName === 'jajan') && navTarget === 'beranda') ||
+          ((tabName === 'none' || tabName === 'transaksi' || tabName === 'jajan') && navTarget === 'beranda') ||
           navTarget === tabName;
         n.classList.toggle('active', isActive);
       });
@@ -1923,8 +1996,9 @@
       document.getElementById('panelProfil').classList.toggle('hidden', tabName !== 'profil');
 
       if (tabName === 'profil') {
-        const focusTarget = options.focusProfil || 'all';
+        const focusTarget = options.focusProfil || 'profil-only';
         const profilDetailSec = document.getElementById('profilDetailSection');
+        const profilLogoutWrap = document.getElementById('profilLogoutWrap');
         const limitSec = document.getElementById('limitSection');
         const pinSec = document.getElementById('pinSection');
         const limitDiv = document.getElementById('limitSectionDivider');
@@ -1932,26 +2006,30 @@
 
         if (focusTarget === 'limit') {
           profilDetailSec.classList.add('hidden');
+          profilLogoutWrap.classList.add('hidden');
           limitDiv.classList.add('hidden');
           limitSec.classList.remove('hidden');
           pinSec.classList.add('hidden');
           pinDiv.classList.add('hidden');
         } else if (focusTarget === 'pin') {
           profilDetailSec.classList.add('hidden');
+          profilLogoutWrap.classList.add('hidden');
           limitSec.classList.add('hidden');
           limitDiv.classList.add('hidden');
           pinDiv.classList.add('hidden');
           pinSec.classList.remove('hidden');
         } else {
+          // Hanya tampilkan Profil Santri + tombol Keluar di bawahnya (tanpa Ubah Limit & Ubah PIN)
           profilDetailSec.classList.remove('hidden');
-          limitSec.classList.remove('hidden');
-          pinSec.classList.remove('hidden');
-          limitDiv.classList.remove('hidden');
-          pinDiv.classList.remove('hidden');
+          profilLogoutWrap.classList.remove('hidden');
+          limitSec.classList.add('hidden');
+          pinSec.classList.add('hidden');
+          limitDiv.classList.add('hidden');
+          pinDiv.classList.add('hidden');
         }
       }
 
-      if (options.scrollToPanel) {
+      if (options.scrollToPanel && tabName !== 'none') {
         const targetPanel = document.getElementById(
           tabName === 'transaksi' ? 'panelTransaksi' :
           tabName === 'jajan' ? 'panelJajan' :
@@ -1968,13 +2046,17 @@
     function normalizePhotoUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
       if (!url) return '';
-      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
       if (driveFileMatch && driveFileMatch[1]) {
-        return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w600`;
+        return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w800`;
       }
-      const driveIdMatch = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
-      if (driveIdMatch && driveIdMatch[1]) {
-        return `https://drive.google.com/thumbnail?id=${driveIdMatch[1]}&sz=w600`;
+      const driveUcMatch = url.match(/drive\.google\.com\/uc\?.*id=([^&]+)/);
+      if (driveUcMatch && driveUcMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveUcMatch[1]}&sz=w800`;
+      }
+      const driveOpenMatch = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+      if (driveOpenMatch && driveOpenMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w800`;
       }
       return url;
     }
@@ -2056,7 +2138,7 @@
         if (bKey) kasMap[bKey] = row;
       });
 
-      container.innerHTML = DAFTAR_BULAN.map((bulan, idx) => {
+      container.innerHTML = DAFTAR_BULAN.map((bulan) => {
         const item = kasMap[bulan.toLowerCase()] || {};
         const statusRaw = String(item.status || 'Belum').trim();
         const isLunas = statusRaw.toLowerCase() === 'lunas';
@@ -2162,14 +2244,21 @@
 
       const totalSaldo = Number(s.saldo || 0);
       const sisaJajan = typeof s.sisa_limit === 'number' ? s.sisa_limit : totalSaldo;
-      const tunggakan = Number(s.tunggakan || 0);
       const limitHarian = Number(s.limit_harian || 0);
+
+      // Kalkulasi tunggakan hanya sampai bulan berjalan
+      const infoTunggakan = hitungTunggakanBerjalan(data);
+      const tunggakan = infoTunggakan.total;
 
       document.getElementById('valTotalSaldo').textContent = formatRp(totalSaldo);
       document.getElementById('limitHarianInfo').textContent = 'Limit harian: ' + formatRp(limitHarian);
       document.getElementById('valSisaJajan').textContent = formatRp(sisaJajan);
       document.getElementById('valTunggakan').textContent = formatRp(tunggakan);
-      document.getElementById('tagihanInfoNominal').textContent = formatRp(tunggakan);
+
+      document.getElementById('tagihanTahunBadge').textContent = String(infoTunggakan.tahun);
+      document.getElementById('tagihanPeriodeLabel').textContent = infoTunggakan.bulanBerjalan;
+      document.getElementById('tagihanInfoNominal').textContent =
+        formatRp(tunggakan) + (infoTunggakan.jumlahBulan > 0 ? ` (${infoTunggakan.jumlahBulan} bulan)` : '');
 
       document.getElementById('detailNama').textContent = s.nama || '-';
       document.getElementById('detailNis').textContent = s.nis || '-';
@@ -2238,11 +2327,17 @@
     }
 
     async function loadWaliData(nis, pin) {
-      const url = `${SCRIPT_URL}?action=waliLogin&nis=${encodeURIComponent(nis)}&pin=${encodeURIComponent(pin)}`;
+      // Gunakan action=getWaliData agar sinkron dengan Code.gs
+      const url = `${SCRIPT_URL}?action=getWaliData&nis=${encodeURIComponent(nis)}&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
       const res = await fetch(url);
       const json = await res.json();
       if (!json.ok) throw new Error(json.message || 'Gagal memuat data.');
       return json;
+    }
+
+    function openBerandaClean() {
+      setQuickActive('');
+      switchTab('none');
     }
 
     async function autoLoginWali() {
@@ -2257,6 +2352,7 @@
       const cached = getSavedWaliCache();
       if (cached && cached.santri) {
         renderDashboard(cached);
+        openBerandaClean();
         hideBootSplash();
         document.getElementById('appShell').classList.remove('hidden');
       }
@@ -2270,6 +2366,7 @@
         document.getElementById('appShell').classList.remove('hidden');
         alertEl.classList.remove('show');
         renderDashboard(data);
+        openBerandaClean();
       } catch (_) {
         clearWaliSession();
         clearWaliCache();
@@ -2278,6 +2375,23 @@
         document.getElementById('appShell').classList.add('hidden');
         document.getElementById('loginScreen').classList.remove('hidden');
       }
+    }
+
+    function performLogoutWali() {
+      clearQRISWali();
+      clearWaliSession();
+      clearWaliCache();
+      hideBootSplash();
+      session = { nis: '', pin: '' };
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('greetingTitle').textContent = 'Yth. Wali Santri dari Santri';
+      document.getElementById('loginForm').reset();
+      document.getElementById('limitForm').reset();
+      document.getElementById('pinForm').reset();
+      document.getElementById('inputPin').type = 'password';
+      updatePaymentMethodView();
+      openBerandaClean();
     }
 
     initPonpesLogo();
@@ -2326,6 +2440,7 @@
         document.getElementById('appShell').classList.remove('hidden');
         alertEl.classList.remove('show');
         renderDashboard(data);
+        openBerandaClean();
       } catch (err) {
         showAlert(alertEl, err.message, false);
       } finally {
@@ -2367,7 +2482,8 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.message || 'Gagal mengajukan top-up.');
 
-        showAlert(alertEl, json.message + ' (' + (json.id_topup || '') + ')', true);
+        const idTopupLabel = (json.topup && json.topup.id_topup) || json.id_topup || '';
+        showAlert(alertEl, json.message + (idTopupLabel ? ' (' + idTopupLabel + ')' : ''), true);
         document.getElementById('topupForm').reset();
         updatePaymentMethodView();
         const refreshed = await loadWaliData(session.nis, session.pin);
@@ -2395,13 +2511,13 @@
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
       try {
+        // Sinkron dengan action 'updateSantriAdmin' di Code.gs
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'ubahLimitHarian',
+            action: 'updateSantriAdmin',
             nis: session.nis,
-            pin: session.pin,
             limit_harian: limitBaru
           })
         });
@@ -2444,15 +2560,14 @@
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
       try {
+        // Sinkron dengan action 'updateSantriAdmin' di Code.gs
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'ubahPin',
+            action: 'updateSantriAdmin',
             nis: session.nis,
-            pin: session.pin,
-            pin_lama: pinLama,
-            pin_baru: pinBaru
+            pin: pinBaru
           })
         });
         const json = await res.json();
@@ -2519,23 +2634,7 @@
       window.open(`https://wa.me/${WA_PENGURUS}?text=${teks}`, '_blank');
     });
 
-    document.getElementById('btnLogout').addEventListener('click', () => {
-      clearQRISWali();
-      clearWaliSession();
-      clearWaliCache();
-      hideBootSplash();
-      session = { nis: '', pin: '' };
-      document.getElementById('appShell').classList.add('hidden');
-      document.getElementById('loginScreen').classList.remove('hidden');
-      document.getElementById('greetingTitle').textContent = 'Yth. Wali Santri dari Santri';
-      document.getElementById('loginForm').reset();
-      document.getElementById('limitForm').reset();
-      document.getElementById('pinForm').reset();
-      document.getElementById('inputPin').type = 'password';
-      updatePaymentMethodView();
-      setQuickActive('transaksi');
-      switchTab('transaksi');
-    });
+    document.getElementById('btnLogoutProfil').addEventListener('click', performLogoutWali);
 
     document.querySelectorAll('.quick-item').forEach((item) => {
       item.addEventListener('click', () => {
@@ -2548,7 +2647,7 @@
         else if (q === 'limit') switchTab('profil', { focusProfil: 'limit', scrollToPanel: true });
         else if (q === 'pin') switchTab('profil', { focusProfil: 'pin', scrollToPanel: true });
         else if (q === 'bantuan') switchTab('bantuan', { scrollToPanel: true });
-        else if (q === 'profil') switchTab('profil', { focusProfil: 'all', scrollToPanel: true });
+        else if (q === 'profil') switchTab('profil', { focusProfil: 'profil-only', scrollToPanel: true });
       });
     });
 
@@ -2566,10 +2665,10 @@
           switchTab('bantuan');
         } else if (target === 'profil') {
           setQuickActive('profil');
-          switchTab('profil', { focusProfil: 'all' });
+          switchTab('profil', { focusProfil: 'profil-only' });
         } else {
-          setQuickActive('transaksi');
-          switchTab('transaksi');
+          // Beranda: tampilkan halaman utama bersih tanpa panel transaksi terbuka otomatis
+          openBerandaClean();
         }
       });
     });
