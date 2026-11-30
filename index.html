@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script>
     // Proteksi Sesi Login: alihkan ke login.html jika belum masuk
     const SESSION_KEY = 'atm_santri_session_v1';
@@ -37,13 +36,14 @@
       --green-border: #a7f3d0;
       --ink: #0f172a;
       --muted: #64748b;
-      --bg: #eef2f6;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --line: #e2e8f0;
       --sheet-grid: #cbd5e1;
-      --sheet-head: #f1f5f9;
+      --sheet-head: #f8fafc;
       --danger: #dc2626;
       --warn: #d97706;
+      --sidebar-w: 256px;
     }
 
     * {
@@ -57,46 +57,47 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 48px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .admin-wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 16px;
+    /* ================= LAYOUT UTAMA (SIDEBAR + KONTEN) ================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
     }
 
-    /* ================= HEADER ================= */
-    .top-bar {
-      background: linear-gradient(145deg, var(--green-dark) 0%, var(--green-main) 100%);
+    .sidebar {
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--green-dark) 0%, #022c22 100%);
       color: #ffffff;
-      border-radius: 22px;
-      padding: 18px 22px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 10px 26px rgba(6, 78, 59, 0.22);
-      margin-bottom: 18px;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+      box-shadow: 4px 0 24px rgba(2, 44, 34, 0.16);
     }
 
-    .brand-group {
+    .sidebar-brand {
+      padding: 20px 18px;
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .logo-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -110,32 +111,183 @@
       padding: 4px;
     }
 
-    .brand-title {
-      font-size: 18px;
+    .brand-name {
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.88);
+    .brand-ponpes {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
       margin-top: 2px;
     }
 
-    .user-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: 6px;
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.45);
+      padding: 16px 20px 6px;
     }
 
-    .top-actions {
+    .nav-list {
+      list-style: none;
+      padding: 4px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      position: relative;
+    }
+
+    .nav-item-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-item-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      color: #ffffff;
+      box-shadow: inset 3px 0 0 #34d399;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nav-left i {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .nav-item-btn.active .nav-badge {
+      background: #10b981;
+      color: #022c22;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-sidebar-logout {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+      background: rgba(220, 38, 38, 0.24);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-sidebar-logout:hover {
+      background: #dc2626;
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 35;
+    }
+
+    /* ================= MAIN CONTENT AREA ================= */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 20px 24px 48px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-hamburger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .page-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -143,11 +295,11 @@
     }
 
     .btn-top {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 11px;
       padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
@@ -159,58 +311,46 @@
     }
 
     .btn-top:hover {
-      background: rgba(255, 255, 255, 0.26);
+      background: #f1f5f9;
     }
 
-    .btn-top.solid {
-      background: #ffffff;
+    .btn-top.primary {
+      background: var(--green-main);
+      border-color: var(--green-main);
+      color: #ffffff;
+    }
+
+    .btn-top.primary:hover {
+      background: var(--green-mid);
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-light);
       color: var(--green-dark);
-      border-color: #ffffff;
+      border: 1px solid var(--green-border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .btn-top.solid:hover {
-      background: #ecfdf5;
-    }
-
-    .btn-top.danger {
-      background: rgba(220, 38, 38, 0.28);
-      border-color: rgba(254, 202, 202, 0.45);
-    }
-
-    .btn-top.danger:hover {
-      background: #dc2626;
-    }
-
-    /* ================= KPI METRICS ================= */
-    .kpi-grid {
+    /* ================= PROGRESS BAR DASHBOARD (BERANDA) ================= */
+    .kpi-mini-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 960px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
     }
 
     .kpi-label {
@@ -218,14 +358,13 @@
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .kpi-val {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
+      margin-top: 6px;
       color: var(--ink);
-      margin-top: 5px;
     }
 
     .kpi-sub {
@@ -234,69 +373,92 @@
       margin-top: 4px;
     }
 
-    .kpi-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+    .progress-board {
       display: grid;
-      place-items: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    /* ================= CHARTS SECTION ================= */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 900px) {
-      .charts-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
     }
 
     .card-title {
       font-size: 15px;
       font-weight: 800;
-      color: var(--ink);
+      margin-bottom: 4px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .chart-box {
-      position: relative;
-      height: 255px;
-      width: 100%;
+    .card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
     }
 
-    /* ================= WEB-SHEET DATABASE WORKSPACE ================= */
-    .sheet-workspace {
+    .prog-item {
+      margin-bottom: 18px;
+    }
+
+    .prog-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+
+    .prog-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prog-stat {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green-mid);
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .prog-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* ================= DATA TABLE VIEW (MENU SAMPING) ================= */
+    .sheet-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
     }
 
     .sheet-toolbar {
@@ -307,11 +469,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .toolbar-left,
-    .toolbar-right {
+    .toolbar-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -320,7 +481,7 @@
 
     .search-box {
       position: relative;
-      min-width: 230px;
+      min-width: 240px;
     }
 
     .search-box i {
@@ -329,7 +490,7 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .search-input,
@@ -340,7 +501,6 @@
       background: #ffffff;
       font-family: inherit;
       font-size: 12.5px;
-      color: var(--ink);
       outline: none;
     }
 
@@ -353,40 +513,10 @@
       border-color: var(--green-main);
     }
 
-    .btn-action {
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-action:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-action.primary {
-      background: var(--green-main);
-      border-color: var(--green-main);
-      color: #ffffff;
-    }
-
-    .btn-action.primary:hover {
-      background: var(--green-mid);
-    }
-
-    /* ================= SPREADSHEET TABLE GRID ================= */
     .sheet-scroll {
       width: 100%;
       overflow-x: auto;
-      max-height: 480px;
+      max-height: 68vh;
       overflow-y: auto;
     }
 
@@ -407,15 +537,14 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1px solid var(--sheet-grid);
       text-align: left;
     }
 
     table.web-sheet tbody td {
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: 1px solid #e2e8f0;
-      color: var(--ink);
       vertical-align: middle;
     }
 
@@ -433,7 +562,6 @@
       font-weight: 700;
       text-align: center !important;
       width: 42px;
-      user-select: none;
     }
 
     .cell-mono {
@@ -448,40 +576,24 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
     }
 
-    .pill.ok {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .pill.err {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .pill.warn {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .pill.info {
-      background: #e0f2fe;
-      color: #075985;
-    }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .pill.err { background: #fee2e2; color: #991b1b; }
+    .pill.warn { background: #fef3c7; color: #92400e; }
+    .pill.info { background: #e0f2fe; color: #075985; }
 
     .btn-cell {
-      padding: 4px 8px;
-      border-radius: 7px;
+      padding: 5px 10px;
+      border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -492,66 +604,18 @@
       color: var(--green-dark);
     }
 
-    /* ================= BOTTOM SHEET TABS (GOOGLE SHEETS STYLE) ================= */
-    .sheet-tabs-bar {
-      background: #f1f5f9;
-      border-top: 1px solid var(--sheet-grid);
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+    .btn-cell.lunas {
+      background: var(--green-main);
+      border-color: var(--green-main);
+      color: #ffffff;
     }
 
-    .sheet-tabs {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      overflow-x: auto;
+    .btn-cell.lunas:hover {
+      background: var(--green-mid);
+      color: #ffffff;
     }
 
-    .sheet-tab {
-      padding: 10px 16px;
-      border: none;
-      border-right: 1px solid #cbd5e1;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border-top: 3px solid transparent;
-    }
-
-    .sheet-tab:hover {
-      background: #e2e8f0;
-      color: var(--ink);
-    }
-
-    .sheet-tab.active {
-      background: #ffffff;
-      color: var(--green-dark);
-      border-top-color: var(--green-main);
-    }
-
-    .tab-count {
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 10.5px;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
-    .sheet-tab.active .tab-count {
-      background: var(--green-light);
-      color: var(--green-dark);
-    }
-
-    /* ================= MODAL TAMBAH SANTRI BARU ================= */
+    /* ================= MODAL POPUP ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -561,16 +625,16 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       max-height: 92vh;
       overflow-y: auto;
       background: #ffffff;
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 22px;
       box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
     }
@@ -605,22 +669,15 @@
       gap: 11px;
     }
 
-    @media (max-width: 520px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .f-group {
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
 
     .f-label {
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       margin-bottom: 5px;
-      color: var(--ink);
     }
 
     .f-input {
@@ -639,11 +696,27 @@
       border-color: var(--green-main);
     }
 
+    .bukti-preview-box {
+      margin-top: 8px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .bukti-preview-box img {
+      max-width: 100%;
+      max-height: 190px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
     .toast-banner {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      z-index: 60;
+      z-index: 70;
       padding: 12px 16px;
       border-radius: 12px;
       background: var(--green-dark);
@@ -656,174 +729,283 @@
     .toast-banner.err {
       background: var(--danger);
     }
+
+    @media (max-width: 960px) {
+      .kpi-mini-grid { grid-template-columns: repeat(2, 1fr); }
+      .progress-board { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; padding: 14px; }
+      .btn-hamburger { display: grid; place-items: center; }
+      .kpi-mini-grid { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="admin-wrap">
-    <!-- TOP HEADER -->
-    <header class="top-bar">
-      <div class="brand-group">
+  <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR NAVIGASI KIRI -->
+    <aside id="appSidebar" class="sidebar">
+      <div class="sidebar-brand">
         <div class="logo-box">
           <img src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" alt="Logo Ponpes" />
         </div>
         <div>
-          <div class="brand-title">Beranda Admin — ATM Santri</div>
-          <div class="brand-sub">PPS. NU Raden Keunyeup • Monitor Database, Arus Keuangan &amp; Data Santri</div>
-          <div class="user-badge">
+          <div class="brand-name">ATM Santri</div>
+          <div class="brand-ponpes">PPS. NU Raden Keunyeup</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Menu Utama</div>
+      <ul class="nav-list">
+        <li>
+          <button type="button" class="nav-item-btn active" data-view="Dashboard">
+            <span class="nav-left"><i class="fa-solid fa-house"></i> Beranda</span>
+          </button>
+        </li>
+
+        <div class="sidebar-section-label" style="padding-left:8px; margin-top:6px;">Database &amp; Transaksi</div>
+
+        <li>
+          <button type="button" class="nav-item-btn" data-view="Santri">
+            <span class="nav-left"><i class="fa-solid fa-users"></i> Santri</span>
+            <span id="badgeCountSantri" class="nav-badge">0</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-view="Transaksi">
+            <span class="nav-left"><i class="fa-solid fa-right-left"></i> Transaksi</span>
+            <span id="badgeCountTransaksi" class="nav-badge">0</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-view="TopUp">
+            <span class="nav-left"><i class="fa-solid fa-wallet"></i> TopUp</span>
+            <span id="badgeCountTopUp" class="nav-badge">0</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-view="KasBulanan">
+            <span class="nav-left"><i class="fa-solid fa-table-cells"></i> KasBulanan</span>
+            <span id="badgeCountKasBulanan" class="nav-badge">0</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item-btn" data-view="Users">
+            <span class="nav-left"><i class="fa-solid fa-user-lock"></i> Users</span>
+            <span id="badgeCountUsers" class="nav-badge">0</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div>Database: <strong>ATM Santri</strong></div>
+        <button id="btnLogout" type="button" class="btn-sidebar-logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar Akun
+        </button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA KANAN -->
+    <main class="main-content">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnToggleSidebar" class="btn-hamburger" type="button" aria-label="Buka Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <div id="topbarTitle" class="page-heading">Beranda</div>
+            <div id="syncStatusText" class="page-sub">Memuat sinkronisasi Google Sheet...</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="user-pill">
             <i class="fa-solid fa-user-shield"></i>
             <span id="loggedInUserLabel">Petugas Aktif</span>
+          </span>
+          <a href="transaksi.html" class="btn-top">
+            <i class="fa-solid fa-cash-register"></i> Buka Kasir
+          </a>
+          <button id="btnSyncNow" class="btn-top" type="button">
+            <i class="fa-solid fa-rotate"></i> Sinkronkan
+          </button>
+          <button id="btnOpenModalSantri" class="btn-top primary" type="button">
+            <i class="fa-solid fa-user-plus"></i> Tambah Santri
+          </button>
+        </div>
+      </header>
+
+      <!-- ================= HALAMAN 1: BERANDA (PROGRESS BAR ONLY) ================= -->
+      <section id="viewDashboard">
+        <div class="kpi-mini-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Saldo Mengendap</div>
+            <div id="kpiTotalSaldo" class="kpi-val">Rp 0</div>
+            <div id="kpiSantriCount" class="kpi-sub">0 Santri Terdaftar</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pemasukan</div>
+            <div id="kpiTotalMasuk" class="kpi-val" style="color:#059669;">Rp 0</div>
+            <div id="kpiCountMasuk" class="kpi-sub">0 Transaksi Masuk</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pengeluaran</div>
+            <div id="kpiTotalKeluar" class="kpi-val" style="color:#dc2626;">Rp 0</div>
+            <div id="kpiCountKeluar" class="kpi-sub">0 Transaksi Keluar</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Kas Bulanan Lunas</div>
+            <div id="kpiKasLunas" class="kpi-val">Rp 0</div>
+            <div id="kpiTopupPending" class="kpi-sub">0 Top-Up Menunggu</div>
           </div>
         </div>
-      </div>
-      <div class="top-actions">
-        <button id="btnOpenModalSantri" class="btn-top solid" type="button">
-          <i class="fa-solid fa-user-plus"></i> Tambah Santri Baru
-        </button>
-        <a href="transaksi.html" class="btn-top">
-          <i class="fa-solid fa-cash-register"></i> Buka Kasir
-        </a>
-        <button id="btnSyncNow" class="btn-top" type="button">
-          <i class="fa-solid fa-rotate"></i> Sinkronkan Sheet
-        </button>
-        <button id="btnLogout" class="btn-top danger" type="button">
-          <i class="fa-solid fa-right-from-bracket"></i> Keluar
-        </button>
-      </div>
-    </header>
 
-    <!-- 4 KARTU RINGKASAN KEUANGAN & SANTRI -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Total Saldo Mengendap</div>
-          <div id="kpiTotalSaldo" class="kpi-val">Rp 0</div>
-          <div id="kpiSantriCount" class="kpi-sub">0 Santri Terdaftar</div>
-        </div>
-        <div class="kpi-icon" style="background:#ecfdf5; color:#059669;">
-          <i class="fa-solid fa-vault"></i>
-        </div>
-      </div>
+        <div class="progress-board">
+          <!-- KARTU PROGRESS 1 -->
+          <div class="card">
+            <div class="card-title">
+              <i class="fa-solid fa-bars-progress" style="color:var(--green-main);"></i>
+              Progress Realisasi Kas &amp; Administrasi
+            </div>
+            <div class="card-desc">Pantauan persentase pelunasan kas bulanan, keaktifan kartu, dan verifikasi top-up.</div>
 
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Total Pemasukan (Setor &amp; Top-Up)</div>
-          <div id="kpiTotalMasuk" class="kpi-val" style="color:#059669;">Rp 0</div>
-          <div id="kpiCountMasuk" class="kpi-sub">0 Transaksi Masuk</div>
-        </div>
-        <div class="kpi-icon" style="background:#dcfce7; color:#15803d;">
-          <i class="fa-solid fa-arrow-trend-up"></i>
-        </div>
-      </div>
+            <div class="prog-item">
+              <div class="prog-head">
+                <span class="prog-label">Pelunasan Kas Bulanan Santri</span>
+                <span id="progKasPct" class="prog-stat">0%</span>
+              </div>
+              <div class="prog-track">
+                <div id="progKasBar" class="prog-fill" style="width:0%; background:#059669;"></div>
+              </div>
+              <div class="prog-foot">
+                <span id="progKasDetail">0 dari 0 tagihan lunas</span>
+                <span id="progKasNominal">Rp 0</span>
+              </div>
+            </div>
 
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Total Pengeluaran (Jajan &amp; Tarik)</div>
-          <div id="kpiTotalKeluar" class="kpi-val" style="color:#dc2626;">Rp 0</div>
-          <div id="kpiCountKeluar" class="kpi-sub">0 Transaksi Keluar</div>
-        </div>
-        <div class="kpi-icon" style="background:#fee2e2; color:#dc2626;">
-          <i class="fa-solid fa-arrow-trend-down"></i>
-        </div>
-      </div>
+            <div class="prog-item">
+              <div class="prog-head">
+                <span class="prog-label">Kartu ATM Santri Aktif</span>
+                <span id="progSantriPct" class="prog-stat">0%</span>
+              </div>
+              <div class="prog-track">
+                <div id="progSantriBar" class="prog-fill" style="width:0%; background:#10b981;"></div>
+              </div>
+              <div class="prog-foot">
+                <span id="progSantriDetail">0 dari 0 santri aktif</span>
+                <span>Status Kartu</span>
+              </div>
+            </div>
 
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Kas Bulanan Lunas</div>
-          <div id="kpiKasLunas" class="kpi-val">Rp 0</div>
-          <div id="kpiTopupPending" class="kpi-sub">0 Pengajuan Top-Up Menunggu</div>
-        </div>
-        <div class="kpi-icon" style="background:#fef3c7; color:#d97706;">
-          <i class="fa-solid fa-calendar-check"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- GRAFIK STATISTIK KEUANGAN -->
-    <section class="charts-grid">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">
-            <i class="fa-solid fa-chart-column" style="color:var(--green-main);"></i>
-            Statistik Pemasukan vs Pengeluaran Santri
+            <div class="prog-item">
+              <div class="prog-head">
+                <span class="prog-label">Penyelesaian Verifikasi Top-Up</span>
+                <span id="progTopupPct" class="prog-stat">0%</span>
+              </div>
+              <div class="prog-track">
+                <div id="progTopupBar" class="prog-fill" style="width:0%; background:#f59e0b;"></div>
+              </div>
+              <div class="prog-foot">
+                <span id="progTopupDetail">0 dari 0 pengajuan diproses</span>
+                <span id="progTopupWait">0 menunggu</span>
+              </div>
+            </div>
           </div>
-          <span id="syncStatusText" style="font-size:11.5px; color:var(--muted); font-weight:700;">Memuat data...</span>
-        </div>
-        <div class="chart-box">
-          <canvas id="cashflowChart"></canvas>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">
-            <i class="fa-solid fa-chart-pie" style="color:var(--green-main);"></i>
-            Komposisi Arus Dana &amp; Kas
+          <!-- KARTU PROGRESS 2 -->
+          <div class="card">
+            <div class="card-title">
+              <i class="fa-solid fa-scale-balanced" style="color:var(--green-main);"></i>
+              Rasio Arus Dana Masuk vs Keluar
+            </div>
+            <div class="card-desc">Perbandingan proporsi dana setor/top-up terhadap pengeluaran jajan/tarik santri.</div>
+
+            <div class="prog-item">
+              <div class="prog-head">
+                <span class="prog-label">Porsi Pemasukan (Setor &amp; Top-Up)</span>
+                <span id="progMasukPct" class="prog-stat">0%</span>
+              </div>
+              <div class="prog-track">
+                <div id="progMasukBar" class="prog-fill" style="width:0%; background:#059669;"></div>
+              </div>
+              <div class="prog-foot">
+                <span id="progMasukNominal">Rp 0</span>
+                <span>Dari total volume transaksi</span>
+              </div>
+            </div>
+
+            <div class="prog-item">
+              <div class="prog-head">
+                <span class="prog-label">Porsi Pengeluaran (Jajan &amp; Tarik)</span>
+                <span id="progKeluarPct" class="prog-stat" style="color:#dc2626;">0%</span>
+              </div>
+              <div class="prog-track">
+                <div id="progKeluarBar" class="prog-fill" style="width:0%; background:#ef4444;"></div>
+              </div>
+              <div class="prog-foot">
+                <span id="progKeluarNominal">Rp 0</span>
+                <span>Dari total volume transaksi</span>
+              </div>
+            </div>
+
+            <div class="prog-item">
+              <div class="prog-head">
+                <span class="prog-label">Rasio Saldo Mengendap terhadap Total Masuk</span>
+                <span id="progSaldoPct" class="prog-stat">0%</span>
+              </div>
+              <div class="prog-track">
+                <div id="progSaldoBar" class="prog-fill" style="width:0%; background:#0284c7;"></div>
+              </div>
+              <div class="prog-foot">
+                <span id="progSaldoDetail">Saldo tersimpan di rekening santri</span>
+                <span>Likuiditas</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="chart-box">
-          <canvas id="compositionChart"></canvas>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- WEB-SHEET DATABASE VIEWER & EDITOR -->
-    <section class="sheet-workspace">
-      <div class="sheet-toolbar">
-        <div class="toolbar-left">
-          <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="sheetSearchInput" class="search-input" type="text" placeholder="Cari NIS, nama, kamar, ID..." />
+      <!-- ================= HALAMAN 2: TABEL DATA (SANTRI, TRANSAKSI, TOPUP, KAS, USERS) ================= -->
+      <section id="viewTable" class="sheet-card hidden">
+        <div class="sheet-toolbar">
+          <div class="toolbar-group">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="sheetSearchInput" class="search-input" type="text" placeholder="Cari NIS, nama, kamar, ID..." />
+            </div>
+            <select id="sheetFilterSelect" class="filter-select">
+              <option value="ALL">Semua Data</option>
+            </select>
           </div>
-          <select id="sheetFilterSelect" class="filter-select">
-            <option value="ALL">Semua Data</option>
-          </select>
+
+          <div class="toolbar-group">
+            <button id="btnTambahSantriToolbar" class="btn-top primary" type="button">
+              <i class="fa-solid fa-plus"></i> Tambah Santri
+            </button>
+            <button id="btnExportCsv" class="btn-top" type="button">
+              <i class="fa-solid fa-file-csv"></i> Unduh CSV
+            </button>
+          </div>
         </div>
 
-        <div class="toolbar-right">
-          <button id="btnTambahSantriToolbar" class="btn-action primary" type="button">
-            <i class="fa-solid fa-plus"></i> Tambah Santri
-          </button>
-          <button id="btnExportCsv" class="btn-action" type="button">
-            <i class="fa-solid fa-file-csv"></i> Unduh CSV Tab Ini
-          </button>
+        <div class="sheet-scroll">
+          <table class="web-sheet" id="webSheetTable">
+            <thead id="webSheetHead"></thead>
+            <tbody id="webSheetBody"></tbody>
+          </table>
         </div>
-      </div>
-
-      <!-- AREA TABEL ALA SPREADSHEET -->
-      <div class="sheet-scroll">
-        <table class="web-sheet" id="webSheetTable">
-          <thead id="webSheetHead"></thead>
-          <tbody id="webSheetBody"></tbody>
-        </table>
-      </div>
-
-      <!-- TAB SHEET BAWAH ALA GOOGLE SHEETS -->
-      <div class="sheet-tabs-bar">
-        <div class="sheet-tabs">
-          <button type="button" class="sheet-tab active" data-tab="Santri">
-            <i class="fa-solid fa-users"></i> Santri <span id="badgeCountSantri" class="tab-count">0</span>
-          </button>
-          <button type="button" class="sheet-tab" data-tab="Transaksi">
-            <i class="fa-solid fa-right-left"></i> Transaksi <span id="badgeCountTransaksi" class="tab-count">0</span>
-          </button>
-          <button type="button" class="sheet-tab" data-tab="TopUp">
-            <i class="fa-solid fa-wallet"></i> TopUp <span id="badgeCountTopUp" class="tab-count">0</span>
-          </button>
-          <button type="button" class="sheet-tab" data-tab="KasBulanan">
-            <i class="fa-solid fa-table-cells"></i> KasBulanan <span id="badgeCountKasBulanan" class="tab-count">0</span>
-          </button>
-          <button type="button" class="sheet-tab" data-tab="Users">
-            <i class="fa-solid fa-user-lock"></i> Users <span id="badgeCountUsers" class="tab-count">0</span>
-          </button>
-        </div>
-        <div style="font-size:11.5px; color:var(--muted); padding:6px 8px; font-weight:600;">
-          Database: <strong>ATM Santri - Database &amp; Transaksi</strong>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
   </div>
 
-  <!-- MODAL TAMBAH SANTRI BARU -->
+  <!-- ================= MODAL 1: TAMBAH SANTRI BARU ================= -->
   <div id="modalTambahSantri" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -899,19 +1081,62 @@
           <label for="autoGenerateKas">Otomatis buat 12 baris tagihan <strong>KasBulanan</strong> (Januari–Desember 2026) sebesar Rp 50.000/bulan</label>
         </div>
 
-        <button id="btnSimpanSantriBaru" type="submit" class="btn-action primary" style="width:100%; justify-content:center; padding:12px;">
+        <button id="btnSimpanSantriBaru" type="submit" class="btn-top primary" style="width:100%; justify-content:center; padding:12px;">
           <i class="fa-solid fa-floppy-disk"></i> Simpan Santri ke Google Sheet
         </button>
       </form>
     </div>
   </div>
 
-  <div id="toastBanner" class="toast-banner hidden"></div>
+  <!-- ================= MODAL 2: POPUP TANDAI LUNAS & URL BUKTI TRANSFER ================= -->
+  <div id="modalBuktiKas" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
+        <div class="modal-title"><i class="fa-solid fa-receipt" style="color:var(--green-main); margin-right:6px;"></i>Konfirmasi Pelunasan Kas Bulanan</div>
+        <button id="btnCloseModalKas" class="btn-close-modal" type="button">&times;</button>
+      </div>
 
+      <form id="formBuktiKas">
+        <input type="hidden" id="kasModalNis" />
+        <input type="hidden" id="kasModalTahun" />
+        <input type="hidden" id="kasModalBulan" />
+
+        <div style="background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:14px; font-size:12.5px;">
+          <div>Santri: <strong id="kasModalInfoSantri">-</strong></div>
+          <div style="margin-top:4px;">Tagihan: <strong id="kasModalInfoPeriode">-</strong> • <strong id="kasModalInfoNominal" style="color:var(--green-mid);">Rp 0</strong></div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="kasModalTanggal">Tanggal Bayar *</label>
+          <input id="kasModalTanggal" class="f-input" type="date" required />
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="kasModalBuktiUrl">URL Gambar Bukti Transfer *</label>
+          <input id="kasModalBuktiUrl" class="f-input" type="url" placeholder="https://drive.google.com/... atau https://..." required />
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">Tempelkan tautan (URL) gambar struk / bukti transfer agar otomatis tersimpan ke kolom <code>bukti_url</code> di Google Sheet.</div>
+        </div>
+
+        <div id="kasPreviewContainer" class="bukti-preview-box hidden">
+          <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">Pratinjau Gambar Bukti:</div>
+          <img id="kasPreviewImg" src="" alt="Pratinjau Bukti Transfer" />
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:16px;">
+          <button id="btnBatalKas" type="button" class="btn-top" style="flex:1; justify-content:center; padding:11px;">Batal</button>
+          <button id="btnSimpanLunasKas" type="submit" class="btn-top primary" style="flex:1.4; justify-content:center; padding:11px;">
+            <i class="fa-solid fa-circle-check"></i> Simpan &amp; Tandai Lunas
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner hidden"></div>
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
 
-    // Tampilkan info petugas yang sedang login
+    // Info petugas yang sedang login
     if (CURRENT_USER) {
       document.getElementById('loggedInUserLabel').textContent =
         `${CURRENT_USER.nama_lengkap || CURRENT_USER.username} (${CURRENT_USER.role || 'ADMIN'})`;
@@ -935,9 +1160,8 @@
       Users: []
     };
 
-    let activeTab = 'Santri';
-    let cashflowChartInstance = null;
-    let compositionChartInstance = null;
+    // activeView bisa 'Dashboard' atau nama tab sheet ('Santri', 'Transaksi', 'TopUp', 'KasBulanan', 'Users')
+    let activeView = 'Dashboard';
 
     const parseNum = (v) => {
       if (typeof v === 'number') return v;
@@ -946,6 +1170,7 @@
     };
 
     const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const clampPct = (val) => Math.max(0, Math.min(100, Number.isFinite(val) ? val : 0));
 
     function showToast(msg, isErr = false) {
       const el = document.getElementById('toastBanner');
@@ -955,12 +1180,64 @@
       setTimeout(() => el.classList.add('hidden'), 3400);
     }
 
-    function updateKpiAndCharts() {
+    // Navigasi Sidebar
+    function switchSidebarView(viewName) {
+      activeView = viewName;
+
+      document.querySelectorAll('.nav-item-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      const dashSec = document.getElementById('viewDashboard');
+      const tableSec = document.getElementById('viewTable');
+      const titleEl = document.getElementById('topbarTitle');
+
+      if (viewName === 'Dashboard') {
+        titleEl.textContent = 'Beranda';
+        dashSec.classList.remove('hidden');
+        tableSec.classList.add('hidden');
+        updateDashboardProgress();
+      } else {
+        titleEl.textContent = `Database — ${viewName}`;
+        dashSec.classList.add('hidden');
+        tableSec.classList.remove('hidden');
+        document.getElementById('sheetSearchInput').value = '';
+        updateFilterDropdown();
+        renderSheetTable();
+      }
+
+      // Tutup drawer sidebar di layar HP
+      document.getElementById('appSidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.nav-item-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchSidebarView(btn.dataset.view));
+    });
+
+    document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+      document.getElementById('appSidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('hidden');
+    });
+
+    document.getElementById('sidebarOverlay').addEventListener('click', () => {
+      document.getElementById('appSidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.add('hidden');
+    });
+
+    // Update Badge & Progress Bar di Beranda
+    function updateDashboardProgress() {
       const santri = dbState.Santri || [];
       const trx = dbState.Transaksi || [];
       const topup = dbState.TopUp || [];
       const kas = dbState.KasBulanan || [];
       const users = dbState.Users || [];
+
+      document.getElementById('badgeCountSantri').textContent = santri.length;
+      document.getElementById('badgeCountTransaksi').textContent = trx.length;
+      document.getElementById('badgeCountTopUp').textContent = topup.length;
+      document.getElementById('badgeCountKasBulanan').textContent = kas.length;
+      document.getElementById('badgeCountUsers').textContent = users.length;
 
       const totalSaldo = santri.reduce((acc, s) => acc + parseNum(s.saldo), 0);
       const aktifCount = santri.filter(s => String(s.status || 'AKTIF').toUpperCase() === 'AKTIF').length;
@@ -982,134 +1259,87 @@
         }
       });
 
-      const kasLunasTotal = kas
-        .filter(k => String(k.status || '').toLowerCase() === 'lunas')
-        .reduce((acc, k) => acc + parseNum(k.nominal), 0);
+      const kasLunasRows = kas.filter(k => String(k.status || '').toLowerCase() === 'lunas');
+      const kasLunasTotal = kasLunasRows.reduce((acc, k) => acc + parseNum(k.nominal), 0);
+      const kasPct = kas.length > 0 ? clampPct((kasLunasRows.length / kas.length) * 100) : 0;
+
+      const santriPct = santri.length > 0 ? clampPct((aktifCount / santri.length) * 100) : 0;
 
       const pendingTopup = topup.filter(t => String(t.status || 'MENUNGGU').toUpperCase() === 'MENUNGGU').length;
+      const diprosesTopup = Math.max(0, topup.length - pendingTopup);
+      const topupPct = topup.length > 0 ? clampPct((diprosesTopup / topup.length) * 100) : 100;
 
+      const totalVolume = totalMasuk + totalKeluar;
+      const masukPct = totalVolume > 0 ? clampPct((totalMasuk / totalVolume) * 100) : 0;
+      const keluarPct = totalVolume > 0 ? clampPct((totalKeluar / totalVolume) * 100) : 0;
+      const saldoPct = totalMasuk > 0 ? clampPct((totalSaldo / totalMasuk) * 100) : (totalSaldo > 0 ? 100 : 0);
+
+      // KPI Mini Cards
       document.getElementById('kpiTotalSaldo').textContent = formatRp(totalSaldo);
       document.getElementById('kpiSantriCount').textContent = `${santri.length} Santri (${aktifCount} Aktif)`;
       document.getElementById('kpiTotalMasuk').textContent = formatRp(totalMasuk);
-      document.getElementById('kpiCountMasuk').textContent = `${countMasuk} Transaksi Setor/Top-Up`;
+      document.getElementById('kpiCountMasuk').textContent = `${countMasuk} Transaksi Masuk`;
       document.getElementById('kpiTotalKeluar').textContent = formatRp(totalKeluar);
-      document.getElementById('kpiCountKeluar').textContent = `${countKeluar} Transaksi Jajan/Tarik`;
+      document.getElementById('kpiCountKeluar').textContent = `${countKeluar} Transaksi Keluar`;
       document.getElementById('kpiKasLunas').textContent = formatRp(kasLunasTotal);
-      document.getElementById('kpiTopupPending').textContent = `${pendingTopup} Pengajuan Top-Up Menunggu`;
+      document.getElementById('kpiTopupPending').textContent = `${pendingTopup} Top-Up Menunggu`;
 
-      document.getElementById('badgeCountSantri').textContent = santri.length;
-      document.getElementById('badgeCountTransaksi').textContent = trx.length;
-      document.getElementById('badgeCountTopUp').textContent = topup.length;
-      document.getElementById('badgeCountKasBulanan').textContent = kas.length;
-      document.getElementById('badgeCountUsers').textContent = users.length;
+      // Progress Bar 1: Kas Bulanan
+      document.getElementById('progKasPct').textContent = `${kasPct.toFixed(1)}%`;
+      document.getElementById('progKasBar').style.width = `${kasPct}%`;
+      document.getElementById('progKasDetail').textContent = `${kasLunasRows.length} dari ${kas.length} tagihan lunas`;
+      document.getElementById('progKasNominal').textContent = formatRp(kasLunasTotal);
 
-      renderCharts(trx, totalMasuk, totalKeluar, kasLunasTotal);
-    }
+      // Progress Bar 2: Kartu Santri Aktif
+      document.getElementById('progSantriPct').textContent = `${santriPct.toFixed(1)}%`;
+      document.getElementById('progSantriBar').style.width = `${santriPct}%`;
+      document.getElementById('progSantriDetail').textContent = `${aktifCount} dari ${santri.length} santri aktif`;
 
-    function renderCharts(trx, totalMasuk, totalKeluar, kasLunasTotal) {
-      const dailyMap = {};
-      trx.forEach(t => {
-        const rawDate = String(t.waktu || '').split(' ')[0] || 'Hari Ini';
-        if (!dailyMap[rawDate]) dailyMap[rawDate] = { masuk: 0, keluar: 0 };
-        const j = String(t.jenis || '').toUpperCase();
-        const nom = parseNum(t.nominal);
-        if (j === 'SETOR' || j === 'TOPUP') dailyMap[rawDate].masuk += nom;
-        else dailyMap[rawDate].keluar += nom;
-      });
+      // Progress Bar 3: Verifikasi Top-Up
+      document.getElementById('progTopupPct').textContent = `${topupPct.toFixed(1)}%`;
+      document.getElementById('progTopupBar').style.width = `${topupPct}%`;
+      document.getElementById('progTopupDetail').textContent = `${diprosesTopup} dari ${topup.length} pengajuan diproses`;
+      document.getElementById('progTopupWait').textContent = `${pendingTopup} menunggu`;
 
-      const labels = Object.keys(dailyMap).slice(-7);
-      const dataMasuk = labels.map(d => dailyMap[d].masuk);
-      const dataKeluar = labels.map(d => dailyMap[d].keluar);
+      // Progress Bar 4: Pemasukan
+      document.getElementById('progMasukPct').textContent = `${masukPct.toFixed(1)}%`;
+      document.getElementById('progMasukBar').style.width = `${masukPct}%`;
+      document.getElementById('progMasukNominal').textContent = formatRp(totalMasuk);
 
-      const finalLabels = labels.length ? labels : ['Belum Ada Transaksi'];
-      const finalMasuk = labels.length ? dataMasuk : [0];
-      const finalKeluar = labels.length ? dataKeluar : [0];
+      // Progress Bar 5: Pengeluaran
+      document.getElementById('progKeluarPct').textContent = `${keluarPct.toFixed(1)}%`;
+      document.getElementById('progKeluarBar').style.width = `${keluarPct}%`;
+      document.getElementById('progKeluarNominal').textContent = formatRp(totalKeluar);
 
-      const ctx1 = document.getElementById('cashflowChart').getContext('2d');
-      if (cashflowChartInstance) cashflowChartInstance.destroy();
-      cashflowChartInstance = new Chart(ctx1, {
-        type: 'bar',
-        data: {
-          labels: finalLabels,
-          datasets: [
-            {
-              label: 'Pemasukan (Setor/Top-Up)',
-              data: finalMasuk,
-              backgroundColor: '#10b981',
-              borderRadius: 6
-            },
-            {
-              label: 'Pengeluaran (Jajan/Tarik)',
-              data: finalKeluar,
-              backgroundColor: '#ef4444',
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'bottom' }
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              ticks: {
-                callback: (val) => 'Rp ' + Number(val).toLocaleString('id-ID')
-              }
-            }
-          }
-        }
-      });
-
-      const ctx2 = document.getElementById('compositionChart').getContext('2d');
-      if (compositionChartInstance) compositionChartInstance.destroy();
-      const hasAny = (totalMasuk + totalKeluar + kasLunasTotal) > 0;
-      compositionChartInstance = new Chart(ctx2, {
-        type: 'doughnut',
-        data: {
-          labels: ['Setor / Top-Up Saldo', 'Jajan & Tarik Tunai', 'Kas Bulanan Lunas'],
-          datasets: [{
-            data: hasAny ? [totalMasuk, totalKeluar, kasLunasTotal] : [1, 0, 0],
-            backgroundColor: hasAny ? ['#059669', '#ef4444', '#f59e0b'] : ['#cbd5e1', '#e2e8f0', '#f1f5f9'],
-            borderWidth: 2
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '64%',
-          plugins: {
-            legend: { position: 'bottom' }
-          }
-        }
-      });
+      // Progress Bar 6: Likuiditas / Saldo Mengendap
+      document.getElementById('progSaldoPct').textContent = `${saldoPct.toFixed(1)}%`;
+      document.getElementById('progSaldoBar').style.width = `${saldoPct}%`;
+      document.getElementById('progSaldoDetail').textContent = `Saldo mengendap: ${formatRp(totalSaldo)}`;
     }
 
     function updateFilterDropdown() {
       const sel = document.getElementById('sheetFilterSelect');
-      if (activeTab === 'Santri') {
+      if (activeView === 'Santri') {
         sel.innerHTML = `
           <option value="ALL">Semua Status Santri</option>
           <option value="AKTIF">Status: AKTIF</option>
           <option value="BLOKIR">Status: BLOKIR</option>
         `;
-      } else if (activeTab === 'Transaksi') {
+      } else if (activeView === 'Transaksi') {
         sel.innerHTML = `
           <option value="ALL">Semua Jenis Transaksi</option>
           <option value="SETOR">Jenis: SETOR (Masuk)</option>
           <option value="JAJAN">Jenis: JAJAN (Keluar)</option>
           <option value="TARIK">Jenis: TARIK (Keluar)</option>
         `;
-      } else if (activeTab === 'TopUp') {
+      } else if (activeView === 'TopUp') {
         sel.innerHTML = `
           <option value="ALL">Semua Status Top-Up</option>
           <option value="MENUNGGU">Status: MENUNGGU</option>
           <option value="DISETUJUI">Status: DISETUJUI</option>
           <option value="DITOLAK">Status: DITOLAK</option>
         `;
-      } else if (activeTab === 'KasBulanan') {
+      } else if (activeView === 'KasBulanan') {
         sel.innerHTML = `
           <option value="ALL">Semua Status Kas</option>
           <option value="Lunas">Status: Lunas</option>
@@ -1125,17 +1355,18 @@
     }
 
     function getFilteredRows() {
+      if (activeView === 'Dashboard') return [];
       const q = document.getElementById('sheetSearchInput').value.trim().toLowerCase();
       const filterVal = document.getElementById('sheetFilterSelect').value;
-      const rows = dbState[activeTab] || [];
+      const rows = dbState[activeView] || [];
 
       return rows.filter(row => {
         if (filterVal !== 'ALL') {
-          if (activeTab === 'Santri' && String(row.status || '').toUpperCase() !== filterVal) return false;
-          if (activeTab === 'Transaksi' && String(row.jenis || '').toUpperCase() !== filterVal) return false;
-          if (activeTab === 'TopUp' && String(row.status || '').toUpperCase() !== filterVal) return false;
-          if (activeTab === 'KasBulanan' && String(row.status || '').toLowerCase() !== filterVal.toLowerCase()) return false;
-          if (activeTab === 'Users' && String(row.status || '').toUpperCase() !== filterVal) return false;
+          if (activeView === 'Santri' && String(row.status || '').toUpperCase() !== filterVal) return false;
+          if (activeView === 'Transaksi' && String(row.jenis || '').toUpperCase() !== filterVal) return false;
+          if (activeView === 'TopUp' && String(row.status || '').toUpperCase() !== filterVal) return false;
+          if (activeView === 'KasBulanan' && String(row.status || '').toLowerCase() !== filterVal.toLowerCase()) return false;
+          if (activeView === 'Users' && String(row.status || '').toUpperCase() !== filterVal) return false;
         }
         if (!q) return true;
         return Object.values(row).some(val => String(val || '').toLowerCase().includes(q));
@@ -1143,11 +1374,12 @@
     }
 
     function renderSheetTable() {
+      if (activeView === 'Dashboard') return;
       const thead = document.getElementById('webSheetHead');
       const tbody = document.getElementById('webSheetBody');
       const rows = getFilteredRows();
 
-      if (activeTab === 'Santri') {
+      if (activeView === 'Santri') {
         thead.innerHTML = `
           <tr>
             <th class="row-num">#</th>
@@ -1193,7 +1425,7 @@
             </tr>
           `;
         }).join('');
-      } else if (activeTab === 'Transaksi') {
+      } else if (activeView === 'Transaksi') {
         thead.innerHTML = `
           <tr>
             <th class="row-num">#</th>
@@ -1230,7 +1462,7 @@
             </tr>
           `;
         }).join('');
-      } else if (activeTab === 'TopUp') {
+      } else if (activeView === 'TopUp') {
         thead.innerHTML = `
           <tr>
             <th class="row-num">#</th>
@@ -1272,7 +1504,7 @@
             </tr>
           `;
         }).join('');
-      } else if (activeTab === 'KasBulanan') {
+      } else if (activeView === 'KasBulanan') {
         thead.innerHTML = `
           <tr>
             <th class="row-num">#</th>
@@ -1293,6 +1525,9 @@
         }
         tbody.innerHTML = rows.map((r, i) => {
           const isLunas = String(r.status || '').toLowerCase() === 'lunas';
+          const safeNis = encodeURIComponent(String(r.nis || ''));
+          const safeTahun = encodeURIComponent(String(r.tahun || '2026'));
+          const safeBulan = encodeURIComponent(String(r.bulan || ''));
           return `
             <tr>
               <td class="row-num">${i + 1}</td>
@@ -1303,14 +1538,16 @@
               <td class="cell-mono cell-right">${formatRp(parseNum(r.nominal))}</td>
               <td><span class="pill ${isLunas ? 'ok' : 'warn'}">${isLunas ? 'Lunas' : 'Belum'}</span></td>
               <td>${r.tanggal_bayar || '-'}</td>
-              <td>${r.bukti_url ? `<a href="${r.bukti_url}" target="_blank" style="color:var(--green-main); font-weight:700;">Lihat Bukti</a>` : '-'}</td>
+              <td>${r.bukti_url ? `<a href="${r.bukti_url}" target="_blank" rel="noopener" style="color:var(--green-main); font-weight:700;"><i class="fa-solid fa-image"></i> Lihat Bukti</a>` : '-'}</td>
               <td>
-                ${!isLunas ? `<button type="button" class="btn-cell" onclick="tandaiKasLunas('${r.nis}', '${r.tahun}', '${r.bulan}')">Tandai Lunas</button>` : '✓'}
+                ${!isLunas
+                  ? `<button type="button" class="btn-cell lunas" onclick="openModalBuktiKas(decodeURIComponent('${safeNis}'), decodeURIComponent('${safeTahun}'), decodeURIComponent('${safeBulan}'))">Tandai Lunas</button>`
+                  : '✓'}
               </td>
             </tr>
           `;
         }).join('');
-      } else if (activeTab === 'Users') {
+      } else if (activeView === 'Users') {
         thead.innerHTML = `
           <tr>
             <th class="row-num">#</th>
@@ -1360,7 +1597,7 @@
       } catch (_) {
         statusText.textContent = 'Mode Pratinjau Lokal (Deploy Code.gs untuk live sync)';
       }
-      updateKpiAndCharts();
+      updateDashboardProgress();
       renderSheetTable();
     }
 
@@ -1392,20 +1629,8 @@
 
       const payload = {
         action: 'tambahSantriBaru',
-        nis,
-        nama,
-        foto_url,
-        kamar,
-        pin,
-        limit_harian,
-        saldo,
-        status,
-        tunggakan: 0,
-        nama_ayah,
-        nama_ibu,
-        alamat,
-        auto_kas,
-        petugas: petugasNama
+        nis, nama, foto_url, kamar, pin, limit_harian, saldo, status,
+        tunggakan: 0, nama_ayah, nama_ibu, alamat, auto_kas, petugas: petugasNama
       };
 
       try {
@@ -1436,18 +1661,12 @@
         const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
         bulanList.forEach(b => {
           dbState.KasBulanan.push({
-            nis,
-            nama,
-            tahun: 2026,
-            bulan: b,
-            nominal: 50000,
-            status: 'Belum',
-            tanggal_bayar: '',
-            bukti_url: ''
+            nis, nama, tahun: 2026, bulan: b, nominal: 50000,
+            status: 'Belum', tanggal_bayar: '', bukti_url: ''
           });
         });
       }
-      updateKpiAndCharts();
+      updateDashboardProgress();
       renderSheetTable();
       closeModalSantri();
       showToast(`Santri ${nama} ditambahkan (pastikan Code.gs sudah di-deploy).`);
@@ -1472,7 +1691,7 @@
 
       const target = dbState.Santri.find(s => String(s.nis) === String(nis));
       if (target) target.status = newStatus;
-      updateKpiAndCharts();
+      updateDashboardProgress();
       renderSheetTable();
       showToast(`Status kartu NIS ${nis} diperbarui menjadi ${newStatus}.`);
     };
@@ -1520,36 +1739,119 @@
           });
         }
       }
-      updateKpiAndCharts();
+      updateDashboardProgress();
       renderSheetTable();
       showToast(`Status top-up ${idTopup} diperbarui.`);
     };
 
-    window.tandaiKasLunas = async function (nis, tahun, bulan) {
-      const today = new Date().toISOString().slice(0, 10);
+    // ================= POPUP TANDAI KAS LUNAS + URL BUKTI TRANSFER =================
+    window.openModalBuktiKas = function (nis, tahun, bulan) {
+      const row = (dbState.KasBulanan || []).find(
+        k => String(k.nis) === String(nis) && String(k.tahun) === String(tahun) && String(k.bulan) === String(bulan)
+      );
+
+      document.getElementById('kasModalNis').value = nis;
+      document.getElementById('kasModalTahun').value = tahun;
+      document.getElementById('kasModalBulan').value = bulan;
+      document.getElementById('kasModalTanggal').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('kasModalBuktiUrl').value = (row && row.bukti_url) ? row.bukti_url : '';
+
+      document.getElementById('kasModalInfoSantri').textContent = `${row ? row.nama : '-'} (NIS: ${nis})`;
+      document.getElementById('kasModalInfoPeriode').textContent = `${bulan} ${tahun}`;
+      document.getElementById('kasModalInfoNominal').textContent = formatRp(parseNum(row ? row.nominal : 50000));
+
+      updateBuktiPreview(document.getElementById('kasModalBuktiUrl').value.trim());
+      document.getElementById('modalBuktiKas').classList.remove('hidden');
+      document.getElementById('kasModalBuktiUrl').focus();
+    };
+
+    function closeModalBuktiKas() {
+      document.getElementById('modalBuktiKas').classList.add('hidden');
+      document.getElementById('formBuktiKas').reset();
+      document.getElementById('kasPreviewContainer').classList.add('hidden');
+      document.getElementById('kasPreviewImg').src = '';
+    }
+
+    function updateBuktiPreview(url) {
+      const box = document.getElementById('kasPreviewContainer');
+      const img = document.getElementById('kasPreviewImg');
+      if (!url) {
+        box.classList.add('hidden');
+        img.src = '';
+        return;
+      }
+      img.src = url;
+      box.classList.remove('hidden');
+    }
+
+    document.getElementById('kasModalBuktiUrl').addEventListener('input', (e) => {
+      updateBuktiPreview(e.target.value.trim());
+    });
+
+    document.getElementById('btnCloseModalKas').addEventListener('click', closeModalBuktiKas);
+    document.getElementById('btnBatalKas').addEventListener('click', closeModalBuktiKas);
+
+    document.getElementById('formBuktiKas').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nis = document.getElementById('kasModalNis').value.trim();
+      const tahun = document.getElementById('kasModalTahun').value.trim();
+      const bulan = document.getElementById('kasModalBulan').value.trim();
+      const tanggal_bayar = document.getElementById('kasModalTanggal').value.trim() || new Date().toISOString().slice(0, 10);
+      const bukti_url = document.getElementById('kasModalBuktiUrl').value.trim();
+      const petugasNama = (CURRENT_USER && CURRENT_USER.nama_lengkap) || 'Admin Pondok';
+
+      if (!bukti_url) {
+        showToast('URL gambar bukti transfer wajib diisi!', true);
+        return;
+      }
+
+      const btn = document.getElementById('btnSimpanLunasKas');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan ke Sheet...';
+
+      const payload = {
+        action: 'updateKasBulanan',
+        nis,
+        tahun,
+        bulan,
+        status: 'Lunas',
+        tanggal_bayar,
+        bukti_url,
+        petugas: petugasNama
+      };
+
       try {
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'updateKasBulanan', nis, tahun, bulan, status: 'Lunas', tanggal_bayar: today })
+          body: JSON.stringify(payload)
         });
         const json = await res.json();
         if (json && json.ok) {
-          showToast(`Kas ${bulan} ${tahun} (NIS ${nis}) ditandai Lunas.`);
+          showToast(json.message || `Kas ${bulan} ${tahun} (NIS ${nis}) ditandai Lunas & bukti tersimpan!`);
+          closeModalBuktiKas();
           await fetchAdminDatabase();
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Simpan & Tandai Lunas';
           return;
         }
       } catch (_) {}
 
-      const row = dbState.KasBulanan.find(k => String(k.nis) === String(nis) && String(k.tahun) === String(tahun) && String(k.bulan) === String(bulan));
+      const row = dbState.KasBulanan.find(
+        k => String(k.nis) === String(nis) && String(k.tahun) === String(tahun) && String(k.bulan) === String(bulan)
+      );
       if (row) {
         row.status = 'Lunas';
-        row.tanggal_bayar = today;
+        row.tanggal_bayar = tanggal_bayar;
+        row.bukti_url = bukti_url;
       }
-      updateKpiAndCharts();
+      updateDashboardProgress();
       renderSheetTable();
-      showToast(`Kas ${bulan} ${tahun} ditandai Lunas.`);
-    };
+      closeModalBuktiKas();
+      showToast(`Kas ${bulan} ${tahun} ditandai Lunas dengan URL bukti transfer.`);
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Simpan & Tandai Lunas';
+    });
 
     // Export CSV Tab Aktif
     document.getElementById('btnExportCsv').addEventListener('click', () => {
@@ -1567,12 +1869,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ATM_Santri_${activeTab}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `ATM_Santri_${activeView}_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
 
-    // Modal handlers
+    // Modal Santri handlers
     function openModalSantri() {
       const nextNum = 2026000 + dbState.Santri.length + 1;
       document.getElementById('newNis').value = String(nextNum);
@@ -1588,24 +1890,12 @@
     document.getElementById('btnTambahSantriToolbar').addEventListener('click', openModalSantri);
     document.getElementById('btnCloseModalSantri').addEventListener('click', closeModalSantri);
 
-    // Tab Sheet Switcher
-    document.querySelectorAll('.sheet-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        activeTab = tab.dataset.tab;
-        document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById('sheetSearchInput').value = '';
-        updateFilterDropdown();
-        renderSheetTable();
-      });
-    });
-
     document.getElementById('sheetSearchInput').addEventListener('input', renderSheetTable);
     document.getElementById('sheetFilterSelect').addEventListener('change', renderSheetTable);
     document.getElementById('btnSyncNow').addEventListener('click', fetchAdminDatabase);
 
     // Init
-    updateFilterDropdown();
+    updateDashboardProgress();
     fetchAdminDatabase();
   </script>
 </body>
