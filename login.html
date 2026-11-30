@@ -278,14 +278,9 @@
     .form-meta-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       margin: 4px 0 18px;
       font-size: 12px;
-    }
-
-    .dest-hint {
-      color: var(--muted);
-      font-weight: 600;
     }
 
     .help-btn {
@@ -337,7 +332,7 @@
 
     .alert-banner {
       margin-top: 14px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: 12px;
       font-size: 12.5px;
       font-weight: 600;
@@ -354,6 +349,26 @@
       background: #ecfdf5;
       color: var(--green-dark);
       border: 1px solid #a7f3d0;
+    }
+
+    .wa-btn-link {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+
+    .wa-btn-link:hover {
+      background: #15803d;
     }
 
     .footer-credit {
@@ -485,8 +500,7 @@
             </div>
 
             <div class="form-meta-row">
-              <span class="dest-hint">Portal: wali.html</span>
-              <button type="button" class="help-btn" onclick="openHelp('wali')">Lupa PIN Wali?</button>
+              <button type="button" class="help-btn" onclick="openForgotPin()">Lupa PIN</button>
             </div>
 
             <button id="btnLoginWali" class="btn-submit-apple" type="submit">
@@ -530,17 +544,25 @@
               </div>
             </div>
 
-            <div class="form-meta-row">
-              <span class="dest-hint">Dashboard: index.html</span>
-              <button type="button" class="help-btn" onclick="openHelp('admin')">Lupa Password?</button>
+            <div style="margin-top: 18px;">
+              <button id="btnLoginAdmin" class="btn-submit-apple" type="submit">
+                <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard Admin
+              </button>
             </div>
-
-            <button id="btnLoginAdmin" class="btn-submit-apple" type="submit">
-              <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard Admin
-            </button>
           </form>
 
-          <div id="loginAlert" class="alert-banner hidden"></div>
+          <div id="loginAlert" class="alert-banner hidden">
+            <div id="loginAlertText"></div>
+            <a
+              id="waResetLink"
+              class="wa-btn-link hidden"
+              href="https://wa.me/6285111311421?text=Assalamu%27alaikum%20Admin%2C%20saya%20wali%20santri%20ingin%20reset%20PIN%20ATM%20Santri."
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fa-brands fa-whatsapp"></i> Chat Admin WhatsApp
+            </a>
+          </div>
         </div>
 
         <footer class="footer-credit">
@@ -554,29 +576,41 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const ADMIN_SESSION_KEY = 'atm_santri_session_v1';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
+    const ADMIN_WA_NUMBER = '6285111311421';
 
     const tabWali = document.getElementById('tabWaliSantri');
     const tabAdmin = document.getElementById('tabAdmin');
     const formWali = document.getElementById('formWaliLogin');
     const formAdmin = document.getElementById('formAdminLogin');
     const alertEl = document.getElementById('loginAlert');
+    const alertTextEl = document.getElementById('loginAlertText');
+    const waLinkEl = document.getElementById('waResetLink');
 
-    function showAlert(msg, type = 'err') {
-      alertEl.textContent = msg;
+    function updateWaLinkWithNis() {
+      const nisVal = document.getElementById('waliNis').value.trim();
+      const pesan = nisVal
+        ? `Assalamu'alaikum Admin, saya wali santri (NIS: ${nisVal}) ingin reset PIN ATM Santri.`
+        : `Assalamu'alaikum Admin, saya wali santri ingin reset PIN ATM Santri.`;
+      waLinkEl.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    document.getElementById('waliNis').addEventListener('input', updateWaLinkWithNis);
+
+    function showAlert(msg, type = 'err', showWa = false) {
+      alertTextEl.textContent = msg;
       alertEl.className = `alert-banner ${type}`;
+      updateWaLinkWithNis();
+      waLinkEl.classList.toggle('hidden', !showWa);
       alertEl.classList.remove('hidden');
     }
 
     function hideAlert() {
       alertEl.classList.add('hidden');
+      waLinkEl.classList.add('hidden');
     }
 
-    window.openHelp = function (role) {
-      if (role === 'wali') {
-        showAlert('Gunakan NIS putra/putri dan PIN kartu santri. Jika lupa PIN, hubungi pengurus/bendahara pondok.', 'info');
-      } else {
-        showAlert('Gunakan username dan password yang terdaftar pada tab Users di Google Sheet.', 'info');
-      }
+    window.openForgotPin = function () {
+      showAlert('silahkan hubungi pengurus/admin untuk reset pin', 'info', true);
     };
 
     function switchRole(role) {
