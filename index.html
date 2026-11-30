@@ -9,6 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    // Proteksi Sesi Login: alihkan ke login.html jika belum masuk
+    const SESSION_KEY = 'atm_santri_session_v1';
+    const rawSessionData = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+    let CURRENT_USER = null;
+    if (!rawSessionData) {
+      window.location.replace('login.html');
+    } else {
+      try {
+        CURRENT_USER = JSON.parse(rawSessionData);
+        if (!CURRENT_USER || !CURRENT_USER.username) {
+          window.location.replace('login.html');
+        }
+      } catch (_) {
+        window.location.replace('login.html');
+      }
+    }
+  </script>
   <style>
     :root {
       --green-dark: #064e3b;
@@ -104,6 +122,19 @@
       margin-top: 2px;
     }
 
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
     .top-actions {
       display: flex;
       flex-wrap: wrap;
@@ -139,6 +170,15 @@
 
     .btn-top.solid:hover {
       background: #ecfdf5;
+    }
+
+    .btn-top.danger {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: rgba(254, 202, 202, 0.45);
+    }
+
+    .btn-top.danger:hover {
+      background: #dc2626;
     }
 
     /* ================= KPI METRICS ================= */
@@ -629,6 +669,10 @@
         <div>
           <div class="brand-title">Beranda Admin — ATM Santri</div>
           <div class="brand-sub">PPS. NU Raden Keunyeup • Monitor Database, Arus Keuangan &amp; Data Santri</div>
+          <div class="user-badge">
+            <i class="fa-solid fa-user-shield"></i>
+            <span id="loggedInUserLabel">Petugas Aktif</span>
+          </div>
         </div>
       </div>
       <div class="top-actions">
@@ -640,6 +684,9 @@
         </a>
         <button id="btnSyncNow" class="btn-top" type="button">
           <i class="fa-solid fa-rotate"></i> Sinkronkan Sheet
+        </button>
+        <button id="btnLogout" class="btn-top danger" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
         </button>
       </div>
     </header>
@@ -765,6 +812,9 @@
           <button type="button" class="sheet-tab" data-tab="KasBulanan">
             <i class="fa-solid fa-table-cells"></i> KasBulanan <span id="badgeCountKasBulanan" class="tab-count">0</span>
           </button>
+          <button type="button" class="sheet-tab" data-tab="Users">
+            <i class="fa-solid fa-user-lock"></i> Users <span id="badgeCountUsers" class="tab-count">0</span>
+          </button>
         </div>
         <div style="font-size:11.5px; color:var(--muted); padding:6px 8px; font-weight:600;">
           Database: <strong>ATM Santri - Database &amp; Transaksi</strong>
@@ -861,6 +911,18 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
 
+    // Tampilkan info petugas yang sedang login
+    if (CURRENT_USER) {
+      document.getElementById('loggedInUserLabel').textContent =
+        `${CURRENT_USER.nama_lengkap || CURRENT_USER.username} (${CURRENT_USER.role || 'ADMIN'})`;
+    }
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      window.location.replace('login.html');
+    });
+
     let dbState = {
       Santri: [
         { nis: '2026001', nama: 'Abdul Hadi', foto_url: 'https://i.pinimg.com/736x/17/5a/2e/175a2e0da2485ac79f4ba1c8d93afc3a.jpg', kamar: 'Aspontren', pin: '1234', limit_harian: 30000, saldo: 1000000, status: 'AKTIF', tunggakan: 0, nama_ayah: '', nama_ibu: '', alamat: '' },
@@ -869,7 +931,8 @@
       ],
       Transaksi: [],
       TopUp: [],
-      KasBulanan: []
+      KasBulanan: [],
+      Users: []
     };
 
     let activeTab = 'Santri';
@@ -897,6 +960,7 @@
       const trx = dbState.Transaksi || [];
       const topup = dbState.TopUp || [];
       const kas = dbState.KasBulanan || [];
+      const users = dbState.Users || [];
 
       const totalSaldo = santri.reduce((acc, s) => acc + parseNum(s.saldo), 0);
       const aktifCount = santri.filter(s => String(s.status || 'AKTIF').toUpperCase() === 'AKTIF').length;
@@ -937,12 +1001,12 @@
       document.getElementById('badgeCountTransaksi').textContent = trx.length;
       document.getElementById('badgeCountTopUp').textContent = topup.length;
       document.getElementById('badgeCountKasBulanan').textContent = kas.length;
+      document.getElementById('badgeCountUsers').textContent = users.length;
 
       renderCharts(trx, totalMasuk, totalKeluar, kasLunasTotal);
     }
 
     function renderCharts(trx, totalMasuk, totalKeluar, kasLunasTotal) {
-      // Kelompokkan transaksi per tanggal (7 hari / entri tanggal terbaru)
       const dailyMap = {};
       trx.forEach(t => {
         const rawDate = String(t.waktu || '').split(' ')[0] || 'Hari Ini';
@@ -1045,11 +1109,17 @@
           <option value="DISETUJUI">Status: DISETUJUI</option>
           <option value="DITOLAK">Status: DITOLAK</option>
         `;
-      } else {
+      } else if (activeTab === 'KasBulanan') {
         sel.innerHTML = `
           <option value="ALL">Semua Status Kas</option>
           <option value="Lunas">Status: Lunas</option>
           <option value="Belum">Status: Belum</option>
+        `;
+      } else {
+        sel.innerHTML = `
+          <option value="ALL">Semua Status Akun</option>
+          <option value="AKTIF">Status: AKTIF</option>
+          <option value="NONAKTIF">Status: NONAKTIF</option>
         `;
       }
     }
@@ -1065,6 +1135,7 @@
           if (activeTab === 'Transaksi' && String(row.jenis || '').toUpperCase() !== filterVal) return false;
           if (activeTab === 'TopUp' && String(row.status || '').toUpperCase() !== filterVal) return false;
           if (activeTab === 'KasBulanan' && String(row.status || '').toLowerCase() !== filterVal.toLowerCase()) return false;
+          if (activeTab === 'Users' && String(row.status || '').toUpperCase() !== filterVal) return false;
         }
         if (!q) return true;
         return Object.values(row).some(val => String(val || '').toLowerCase().includes(q));
@@ -1239,6 +1310,34 @@
             </tr>
           `;
         }).join('');
+      } else if (activeTab === 'Users') {
+        thead.innerHTML = `
+          <tr>
+            <th class="row-num">#</th>
+            <th>username</th>
+            <th>nama_lengkap</th>
+            <th>role</th>
+            <th>status</th>
+            <th>terakhir_login</th>
+          </tr>
+        `;
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">Belum ada data akun pada tab Users.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map((r, i) => {
+          const isAktif = String(r.status || 'AKTIF').toUpperCase() === 'AKTIF';
+          return `
+            <tr>
+              <td class="row-num">${i + 1}</td>
+              <td class="cell-mono">${r.username || '-'}</td>
+              <td><strong>${r.nama_lengkap || '-'}</strong></td>
+              <td><span class="pill info">${r.role || 'ADMIN'}</span></td>
+              <td><span class="pill ${isAktif ? 'ok' : 'err'}">${isAktif ? 'AKTIF' : 'NONAKTIF'}</span></td>
+              <td>${r.terakhir_login || '-'}</td>
+            </tr>
+          `;
+        }).join('');
       }
     }
 
@@ -1253,6 +1352,7 @@
           if (Array.isArray(json.transaksi)) dbState.Transaksi = json.transaksi;
           if (Array.isArray(json.topup)) dbState.TopUp = json.topup;
           if (Array.isArray(json.kas_bulanan)) dbState.KasBulanan = json.kas_bulanan;
+          if (Array.isArray(json.users)) dbState.Users = json.users;
           statusText.textContent = 'Tersinkronisasi dengan Google Sheet';
         } else {
           throw new Error('Backend belum mengembalikan getAdminDashboard');
@@ -1279,6 +1379,7 @@
       const alamat = document.getElementById('newAlamat').value.trim();
       const foto_url = document.getElementById('newFotoUrl').value.trim();
       const auto_kas = document.getElementById('autoGenerateKas').checked;
+      const petugasNama = (CURRENT_USER && CURRENT_USER.nama_lengkap) || 'Admin Pondok';
 
       if (dbState.Santri.some(s => String(s.nis).trim() === nis)) {
         showToast(`NIS ${nis} sudah terdaftar di database!`, true);
@@ -1303,7 +1404,8 @@
         nama_ayah,
         nama_ibu,
         alamat,
-        auto_kas
+        auto_kas,
+        petugas: petugasNama
       };
 
       try {
@@ -1329,7 +1431,6 @@
         }
       } catch (_) {}
 
-      // Fallback update tampilan lokal bila GAS belum di-redeploy
       dbState.Santri.push(payload);
       if (auto_kas) {
         const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -1379,6 +1480,8 @@
     window.konfirmasiTopupAdmin = async function (idTopup, keputusan) {
       const item = dbState.TopUp.find(t => String(t.id_topup) === String(idTopup));
       if (!item) return;
+      const petugasNama = (CURRENT_USER && CURRENT_USER.nama_lengkap) || 'Admin Pondok';
+
       try {
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -1389,7 +1492,7 @@
             nis: item.nis,
             nominal: parseNum(item.nominal),
             status: keputusan,
-            petugas: 'Admin Pondok'
+            petugas: petugasNama
           })
         });
         const json = await res.json();
@@ -1413,7 +1516,7 @@
             jenis: 'SETOR',
             nominal: parseNum(item.nominal),
             saldo_akhir: s.saldo,
-            petugas: 'Admin Pondok'
+            petugas: petugasNama
           });
         }
       }
