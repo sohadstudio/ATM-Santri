@@ -1,0 +1,434 @@
+const SHEET_SANTRI = 'Santri';
+const SHEET_TRANSAKSI = 'Transaksi';
+const SHEET_TOPUP = 'TopUp';
+const SHEET_KAS = 'KasBulanan';
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function parseNominal(val) {
+  if (typeof val === 'number') return val;
+  const clean = String(val || '').replace(/[^\d-]/g, '');
+  return Number(clean || 0);
+}
+
+function formatRupiah(num) {
+  return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+}
+
+function sheetToObjects(sheet) {
+  if (!sheet) return [];
+  const values = sheet.getDataRange().getValues();
+  if (values.length < 2) return [];
+  const headers = values[0].map(h => String(h).trim());
+  const result = [];
+  for (let i = 1; i < values.length; i++) {
+    if (values[i].every(cell => cell === '' || cell === null)) continue;
+    const rowObj = {};
+    headers.forEach((h, idx) => {
+      rowObj[h] = values[i][idx];
+    });
+    result.push(rowObj);
+  }
+  return result;
+}
+
+function hitungSisaLimitHariIni(nis, limitHarian, saldo, transaksiRows) {
+  if (!limitHarian || limitHarian <= 0) return saldo;
+  const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+  const todayStr = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+
+  let terpakaiHariIni = 0;
+  transaksiRows.forEach(t => {
+    if (String(t.nis).trim() !== String(nis).trim()) return;
+    const jenis = String(t.jenis || '').toUpperCase();
+    if (jenis !== 'JAJAN' && jenis !== 'TARIK') return;
+    const wStr = t.waktu instanceof Date
+      ? Utilities.formatDate(t.waktu, tz, 'yyyy-MM-dd')
+      : String(t.waktu || '').slice(0, 10);
+    if (wStr === todayStr) {
+      terpakaiHariIni += parseNominal(t.nominal);
+    }
+  });
+
+  const sisa = Math.max(0, limitHarian - terpakaiHariIni);
+  return Math.min(saldo, sisa);
+}
+
+function doGet(e) {
+  const params = (e && e.parameter) || {};
+  const action = String(params.action || '');
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const santriRows = sheetToObjects(ss.getSheetByName(SHEET_SANTRI));
+  const trxRows = sheetToObjects(ss.getSheetByName(SHEET_TRANSAKSI));
+  const topupRows = sheetToObjects(ss.getSheetByName(SHEET_TOPUP));
+  const kasRows = sheetToObjects(ss.getSheetByName(SHEET_KAS));
+
+  // 1. ADMIN DASHBOARD (beranda.html)
+  if (action === 'getAdminDashboard') {
+    const santriClean = santriRows.map(s => ({
+      nis: String(s.nis || '').trim(),
+      nama: s.nama || '',
+      foto_url: s.foto_url || '',
+      kamar: s.kamar || '',
+      pin: String(s.pin || ''),
+      limit_harian: parseNominal(s.limit_harian),
+      saldo: parseNominal(s.saldo),
+      status: String(s.status || 'AKTIF').toUpperCase(),
+      tunggakan: parseNominal(s.tunggakan),
+      nama_ayah: s.nama_ayah || '',
+      nama_ibu: s.nama_ibu || '',
+      alamat: s.alamat || ''
+    }));
+
+    const trxClean = trxRows.map(t => ({
+      id_trx: t.id_trx || '',
+      waktu: t.waktu instanceof Date ? Utilities.formatDate(t.waktu, 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss') : String(t.waktu || ''),
+      nis: String(t.nis || '').trim(),
+      nama: t.nama || '',
+      jenis: String(t.jenis || '').toUpperCase(),
+      nominal: parseNominal(t.nominal),
+      saldo_akhir: parseNominal(t.saldo_akhir),
+      petugas: t.petugas || ''
+    })).reverse();
+
+    const topupClean = topupRows.map(tp => ({
+      id_topup: tp.id_topup || '',
+      waktu: tp.waktu instanceof Date ? Utilities.formatDate(tp.waktu, 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss') : String(tp.waktu || ''),
+      nis: String(tp.nis || '').trim(),
+      nama: tp.nama || '',
+      nominal: parseNominal(tp.nominal),
+      metode: tp.metode || '',
+      catatan: tp.catatan || '',
+      status: String(tp.status || 'MENUNGGU').toUpperCase(),
+      catatan_admin: tp.catatan_admin || ''
+    })).reverse();
+
+    const kasClean = kasRows.map(k => ({
+      nis: String(k.nis || '').trim(),
+      nama: k.nama || '',
+      tahun: k.tahun || 2026,
+      bulan: k.bulan || '',
+      nominal: parseNominal(k.nominal),
+      status: k.status || 'Belum',
+      tanggal_bayar: k.tanggal_bayar instanceof Date ? Utilities.formatDate(k.tanggal_bayar, 'Asia/Jakarta', 'yyyy-MM-dd') : String(k.tanggal_bayar || ''),
+      bukti_url: k.bukti_url || ''
+    }));
+
+    return jsonResponse({
+      ok: true,
+      santri: santriClean,
+      transaksi: trxClean,
+      topup: topupClean,
+      kas_bulanan: kasClean
+    });
+  }
+
+  // 2. DATA KASIR (transaksi.html)
+  if (action === 'getKasirData') {
+    const santriList = santriRows.map(s => {
+      const nis = String(s.nis || '').trim();
+      const saldo = parseNominal(s.saldo);
+      const limit = parseNominal(s.limit_harian);
+      return {
+        nis,
+        nama: s.nama || '',
+        foto_url: s.foto_url || '',
+        kamar: s.kamar || '',
+        limit_harian: limit,
+        sisa_limit: hitungSisaLimitHariIni(nis, limit, saldo, trxRows),
+        saldo,
+        status: String(s.status || 'AKTIF').toUpperCase()
+      };
+    });
+
+    const riwayat = trxRows.map(t => ({
+      id_trx: t.id_trx || '',
+      waktu: t.waktu instanceof Date ? Utilities.formatDate(t.waktu, 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss') : String(t.waktu || ''),
+      nis: String(t.nis || '').trim(),
+      nama: t.nama || '',
+      jenis: String(t.jenis || '').toUpperCase(),
+      nominal: parseNominal(t.nominal),
+      saldo_akhir: parseNominal(t.saldo_akhir),
+      petugas: t.petugas || ''
+    })).reverse();
+
+    const topup = topupRows.map(tp => ({
+      id_topup: tp.id_topup || '',
+      waktu: tp.waktu instanceof Date ? Utilities.formatDate(tp.waktu, 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss') : String(tp.waktu || ''),
+      nis: String(tp.nis || '').trim(),
+      nama: tp.nama || '',
+      nominal: parseNominal(tp.nominal),
+      metode: tp.metode || '',
+      catatan: tp.catatan || '',
+      status: String(tp.status || 'MENUNGGU').toUpperCase()
+    })).reverse();
+
+    return jsonResponse({ ok: true, santri_list: santriList, riwayat, topup });
+  }
+
+  // 3. PORTAL WALI SANTRI (loginWali / getSantriPortal)
+  const nisParam = String(params.nis || '').trim();
+  const pinParam = String(params.pin || '').trim();
+  if (nisParam) {
+    const found = santriRows.find(s => String(s.nis || '').trim() === nisParam);
+    if (!found) return jsonResponse({ ok: false, message: 'NIS santri tidak ditemukan.' });
+    if (pinParam && String(found.pin || '').trim() !== pinParam) {
+      return jsonResponse({ ok: false, message: 'PIN wali/santri tidak sesuai.' });
+    }
+
+    const saldo = parseNominal(found.saldo);
+    const limit = parseNominal(found.limit_harian);
+    const riwayatSantri = trxRows
+      .filter(t => String(t.nis || '').trim() === nisParam)
+      .map(t => ({
+        id_trx: t.id_trx || '',
+        waktu: t.waktu instanceof Date ? Utilities.formatDate(t.waktu, 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss') : String(t.waktu || ''),
+        jenis: String(t.jenis || '').toUpperCase(),
+        nominal: parseNominal(t.nominal),
+        saldo_akhir: parseNominal(t.saldo_akhir),
+        petugas: t.petugas || ''
+      })).reverse();
+
+    const kasSantri = kasRows
+      .filter(k => String(k.nis || '').trim() === nisParam)
+      .map(k => ({
+        tahun: k.tahun || 2026,
+        bulan: k.bulan || '',
+        nominal: parseNominal(k.nominal),
+        status: k.status || 'Belum',
+        tanggal_bayar: k.tanggal_bayar instanceof Date ? Utilities.formatDate(k.tanggal_bayar, 'Asia/Jakarta', 'yyyy-MM-dd') : String(k.tanggal_bayar || ''),
+        bukti_url: k.bukti_url || ''
+      }));
+
+    return jsonResponse({
+      ok: true,
+      santri: {
+        nis: nisParam,
+        nama: found.nama || '',
+        foto_url: found.foto_url || '',
+        kamar: found.kamar || '',
+        limit_harian: limit,
+        sisa_limit: hitungSisaLimitHariIni(nisParam, limit, saldo, trxRows),
+        saldo,
+        status: String(found.status || 'AKTIF').toUpperCase(),
+        tunggakan: parseNominal(found.tunggakan)
+      },
+      riwayat: riwayatSantri,
+      kas_bulanan: kasSantri
+    });
+  }
+
+  return jsonResponse({ ok: true, message: 'API ATM Santri Aktif' });
+}
+
+function doPost(e) {
+  const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+  const action = String(body.action || '');
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+  const nowStr = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
+
+  // A. TAMBAH SANTRI BARU DARI ADMIN
+  if (action === 'tambahSantriBaru') {
+    const shSantri = ss.getSheetByName(SHEET_SANTRI);
+    const nis = String(body.nis || '').trim();
+    const nama = String(body.nama || '').trim();
+    if (!nis || !nama) return jsonResponse({ ok: false, message: 'NIS dan Nama wajib diisi.' });
+
+    const existing = sheetToObjects(shSantri).some(s => String(s.nis || '').trim() === nis);
+    if (existing) return jsonResponse({ ok: false, message: `NIS ${nis} sudah terdaftar.` });
+
+    const limit = parseNominal(body.limit_harian);
+    const saldo = parseNominal(body.saldo);
+
+    shSantri.appendRow([
+      nis,
+      nama,
+      body.foto_url || '',
+      body.kamar || '',
+      String(body.pin || '1234'),
+      formatRupiah(limit),
+      formatRupiah(saldo),
+      String(body.status || 'AKTIF').toUpperCase(),
+      formatRupiah(parseNominal(body.tunggakan)),
+      body.nama_ayah || '',
+      body.nama_ibu || '',
+      body.alamat || ''
+    ]);
+
+    if (saldo > 0) {
+      const shTrx = ss.getSheetByName(SHEET_TRANSAKSI);
+      shTrx.appendRow([
+        'TRX-' + Date.now(),
+        nowStr,
+        nis,
+        nama,
+        'SETOR',
+        formatRupiah(saldo),
+        formatRupiah(saldo),
+        'Admin Pondok (Saldo Awal)'
+      ]);
+    }
+
+    if (body.auto_kas) {
+      const shKas = ss.getSheetByName(SHEET_KAS);
+      const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      bulanList.forEach(bulan => {
+        shKas.appendRow([nis, nama, 2026, bulan, 'Rp50.000', 'Belum', '', '']);
+      });
+    }
+
+    return jsonResponse({ ok: true, message: `Santri ${nama} (${nis}) berhasil disimpan ke database.` });
+  }
+
+  // B. PROSES TRANSAKSI KASIR (JAJAN / TARIK / SETOR)
+  if (action === 'prosesTransaksiKasir') {
+    const shSantri = ss.getSheetByName(SHEET_SANTRI);
+    const shTrx = ss.getSheetByName(SHEET_TRANSAKSI);
+    const nis = String(body.nis || '').trim();
+    const jenis = String(body.jenis || 'JAJAN').toUpperCase();
+    const nominal = parseNominal(body.nominal);
+    const petugas = body.petugas || 'Kasir Pondok';
+
+    const data = shSantri.getDataRange().getValues();
+    let rowIndex = -1;
+    let santriRow = null;
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]).trim() === nis) {
+        rowIndex = i + 1;
+        santriRow = data[i];
+        break;
+      }
+    }
+    if (rowIndex === -1) return jsonResponse({ ok: false, message: 'Santri tidak ditemukan.' });
+
+    const nama = santriRow[1];
+    const limitHarian = parseNominal(santriRow[5]);
+    const saldoLama = parseNominal(santriRow[6]);
+    const statusKartu = String(santriRow[7] || 'AKTIF').toUpperCase();
+
+    if (statusKartu !== 'AKTIF') {
+      return jsonResponse({ ok: false, message: `Kartu berstatus ${statusKartu}.` });
+    }
+
+    const isKeluar = jenis === 'JAJAN' || jenis === 'TARIK';
+    if (isKeluar) {
+      if (nominal > saldoLama) return jsonResponse({ ok: false, message: 'Saldo santri tidak mencukupi.' });
+      const trxRows = sheetToObjects(shTrx);
+      const sisaLimit = hitungSisaLimitHariIni(nis, limitHarian, saldoLama, trxRows);
+      if (limitHarian > 0 && nominal > sisaLimit) {
+        return jsonResponse({ ok: false, message: `Melebihi sisa limit harian (${formatRupiah(sisaLimit)}).` });
+      }
+    }
+
+    const saldoBaru = isKeluar ? saldoLama - nominal : saldoLama + nominal;
+    shSantri.getRange(rowIndex, 7).setValue(formatRupiah(saldoBaru));
+
+    const idTrx = 'TRX-' + Utilities.formatDate(new Date(), tz, 'yyyyMMdd-HHmmss');
+    shTrx.appendRow([
+      idTrx,
+      nowStr,
+      nis,
+      nama,
+      jenis,
+      formatRupiah(nominal),
+      formatRupiah(saldoBaru),
+      petugas
+    ]);
+
+    return jsonResponse({
+      ok: true,
+      message: 'Transaksi berhasil dicatat.',
+      saldo_akhir: saldoBaru,
+      transaksi: { id_trx: idTrx, waktu: nowStr, nis, nama, jenis, nominal, saldo_akhir: saldoBaru, petugas }
+    });
+  }
+
+  // C. PERSETUJUAN / PENOLAKAN TOP-UP
+  if (action === 'prosesTopup') {
+    const shTopup = ss.getSheetByName(SHEET_TOPUP);
+    const shSantri = ss.getSheetByName(SHEET_SANTRI);
+    const shTrx = ss.getSheetByName(SHEET_TRANSAKSI);
+    const idTopup = String(body.id_topup || '').trim();
+    const keputusan = String(body.status || 'DISETUJUI').toUpperCase();
+    const petugas = body.petugas || 'Admin Pondok';
+
+    const tData = shTopup.getDataRange().getValues();
+    let tRowIdx = -1;
+    let tRow = null;
+    for (let i = 1; i < tData.length; i++) {
+      if (String(tData[i][0]).trim() === idTopup) {
+        tRowIdx = i + 1;
+        tRow = tData[i];
+        break;
+      }
+    }
+    if (tRowIdx === -1) return jsonResponse({ ok: false, message: 'ID Top-Up tidak ditemukan.' });
+
+    shTopup.getRange(tRowIdx, 8).setValue(keputusan);
+    shTopup.getRange(tRowIdx, 9).setValue(`Diproses oleh ${petugas} (${nowStr})`);
+
+    if (keputusan === 'DISETUJUI') {
+      const nis = String(tRow[2]).trim();
+      const nominal = parseNominal(tRow[4]);
+      const sData = shSantri.getDataRange().getValues();
+      for (let j = 1; j < sData.length; j++) {
+        if (String(sData[j][0]).trim() === nis) {
+          const saldoBaru = parseNominal(sData[j][6]) + nominal;
+          shSantri.getRange(j + 1, 7).setValue(formatRupiah(saldoBaru));
+          shTrx.appendRow([
+            'TRX-' + Utilities.formatDate(new Date(), tz, 'yyyyMMdd-HHmmss'),
+            nowStr,
+            nis,
+            sData[j][1],
+            'SETOR',
+            formatRupiah(nominal),
+            formatRupiah(saldoBaru),
+            `${petugas} (TopUp ${idTopup})`
+          ]);
+          break;
+        }
+      }
+    }
+    return jsonResponse({ ok: true, message: `Top-Up ${idTopup} diperbarui menjadi ${keputusan}.` });
+  }
+
+  // D. UPDATE STATUS KARTU SANTRI DARI ADMIN
+  if (action === 'updateSantriAdmin') {
+    const shSantri = ss.getSheetByName(SHEET_SANTRI);
+    const nis = String(body.nis || '').trim();
+    const data = shSantri.getDataRange().getValues();
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]).trim() === nis) {
+        if (body.status) shSantri.getRange(i + 1, 8).setValue(String(body.status).toUpperCase());
+        if (body.limit_harian !== undefined) shSantri.getRange(i + 1, 6).setValue(formatRupiah(parseNominal(body.limit_harian)));
+        return jsonResponse({ ok: true, message: 'Data santri diperbarui.' });
+      }
+    }
+    return jsonResponse({ ok: false, message: 'NIS tidak ditemukan.' });
+  }
+
+  // E. TANDAI KAS BULANAN LUNAS
+  if (action === 'updateKasBulanan') {
+    const shKas = ss.getSheetByName(SHEET_KAS);
+    const nis = String(body.nis || '').trim();
+    const tahun = String(body.tahun || '').trim();
+    const bulan = String(body.bulan || '').trim();
+    const data = shKas.getDataRange().getValues();
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]).trim() === nis && String(data[i][2]).trim() === tahun && String(data[i][3]).trim() === bulan) {
+        shKas.getRange(i + 1, 6).setValue(body.status || 'Lunas');
+        shKas.getRange(i + 1, 7).setValue(body.tanggal_bayar || Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd'));
+        return jsonResponse({ ok: true, message: 'Status kas bulanan diperbarui.' });
+      }
+    }
+    return jsonResponse({ ok: false, message: 'Baris kas bulanan tidak ditemukan.' });
+  }
+
+  return jsonResponse({ ok: false, message: 'Action tidak dikenali.' });
+}
