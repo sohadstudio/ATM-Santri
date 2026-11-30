@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Wali Santri</title>
+  <title>Portal Wali Santri - PPS. NU Raden Keunyeup</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,206 +11,424 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
+    :root {
+      --brand-green: #0b7a43;
+      --brand-green-dark: #075b31;
+      --brand-green-soft: #eaf6ef;
+      --bg-page: #f2f7f4;
+      --text-main: #141414;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
-      color: #141414;
+      background-color: var(--bg-page);
+      color: var(--text-main);
     }
-    .tab-active {
-      background-color: #141414;
-      color: #ffffff;
+    .hero-header-green {
+      background: linear-gradient(135deg, #0b7a43 0%, #065930 100%);
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+    .saldo-card-green {
+      background: linear-gradient(135deg, #0d8549 0%, #075d32 100%);
     }
     .modal-backdrop {
-      background-color: rgba(20, 20, 20, 0.65);
-      backdrop-filter: blur(4px);
+      background-color: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .nav-item-active {
+      color: #0b7a43;
+      font-weight: 700;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+    .nav-item-inactive {
+      color: #64748b;
+      font-weight: 500;
     }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="min-h-screen pb-24">
 
-  <!-- Header -->
-  <header class="bg-[#141414] text-white sticky top-0 z-30 shadow-sm">
-    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center font-bold text-lg">
-          <i class="fa-solid fa-mosque"></i>
+  <!-- Header Hijau Khas PPS. NU Raden Keunyeup -->
+  <header class="hero-header-green text-white pb-16 pt-5 px-4 shadow-sm">
+    <div class="max-w-md mx-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+            <img id="logoPesantrenImg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Nahdlatul_Ulama_logo.svg/240px-Nahdlatul_Ulama_logo.svg.png" alt="Logo PPS. NU Raden Keunyeup" class="w-8 h-8 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden w-full h-full items-center justify-center font-extrabold text-sm">NU</span>
+          </div>
+          <div>
+            <h1 id="namaPesantrenTitle" class="text-sm sm:text-base font-extrabold leading-tight tracking-tight">PPS. NU Raden Keunyeup</h1>
+            <p class="text-[11px] text-emerald-100 font-medium">Tahun Ajaran <span id="headerTahunAjaran">2026–2027</span></p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-base font-bold leading-tight">Portal Wali Santri</h1>
-          <p class="text-xs text-gray-300" id="headerSubTitle">Sistem Informasi & Administrasi</p>
-        </div>
+        <button type="button" onclick="logoutWali()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition">
+          Keluar
+        </button>
       </div>
-      <button onclick="logoutWali()" class="text-xs bg-white/10 hover:bg-red-600 transition px-3 py-2 rounded-lg font-semibold flex items-center gap-1.5">
-        <i class="fa-solid fa-right-from-bracket"></i> Keluar
-      </button>
+
+      <div class="mt-5">
+        <p class="text-xs text-emerald-100">Assalamu'alaikum..</p>
+        <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5 leading-snug">
+          Yth. Wali Santri dari <span id="salamNamaSantri">Abdul Hadi</span>
+        </h2>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+  <main class="max-w-md mx-auto px-4 -mt-11 space-y-4">
 
-    <!-- Profil Santri & Ringkasan Saldo -->
-    <section class="bg-white rounded-2xl border border-gray-200 p-5 shadow-xs">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 mb-2" id="santriKelasBadge">
-            Kelas / Angkatan
+    <!-- HALAMAN 1: BERANDA (Persis Layout Screenshot) -->
+    <section id="pageBeranda" class="space-y-4">
+
+      <!-- Kartu Utama Santri & Saldo -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5 space-y-3.5">
+        <!-- Info Santri -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="fotoSantriImg" src="https://ui-avatars.com/api/?name=Abdul+Hadi&background=0b7a43&color=fff&bold=true" alt="Foto Santri" class="w-14 h-14 rounded-full object-cover border-2 border-emerald-600 shrink-0" />
+            <div class="min-w-0">
+              <h3 id="profilNamaSantri" class="text-base font-extrabold text-[#141414] truncate">Abdul Hadi</h3>
+              <p class="text-xs text-slate-500 truncate">
+                NIS: <span id="profilNisSantri" class="font-medium text-slate-600">2026001</span> • <span id="profilAsramaSantri">Aspontren</span>
+              </p>
+            </div>
+          </div>
+          <span id="statusSantriBadge" class="px-3 py-1 rounded-full bg-emerald-50 text-[#0b7a43] border border-emerald-200 text-[11px] font-extrabold tracking-wide shrink-0">
+            AKTIF
           </span>
-          <h2 class="text-xl font-extrabold text-[#141414]" id="santriNama">Memuat data santri...</h2>
-          <p class="text-xs text-gray-500 mt-0.5">NIS: <span class="font-semibold text-gray-700" id="santriNis">-</span> • Wali: <span class="font-semibold text-gray-700" id="santriWali">-</span></p>
         </div>
-        <div class="bg-[#141414] text-white rounded-2xl p-4 min-w-[210px]">
-          <p class="text-xs text-gray-300">Saldo Tabungan / Uang Saku</p>
-          <p class="text-2xl font-extrabold mt-1 text-red-400" id="saldoDisplay">Rp 0</p>
-          <p class="text-[11px] text-gray-400 mt-1">Tahun Ajaran: <span id="activeTahunAjaranLabel" class="text-white font-semibold">2026-2027</span></p>
-        </div>
-      </div>
-    </section>
 
-    <!-- Navigasi Tab -->
-    <nav class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-gray-200">
-      <button onclick="switchTab('kas')" id="tabBtnKas" class="tab-active py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-wallet"></i> Kas Bulanan
-      </button>
-      <button onclick="switchTab('topup')" id="tabBtnTopup" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-gray-600 hover:bg-gray-100 transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-plus-circle"></i> Top-Up Saldo
-      </button>
-      <button onclick="switchTab('riwayat')" id="tabBtnRiwayat" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-gray-600 hover:bg-gray-100 transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-clock-rotate-left"></i> Riwayat
-      </button>
-    </nav>
-
-    <!-- TAB 1: DAFTAR KAS BULANAN -->
-    <section id="panelKas" class="space-y-4">
-      <div class="bg-white rounded-2xl border border-gray-200 p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <!-- Banner Total Saldo -->
+        <div class="saldo-card-green rounded-2xl p-4 text-white flex items-center justify-between gap-3 shadow-xs">
           <div>
-            <h3 class="text-base font-bold text-[#141414]">Daftar Kas Bulanan</h3>
-            <p class="text-xs text-gray-500">Klik <span class="font-semibold text-[#141414]">Bayar Sekarang</span> pada bulan yang belum lunas (Biaya Admin Rp 0).</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">TOTAL SALDO</p>
+            <p class="text-xs text-emerald-100/90 mt-0.5">Limit harian: <span id="limitHarianText" class="font-semibold text-white">Rp 30.000</span></p>
           </div>
-          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-800" id="kasTahunBadge">
-            TA 2026-2027
-          </span>
+          <div class="text-right">
+            <p id="totalSaldoDisplay" class="text-xl sm:text-2xl font-extrabold tracking-tight">Rp 100.000</p>
+          </div>
         </div>
 
-        <div id="daftarKasContainer" class="space-y-3">
-          <div class="text-center py-8 text-sm text-gray-400">
-            <i class="fa-solid fa-spinner fa-spin mr-1"></i> Memuat data kas bulanan...
+        <!-- Dua Kotak Kecil: Sisa Jajan Hari Ini & Tunggakan -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-[#f4faf6] border border-emerald-100 p-3 text-center">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">SISA JAJAN HARI INI</p>
+            <p id="sisaJajanDisplay" class="text-base font-extrabold text-[#0b7a43] mt-1">Rp 30.000</p>
+            <button type="button" onclick="openPage('jajan')" class="text-[11px] font-semibold text-[#0b7a43] hover:underline mt-0.5 inline-flex items-center gap-0.5">
+              Lihat rincian ›
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-[#fff8f6] border border-rose-100 p-3 text-center">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">TUNGGAKAN</p>
+            <p id="tunggakanDisplay" class="text-base font-extrabold text-rose-600 mt-1">Rp 330.000</p>
+            <button type="button" onclick="openPage('tagihan')" class="text-[11px] font-semibold text-rose-600 hover:underline mt-0.5 inline-flex items-center gap-0.5">
+              Cek kas bulanan ›
+            </button>
           </div>
         </div>
+
+        <!-- Tombol Isi Saldo -->
+        <button type="button" onclick="openPage('topup')" class="w-full py-3 px-4 rounded-2xl bg-[#eef8f2] hover:bg-[#e1f3e8] border border-emerald-300/80 text-[#0b7a43] text-sm font-extrabold transition">
+          Isi Saldo
+        </button>
+      </div>
+
+      <!-- Menu Cepat (8 Ikon Persis Screenshot) -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5">
+        <div class="flex items-center justify-between mb-3.5">
+          <h3 class="text-sm font-extrabold text-[#141414]">Menu Cepat</h3>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-[#0b7a43] text-[11px] font-bold">Wali Santri</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+          <button type="button" onclick="openPage('riwayat')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Riwayat<br/>Transaksi</span>
+          </button>
+
+          <button type="button" onclick="openPage('topup')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Isi Saldo</span>
+          </button>
+
+          <button type="button" onclick="openPage('tagihan')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Info Tagihan</span>
+          </button>
+
+          <button type="button" onclick="openPage('jajan')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-chart-simple"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Jajan Hari Ini</span>
+          </button>
+
+          <button type="button" onclick="openPage('profil')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-500 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Atur Limit</span>
+          </button>
+
+          <button type="button" onclick="openPage('profil')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-500 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-key"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Ubah PIN</span>
+          </button>
+
+          <button type="button" onclick="openPage('bantuan')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Bantuan Admin</span>
+          </button>
+
+          <button type="button" onclick="openPage('profil')" class="flex flex-col items-center gap-1.5 group">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center text-lg group-hover:scale-105 transition">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 leading-tight">Profil Santri</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Riwayat Transaksi Terakhir -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-[#141414]">Riwayat Transaksi Terakhir</h3>
+          <button type="button" onclick="muatUlangData()" class="px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#0b7a43] text-xs font-bold transition">
+            Muat Ulang
+          </button>
+        </div>
+        <div id="riwayatTerakhirContainer" class="divide-y divide-slate-100"></div>
+      </div>
+
+    </section>
+    <!-- HALAMAN 2: TAGIHAN & DAFTAR KAS BULANAN (Tombol "Bayar Sekarang" Otomatis pada Status Belum) -->
+    <section id="pageTagihan" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-[#141414]">Daftar Kas Bulanan</h3>
+            <p class="text-xs text-slate-500">Tahun Ajaran <span class="kas-ta-label font-bold text-[#0b7a43]">2026-2027</span> • Admin Rp 0</p>
+          </div>
+          <button type="button" onclick="openPage('beranda')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
+            ← Beranda
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-[#fff8f6] border border-rose-100 p-3 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-600">Total Tunggakan Kas</span>
+          <span id="tagihanTotalTunggakan" class="text-sm font-extrabold text-rose-600">Rp 330.000</span>
+        </div>
+
+        <div id="daftarKasBulananContainer" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- TAB 2: FORM TOP-UP SALDO -->
-    <section id="panelTopup" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-gray-200 p-5 space-y-4">
-        <div>
-          <h3 class="text-base font-bold text-[#141414]">Top-Up Saldo Santri</h3>
-          <p class="text-xs text-gray-500">Pilih nominal, metode pembayaran, lalu ajukan atau konfirmasi transfer via WhatsApp.</p>
+    <!-- HALAMAN 3: ISI SALDO / TOP-UP (Dengan Tombol Hijau Konfirmasi Transfer WhatsApp) -->
+    <section id="pageTopup" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-[#141414]">Isi Saldo / Top-Up</h3>
+            <p class="text-xs text-slate-500">Ajukan top-up atau konfirmasi transfer langsung ke pengurus.</p>
+          </div>
+          <button type="button" onclick="openPage('beranda')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
+            ← Beranda
+          </button>
         </div>
 
         <!-- Preset Nominal -->
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-2">Pilih Nominal Cepat</label>
-          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-            <button type="button" onclick="setTopupNominal(10000)" class="py-2 px-2 rounded-xl border border-gray-200 hover:border-[#141414] text-xs font-bold transition">10rb</button>
-            <button type="button" onclick="setTopupNominal(20000)" class="py-2 px-2 rounded-xl border border-gray-200 hover:border-[#141414] text-xs font-bold transition">20rb</button>
-            <button type="button" onclick="setTopupNominal(50000)" class="py-2 px-2 rounded-xl border border-gray-200 hover:border-[#141414] text-xs font-bold transition">50rb</button>
-            <button type="button" onclick="setTopupNominal(100000)" class="py-2 px-2 rounded-xl border border-gray-200 hover:border-[#141414] text-xs font-bold transition">100rb</button>
-            <button type="button" onclick="setTopupNominal(150000)" class="py-2 px-2 rounded-xl border border-gray-200 hover:border-[#141414] text-xs font-bold transition">150rb</button>
-            <button type="button" onclick="setTopupNominal(200000)" class="py-2 px-2 rounded-xl border border-gray-200 hover:border-[#141414] text-xs font-bold transition">200rb</button>
+          <label class="block text-xs font-bold text-slate-700 mb-2">Nominal Cepat</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setTopupNominal(20000)" class="py-2 rounded-xl border border-emerald-200 hover:border-[#0b7a43] bg-emerald-50/50 text-xs font-bold text-[#0b7a43] transition">Rp 20.000</button>
+            <button type="button" onclick="setTopupNominal(50000)" class="py-2 rounded-xl border border-emerald-200 hover:border-[#0b7a43] bg-emerald-50/50 text-xs font-bold text-[#0b7a43] transition">Rp 50.000</button>
+            <button type="button" onclick="setTopupNominal(100000)" class="py-2 rounded-xl border border-emerald-200 hover:border-[#0b7a43] bg-emerald-50/50 text-xs font-bold text-[#0b7a43] transition">Rp 100.000</button>
+            <button type="button" onclick="setTopupNominal(150000)" class="py-2 rounded-xl border border-emerald-200 hover:border-[#0b7a43] bg-emerald-50/50 text-xs font-bold text-[#0b7a43] transition">Rp 150.000</button>
+            <button type="button" onclick="setTopupNominal(200000)" class="py-2 rounded-xl border border-emerald-200 hover:border-[#0b7a43] bg-emerald-50/50 text-xs font-bold text-[#0b7a43] transition">Rp 200.000</button>
+            <button type="button" onclick="setTopupNominal(300000)" class="py-2 rounded-xl border border-emerald-200 hover:border-[#0b7a43] bg-emerald-50/50 text-xs font-bold text-[#0b7a43] transition">Rp 300.000</button>
           </div>
         </div>
 
-        <!-- Input Nominal & Nama Pengirim -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Nominal & Nama Pengirim -->
+        <div class="space-y-3">
           <div>
-            <label for="topupNominalInput" class="block text-xs font-bold text-gray-700 mb-1">Nominal Top-Up (Rp)</label>
-            <input type="number" id="topupNominalInput" min="1000" step="1000" oninput="updateTopupSummary()" placeholder="Contoh: 50000" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold focus:outline-none focus:border-[#141414]" />
+            <label for="topupNominalInput" class="block text-xs font-bold text-slate-700 mb-1">Nominal Top-Up (Rp)</label>
+            <input type="number" id="topupNominalInput" min="1000" step="1000" oninput="updateTopupSummary()" placeholder="Contoh: 100000" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm font-extrabold text-[#141414] focus:outline-none focus:border-[#0b7a43]" />
           </div>
+
           <div>
-            <label for="topupPengirimInput" class="block text-xs font-bold text-gray-700 mb-1">Nama Pengirim</label>
-            <input type="text" id="topupPengirimInput" oninput="updateTopupSummary()" placeholder="Nama pemilik rekening / penyetor" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#141414]" />
+            <label for="topupPengirimInput" class="block text-xs font-bold text-slate-700 mb-1">Nama Pengirim</label>
+            <input type="text" id="topupPengirimInput" oninput="updateTopupSummary()" placeholder="Nama wali / pengirim transfer" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-[#0b7a43]" />
+          </div>
+
+          <div>
+            <label for="topupMetodeSelect" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+            <select id="topupMetodeSelect" onchange="handleTopupMetodeChange()" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-[#0b7a43]">
+              <option value="Transfer Bank SeaBank">Transfer Bank SeaBank</option>
+              <option value="DANA / E-Wallet">DANA / E-Wallet</option>
+              <option value="QRIS Dinamis">QRIS Dinamis</option>
+              <option value="Titip Tunai Pengurus">Titip Tunai Pengurus</option>
+            </select>
           </div>
         </div>
 
-        <!-- Metode Pembayaran Top-Up -->
-        <div>
-          <label for="topupMetodeSelect" class="block text-xs font-bold text-gray-700 mb-1">Metode Pembayaran</label>
-          <select id="topupMetodeSelect" onchange="handleTopupMetodeChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold bg-white focus:outline-none focus:border-[#141414]">
-            <option value="Transfer Bank SeaBank">Transfer Bank SeaBank</option>
-            <option value="DANA / E-Wallet">DANA / E-Wallet</option>
-            <option value="QRIS Dinamis">QRIS Dinamis</option>
-            <option value="Titip Tunai Pengurus">Titip Tunai Pengurus</option>
-          </select>
-        </div>
-
-        <!-- Info Instruksi / QRIS Top-Up -->
-        <div id="topupPaymentBox" class="rounded-2xl border border-gray-200 bg-gray-50 p-4 space-y-3">
-          <div id="topupInstruksiText" class="text-xs text-gray-700 space-y-1"></div>
-          <div id="topupQrisWrapper" class="hidden flex flex-col items-center justify-center bg-white p-4 rounded-xl border border-gray-200">
-            <p class="text-xs font-bold text-[#141414] mb-2">Scan QRIS Dinamis Top-Up</p>
-            <div id="topupQrisCanvas"></div>
-            <p class="text-[11px] text-red-600 font-bold mt-2" id="topupQrisNominalText">Rp 0</p>
+        <!-- Instruksi Rekening / QRIS Dinamis Top-Up -->
+        <div id="topupInstruksiBox" class="rounded-2xl bg-[#f4faf6] border border-emerald-200/80 p-3.5 space-y-3">
+          <div id="topupInstruksiText" class="text-xs text-slate-700 space-y-1"></div>
+          <div id="topupQrisBox" class="hidden flex flex-col items-center justify-center bg-white p-3.5 rounded-2xl border border-emerald-100">
+            <p class="text-xs font-bold text-[#0b7a43] mb-2">Scan QRIS Dinamis Top-Up</p>
+            <div id="topupQrCanvas"></div>
+            <p id="topupQrNominalLabel" class="text-xs font-extrabold text-[#141414] mt-2">Rp 0</p>
           </div>
         </div>
 
-        <!-- Ringkasan Biaya & Total Top-Up -->
-        <div class="rounded-2xl bg-[#141414] text-white p-4 space-y-2 text-xs">
+        <!-- Ringkasan Biaya Top-Up -->
+        <div class="rounded-2xl bg-[#f8fafc] border border-slate-200 p-3.5 space-y-1.5 text-xs">
           <div class="flex justify-between">
-            <span class="text-gray-300">Nominal Top-Up</span>
-            <span class="font-bold" id="topupRingkasanNominal">Rp 0</span>
+            <span class="text-slate-500">Nominal Top-Up</span>
+            <span id="topupSummaryNominal" class="font-bold text-[#141414]">Rp 0</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-gray-300">Biaya Admin</span>
-            <span class="font-bold text-emerald-400" id="topupRingkasanAdmin">Rp 0</span>
+            <span class="text-slate-500">Biaya Admin</span>
+            <span id="topupSummaryAdmin" class="font-bold text-[#0b7a43]">Rp 0</span>
           </div>
-          <div class="border-t border-white/15 pt-2 flex justify-between text-sm">
-            <span class="font-bold">Total Transfer</span>
-            <span class="font-extrabold text-red-400" id="topupRingkasanTotal">Rp 0</span>
+          <div class="border-t border-slate-200 pt-1.5 flex justify-between text-sm">
+            <span class="font-extrabold text-[#141414]">Total Transfer</span>
+            <span id="topupSummaryTotal" class="font-extrabold text-[#0b7a43]">Rp 0</span>
           </div>
         </div>
 
-        <!-- Tombol Ajukan Top-Up & Konfirmasi Transfer (WhatsApp) -->
+        <!-- Tombol Ajukan Top-Up & Tombol Hijau Konfirmasi Transfer (WhatsApp) -->
         <div class="space-y-2.5 pt-1">
-          <button type="button" onclick="ajukanTopup()" class="w-full py-3 px-4 rounded-xl bg-[#141414] hover:bg-black text-white text-sm font-bold transition flex items-center justify-center gap-2">
+          <button type="button" onclick="ajukanTopup()" class="w-full py-3 px-4 rounded-2xl bg-[#0b7a43] hover:bg-[#075b31] text-white text-sm font-extrabold transition shadow-xs flex items-center justify-center gap-2">
             <i class="fa-solid fa-paper-plane"></i> Ajukan Top-Up
           </button>
-          <button type="button" onclick="konfirmasiWaTopup()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition flex items-center justify-center gap-2 shadow-xs">
+          <button type="button" onclick="konfirmasiWaTopup()" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition shadow-xs flex items-center justify-center gap-2">
             <i class="fa-brands fa-whatsapp text-base"></i> Konfirmasi Transfer (WhatsApp)
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: RIWAYAT -->
-    <section id="panelRiwayat" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-gray-200 p-5">
-        <h3 class="text-base font-bold text-[#141414] mb-3">Riwayat Transaksi & Top-Up</h3>
-        <div id="riwayatContainer" class="space-y-2.5 text-xs text-gray-600">
-          <p class="text-center py-6 text-gray-400">Belum ada riwayat transaksi ditampilkan.</p>
+    <!-- HALAMAN 4: RIWAYAT LENGKAP & JAJAN HARI INI -->
+    <section id="pageRiwayat" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-[#141414]">Riwayat Transaksi</h3>
+            <p class="text-xs text-slate-500">Catatan saldo, jajan pondok, dan pengajuan top-up.</p>
+          </div>
+          <button type="button" onclick="muatUlangData()" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-[#0b7a43] text-xs font-bold">
+            Muat Ulang
+          </button>
+        </div>
+        <div id="riwayatLengkapContainer" class="divide-y divide-slate-100"></div>
+      </div>
+    </section>
+
+    <section id="pageJajan" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[#141414]">Rincian Jajan Hari Ini</h3>
+          <button type="button" onclick="openPage('beranda')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">← Beranda</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="rounded-2xl bg-emerald-50 p-3">
+            <p class="text-[11px] font-bold text-slate-500">Limit Harian</p>
+            <p id="jajanLimitVal" class="text-sm font-extrabold text-[#0b7a43] mt-0.5">Rp 30.000</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 p-3">
+            <p class="text-[11px] font-bold text-slate-500">Terpakai Hari Ini</p>
+            <p id="jajanTerpakaiVal" class="text-sm font-extrabold text-amber-600 mt-0.5">Rp 0</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600">Sisa jajan yang dapat digunakan hari ini: <strong id="jajanSisaVal" class="text-[#0b7a43]">Rp 30.000</strong>.</p>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: BANTUAN & PROFIL SANTRI -->
+    <section id="pageBantuan" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5 space-y-3">
+        <h3 class="text-base font-extrabold text-[#141414]">Bantuan Admin Pesantren</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Butuh bantuan terkait administrasi, kas bulanan, atau saldo santri di <strong>PPS. NU Raden Keunyeup</strong>? Hubungi pengurus melalui WhatsApp.
+        </p>
+        <button type="button" onclick="hubungiBantuanWa()" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-base"></i> Chat Pengurus via WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <section id="pageProfil" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-900/5 space-y-2.5 text-xs">
+        <h3 class="text-base font-extrabold text-[#141414] mb-1">Profil Santri</h3>
+        <div class="flex justify-between py-1.5 border-b border-slate-100">
+          <span class="text-slate-500">Nama Lengkap</span>
+          <span id="detailProfilNama" class="font-bold text-[#141414]">Abdul Hadi</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100">
+          <span class="text-slate-500">NIS</span>
+          <span id="detailProfilNis" class="font-bold text-[#141414]">2026001</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100">
+          <span class="text-slate-500">Asrama / Kelompok</span>
+          <span id="detailProfilAsrama" class="font-bold text-[#141414]">Aspontren</span>
+        </div>
+        <div class="flex justify-between py-1.5">
+          <span class="text-slate-500">Tahun Ajaran</span>
+          <span id="detailProfilTA" class="font-bold text-[#0b7a43]">2026-2027</span>
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- Bottom Navigation Bar (5 Menu Persis Screenshot) -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 shadow-md">
+    <div class="max-w-md mx-auto grid grid-cols-5 py-2 text-center">
+      <button type="button" onclick="openPage('beranda')" id="navBeranda" class="nav-item-active flex flex-col items-center justify-center gap-0.5 py-1">
+        <i class="fa-solid fa-house text-base"></i>
+        <span class="text-[10px]">Beranda</span>
+      </button>
+      <button type="button" onclick="openPage('tagihan')" id="navTagihan" class="nav-item-inactive flex flex-col items-center justify-center gap-0.5 py-1">
+        <i class="fa-solid fa-file-lines text-base"></i>
+        <span class="text-[10px]">Tagihan</span>
+      </button>
+      <button type="button" onclick="openPage('topup')" id="navTopup" class="nav-item-inactive flex flex-col items-center justify-center gap-0.5 py-1">
+        <i class="fa-solid fa-wallet text-base"></i>
+        <span class="text-[10px]">Isi Saldo</span>
+      </button>
+      <button type="button" onclick="openPage('bantuan')" id="navBantuan" class="nav-item-inactive flex flex-col items-center justify-center gap-0.5 py-1">
+        <i class="fa-solid fa-circle-question text-base"></i>
+        <span class="text-[10px]">Bantuan</span>
+      </button>
+      <button type="button" onclick="openPage('profil')" id="navProfil" class="nav-item-inactive flex flex-col items-center justify-center gap-0.5 py-1">
+        <i class="fa-solid fa-user text-base"></i>
+        <span class="text-[10px]">Profil</span>
+      </button>
+    </div>
+  </nav>
   <!-- MODAL POPUP PEMBAYARAN KAS BULANAN -->
   <div id="modalBayarKas" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-gray-200 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
-      <!-- Header Modal -->
-      <div class="bg-[#141414] text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+    <div class="bg-white rounded-3xl border border-emerald-900/10 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
+      <!-- Header Modal Hijau -->
+      <div class="saldo-card-green text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
         <div>
           <h3 class="text-sm font-extrabold">Pembayaran Kas Bulanan</h3>
-          <p class="text-[11px] text-gray-300" id="modalKasSubtitle">Bulan • TA 2026-2027</p>
+          <p id="modalKasSubtitle" class="text-[11px] text-emerald-100">Bulan • TA 2026-2027</p>
         </div>
-        <button type="button" onclick="closeModalBayarKas()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-red-600 transition flex items-center justify-center">
+        <button type="button" onclick="closeModalBayarKas()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 transition flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -218,35 +436,35 @@
       <!-- Body Modal -->
       <div class="p-5 space-y-4">
         <!-- Info Bulan, Tahun Ajaran & Santri -->
-        <div class="rounded-2xl bg-gray-50 border border-gray-200 p-3.5 space-y-1.5 text-xs">
+        <div class="rounded-2xl bg-[#f4faf6] border border-emerald-100 p-3.5 space-y-1.5 text-xs">
           <div class="flex justify-between">
-            <span class="text-gray-500">Santri / NIS</span>
-            <span class="font-bold text-[#141414]" id="modalKasSantriInfo">-</span>
+            <span class="text-slate-500">Santri / NIS</span>
+            <span id="modalKasSantriInfo" class="font-bold text-[#141414]">Abdul Hadi (2026001)</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-gray-500">Bulan Kas</span>
-            <span class="font-bold text-[#141414]" id="modalKasBulan">-</span>
+            <span class="text-slate-500">Bulan Kas</span>
+            <span id="modalKasBulan" class="font-bold text-[#141414]">-</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-gray-500">Tahun Ajaran</span>
-            <span class="font-bold text-[#141414]" id="modalKasTahunAjaran">2026-2027</span>
+            <span class="text-slate-500">Tahun Ajaran</span>
+            <span id="modalKasTahunAjaran" class="font-bold text-[#0b7a43]">2026-2027</span>
           </div>
-          <div class="flex justify-between pt-1 border-t border-gray-200">
-            <span class="text-gray-500">Nominal Kas</span>
-            <span class="font-extrabold text-red-600" id="modalKasNominal">Rp 0</span>
+          <div class="flex justify-between pt-1.5 border-t border-emerald-200/70">
+            <span class="text-slate-500">Nominal Kas</span>
+            <span id="modalKasNominal" class="font-extrabold text-rose-600">Rp 0</span>
           </div>
         </div>
 
         <!-- Nama Pengirim -->
         <div>
-          <label for="kasPengirimInput" class="block text-xs font-bold text-gray-700 mb-1">Nama Pengirim / Wali</label>
-          <input type="text" id="kasPengirimInput" oninput="updateKasPaymentSummary()" placeholder="Masukkan nama pengirim" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#141414]" />
+          <label for="kasPengirimInput" class="block text-xs font-bold text-slate-700 mb-1">Nama Pengirim</label>
+          <input type="text" id="kasPengirimInput" oninput="updateKasPaymentSummary()" placeholder="Nama wali / pengirim transfer" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-[#0b7a43]" />
         </div>
 
-        <!-- Metode Pembayaran Kas -->
+        <!-- Metode Pembayaran Kas (Sama dengan Top-Up) -->
         <div>
-          <label for="kasMetodeSelect" class="block text-xs font-bold text-gray-700 mb-1">Metode Pembayaran</label>
-          <select id="kasMetodeSelect" onchange="handleKasMetodeChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold bg-white focus:outline-none focus:border-[#141414]">
+          <label for="kasMetodeSelect" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+          <select id="kasMetodeSelect" onchange="handleKasMetodeChange()" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-[#0b7a43]">
             <option value="Transfer Bank SeaBank">Transfer Bank SeaBank</option>
             <option value="DANA / E-Wallet">DANA / E-Wallet</option>
             <option value="QRIS Dinamis">QRIS Dinamis</option>
@@ -254,38 +472,38 @@
           </select>
         </div>
 
-        <!-- Instruksi / QRIS Dinamis Kas -->
-        <div id="kasPaymentBox" class="rounded-2xl border border-gray-200 bg-gray-50 p-4 space-y-3">
-          <div id="kasInstruksiText" class="text-xs text-gray-700 space-y-1"></div>
-          <div id="kasQrisWrapper" class="hidden flex flex-col items-center justify-center bg-white p-4 rounded-xl border border-gray-200">
-            <p class="text-xs font-bold text-[#141414] mb-2">Scan QRIS Dinamis Kas Bulanan</p>
-            <div id="kasQrisCanvas"></div>
-            <p class="text-[11px] text-red-600 font-bold mt-2" id="kasQrisNominalText">Rp 0</p>
+        <!-- Instruksi Rekening / QRIS Dinamis Kas -->
+        <div id="kasInstruksiBox" class="rounded-2xl bg-[#f4faf6] border border-emerald-200/80 p-3.5 space-y-3">
+          <div id="kasInstruksiText" class="text-xs text-slate-700 space-y-1"></div>
+          <div id="kasQrisBox" class="hidden flex flex-col items-center justify-center bg-white p-3.5 rounded-2xl border border-emerald-100">
+            <p class="text-xs font-bold text-[#0b7a43] mb-2">Scan QRIS Dinamis Kas Bulanan</p>
+            <div id="kasQrCanvas"></div>
+            <p id="kasQrNominalLabel" class="text-xs font-extrabold text-[#141414] mt-2">Rp 0</p>
           </div>
         </div>
 
         <!-- Rincian Biaya Admin Rp 0 & Total Bayar -->
-        <div class="rounded-2xl bg-[#141414] text-white p-4 space-y-2 text-xs">
+        <div class="rounded-2xl bg-[#f8fafc] border border-slate-200 p-3.5 space-y-1.5 text-xs">
           <div class="flex justify-between">
-            <span class="text-gray-300">Nominal Kas Bulanan</span>
-            <span class="font-bold" id="kasRingkasanNominal">Rp 0</span>
+            <span class="text-slate-500">Nominal Kas Bulanan</span>
+            <span id="kasSummaryNominal" class="font-bold text-[#141414]">Rp 0</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-gray-300">Biaya Admin</span>
-            <span class="font-bold text-emerald-400">Rp 0 (Gratis)</span>
+            <span class="text-slate-500">Biaya Admin</span>
+            <span class="font-bold text-[#0b7a43]">Rp 0 (Gratis)</span>
           </div>
-          <div class="border-t border-white/15 pt-2 flex justify-between text-sm">
-            <span class="font-bold">Total Bayar</span>
-            <span class="font-extrabold text-red-400" id="kasRingkasanTotal">Rp 0</span>
+          <div class="border-t border-slate-200 pt-1.5 flex justify-between text-sm">
+            <span class="font-extrabold text-[#141414]">Total Bayar</span>
+            <span id="kasSummaryTotal" class="font-extrabold text-[#0b7a43]">Rp 0</span>
           </div>
         </div>
 
-        <!-- Tombol Aksi Modal Kas -->
-        <div class="space-y-2.5">
-          <button type="button" onclick="konfirmasiWaKas()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition flex items-center justify-center gap-2">
+        <!-- Tombol Konfirmasi Transfer (WhatsApp) -->
+        <div class="space-y-2 pt-1">
+          <button type="button" onclick="konfirmasiWaKas()" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition shadow-xs flex items-center justify-center gap-2">
             <i class="fa-brands fa-whatsapp text-base"></i> Konfirmasi Transfer (WhatsApp)
           </button>
-          <button type="button" onclick="closeModalBayarKas()" class="w-full py-2.5 px-4 rounded-xl border border-gray-300 hover:bg-gray-100 text-gray-700 text-xs font-bold transition">
+          <button type="button" onclick="closeModalBayarKas()" class="w-full py-2.5 px-4 rounded-2xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
             Tutup
           </button>
         </div>
@@ -295,117 +513,179 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA (SESUAIKAN DENGAN ENDPOINT & DATA PENGURUS ANDA)
+    // KONFIGURASI UTAMA (SESUAIKAN DENGAN DATA PESANTREN & REKENING ANDA)
     // =========================================================================
     const CONFIG = {
-      APPS_SCRIPT_URL: window.APPS_SCRIPT_URL || "", // Isi URL Web App Apps Script jika sudah ada
-      WA_PENGURUS: "6281234567890", // Ganti dengan nomor WhatsApp pengurus (format 628...)
+      NAMA_PESANTREN: "PPS. NU Raden Keunyeup",
       DEFAULT_TAHUN_AJARAN: "2026-2027",
+      WA_PENGURUS: "6281234567890", // Ganti dengan nomor WhatsApp pengurus (format 628...)
+      APPS_SCRIPT_URL: window.APPS_SCRIPT_URL || "",
       REKENING: {
         SEABANK: {
           bank: "SeaBank",
           nomor: "901234567890",
-          atasNama: "Pengurus Kas / Bendahara"
+          atasNama: "Pengurus Kas / PPS. NU Raden Keunyeup"
         },
         DANA: {
           wallet: "DANA / E-Wallet",
           nomor: "081234567890",
-          atasNama: "Pengurus Kas / Bendahara"
+          atasNama: "Pengurus Kas / PPS. NU Raden Keunyeup"
         },
-        QRIS_PAYLOAD: "00020101021126610014COM.GO-JEK.WWW0118936009143000000000021500000000000000303UMI51440014ID.CO.QRIS.WWW0215ID10260000000000303UMI5204549953033605802ID5912SOHAD STUDIO6009TANGERANG6105157306304ABCD"
+        QRIS_PAYLOAD: "00020101021126610014COM.GO-JEK.WWW0118936009143000000000021500000000000000303UMI51440014ID.CO.QRIS.WWW0215ID10260000000000303UMI5204549953033605802ID5917PPS NU RADEN KEUN6009TANGERANG6105157306304ABCD"
       }
     };
 
-    // State aplikasi
     let appState = {
       santri: {
-        nama: "Santri Contoh",
+        nama: "Abdul Hadi",
         nis: "2026001",
-        kelas: "Kelas 7 A",
+        asrama: "Aspontren",
+        status: "AKTIF",
         wali: "Wali Santri",
-        saldo: 0,
-        tahun_ajaran: CONFIG.DEFAULT_TAHUN_AJARAN
+        foto: "https://ui-avatars.com/api/?name=Abdul+Hadi&background=0b7a43&color=fff&bold=true",
+        saldo: 100000,
+        limitHarian: 30000,
+        sisaJajanHariIni: 30000,
+        jajanTerpakaiHariIni: 0,
+        tahun_ajaran: "2026-2027"
       },
       kasList: [],
       riwayatList: [],
       selectedKas: null
     };
 
-    // Format Rupiah
-    function formatRupiah(angka) {
-      const num = Number(angka) || 0;
-      return "Rp " + num.toLocaleString("id-ID");
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return "Rp " + n.toLocaleString("id-ID");
     }
 
-    // Normalisasi tahun ajaran (default ke 2026-2027)
-    function resolveTahunAjaran(item) {
-      const raw = (item && (item.tahun_ajaran || item.tahunAjaran || item.tahun)) ||
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function resolveTahunAjaran(sourceObj) {
+      const raw = (sourceObj && (sourceObj.tahun_ajaran || sourceObj.tahunAjaran || sourceObj.tahun)) ||
                   (appState.santri && (appState.santri.tahun_ajaran || appState.santri.tahunAjaran || appState.santri.tahun)) ||
                   CONFIG.DEFAULT_TAHUN_AJARAN;
       const cleaned = String(raw).trim();
       return cleaned || CONFIG.DEFAULT_TAHUN_AJARAN;
     }
 
-    // Cek status kas apakah sudah lunas atau masih belum
     function isKasLunas(status) {
       const s = String(status || "").trim().toLowerCase();
       return s === "lunas" || s === "paid" || s === "terbayar" || s === "sudah";
     }
     // =========================================================================
-    // RENDER PROFIL, TAB & DAFTAR KAS BULANAN
+    // NAVIGASI HALAMAN & BOTTOM BAR
     // =========================================================================
-    function renderProfilSantri() {
-      const s = appState.santri || {};
-      const taAktif = resolveTahunAjaran(s);
-
-      document.getElementById("santriNama").textContent = s.nama || "Santri";
-      document.getElementById("santriNis").textContent = s.nis || "-";
-      document.getElementById("santriWali").textContent = s.wali || "-";
-      document.getElementById("santriKelasBadge").textContent = s.kelas || "Santri";
-      document.getElementById("saldoDisplay").textContent = formatRupiah(s.saldo || 0);
-      document.getElementById("activeTahunAjaranLabel").textContent = taAktif;
-      document.getElementById("kasTahunBadge").textContent = "TA " + taAktif;
-      document.getElementById("headerSubTitle").textContent = (s.nama ? s.nama + " • " : "") + "TA " + taAktif;
-
-      const pengirimTopup = document.getElementById("topupPengirimInput");
-      if (pengirimTopup && !pengirimTopup.value && s.wali) {
-        pengirimTopup.value = s.wali;
-      }
-    }
-
-    function switchTab(tabName) {
-      const tabs = ["kas", "topup", "riwayat"];
-      tabs.forEach((t) => {
-        const panel = document.getElementById("panel" + t.charAt(0).toUpperCase() + t.slice(1));
-        const btn = document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
-        if (panel) panel.classList.toggle("hidden", t !== tabName);
-        if (btn) {
-          if (t === tabName) {
-            btn.classList.add("tab-active");
-            btn.classList.remove("text-gray-600", "hover:bg-gray-100");
-          } else {
-            btn.classList.remove("tab-active");
-            btn.classList.add("text-gray-600", "hover:bg-gray-100");
-          }
-        }
+    function openPage(pageKey) {
+      const pages = ["beranda", "tagihan", "topup", "riwayat", "jajan", "bantuan", "profil"];
+      pages.forEach((key) => {
+        const el = document.getElementById("page" + key.charAt(0).toUpperCase() + key.slice(1));
+        if (el) el.classList.toggle("hidden", key !== pageKey);
       });
 
-      if (tabName === "topup") {
+      const navMap = {
+        beranda: "navBeranda",
+        tagihan: "navTagihan",
+        topup: "navTopup",
+        jajan: "navBeranda",
+        riwayat: "navBeranda",
+        bantuan: "navBantuan",
+        profil: "navProfil"
+      };
+
+      ["navBeranda", "navTagihan", "navTopup", "navBantuan", "navProfil"].forEach((navId) => {
+        const btn = document.getElementById(navId);
+        if (!btn) return;
+        const isActive = navMap[pageKey] === navId;
+        btn.classList.toggle("nav-item-active", isActive);
+        btn.classList.toggle("nav-item-inactive", !isActive);
+      });
+
+      if (pageKey === "topup") {
         handleTopupMetodeChange();
         updateTopupSummary();
+      } else if (pageKey === "tagihan") {
+        renderDaftarKasBulanan();
       }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderDaftarKas() {
-      const container = document.getElementById("daftarKasContainer");
+    // =========================================================================
+    // RENDER BERANDA, KAS BULANAN & RIWAYAT
+    // =========================================================================
+    function hitungTotalTunggakan() {
       const list = Array.isArray(appState.kasList) ? appState.kasList : [];
+      return list.reduce((sum, item) => {
+        if (isKasLunas(item.status)) return sum;
+        return sum + (Number(item.nominal || item.jumlah || item.tagihan) || 0);
+      }, 0);
+    }
+
+    function renderBeranda() {
+      const s = appState.santri || {};
+      const ta = resolveTahunAjaran(s);
+      const tunggakan = hitungTotalTunggakan();
+      const limitHarian = Number(s.limitHarian) || 30000;
+      const terpakai = Number(s.jajanTerpakaiHariIni) || 0;
+      const sisaJajan = typeof s.sisaJajanHariIni === "number"
+        ? s.sisaJajanHariIni
+        : Math.max(0, limitHarian - terpakai);
+
+      document.getElementById("namaPesantrenTitle").textContent = CONFIG.NAMA_PESANTREN;
+      document.getElementById("headerTahunAjaran").textContent = ta.replace("-", "–");
+      document.getElementById("salamNamaSantri").textContent = s.nama || "Santri";
+
+      document.getElementById("profilNamaSantri").textContent = s.nama || "Santri";
+      document.getElementById("profilNisSantri").textContent = s.nis || "-";
+      document.getElementById("profilAsramaSantri").textContent = s.asrama || "-";
+      document.getElementById("statusSantriBadge").textContent = s.status || "AKTIF";
+
+      if (s.foto) {
+        document.getElementById("fotoSantriImg").src = s.foto;
+      }
+
+      document.getElementById("limitHarianText").textContent = formatRupiah(limitHarian);
+      document.getElementById("totalSaldoDisplay").textContent = formatRupiah(s.saldo || 0);
+      document.getElementById("sisaJajanDisplay").textContent = formatRupiah(sisaJajan);
+      document.getElementById("tunggakanDisplay").textContent = formatRupiah(tunggakan);
+      document.getElementById("tagihanTotalTunggakan").textContent = formatRupiah(tunggakan);
+
+      document.getElementById("jajanLimitVal").textContent = formatRupiah(limitHarian);
+      document.getElementById("jajanTerpakaiVal").textContent = formatRupiah(terpakai);
+      document.getElementById("jajanSisaVal").textContent = formatRupiah(sisaJajan);
+
+      document.getElementById("detailProfilNama").textContent = s.nama || "-";
+      document.getElementById("detailProfilNis").textContent = s.nis || "-";
+      document.getElementById("detailProfilAsrama").textContent = s.asrama || "-";
+      document.getElementById("detailProfilTA").textContent = ta;
+
+      document.querySelectorAll(".kas-ta-label").forEach((el) => {
+        el.textContent = ta;
+      });
+
+      const topupPengirim = document.getElementById("topupPengirimInput");
+      if (topupPengirim && !topupPengirim.value && s.wali) {
+        topupPengirim.value = s.wali;
+      }
+
+      renderRiwayat();
+    }
+
+    function renderDaftarKasBulanan() {
+      const container = document.getElementById("daftarKasBulananContainer");
+      const list = Array.isArray(appState.kasList) ? appState.kasList : [];
+      document.getElementById("tagihanTotalTunggakan").textContent = formatRupiah(hitungTotalTunggakan());
 
       if (!list.length) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-sm text-gray-400">
-            Belum ada data kas bulanan untuk santri ini.
-          </div>
-        `;
+        container.innerHTML = `<p class="text-center py-6 text-xs text-slate-400">Belum ada data kas bulanan.</p>`;
         return;
       }
 
@@ -414,40 +694,80 @@
         const ta = resolveTahunAjaran(item);
         const nominal = Number(item.nominal || item.jumlah || item.tagihan || 0);
         const lunas = isKasLunas(item.status);
-        const statusLabel = lunas ? "Lunas" : (item.status || "Belum");
+        const statusText = lunas ? "Lunas" : (item.status || "Belum");
 
         const badgeClass = lunas
-          ? "bg-emerald-100 text-emerald-700 border-emerald-200"
-          : "bg-red-50 text-red-600 border-red-200";
+          ? "bg-emerald-50 text-[#0b7a43] border-emerald-200"
+          : "bg-rose-50 text-rose-600 border-rose-200";
 
-        const tombolBayar = !lunas
-          ? `<button type="button" onclick="openModalBayarKas(${idx})" class="mt-2 sm:mt-0 w-full sm:w-auto px-4 py-2 rounded-xl bg-[#141414] hover:bg-black text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
-               <i class="fa-solid fa-credit-card"></i> Bayar Sekarang
+        const tombolAksi = !lunas
+          ? `<button type="button" onclick="openModalBayarKas(${idx})" class="px-3.5 py-2 rounded-xl bg-[#0b7a43] hover:bg-[#075b31] text-white text-xs font-extrabold transition shadow-xs flex items-center gap-1.5 shrink-0">
+               <i class="fa-solid fa-wallet"></i> Bayar Sekarang
              </button>`
-          : `<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-               <i class="fa-solid fa-circle-check"></i> Terbayar
+          : `<span class="inline-flex items-center gap-1 text-xs font-bold text-[#0b7a43] px-2.5 py-1 rounded-full bg-emerald-50">
+               <i class="fa-solid fa-circle-check"></i> Lunas
              </span>`;
 
         return `
-          <div class="rounded-2xl border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 hover:border-gray-300 transition bg-white">
-            <div class="space-y-1">
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-sm font-extrabold text-[#141414]">${escapeHtml(bulan)}</span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">TA ${escapeHtml(ta)}</span>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(statusLabel)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">TA ${escapeHtml(ta)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(statusText)}</span>
               </div>
-              <p class="text-xs text-gray-500">Nominal Kas: <span class="font-extrabold text-[#141414]">${formatRupiah(nominal)}</span> • <span class="text-emerald-700 font-semibold">Admin Rp 0</span></p>
+              <p class="text-xs text-slate-500">
+                Nominal: <strong class="text-[#141414]">${formatRupiah(nominal)}</strong> • <span class="text-[#0b7a43] font-semibold">Admin Rp 0</span>
+              </p>
             </div>
-            <div class="flex items-center justify-end">
-              ${tombolBayar}
-            </div>
+            ${tombolAksi}
           </div>
         `;
       }).join("");
     }
 
+    function renderRiwayat() {
+      const terakhirEl = document.getElementById("riwayatTerakhirContainer");
+      const lengkapEl = document.getElementById("riwayatLengkapContainer");
+      const list = Array.isArray(appState.riwayatList) ? appState.riwayatList : [];
+
+      if (!list.length) {
+        const emptyHtml = `<p class="text-center py-5 text-xs text-slate-400">Belum ada riwayat transaksi.</p>`;
+        if (terakhirEl) terakhirEl.innerHTML = emptyHtml;
+        if (lengkapEl) lengkapEl.innerHTML = emptyHtml;
+        return;
+      }
+
+      const buildItemHtml = (r) => {
+        const isMasuk = Boolean(r.isMasuk);
+        const amtNum = Math.abs(Number(r.nominal) || 0);
+        const amtText = (isMasuk ? "+" : "-") + formatRupiah(amtNum);
+        const amtClass = isMasuk ? "text-[#0b7a43]" : "text-[#141414]";
+
+        return `
+          <div class="py-3 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-extrabold text-[#141414] truncate">${escapeHtml(r.judul || "TRANSAKSI")}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(r.meta || "")}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-xs sm:text-sm font-extrabold ${amtClass}">${amtText}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Saldo: ${formatRupiah(r.saldoSetelah ?? appState.santri.saldo)}</p>
+            </div>
+          </div>
+        `;
+      };
+
+      if (terakhirEl) {
+        terakhirEl.innerHTML = list.slice(0, 3).map(buildItemHtml).join("");
+      }
+      if (lengkapEl) {
+        lengkapEl.innerHTML = list.map(buildItemHtml).join("");
+      }
+    }
+
     // =========================================================================
-    // POPUP PEMBAYARAN KAS BULANAN
+    // POPUP PEMBAYARAN KAS BULANAN (ADMIN RP 0, TA DINAMIS & WHATSAPP)
     // =========================================================================
     function openModalBayarKas(index) {
       const item = appState.kasList[index];
@@ -471,13 +791,10 @@
       document.getElementById("modalKasTahunAjaran").textContent = ta;
       document.getElementById("modalKasNominal").textContent = formatRupiah(nominal);
 
-      const kasPengirim = document.getElementById("kasPengirimInput");
-      const topupPengirim = document.getElementById("topupPengirimInput");
-      kasPengirim.value = (topupPengirim && topupPengirim.value.trim()) || s.wali || s.nama || "";
+      const topupPengirimVal = (document.getElementById("topupPengirimInput")?.value || "").trim();
+      document.getElementById("kasPengirimInput").value = topupPengirimVal || s.wali || s.nama || "";
 
-      document.getElementById("kasRingkasanNominal").textContent = formatRupiah(nominal);
-      document.getElementById("kasRingkasanTotal").textContent = formatRupiah(nominal);
-
+      updateKasPaymentSummary();
       handleKasMetodeChange();
       document.getElementById("modalBayarKas").classList.remove("hidden");
     }
@@ -489,25 +806,25 @@
 
     function updateKasPaymentSummary() {
       const nominal = (appState.selectedKas && Number(appState.selectedKas.nominal)) || 0;
-      document.getElementById("kasRingkasanNominal").textContent = formatRupiah(nominal);
-      document.getElementById("kasRingkasanTotal").textContent = formatRupiah(nominal);
-      document.getElementById("kasQrisNominalText").textContent = formatRupiah(nominal);
+      document.getElementById("kasSummaryNominal").textContent = formatRupiah(nominal);
+      document.getElementById("kasSummaryTotal").textContent = formatRupiah(nominal);
+      document.getElementById("kasQrNominalLabel").textContent = formatRupiah(nominal);
     }
 
     function handleKasMetodeChange() {
       const metode = document.getElementById("kasMetodeSelect").value;
       const nominal = (appState.selectedKas && Number(appState.selectedKas.nominal)) || 0;
       const instruksiEl = document.getElementById("kasInstruksiText");
-      const qrisWrapper = document.getElementById("kasQrisWrapper");
+      const qrisBox = document.getElementById("kasQrisBox");
 
       updateKasPaymentSummary();
 
       if (metode === "QRIS Dinamis") {
-        instruksiEl.innerHTML = `<p class="font-bold text-[#141414]">Scan QRIS di bawah ini dengan nominal <span class="text-red-600">${formatRupiah(nominal)}</span> (Biaya Admin Rp 0).</p>`;
-        qrisWrapper.classList.remove("hidden");
-        renderQrCode("kasQrisCanvas", buildDynamicQrisPayload(nominal, "KAS"));
+        instruksiEl.innerHTML = `<p class="font-bold text-[#0b7a43]">Scan QRIS di bawah ini sebesar <span class="text-[#141414]">${formatRupiah(nominal)}</span> (Biaya Admin Rp 0).</p>`;
+        qrisBox.classList.remove("hidden");
+        renderQrCode("kasQrCanvas", buildDynamicQrisPayload(nominal, "KAS"));
       } else {
-        qrisWrapper.classList.add("hidden");
+        qrisBox.classList.add("hidden");
         instruksiEl.innerHTML = getMetodeInstruksiHtml(metode, nominal, 0);
       }
     }
@@ -523,28 +840,28 @@
 
       const pesan = [
         "Assalamu'alaikum Wr. Wb.",
-        "Konfirmasi *Pembayaran Kas Bulanan*:",
+        `Konfirmasi *Pembayaran Kas Bulanan* (${CONFIG.NAMA_PESANTREN}):`,
         "",
         `• Nama Santri: *${s.nama || "-"}*`,
         `• NIS: *${s.nis || "-"}*`,
-        `• Bulan & Tahun Ajaran: *${kas.bulan} (${kas.tahunAjaran})*`,
+        `• Bulan & Tahun Ajaran: *${kas.bulan} / ${kas.tahunAjaran}*`,
         `• Nominal Kas: *${formatRupiah(nominal)}*`,
         `• Biaya Admin: *Rp 0*`,
         `• Total Bayar: *${formatRupiah(nominal)}*`,
         `• Metode Pembayaran: *${metode}*`,
         `• Nama Pengirim: *${pengirim}*`,
         "",
-        "Mohon dicek dan diproses. Terima kasih."
+        "Mohon dicek dan dicatat. Terima kasih."
       ].join("\n");
 
-      openWhatsAppUrl(pesan);
+      openWhatsApp(pesan);
     }
+
     // =========================================================================
     // TOP-UP SALDO, QRIS DINAMIS & KONFIRMASI WHATSAPP TOP-UP
     // =========================================================================
     function setTopupNominal(nominal) {
-      const input = document.getElementById("topupNominalInput");
-      input.value = nominal;
+      document.getElementById("topupNominalInput").value = nominal;
       handleTopupMetodeChange();
       updateTopupSummary();
     }
@@ -552,7 +869,7 @@
     function hitungAdminTopup(nominal, metode) {
       if (!nominal || nominal <= 0) return 0;
       if (metode === "Titip Tunai Pengurus") return 0;
-      return 0; // Bisa disesuaikan jika ingin menambahkan biaya admin metode tertentu
+      return 0;
     }
 
     function updateTopupSummary() {
@@ -561,13 +878,13 @@
       const admin = hitungAdminTopup(nominal, metode);
       const total = nominal + admin;
 
-      document.getElementById("topupRingkasanNominal").textContent = formatRupiah(nominal);
-      document.getElementById("topupRingkasanAdmin").textContent = formatRupiah(admin);
-      document.getElementById("topupRingkasanTotal").textContent = formatRupiah(total);
-      document.getElementById("topupQrisNominalText").textContent = formatRupiah(total);
+      document.getElementById("topupSummaryNominal").textContent = formatRupiah(nominal);
+      document.getElementById("topupSummaryAdmin").textContent = formatRupiah(admin);
+      document.getElementById("topupSummaryTotal").textContent = formatRupiah(total);
+      document.getElementById("topupQrNominalLabel").textContent = formatRupiah(total);
 
       if (metode === "QRIS Dinamis") {
-        renderQrCode("topupQrisCanvas", buildDynamicQrisPayload(total, "TOPUP"));
+        renderQrCode("topupQrCanvas", buildDynamicQrisPayload(total, "TOPUP"));
       }
     }
 
@@ -578,14 +895,14 @@
       const total = nominal + admin;
 
       const instruksiEl = document.getElementById("topupInstruksiText");
-      const qrisWrapper = document.getElementById("topupQrisWrapper");
+      const qrisBox = document.getElementById("topupQrisBox");
 
       if (metode === "QRIS Dinamis") {
-        instruksiEl.innerHTML = `<p class="font-bold text-[#141414]">Scan QRIS di bawah ini dengan total transfer <span class="text-red-600">${formatRupiah(total)}</span>.</p>`;
-        qrisWrapper.classList.remove("hidden");
-        renderQrCode("topupQrisCanvas", buildDynamicQrisPayload(total, "TOPUP"));
+        instruksiEl.innerHTML = `<p class="font-bold text-[#0b7a43]">Scan QRIS di bawah ini dengan total transfer <span class="text-[#141414]">${formatRupiah(total)}</span>.</p>`;
+        qrisBox.classList.remove("hidden");
+        renderQrCode("topupQrCanvas", buildDynamicQrisPayload(total, "TOPUP"));
       } else {
-        qrisWrapper.classList.add("hidden");
+        qrisBox.classList.add("hidden");
         instruksiEl.innerHTML = getMetodeInstruksiHtml(metode, nominal, admin);
       }
     }
@@ -594,23 +911,23 @@
       const total = nominal + admin;
       if (metode === "Transfer Bank SeaBank") {
         return `
-          <p class="font-bold text-[#141414]">Transfer ke ${CONFIG.REKENING.SEABANK.bank}</p>
-          <p>No. Rekening: <span class="font-extrabold text-[#141414] select-all">${CONFIG.REKENING.SEABANK.nomor}</span></p>
-          <p>Atas Nama: <span class="font-semibold">${CONFIG.REKENING.SEABANK.atasNama}</span></p>
-          <p>Total Transfer: <span class="font-extrabold text-red-600">${formatRupiah(total)}</span></p>
+          <p class="font-bold text-[#0b7a43]">Transfer ke ${CONFIG.REKENING.SEABANK.bank}</p>
+          <p>No. Rekening: <strong class="text-[#141414] select-all">${CONFIG.REKENING.SEABANK.nomor}</strong></p>
+          <p>Atas Nama: <strong>${CONFIG.REKENING.SEABANK.atasNama}</strong></p>
+          <p>Total Transfer: <strong class="text-[#0b7a43]">${formatRupiah(total)}</strong></p>
         `;
       }
       if (metode === "DANA / E-Wallet") {
         return `
-          <p class="font-bold text-[#141414]">Kirim ke ${CONFIG.REKENING.DANA.wallet}</p>
-          <p>Nomor Tujuan: <span class="font-extrabold text-[#141414] select-all">${CONFIG.REKENING.DANA.nomor}</span></p>
-          <p>Atas Nama: <span class="font-semibold">${CONFIG.REKENING.DANA.atasNama}</span></p>
-          <p>Total Transfer: <span class="font-extrabold text-red-600">${formatRupiah(total)}</span></p>
+          <p class="font-bold text-[#0b7a43]">Kirim ke ${CONFIG.REKENING.DANA.wallet}</p>
+          <p>Nomor Tujuan: <strong class="text-[#141414] select-all">${CONFIG.REKENING.DANA.nomor}</strong></p>
+          <p>Atas Nama: <strong>${CONFIG.REKENING.DANA.atasNama}</strong></p>
+          <p>Total Transfer: <strong class="text-[#0b7a43]">${formatRupiah(total)}</strong></p>
         `;
       }
       return `
-        <p class="font-bold text-[#141414]">Titip Tunai Pengurus</p>
-        <p>Serahkan uang tunai sebesar <span class="font-extrabold text-red-600">${formatRupiah(total)}</span> langsung kepada pengurus bendahara dan klik Konfirmasi Transfer (WhatsApp).</p>
+        <p class="font-bold text-[#0b7a43]">Titip Tunai Pengurus</p>
+        <p>Serahkan uang tunai sebesar <strong class="text-[#0b7a43]">${formatRupiah(total)}</strong> kepada pengurus lalu klik Konfirmasi Transfer (WhatsApp).</p>
       `;
     }
 
@@ -620,13 +937,13 @@
     }
 
     function renderQrCode(elementId, payloadText) {
-      const container = document.getElementById(elementId);
-      if (!container || typeof QRCode === "undefined") return;
-      container.innerHTML = "";
-      new QRCode(container, {
+      const el = document.getElementById(elementId);
+      if (!el || typeof QRCode === "undefined") return;
+      el.innerHTML = "";
+      new QRCode(el, {
         text: payloadText,
-        width: 168,
-        height: 168,
+        width: 164,
+        height: 164,
         colorDark: "#141414",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.M
@@ -645,18 +962,23 @@
         return;
       }
 
-      const record = {
-        tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
-        jenis: "Top-Up Saldo",
-        metode,
-        pengirim,
-        nominal,
-        admin,
-        total,
-        status: "Menunggu Konfirmasi"
-      };
+      const nowStr = new Date().toLocaleString("id-ID", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }).replace(",", "");
 
-      appState.riwayatList.unshift(record);
+      appState.riwayatList.unshift({
+        judul: `TOPUP • ${metode}`,
+        meta: `${nowStr} • Pengirim: ${pengirim}`,
+        nominal: total,
+        isMasuk: true,
+        saldoSetelah: appState.santri.saldo
+      });
+
       renderRiwayat();
 
       if (CONFIG.APPS_SCRIPT_URL) {
@@ -668,12 +990,16 @@
             action: "topup",
             nis: appState.santri.nis,
             nama: appState.santri.nama,
-            ...record
+            nominal,
+            admin,
+            total,
+            metode,
+            pengirim
           })
         }).catch(() => {});
       }
 
-      alert("Pengajuan top-up tercatat. Anda juga bisa langsung klik tombol Konfirmasi Transfer (WhatsApp) untuk mengirim bukti/detail ke pengurus.");
+      alert("Pengajuan top-up berhasil dicatat. Anda juga dapat menekan tombol Konfirmasi Transfer (WhatsApp) untuk mengirim rincian ke pengurus.");
     }
 
     function konfirmasiWaTopup() {
@@ -691,7 +1017,7 @@
 
       const pesan = [
         "Assalamu'alaikum Wr. Wb.",
-        "Konfirmasi *Top-Up Saldo Santri*:",
+        `Konfirmasi *Top-Up Saldo Santri* (${CONFIG.NAMA_PESANTREN}):`,
         "",
         `• Nama Santri: *${s.nama || "-"}*`,
         `• NIS: *${s.nis || "-"}*`,
@@ -704,10 +1030,16 @@
         "Mohon dicek dan diproses. Terima kasih."
       ].join("\n");
 
-      openWhatsAppUrl(pesan);
+      openWhatsApp(pesan);
     }
 
-    function openWhatsAppUrl(text) {
+    function hubungiBantuanWa() {
+      const s = appState.santri || {};
+      const pesan = `Assalamu'alaikum Wr. Wb., saya wali dari *${s.nama || "Santri"}* (NIS: ${s.nis || "-"}) ingin menanyakan informasi administrasi di ${CONFIG.NAMA_PESANTREN}.`;
+      openWhatsApp(pesan);
+    }
+
+    function openWhatsApp(text) {
       const phone = String(CONFIG.WA_PENGURUS || "").replace(/\D/g, "");
       if (!phone) {
         alert("Nomor WhatsApp pengurus belum diatur.");
@@ -717,36 +1049,10 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    function renderRiwayat() {
-      const container = document.getElementById("riwayatContainer");
-      const list = Array.isArray(appState.riwayatList) ? appState.riwayatList : [];
-
-      if (!list.length) {
-        container.innerHTML = `<p class="text-center py-6 text-gray-400">Belum ada riwayat transaksi ditampilkan.</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map((r) => `
-        <div class="rounded-xl border border-gray-200 p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <p class="font-bold text-[#141414]">${escapeHtml(r.jenis || "Transaksi")} • ${escapeHtml(r.metode || "-")}</p>
-            <p class="text-[11px] text-gray-500">${escapeHtml(r.tanggal || "-")} • Pengirim: ${escapeHtml(r.pengirim || "-")}</p>
-          </div>
-          <div class="text-right">
-            <p class="font-extrabold text-[#141414]">${formatRupiah(r.total || r.nominal || 0)}</p>
-            <span class="text-[11px] font-semibold text-amber-600">${escapeHtml(r.status || "Tercatat")}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    function muatUlangData() {
+      initPortalData();
+      renderBeranda();
+      renderDaftarKasBulanan();
     }
 
     function logoutWali() {
@@ -756,51 +1062,72 @@
     }
 
     // =========================================================================
-    // INISIALISASI DATA AWAL (SESSION / SHEET / FALLBACK CONTOH)
+    // INISIALISASI DATA AWAL
     // =========================================================================
-    function loadInitialData() {
-      let sessionData = null;
+    function initPortalData() {
+      let saved = null;
       try {
-        const rawSession = sessionStorage.getItem("waliSession") || localStorage.getItem("waliSession");
-        if (rawSession) sessionData = JSON.parse(rawSession);
+        const raw = sessionStorage.getItem("waliSession") || localStorage.getItem("waliSession");
+        if (raw) saved = JSON.parse(raw);
       } catch (e) {}
 
-      if (sessionData && sessionData.santri) {
+      if (saved && saved.santri) {
         appState.santri = {
           ...appState.santri,
-          ...sessionData.santri,
-          tahun_ajaran: resolveTahunAjaran(sessionData.santri)
+          ...saved.santri,
+          tahun_ajaran: resolveTahunAjaran(saved.santri)
         };
-        if (Array.isArray(sessionData.kasList)) appState.kasList = sessionData.kasList;
-        if (Array.isArray(sessionData.riwayatList)) appState.riwayatList = sessionData.riwayatList;
+        if (Array.isArray(saved.kasList)) appState.kasList = saved.kasList;
+        if (Array.isArray(saved.riwayatList)) appState.riwayatList = saved.riwayatList;
       } else {
-        // Data contoh awal apabila dibuka langsung tanpa session login
         appState.santri = {
-          nama: "Ahmad Fauzan",
-          nis: "2026014",
-          kelas: "Kelas 8 B",
-          wali: "Bapak Hasyim",
-          saldo: 125000,
+          nama: "Abdul Hadi",
+          nis: "2026001",
+          asrama: "Aspontren",
+          status: "AKTIF",
+          wali: "Wali Abdul Hadi",
+          foto: "https://ui-avatars.com/api/?name=Abdul+Hadi&background=0b7a43&color=fff&bold=true",
+          saldo: 100000,
+          limitHarian: 30000,
+          sisaJajanHariIni: 30000,
+          jajanTerpakaiHariIni: 0,
           tahun_ajaran: "2026-2027"
         };
+
         appState.kasList = [
           { bulan: "Juli 2026", tahun_ajaran: "2026-2027", nominal: 30000, status: "Lunas" },
           { bulan: "Agustus 2026", tahun_ajaran: "2026-2027", nominal: 30000, status: "Lunas" },
           { bulan: "September 2026", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
           { bulan: "Oktober 2026", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
           { bulan: "November 2026", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
-          { bulan: "Desember 2026", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" }
+          { bulan: "Desember 2026", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
+          { bulan: "Januari 2027", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
+          { bulan: "Februari 2027", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
+          { bulan: "Maret 2027", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
+          { bulan: "April 2027", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
+          { bulan: "Mei 2027", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" },
+          { bulan: "Juni 2027", tahun_ajaran: "2026-2027", nominal: 30000, status: "Belum" }
+        ];
+
+        appState.riwayatList = [
+          {
+            judul: "TARIK • Kasir Koperasi / Pondok",
+            meta: "2026-11-30 16:33:41 • TRX-20261130-163341-150",
+            nominal: 15000,
+            isMasuk: false,
+            saldoSetelah: 985000
+          }
         ];
       }
-
-      renderProfilSantri();
-      renderDaftarKas();
-      renderRiwayat();
-      handleTopupMetodeChange();
-      updateTopupSummary();
     }
 
-    document.addEventListener("DOMContentLoaded", loadInitialData);
+    document.addEventListener("DOMContentLoaded", () => {
+      initPortalData();
+      renderBeranda();
+      renderDaftarKasBulanan();
+      handleTopupMetodeChange();
+      updateTopupSummary();
+    });
   </script>
 </body>
 </html>
