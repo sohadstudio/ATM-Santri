@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#065f46" />
+  <meta name="theme-color" content="#059669" />
   <title>Dashboard Admin — Portal Sangu Pecil | PPS. NU Raden Keunyeup</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,17 +33,15 @@
       --green-main: #059669;
       --green-bright: #10b981;
       --green-soft: rgba(5, 150, 105, 0.12);
-      --green-light: #ecfdf5;
-      --green-border: #a7f3d0;
+      --green-pill: #dcfce7;
       --ink: #0f172a;
       --muted: #64748b;
-      --bg: #eef2f6;
+      --bg: #f4f7f5;
       --card: #ffffff;
-      --line: #e2e8f0;
-      --grid: #cbd5e1;
+      --line: #e6ece8;
       --danger: #dc2626;
       --warn: #d97706;
-      --sidebar-w: 260px;
+      --sidebar-w: 256px;
     }
 
     * {
@@ -58,7 +56,10 @@
       width: 100%;
       min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.09), transparent 42%),
+        radial-gradient(circle at 100% 100%, rgba(5, 150, 105, 0.08), transparent 45%),
+        var(--bg);
       color: var(--ink);
     }
 
@@ -73,13 +74,11 @@
       width: 100%;
     }
 
-    /* SIDEBAR HIJAU (SEPERTI PANEL KIRI LOGIN) */
+    /* SIDEBAR PUTIH BERSIH ALA APPLE + AKSEN HIJAU */
     .sidebar {
       width: var(--sidebar-w);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(52, 211, 153, 0.28) 0%, transparent 48%),
-        linear-gradient(175deg, var(--green-mid) 0%, var(--green-dark) 100%);
-      color: #ffffff;
+      background: var(--card);
+      border-right: 1px solid var(--line);
       position: fixed;
       top: 0;
       left: 0;
@@ -88,20 +87,18 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
-      box-shadow: 6px 0 24px rgba(6, 78, 59, 0.16);
     }
 
     .sidebar-brand {
-      padding: 20px 18px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 20px 18px 14px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .logo-plain {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -112,29 +109,29 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
       line-height: 1.2;
-      letter-spacing: -0.015em;
     }
 
     .brand-sub {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.84);
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
       margin-top: 2px;
-      line-height: 1.35;
     }
 
     .admin-card-mini {
-      margin: 14px 14px 6px;
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin: 4px 14px 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f8faf9;
+      border: 1px solid var(--line);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -144,10 +141,10 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: #ffffff;
-      color: var(--green-dark);
+      background: linear-gradient(135deg, var(--green-main), var(--green-bright));
+      color: #ffffff;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -156,6 +153,7 @@
     .admin-name {
       font-size: 12.5px;
       font-weight: 700;
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -163,17 +161,16 @@
 
     .admin-role {
       font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.78);
-      font-weight: 600;
+      color: var(--green-main);
+      font-weight: 700;
     }
 
-    .nav-section {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.56);
-      padding: 14px 20px 6px;
+    .nav-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      padding: 10px 20px 5px;
+      letter-spacing: 0.04em;
     }
 
     .nav-menu {
@@ -181,78 +178,92 @@
       padding: 0 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       flex: 1;
       overflow-y: auto;
     }
 
     .nav-btn {
       width: 100%;
-      padding: 10.5px 13px;
+      padding: 9.5px 12px;
       border-radius: 12px;
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.85);
+      color: #475569;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.18s ease;
+      gap: 8px;
+      transition: all 0.16s ease;
       text-align: left;
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      background: #f3f7f5;
+      color: var(--ink);
     }
 
     .nav-btn.active {
-      background: #ffffff;
+      background: var(--green-pill);
       color: var(--green-dark);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      font-weight: 700;
     }
 
     .nav-btn-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-btn-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-btn-left i {
-      width: 18px;
+      width: 17px;
       text-align: center;
-      font-size: 13.5px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .nav-btn.active .nav-btn-left i {
+      color: var(--green-main);
     }
 
     .nav-count {
       font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
+      font-weight: 700;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      background: #f1f5f9;
+      color: #475569;
+      flex-shrink: 0;
     }
 
     .nav-btn.active .nav-count {
-      background: var(--green-light);
+      background: #ffffff;
       color: var(--green-dark);
     }
 
     .sidebar-bottom {
-      padding: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
     }
 
     .btn-logout {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9.5px 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: rgba(220, 38, 38, 0.24);
-      color: #ffffff;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: var(--danger);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
@@ -261,17 +272,18 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: background 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .btn-logout:hover {
-      background: #dc2626;
+      background: #fee2e2;
     }
 
     .sidebar-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(2px);
       z-index: 40;
     }
 
@@ -280,13 +292,14 @@
       margin-left: var(--sidebar-w);
       flex: 1;
       min-width: 0;
-      padding: 18px 22px calc(36px + env(safe-area-inset-bottom));
+      padding: 20px 24px calc(36px + env(safe-area-inset-bottom));
     }
 
     .topbar {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
@@ -294,7 +307,7 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 18px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
     }
 
     .topbar-left {
@@ -307,23 +320,23 @@
       display: none;
       width: 38px;
       height: 38px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--line);
-      background: #f8fafc;
+      background: #ffffff;
       color: var(--ink);
       font-size: 15px;
       cursor: pointer;
     }
 
     .page-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
     .sync-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -332,10 +345,10 @@
     }
 
     .sync-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--green-main);
+      background: var(--green-bright);
       display: inline-block;
     }
 
@@ -351,9 +364,9 @@
     }
 
     .btn-action {
-      padding: 9.5px 14px;
-      border-radius: 11px;
-      border: 1px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink);
       font-family: inherit;
@@ -371,17 +384,17 @@
     }
 
     .btn-action.primary {
-      background: var(--green-main);
-      border-color: var(--green-main);
+      background: linear-gradient(135deg, var(--green-main), var(--green-bright));
+      border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
     }
 
     .btn-action.primary:hover {
-      background: var(--green-mid);
+      filter: brightness(0.97);
     }
 
-    /* ================= RINGKASAN & PROGRESS (BERANDA) ================= */
+    /* ================= RINGKASAN & BAGAN (GAYA REFERENSI) ================= */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -392,9 +405,9 @@
     .stat-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 16px 18px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
     }
 
     .stat-top {
@@ -405,8 +418,8 @@
     }
 
     .stat-label {
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
     }
 
@@ -414,7 +427,7 @@
       width: 32px;
       height: 32px;
       border-radius: 10px;
-      background: var(--green-light);
+      background: var(--green-pill);
       color: var(--green-main);
       display: grid;
       place-items: center;
@@ -424,64 +437,176 @@
     .stat-val {
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
     .stat-note {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 4px;
     }
 
-    .two-col-grid {
+    .charts-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.05fr 1.25fr;
       gap: 16px;
+      margin-bottom: 16px;
     }
 
     .panel-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .panel-title {
       font-size: 15px;
       font-weight: 800;
+      letter-spacing: -0.015em;
       color: var(--ink);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .panel-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-top: 2px;
     }
 
-    .prog-row {
-      margin-bottom: 16px;
+    .pill-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-pill);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .prog-row:last-child {
-      margin-bottom: 0;
+    /* BAGAN CINCIN / DONUT */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .donut-pct {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .donut-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .legend-list {
+      flex: 1;
+      min-width: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .dot-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* BAGAN AREA / GRAFIK ARUS KAS */
+    .area-svg-box {
+      width: 100%;
+      height: 146px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+      border: 1px solid #eef2f0;
+      padding: 8px 8px 4px;
+    }
+
+    .chart-axis-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+
+    /* PROGRESS BAR METRIK */
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .prog-item {
+      background: #f9fbfa;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 15px;
     }
 
     .prog-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       gap: 8px;
     }
 
     .prog-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
     }
@@ -494,7 +619,7 @@
 
     .prog-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
       background: #e2e8f0;
       overflow: hidden;
@@ -512,21 +637,21 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
-    /* ================= TOOLBAR & TABEL DATA (GAYA REFERENSI) ================= */
+    /* ================= TABEL DATA ================= */
     .data-shell {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
 
     .data-toolbar {
       padding: 14px 18px;
-      background: #f8fafc;
+      background: #fafcfb;
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
@@ -545,7 +670,7 @@
 
     .search-wrap {
       position: relative;
-      min-width: 230px;
+      min-width: 240px;
     }
 
     .search-wrap i {
@@ -560,8 +685,8 @@
     .search-input,
     .filter-select {
       padding: 9px 12px 9px 34px;
-      border-radius: 11px;
-      border: 1.2px solid #cbd5e1;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
       background: #ffffff;
       font-family: inherit;
       font-size: 12.5px;
@@ -597,35 +722,28 @@
       position: sticky;
       top: 0;
       z-index: 2;
-      background: var(--green-dark);
-      color: #ffffff;
+      background: #f1f7f4;
+      color: var(--green-dark);
       font-weight: 700;
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       padding: 11px 13px;
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid var(--line);
       text-align: left;
     }
 
     table.sheet-grid tbody td {
       padding: 10px 13px;
-      border-bottom: 1px solid #e2e8f0;
-      border-right: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
     }
 
-    table.sheet-grid tbody tr:nth-child(even) {
-      background: #fafbfc;
-    }
-
     table.sheet-grid tbody tr:hover {
-      background: #f0fdf4;
+      background: #f4fbf7;
     }
 
     .num-col {
-      background: #f8fafc !important;
-      color: var(--muted) !important;
+      color: var(--muted);
       font-weight: 700;
       text-align: center !important;
       width: 44px;
@@ -646,7 +764,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .badge.ok { background: #dcfce7; color: #166534; }
@@ -656,7 +774,7 @@
 
     .btn-row {
       padding: 5px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: var(--ink);
@@ -667,8 +785,8 @@
     }
 
     .btn-row:hover {
-      background: var(--green-light);
-      border-color: var(--green-main);
+      background: var(--green-pill);
+      border-color: var(--green-bright);
       color: var(--green-dark);
     }
 
@@ -678,16 +796,12 @@
       color: #ffffff;
     }
 
-    .btn-row.primary:hover {
-      background: var(--green-mid);
-    }
-
     /* ================= MODAL ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -701,9 +815,9 @@
       max-height: 92dvh;
       overflow-y: auto;
       background: #ffffff;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.24);
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.22);
     }
 
     .modal-head {
@@ -751,8 +865,8 @@
     .f-input {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 11px;
-      border: 1.2px solid #cbd5e1;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
       font-family: inherit;
       font-size: 13px;
@@ -787,21 +901,22 @@
       right: 18px;
       z-index: 75;
       padding: 12px 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--green-dark);
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 700;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
     }
 
     .toast.err {
       background: var(--danger);
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1020px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .two-col-grid { grid-template-columns: 1fr; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .prog-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 820px) {
@@ -818,7 +933,7 @@
   <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
 
   <div class="app-shell">
-    <!-- SIDEBAR HIJAU -->
+    <!-- SIDEBAR BERSIH ALA APPLE -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
         <div class="logo-plain">
@@ -841,43 +956,43 @@
         </div>
       </div>
 
-      <div class="nav-section">Menu Utama</div>
+      <div class="nav-label">Menu Utama</div>
       <ul class="nav-menu">
         <li>
           <button type="button" class="nav-btn active" data-view="Dashboard">
-            <span class="nav-btn-left"><i class="fa-solid fa-house"></i> Beranda</span>
+            <span class="nav-btn-left"><i class="fa-solid fa-house"></i> <span>Beranda</span></span>
           </button>
         </li>
 
-        <div class="nav-section" style="padding-left:8px; margin-top:4px;">Database Sheet</div>
+        <div class="nav-label" style="padding-left:8px; margin-top:4px;">Database Sheet</div>
 
         <li>
           <button type="button" class="nav-btn" data-view="Santri">
-            <span class="nav-btn-left"><i class="fa-solid fa-users"></i> Santri</span>
+            <span class="nav-btn-left"><i class="fa-solid fa-users"></i> <span>Santri</span></span>
             <span id="cntSantri" class="nav-count">0</span>
           </button>
         </li>
         <li>
           <button type="button" class="nav-btn" data-view="Transaksi">
-            <span class="nav-btn-left"><i class="fa-solid fa-right-left"></i> Transaksi</span>
+            <span class="nav-btn-left"><i class="fa-solid fa-right-left"></i> <span>Transaksi</span></span>
             <span id="cntTransaksi" class="nav-count">0</span>
           </button>
         </li>
         <li>
           <button type="button" class="nav-btn" data-view="TopUp">
-            <span class="nav-btn-left"><i class="fa-solid fa-wallet"></i> TopUp</span>
+            <span class="nav-btn-left"><i class="fa-solid fa-wallet"></i> <span>TopUp / Isi Saldo</span></span>
             <span id="cntTopUp" class="nav-count">0</span>
           </button>
         </li>
         <li>
           <button type="button" class="nav-btn" data-view="KasBulanan">
-            <span class="nav-btn-left"><i class="fa-solid fa-table-cells"></i> KasBulanan</span>
+            <span class="nav-btn-left"><i class="fa-solid fa-table-cells"></i> <span>KasBulanan</span></span>
             <span id="cntKasBulanan" class="nav-count">0</span>
           </button>
         </li>
         <li>
           <button type="button" class="nav-btn" data-view="Users">
-            <span class="nav-btn-left"><i class="fa-solid fa-user-lock"></i> Users</span>
+            <span class="nav-btn-left"><i class="fa-solid fa-user-lock"></i> <span>Users</span></span>
             <span id="cntUsers" class="nav-count">0</span>
           </button>
         </li>
@@ -916,7 +1031,7 @@
         </div>
       </header>
 
-      <!-- BERANDA RINGKASAN & PROGRESS -->
+      <!-- BERANDA RINGKASAN, BAGAN & PROGRESS -->
       <section id="secDashboard">
         <div class="stats-grid">
           <div class="stat-card">
@@ -934,13 +1049,13 @@
               <span class="stat-icon"><i class="fa-solid fa-arrow-down-left"></i></span>
             </div>
             <div id="statMasuk" class="stat-val" style="color:var(--green-main);">Rp 0</div>
-            <div id="statMasukMeta" class="stat-note">0 Transaksi Setor/TopUp</div>
+            <div id="statMasukMeta" class="stat-note">0 Transaksi TopUp / Isi Saldo</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-top">
               <span class="stat-label">Total Dana Keluar</span>
-              <span class="stat-icon" style="background:#fef2f2; color:var(--danger);"><i class="fa-solid fa-arrow-up-right"></i></span>
+              <span class="stat-icon" style="background:#fee2e2; color:var(--danger);"><i class="fa-solid fa-arrow-up-right"></i></span>
             </div>
             <div id="statKeluar" class="stat-val" style="color:var(--danger);">Rp 0</div>
             <div id="statKeluarMeta" class="stat-note">0 Transaksi Jajan/Tarik</div>
@@ -952,31 +1067,112 @@
               <span class="stat-icon"><i class="fa-solid fa-calendar-check"></i></span>
             </div>
             <div id="statKas" class="stat-val">Rp 0</div>
-            <div id="statTopupMeta" class="stat-note">0 Top-Up Menunggu</div>
+            <div id="statTopupMeta" class="stat-note">0 TopUp / Isi Saldo Menunggu</div>
           </div>
         </div>
 
-        <div class="two-col-grid">
+        <!-- BAGAN DONUT & GRAFIK ARUS KAS -->
+        <div class="charts-grid">
           <div class="panel-card">
-            <div class="panel-title">
-              <i class="fa-solid fa-bars-progress" style="color:var(--green-main);"></i>
-              Progress Kas &amp; Kartu Santri
-            </div>
-            <div class="panel-sub">Realisasi pelunasan kas bulanan, kartu aktif, dan verifikasi top-up.</div>
-
-            <div class="prog-row">
-              <div class="prog-header">
-                <span class="prog-name">Pelunasan Kas Bulanan</span>
-                <span id="pKasPct" class="prog-pct">0%</span>
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Ringkasan Kas Bulanan</div>
+                <div class="panel-sub">Persentase tagihan kas santri yang sudah lunas</div>
               </div>
-              <div class="prog-track"><div id="pKasBar" class="prog-bar" style="width:0%;"></div></div>
-              <div class="prog-caption">
-                <span id="pKasSub">0 dari 0 lunas</span>
-                <span id="pKasVal">Rp 0</span>
-              </div>
+              <span id="kasPillBadge" class="pill-badge">0% Lunas</span>
             </div>
 
-            <div class="prog-row">
+            <div class="donut-wrap">
+              <div class="donut-box">
+                <svg width="136" height="136" viewBox="0 0 136 136">
+                  <circle cx="68" cy="68" r="54" fill="none" stroke="#e2e8f0" stroke-width="13" />
+                  <circle
+                    id="donutArc"
+                    cx="68"
+                    cy="68"
+                    r="54"
+                    fill="none"
+                    stroke="url(#greenGrad)"
+                    stroke-width="13"
+                    stroke-linecap="round"
+                    stroke-dasharray="339.29"
+                    stroke-dashoffset="339.29"
+                    transform="rotate(-90 68 68)"
+                  />
+                  <defs>
+                    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#059669" />
+                      <stop offset="100%" stop-color="#34d399" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="donut-center">
+                  <div id="donutPctText" class="donut-pct">0%</div>
+                  <div class="donut-lbl">Terkumpul</div>
+                </div>
+              </div>
+
+              <div class="legend-list">
+                <div class="legend-item">
+                  <span class="legend-left"><span class="dot-swatch" style="background:#059669;"></span>Kas Lunas</span>
+                  <span id="legKasLunas" class="legend-val">0</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-left"><span class="dot-swatch" style="background:#cbd5e1;"></span>Belum Lunas</span>
+                  <span id="legKasBelum" class="legend-val">0</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-left"><span class="dot-swatch" style="background:#10b981;"></span>Nominal Lunas</span>
+                  <span id="legKasNominal" class="legend-val">Rp 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Grafik Arus Transaksi</div>
+                <div class="panel-sub">Pergerakan nominal transaksi tersinkron dari Google Sheet</div>
+              </div>
+              <span class="pill-badge">Real-Time Sheet</span>
+            </div>
+
+            <div class="area-svg-box">
+              <svg id="trendSvg" viewBox="0 0 420 124" width="100%" height="100%" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.01" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="30" x2="420" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                <line x1="0" y1="64" x2="420" y2="64" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                <line x1="0" y1="98" x2="420" y2="98" stroke="#e2e8f0" stroke-dasharray="4 4" />
+                <path id="areaPath" d="" fill="url(#areaFill)" />
+                <polyline id="areaLine" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="" />
+                <g id="areaDots"></g>
+              </svg>
+            </div>
+            <div class="chart-axis-row">
+              <span id="axisStart">Awal</span>
+              <span id="axisMid">Tengah</span>
+              <span id="axisEnd">Terbaru</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR METRIK -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Indikator Operasional &amp; Likuiditas</div>
+              <div class="panel-sub">Kesiapan kartu santri, verifikasi TopUp / Isi Saldo, dan proporsi dana</div>
+            </div>
+          </div>
+
+          <div class="prog-grid">
+            <div class="prog-item">
               <div class="prog-header">
                 <span class="prog-name">Kartu Santri Aktif</span>
                 <span id="pSantriPct" class="prog-pct">0%</span>
@@ -984,13 +1180,13 @@
               <div class="prog-track"><div id="pSantriBar" class="prog-bar" style="width:0%;"></div></div>
               <div class="prog-caption">
                 <span id="pSantriSub">0 dari 0 aktif</span>
-                <span>Status Santri</span>
+                <span>Kartu</span>
               </div>
             </div>
 
-            <div class="prog-row">
+            <div class="prog-item">
               <div class="prog-header">
-                <span class="prog-name">Verifikasi Top-Up</span>
+                <span class="prog-name">Verifikasi TopUp / Isi Saldo</span>
                 <span id="pTopupPct" class="prog-pct">0%</span>
               </div>
               <div class="prog-track"><div id="pTopupBar" class="prog-bar" style="width:0%;"></div></div>
@@ -999,16 +1195,8 @@
                 <span id="pTopupWait">0 menunggu</span>
               </div>
             </div>
-          </div>
 
-          <div class="panel-card">
-            <div class="panel-title">
-              <i class="fa-solid fa-scale-balanced" style="color:var(--green-main);"></i>
-              Proporsi Arus Kas &amp; Likuiditas
-            </div>
-            <div class="panel-sub">Perbandingan dana masuk, keluar, dan saldo tersimpan di Google Sheet.</div>
-
-            <div class="prog-row">
+            <div class="prog-item">
               <div class="prog-header">
                 <span class="prog-name">Porsi Dana Masuk</span>
                 <span id="pMasukPct" class="prog-pct">0%</span>
@@ -1016,33 +1204,7 @@
               <div class="prog-track"><div id="pMasukBar" class="prog-bar" style="width:0%;"></div></div>
               <div class="prog-caption">
                 <span id="pMasukVal">Rp 0</span>
-                <span>Volume Masuk</span>
-              </div>
-            </div>
-
-            <div class="prog-row">
-              <div class="prog-header">
-                <span class="prog-name">Porsi Dana Keluar</span>
-                <span id="pKeluarPct" class="prog-pct" style="color:var(--danger);">0%</span>
-              </div>
-              <div class="prog-track">
-                <div id="pKeluarBar" class="prog-bar" style="width:0%; background:#ef4444;"></div>
-              </div>
-              <div class="prog-caption">
-                <span id="pKeluarVal">Rp 0</span>
-                <span>Volume Keluar</span>
-              </div>
-            </div>
-
-            <div class="prog-row">
-              <div class="prog-header">
-                <span class="prog-name">Rasio Saldo Mengendap</span>
-                <span id="pSaldoPct" class="prog-pct">0%</span>
-              </div>
-              <div class="prog-track"><div id="pSaldoBar" class="prog-bar" style="width:0%;"></div></div>
-              <div class="prog-caption">
-                <span id="pSaldoSub">Saldo aktif seluruh santri</span>
-                <span>Likuiditas</span>
+                <span id="pKeluarVal">Keluar: Rp 0</span>
               </div>
             </div>
           </div>
@@ -1063,9 +1225,6 @@
           </div>
 
           <div class="toolbar-right">
-            <button id="btnTableAddSantri" class="btn-action primary" type="button">
-              <i class="fa-solid fa-plus"></i> Tambah Santri
-            </button>
             <button id="btnExportCsv" class="btn-action" type="button">
               <i class="fa-solid fa-file-csv"></i> Export CSV
             </button>
@@ -1261,7 +1420,15 @@
       });
 
       const isDash = viewName === 'Dashboard';
-      document.getElementById('viewTitle').textContent = isDash ? 'Beranda' : `Database — ${viewName}`;
+      const labelMap = {
+        Dashboard: 'Beranda',
+        Santri: 'Database — Santri',
+        Transaksi: 'Database — Transaksi',
+        TopUp: 'Database — TopUp / Isi Saldo',
+        KasBulanan: 'Database — KasBulanan',
+        Users: 'Database — Users'
+      };
+      document.getElementById('viewTitle').textContent = labelMap[viewName] || `Database — ${viewName}`;
       document.getElementById('secDashboard').classList.toggle('hidden', !isDash);
       document.getElementById('secTable').classList.toggle('hidden', isDash);
 
@@ -1290,6 +1457,49 @@
       document.getElementById('sidebar').classList.remove('open');
       document.getElementById('sidebarBackdrop').classList.add('hidden');
     });
+
+    function renderTrendChart(trxList) {
+      const lineEl = document.getElementById('areaLine');
+      const pathEl = document.getElementById('areaPath');
+      const dotsEl = document.getElementById('areaDots');
+      const items = (trxList || []).slice(-8);
+
+      if (!items.length) {
+        const pts = '24,104 148,88 272,94 396,62';
+        lineEl.setAttribute('points', pts);
+        pathEl.setAttribute('d', `M 24,104 L 148,88 L 272,94 L 396,62 L 396,118 L 24,118 Z`);
+        dotsEl.innerHTML = '';
+        return;
+      }
+
+      const vals = items.map(t => Math.max(0, toNum(t.nominal)));
+      const maxVal = Math.max(...vals, 1);
+      const minX = 24;
+      const maxX = 396;
+      const topY = 20;
+      const botY = 104;
+
+      const coords = vals.map((v, idx) => {
+        const x = items.length === 1
+          ? (minX + maxX) / 2
+          : minX + (idx / (items.length - 1)) * (maxX - minX);
+        const y = botY - (v / maxVal) * (botY - topY);
+        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), v };
+      });
+
+      const ptsStr = coords.map(c => `${c.x},${c.y}`).join(' ');
+      const areaStr = `M ${coords[0].x},${botY} L ${coords.map(c => `${c.x},${c.y}`).join(' L ')} L ${coords[coords.length - 1].x},${botY} Z`;
+
+      lineEl.setAttribute('points', ptsStr);
+      pathEl.setAttribute('d', areaStr);
+      dotsEl.innerHTML = coords.map(c =>
+        `<circle cx="${c.x}" cy="${c.y}" r="4" fill="#ffffff" stroke="#059669" stroke-width="2.5"><title>${rp(c.v)}</title></circle>`
+      ).join('');
+
+      document.getElementById('axisStart').textContent = items[0].waktu ? String(items[0].waktu).slice(0, 10) : 'Awal';
+      document.getElementById('axisMid').textContent = `${items.length} Trx`;
+      document.getElementById('axisEnd').textContent = items[items.length - 1].waktu ? String(items[items.length - 1].waktu).slice(0, 10) : 'Terbaru';
+    }
 
     function refreshStats() {
       const santri = db.Santri || [];
@@ -1321,6 +1531,7 @@
       });
 
       const kasLunas = kas.filter(k => String(k.status || '').toLowerCase() === 'lunas');
+      const kasBelum = Math.max(0, kas.length - kasLunas.length);
       const kasTotal = kasLunas.reduce((a, k) => a + toNum(k.nominal), 0);
       const kasPct = kas.length ? pctClamp((kasLunas.length / kas.length) * 100) : 0;
       const santriPct = santri.length ? pctClamp((aktifCount / santri.length) * 100) : 0;
@@ -1331,22 +1542,24 @@
 
       const vol = masuk + keluar;
       const masukPct = vol ? pctClamp((masuk / vol) * 100) : 0;
-      const keluarPct = vol ? pctClamp((keluar / vol) * 100) : 0;
-      const saldoPct = masuk ? pctClamp((totalSaldo / masuk) * 100) : (totalSaldo > 0 ? 100 : 0);
 
       document.getElementById('statSaldo').textContent = rp(totalSaldo);
       document.getElementById('statSantriMeta').textContent = `${santri.length} Santri (${aktifCount} Aktif)`;
       document.getElementById('statMasuk').textContent = rp(masuk);
-      document.getElementById('statMasukMeta').textContent = `${cMasuk} Transaksi Masuk`;
+      document.getElementById('statMasukMeta').textContent = `${cMasuk} Transaksi TopUp / Isi Saldo`;
       document.getElementById('statKeluar').textContent = rp(keluar);
-      document.getElementById('statKeluarMeta').textContent = `${cKeluar} Transaksi Keluar`;
+      document.getElementById('statKeluarMeta').textContent = `${cKeluar} Transaksi Jajan/Tarik`;
       document.getElementById('statKas').textContent = rp(kasTotal);
-      document.getElementById('statTopupMeta').textContent = `${waitTopup} Top-Up Menunggu`;
+      document.getElementById('statTopupMeta').textContent = `${waitTopup} TopUp / Isi Saldo Menunggu`;
 
-      document.getElementById('pKasPct').textContent = `${kasPct.toFixed(1)}%`;
-      document.getElementById('pKasBar').style.width = `${kasPct}%`;
-      document.getElementById('pKasSub').textContent = `${kasLunas.length} dari ${kas.length} lunas`;
-      document.getElementById('pKasVal').textContent = rp(kasTotal);
+      const circ = 2 * Math.PI * 54;
+      document.getElementById('donutArc').setAttribute('stroke-dasharray', circ.toFixed(2));
+      document.getElementById('donutArc').setAttribute('stroke-dashoffset', (circ * (1 - kasPct / 100)).toFixed(2));
+      document.getElementById('donutPctText').textContent = `${kasPct.toFixed(0)}%`;
+      document.getElementById('kasPillBadge').textContent = `${kasPct.toFixed(1)}% Lunas`;
+      document.getElementById('legKasLunas').textContent = `${kasLunas.length} Tagihan`;
+      document.getElementById('legKasBelum').textContent = `${kasBelum} Tagihan`;
+      document.getElementById('legKasNominal').textContent = rp(kasTotal);
 
       document.getElementById('pSantriPct').textContent = `${santriPct.toFixed(1)}%`;
       document.getElementById('pSantriBar').style.width = `${santriPct}%`;
@@ -1359,15 +1572,10 @@
 
       document.getElementById('pMasukPct').textContent = `${masukPct.toFixed(1)}%`;
       document.getElementById('pMasukBar').style.width = `${masukPct}%`;
-      document.getElementById('pMasukVal').textContent = rp(masuk);
+      document.getElementById('pMasukVal').textContent = `Masuk: ${rp(masuk)}`;
+      document.getElementById('pKeluarVal').textContent = `Keluar: ${rp(keluar)}`;
 
-      document.getElementById('pKeluarPct').textContent = `${keluarPct.toFixed(1)}%`;
-      document.getElementById('pKeluarBar').style.width = `${keluarPct}%`;
-      document.getElementById('pKeluarVal').textContent = rp(keluar);
-
-      document.getElementById('pSaldoPct').textContent = `${saldoPct.toFixed(1)}%`;
-      document.getElementById('pSaldoBar').style.width = `${saldoPct}%`;
-      document.getElementById('pSaldoSub').textContent = `Saldo aktif: ${rp(totalSaldo)}`;
+      renderTrendChart(trx);
     }
 
     function buildFilterOptions() {
@@ -1377,7 +1585,7 @@
       } else if (currentView === 'Transaksi') {
         sel.innerHTML = `<option value="ALL">Semua Jenis</option><option value="SETOR">SETOR</option><option value="JAJAN">JAJAN</option><option value="TARIK">TARIK</option>`;
       } else if (currentView === 'TopUp') {
-        sel.innerHTML = `<option value="ALL">Semua Status</option><option value="MENUNGGU">MENUNGGU</option><option value="DISETUJUI">DISETUJUI</option><option value="DITOLAK">DITOLAK</option>`;
+        sel.innerHTML = `<option value="ALL">Semua TopUp / Isi Saldo</option><option value="MENUNGGU">MENUNGGU</option><option value="DISETUJUI">DISETUJUI</option><option value="DITOLAK">DITOLAK</option>`;
       } else if (currentView === 'KasBulanan') {
         sel.innerHTML = `<option value="ALL">Semua Kas</option><option value="Lunas">Lunas</option><option value="Belum">Belum</option>`;
       } else {
@@ -1462,7 +1670,7 @@
             <td><span class="badge ${cls}">${st}</span></td>
             <td>${st === 'MENUNGGU' ? `<button type="button" class="btn-row primary" onclick="decideTopup('${r.id_topup}', 'DISETUJUI')">Setujui</button> <button type="button" class="btn-row" onclick="decideTopup('${r.id_topup}', 'DITOLAK')">Tolak</button>` : '-'}</td>
           </tr>`;
-        }).join('') : `<tr><td colspan="10" style="text-align:center; padding:22px; color:var(--muted);">Belum ada pengajuan top-up.</td></tr>`;
+        }).join('') : `<tr><td colspan="10" style="text-align:center; padding:22px; color:var(--muted);">Belum ada pengajuan TopUp / Isi Saldo.</td></tr>`;
       } else if (currentView === 'KasBulanan') {
         thead.innerHTML = `<tr><th class="num-col">#</th><th>nis</th><th>nama</th><th>tahun</th><th>bulan</th><th>nominal</th><th>status</th><th>tanggal_bayar</th><th>bukti_url</th><th>aksi</th></tr>`;
         tbody.innerHTML = rows.length ? rows.map((r, i) => {
@@ -1504,10 +1712,13 @@
         const res = await fetch(`${SCRIPT_URL}?action=getAdminDashboard`);
         const json = await res.json();
         if (!json || !json.ok) throw new Error((json && json.message) || 'Gagal memuat data sheet.');
+        const topupRows = Array.isArray(json.topup)
+          ? json.topup
+          : (Array.isArray(json['topup / isi saldo']) ? json['topup / isi saldo'] : []);
         db = {
           Santri: Array.isArray(json.santri) ? json.santri : [],
           Transaksi: Array.isArray(json.transaksi) ? json.transaksi : [],
-          TopUp: Array.isArray(json.topup) ? json.topup : [],
+          TopUp: topupRows,
           KasBulanan: Array.isArray(json.kas_bulanan) ? json.kas_bulanan : [],
           Users: Array.isArray(json.users) ? json.users : []
         };
@@ -1534,7 +1745,6 @@
     }
 
     document.getElementById('btnOpenAddSantri').addEventListener('click', openAddSantri);
-    document.getElementById('btnTableAddSantri').addEventListener('click', openAddSantri);
     document.getElementById('btnCloseAddSantri').addEventListener('click', closeAddSantri);
 
     document.getElementById('formAddSantri').addEventListener('submit', async (e) => {
@@ -1609,8 +1819,8 @@
           })
         });
         const json = await res.json();
-        if (!json || !json.ok) throw new Error((json && json.message) || 'Gagal memproses top-up.');
-        notify(json.message || `Top-up ${idTopup} ${keputusan}.`);
+        if (!json || !json.ok) throw new Error((json && json.message) || 'Gagal memproses TopUp / Isi Saldo.');
+        notify(json.message || `TopUp / Isi Saldo ${idTopup} ${keputusan}.`);
         await syncFromSheet();
       } catch (err) {
         notify(err.message, true);
@@ -1700,7 +1910,8 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `SanguPecil_${currentView}_${new Date().toISOString().slice(0, 10)}.csv`;
+      const exportLabel = currentView === 'TopUp' ? 'TopUp_Isi_Saldo' : currentView;
+      a.download = `SanguPecil_${exportLabel}_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
