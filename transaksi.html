@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
       --green-dark: #064e3b;
@@ -44,13 +45,123 @@
       display: none !important;
     }
 
+    /* ================= TAHAP 1: GATE / FORM SCAN QR & NIS ================= */
+    .gate-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .gate-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .gate-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      margin-bottom: 16px;
+    }
+
+    .btn-scan-qr {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #e5e7eb;
+      color: #111827;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .btn-scan-qr:hover {
+      background: #d1d5db;
+    }
+
+    .gate-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .gate-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .gate-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .gate-input:focus {
+      border-color: #111827;
+    }
+
+    .btn-gate-cek {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #111827;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-gate-cek:hover {
+      background: #1f2937;
+    }
+
+    .qr-reader-box {
+      margin-bottom: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0f172a;
+    }
+
+    /* ================= TAHAP 2: DASHBOARD KASIR LENGKAP ================= */
     .kasir-container {
       max-width: 920px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* ================= TOP BAR ================= */
     .top-bar {
       background: linear-gradient(145deg, var(--green-dark) 0%, var(--green-main) 100%);
       color: #ffffff;
@@ -106,6 +217,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn-top {
@@ -127,7 +239,6 @@
       background: rgba(255, 255, 255, 0.25);
     }
 
-    /* ================= GRID LAYOUT ================= */
     .grid-main {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
@@ -171,11 +282,6 @@
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 6px;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
     }
 
     .input-control,
@@ -225,13 +331,13 @@
     }
 
     .btn-secondary {
-      padding: 11px 14px;
+      padding: 10px 14px;
       border: 1px solid var(--line);
       border-radius: 12px;
       background: #f8fafc;
       color: var(--ink);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -247,7 +353,6 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 14px;
-      margin-bottom: 14px;
     }
 
     .santri-head {
@@ -472,10 +577,10 @@
 
     .alert-box {
       padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
+      border-radius: 11px;
+      font-size: 12px;
       font-weight: 600;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .alert-box.ok {
@@ -540,8 +645,37 @@
   </style>
 </head>
 <body>
-  <div class="kasir-container">
-    <!-- TOP BAR -->
+  <!-- ================= TAHAP 1: FORM SCAN QR & CEK NIS ================= -->
+  <section id="gateView" class="gate-wrap">
+    <div class="gate-card">
+      <div class="gate-title">ATM Santri — Kasir</div>
+      <p class="gate-sub">Scan QR kartu atau input NIS santri</p>
+
+      <button id="btnToggleQr" class="btn-scan-qr" type="button">
+        <i class="fa-solid fa-qrcode"></i> Scan QR
+      </button>
+
+      <div id="qrReaderWrapper" class="qr-reader-box hidden">
+        <div id="qr-reader" style="width:100%;"></div>
+        <div style="padding:8px; text-align:center; background:#1e293b;">
+          <button id="btnStopQr" type="button" class="btn-secondary" style="padding:5px 12px; font-size:11.5px;">
+            Tutup Kamera QR
+          </button>
+        </div>
+      </div>
+
+      <label class="gate-label" for="gateNisInput">NIS Santri</label>
+      <div class="gate-input-row">
+        <input id="gateNisInput" class="gate-input" type="text" placeholder="Contoh: 2026001" autocomplete="off" />
+        <button id="btnGateCek" class="btn-gate-cek" type="button">Cek</button>
+      </div>
+
+      <div id="gateAlert" class="alert-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAHAP 2: HALAMAN KASIR LENGKAP ================= -->
+  <div id="kasirDashboard" class="kasir-container hidden">
     <header class="top-bar">
       <div class="brand-group">
         <div class="logo-box">
@@ -553,6 +687,9 @@
         </div>
       </div>
       <div class="top-actions">
+        <button id="btnGantiSantri" class="btn-top" type="button">
+          <i class="fa-solid fa-qrcode"></i> Ganti Santri / Scan QR
+        </button>
         <button id="btnReloadAll" class="btn-top" type="button">
           <i class="fa-solid fa-rotate-right"></i> Muat Ulang Data
         </button>
@@ -560,34 +697,15 @@
     </header>
 
     <div class="grid-main">
-      <!-- KOLOM KIRI: PILIH SANTRI & FORM TRANSAKSI -->
+      <!-- KOLOM KIRI: DATA SANTRI & INPUT TRANSAKSI -->
       <section class="no-print">
         <div class="card">
           <div class="card-title">
             <span><i class="fa-solid fa-id-card-clip" style="color:var(--green-main); margin-right:6px;"></i>1. Data Santri</span>
-            <span id="syncBadge" style="font-size:11px; color:var(--muted); font-weight:600;">Mode Siap</span>
+            <span id="syncBadge" style="font-size:11px; color:var(--muted); font-weight:600;">Terverifikasi</span>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="selectSantriQuick">Pilih Santri Terdaftar</label>
-            <select id="selectSantriQuick" class="select-control">
-              <option value="">-- Pilih Santri --</option>
-              <option value="2026001">2026001 — Abdul Hadi (Aspontren)</option>
-              <option value="2026002">2026002 — Ahmad Dimyati (Aspontren)</option>
-              <option value="2026003">2026003 — Anis Fuad (Kamar Bilik)</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="inputNisKasir">Atau Ketik NIS Santri</label>
-            <div class="input-row">
-              <input id="inputNisKasir" class="input-control" type="text" placeholder="Contoh: 2026001" />
-              <button id="btnCekSantri" class="btn-secondary" type="button">Cek</button>
-            </div>
-          </div>
-
-          <!-- KARTU INFO SANTRI -->
-          <div id="santriInfoBox" class="santri-card hidden">
+          <div id="santriInfoBox" class="santri-card">
             <div class="santri-head">
               <div class="santri-left">
                 <div id="santriAvatar" class="avatar">
@@ -621,7 +739,7 @@
           <div id="kasirAlert" class="alert-box hidden"></div>
         </div>
 
-        <!-- FORM TRANSAKSI -->
+        <!-- FORM INPUT TRANSAKSI -->
         <div class="card">
           <div class="card-title">
             <span><i class="fa-solid fa-cash-register" style="color:var(--green-main); margin-right:6px;"></i>2. Input Transaksi</span>
@@ -669,7 +787,6 @@
 
       <!-- KOLOM KANAN: STRUK TERAKHIR, TOP-UP MASUK & RIWAYAT TRANSAKSI -->
       <section>
-        <!-- STRUK TRANSAKSI TERAKHIR -->
         <div id="strukCard" class="card struk-print-only hidden">
           <div class="card-title">
             <span><i class="fa-solid fa-receipt" style="color:var(--green-main); margin-right:6px;"></i>Struk Transaksi</span>
@@ -680,7 +797,6 @@
           <div id="strukContent" class="struk-box"></div>
         </div>
 
-        <!-- PENGAJUAN TOP-UP MENUNGGU KONFIRMASI -->
         <div class="card no-print">
           <div class="card-title">
             <span><i class="fa-solid fa-hourglass-half" style="color:#d97706; margin-right:6px;"></i>Pengajuan Top-Up Masuk</span>
@@ -691,13 +807,12 @@
           </div>
         </div>
 
-        <!-- RIWAYAT TRANSAKSI TERBARU -->
         <div class="card no-print">
           <div class="card-title">
             <span><i class="fa-solid fa-clock-rotate-left" style="color:var(--green-main); margin-right:6px;"></i>Riwayat Transaksi Terbaru</span>
           </div>
           <div id="listRiwayatKasir">
-            <p class="trx-sub">Memuat riwayat transaksi...</p>
+            <p class="trx-sub">Belum ada transaksi tercatat.</p>
           </div>
         </div>
       </section>
@@ -745,17 +860,29 @@
     let selectedJenis = 'JAJAN';
     let riwayatData = [];
     let topupData = [];
+    let html5QrScanner = null;
 
     const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
-    function showAlert(msg, type = 'ok') {
+    function showGateAlert(msg, type = 'err') {
+      const el = document.getElementById('gateAlert');
+      el.textContent = msg;
+      el.className = `alert-box ${type}`;
+      el.classList.remove('hidden');
+    }
+
+    function hideGateAlert() {
+      document.getElementById('gateAlert').classList.add('hidden');
+    }
+
+    function showKasirAlert(msg, type = 'ok') {
       const el = document.getElementById('kasirAlert');
       el.textContent = msg;
       el.className = `alert-box ${type}`;
       el.classList.remove('hidden');
     }
 
-    function hideAlert() {
+    function hideKasirAlert() {
       document.getElementById('kasirAlert').classList.add('hidden');
     }
 
@@ -770,12 +897,7 @@
     }
 
     function renderSantriBox(s) {
-      const box = document.getElementById('santriInfoBox');
-      if (!s) {
-        box.classList.add('hidden');
-        return;
-      }
-      box.classList.remove('hidden');
+      if (!s) return;
 
       const initials = (s.nama || 'S')
         .split(' ')
@@ -814,36 +936,122 @@
 
       const saldo = Number(s.saldo || 0);
       const limitHarian = Number(s.limit_harian || 0);
-      const sisaLimit = typeof s.sisa_limit === 'number' ? s.sisa_limit : (limitHarian > 0 ? Math.min(saldo, limitHarian) : saldo);
+      const sisaLimit = typeof s.sisa_limit === 'number'
+        ? s.sisa_limit
+        : (limitHarian > 0 ? Math.min(saldo, limitHarian) : saldo);
 
       document.getElementById('valSaldo').textContent = formatRp(saldo);
       document.getElementById('valLimit').textContent = formatRp(limitHarian);
       document.getElementById('valSisaLimit').textContent = formatRp(sisaLimit);
     }
 
-    function populateSantriSelect() {
-      const sel = document.getElementById('selectSantriQuick');
-      const currentVal = sel.value || (selectedSantri ? selectedSantri.nis : '');
-      sel.innerHTML = '<option value="">-- Pilih Santri --</option>' + santriList.map(s =>
-        `<option value="${s.nis}">${s.nis} — ${s.nama} (${s.kamar || '-'})</option>`
-      ).join('');
-      if (currentVal) sel.value = currentVal;
+    function enterKasirDashboard(santriObj) {
+      selectedSantri = { ...santriObj };
+      hideGateAlert();
+      hideKasirAlert();
+      stopQrScanner();
+
+      document.getElementById('gateView').classList.add('hidden');
+      document.getElementById('kasirDashboard').classList.remove('hidden');
+      renderSantriBox(selectedSantri);
+      renderRiwayat();
+      renderTopupPending();
     }
 
-    function selectSantriByNis(nis) {
-      const target = String(nis || '').trim();
-      const found = santriList.find(s => String(s.nis || '').trim() === target);
-      if (!found) {
-        selectedSantri = null;
-        renderSantriBox(null);
-        showAlert(`Santri dengan NIS "${target}" tidak ditemukan.`, 'err');
+    function backToGateView() {
+      stopQrScanner();
+      selectedSantri = null;
+      document.getElementById('gateNisInput').value = '';
+      document.getElementById('inputNominal').value = '';
+      hideGateAlert();
+      document.getElementById('kasirDashboard').classList.add('hidden');
+      document.getElementById('gateView').classList.remove('hidden');
+    }
+
+    function extractNisFromQrText(rawText) {
+      const cleaned = String(rawText || '').trim();
+      if (!cleaned) return '';
+      try {
+        const parsed = JSON.parse(cleaned);
+        if (parsed && parsed.nis) return String(parsed.nis).trim();
+      } catch (_) {}
+      const nisMatch = cleaned.match(/\b\d{5,}\b/);
+      return nisMatch ? nisMatch[0] : cleaned;
+    }
+
+    async function verifyAndOpenSantri(rawInput) {
+      const nis = extractNisFromQrText(rawInput);
+      if (!nis) {
+        showGateAlert('Masukkan NIS santri atau scan kode QR terlebih dahulu.', 'warn');
         return;
       }
-      selectedSantri = { ...found };
-      document.getElementById('inputNisKasir').value = found.nis;
-      document.getElementById('selectSantriQuick').value = found.nis;
-      hideAlert();
-      renderSantriBox(selectedSantri);
+
+      const btnCek = document.getElementById('btnGateCek');
+      btnCek.disabled = true;
+      btnCek.textContent = '...';
+
+      try {
+        // Coba sinkronisasi data terbaru dari backend jika tersedia
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=getKasirData`);
+          const json = await res.json();
+          if (json && json.ok) {
+            if (Array.isArray(json.santri_list) && json.santri_list.length) santriList = json.santri_list;
+            if (Array.isArray(json.riwayat)) riwayatData = json.riwayat;
+            if (Array.isArray(json.topup)) topupData = json.topup;
+            document.getElementById('syncBadge').textContent = 'Terhubung';
+          }
+        } catch (_) {
+          document.getElementById('syncBadge').textContent = 'Lokal / Cek GAS';
+        }
+
+        const found = santriList.find(s => String(s.nis || '').trim() === nis);
+        if (!found) {
+          showGateAlert(`Data santri dengan NIS "${nis}" tidak ditemukan.`, 'err');
+          return;
+        }
+
+        enterKasirDashboard(found);
+      } finally {
+        btnCek.disabled = false;
+        btnCek.textContent = 'Cek';
+      }
+    }
+
+    async function startQrScanner() {
+      const wrapper = document.getElementById('qrReaderWrapper');
+      wrapper.classList.remove('hidden');
+      hideGateAlert();
+
+      if (typeof Html5Qrcode === 'undefined') {
+        showGateAlert('Kamera QR tidak tersedia di browser ini. Silakan ketik NIS santri secara manual.', 'warn');
+        return;
+      }
+
+      try {
+        if (!html5QrScanner) {
+          html5QrScanner = new Html5Qrcode('qr-reader');
+        }
+        await html5QrScanner.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          (decodedText) => {
+            verifyAndOpenSantri(decodedText);
+          },
+          () => {}
+        );
+      } catch (_) {
+        wrapper.classList.add('hidden');
+        showGateAlert('Izin kamera ditolak atau kamera tidak ditemukan. Silakan input NIS santri.', 'warn');
+      }
+    }
+
+    function stopQrScanner() {
+      const wrapper = document.getElementById('qrReaderWrapper');
+      wrapper.classList.add('hidden');
+      if (html5QrScanner) {
+        html5QrScanner.stop().catch(() => {});
+      }
     }
 
     function renderStruk(trx) {
@@ -913,11 +1121,9 @@
             <div class="trx-title">${item.nama || '-'} (${item.nis || '-'}) • ${formatRp(item.nominal)}</div>
             <div class="trx-sub">${item.metode || '-'} • ${item.waktu || ''}${item.catatan ? ' • ' + item.catatan : ''}</div>
           </div>
-          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn-mini btn-approve" data-topup-id="${item.id_topup}" data-keputusan="DISETUJUI">Setujui</button>
-              <button type="button" class="btn-mini btn-reject" data-topup-id="${item.id_topup}" data-keputusan="DITOLAK">Tolak</button>
-            </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-mini btn-approve" data-topup-id="${item.id_topup}" data-keputusan="DISETUJUI">Setujui</button>
+            <button type="button" class="btn-mini btn-reject" data-topup-id="${item.id_topup}" data-keputusan="DITOLAK">Tolak</button>
           </div>
         </div>
       `).join('');
@@ -934,16 +1140,9 @@
         const res = await fetch(`${SCRIPT_URL}?action=getKasirData`);
         const json = await res.json();
         if (json && json.ok) {
-          if (Array.isArray(json.santri_list) && json.santri_list.length) {
-            santriList = json.santri_list;
-            populateSantriSelect();
-          }
-          if (Array.isArray(json.riwayat)) {
-            riwayatData = json.riwayat;
-          }
-          if (Array.isArray(json.topup)) {
-            topupData = json.topup;
-          }
+          if (Array.isArray(json.santri_list) && json.santri_list.length) santriList = json.santri_list;
+          if (Array.isArray(json.riwayat)) riwayatData = json.riwayat;
+          if (Array.isArray(json.topup)) topupData = json.topup;
           if (selectedSantri) {
             const updated = santriList.find(s => String(s.nis) === String(selectedSantri.nis));
             if (updated) {
@@ -956,9 +1155,8 @@
           badge.textContent = 'Terhubung';
           return;
         }
-        throw new Error(json && json.message ? json.message : 'Respon backend tidak standar');
+        throw new Error('Respon tidak standar');
       } catch (_) {
-        populateSantriSelect();
         renderRiwayat();
         renderTopupPending();
         badge.textContent = 'Lokal / Cek GAS';
@@ -984,13 +1182,12 @@
         });
         const json = await res.json();
         if (json && json.ok) {
-          showAlert(json.message || `Top-up ${idTopup} diperbarui menjadi ${keputusan}.`, 'ok');
+          showKasirAlert(json.message || `Top-up ${idTopup} diperbarui menjadi ${keputusan}.`, 'ok');
           await fetchKasirData();
           return;
         }
       } catch (_) {}
 
-      // Fallback lokal bila endpoint prosesTopup belum aktif di GAS
       item.status = keputusan;
       if (keputusan === 'DISETUJUI') {
         const s = santriList.find(x => String(x.nis) === String(item.nis));
@@ -1014,28 +1211,25 @@
       }
       renderTopupPending();
       renderRiwayat();
-      showAlert(`Status pengajuan ${idTopup} ditandai ${keputusan}.`, 'ok');
+      showKasirAlert(`Status pengajuan ${idTopup} ditandai ${keputusan}.`, 'ok');
     }
 
-    document.getElementById('selectSantriQuick').addEventListener('change', (e) => {
-      if (e.target.value) selectSantriByNis(e.target.value);
+    // Event Gate
+    document.getElementById('btnToggleQr').addEventListener('click', startQrScanner);
+    document.getElementById('btnStopQr').addEventListener('click', stopQrScanner);
+    document.getElementById('btnGateCek').addEventListener('click', () => {
+      verifyAndOpenSantri(document.getElementById('gateNisInput').value);
     });
-
-    document.getElementById('btnCekSantri').addEventListener('click', () => {
-      const nis = document.getElementById('inputNisKasir').value.trim();
-      if (!nis) {
-        showAlert('Masukkan NIS santri terlebih dahulu.', 'warn');
-        return;
-      }
-      selectSantriByNis(nis);
-    });
-
-    document.getElementById('inputNisKasir').addEventListener('keydown', (e) => {
+    document.getElementById('gateNisInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        document.getElementById('btnCekSantri').click();
+        verifyAndOpenSantri(document.getElementById('gateNisInput').value);
       }
     });
+
+    // Event Dashboard Kasir
+    document.getElementById('btnGantiSantri').addEventListener('click', backToGateView);
+    document.getElementById('btnReloadAll').addEventListener('click', fetchKasirData);
 
     document.querySelectorAll('.type-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1054,20 +1248,20 @@
     document.getElementById('kasirForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!selectedSantri) {
-        showAlert('Pilih atau cek data santri terlebih dahulu.', 'err');
+        showKasirAlert('Data santri tidak ditemukan.', 'err');
         return;
       }
 
       const stKartu = String(selectedSantri.status || 'AKTIF').toUpperCase();
       if (stKartu !== 'AKTIF') {
-        showAlert(`Kartu santri berstatus ${stKartu}. Transaksi tidak dapat diproses.`, 'err');
+        showKasirAlert(`Kartu santri berstatus ${stKartu}. Transaksi tidak dapat diproses.`, 'err');
         return;
       }
 
       const nominal = Number(document.getElementById('inputNominal').value || 0);
       const petugas = document.getElementById('inputPetugas').value.trim() || 'Kasir Pondok';
       if (nominal <= 0) {
-        showAlert('Nominal transaksi harus lebih dari Rp 0.', 'err');
+        showKasirAlert('Nominal transaksi harus lebih dari Rp 0.', 'err');
         return;
       }
 
@@ -1080,11 +1274,11 @@
       const isKeluar = selectedJenis === 'JAJAN' || selectedJenis === 'TARIK';
       if (isKeluar) {
         if (nominal > saldoSaatIni) {
-          showAlert(`Saldo santri tidak mencukupi (Saldo: ${formatRp(saldoSaatIni)}).`, 'err');
+          showKasirAlert(`Saldo santri tidak mencukupi (Saldo: ${formatRp(saldoSaatIni)}).`, 'err');
           return;
         }
         if (limitHarian > 0 && nominal > sisaLimit) {
-          showAlert(`Nominal melebihi sisa limit harian hari ini (Sisa limit: ${formatRp(sisaLimit)}).`, 'err');
+          showKasirAlert(`Nominal melebihi sisa limit harian hari ini (Sisa limit: ${formatRp(sisaLimit)}).`, 'err');
           return;
         }
       }
@@ -1118,18 +1312,17 @@
             petugas
           };
           renderStruk(trxObj);
-          showAlert(json.message || 'Transaksi berhasil diproses.', 'ok');
+          showKasirAlert(json.message || 'Transaksi berhasil diproses.', 'ok');
           document.getElementById('inputNominal').value = '';
           await fetchKasirData();
           return;
         }
         if (json && json.message) {
-          showAlert(json.message, 'err');
+          showKasirAlert(json.message, 'err');
           return;
         }
       } catch (_) {}
 
-      // Fallback lokal bila backend belum memiliki action prosesTransaksiKasir
       const saldoBaru = isKeluar ? saldoSaatIni - nominal : saldoSaatIni + nominal;
       const sisaLimitBaru = isKeluar && limitHarian > 0 ? Math.max(0, sisaLimit - nominal) : sisaLimit;
 
@@ -1155,7 +1348,7 @@
       renderRiwayat();
       renderStruk(trxBaru);
       document.getElementById('inputNominal').value = '';
-      showAlert('Transaksi berhasil diproses (tampilan diperbarui).', 'ok');
+      showKasirAlert('Transaksi berhasil diproses (tampilan diperbarui).', 'ok');
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
     });
@@ -1163,13 +1356,6 @@
     document.getElementById('btnPrintStruk').addEventListener('click', () => {
       window.print();
     });
-
-    document.getElementById('btnReloadAll').addEventListener('click', fetchKasirData);
-
-    // Inisialisasi awal
-    populateSantriSelect();
-    selectSantriByNis('2026001');
-    fetchKasirData();
   </script>
 </body>
 </html>
