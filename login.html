@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e8e3e" />
   <title>Login — Portal Sangu Pecil | PPS. NU Raden Keunyeup</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,15 +11,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
-      --green-bg: #1e8e3e;
-      --green-dark: #137333;
-      --green-btn: #259b46;
-      --green-btn-hover: #1e8239;
-      --green-light: #e6f4ea;
-      --ink: #1f2937;
-      --muted: #6b7280;
-      --line: #d1d5db;
-      --white: #ffffff;
+      --green-top: #239b45;
+      --green-deep: #157a33;
+      --green-accent: #229944;
+      --green-accent-hover: #1b7e37;
+      --green-soft: rgba(34, 153, 68, 0.11);
+      --ios-bg: #f2f2f7;
+      --ios-card: #ffffff;
+      --ios-fill: rgba(118, 118, 128, 0.12);
+      --ios-ink: #111827;
+      --ios-muted: #6b7280;
+      --ios-sep: rgba(60, 60, 67, 0.12);
       --danger: #dc2626;
     }
 
@@ -26,293 +29,300 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
+    html,
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #e5e7eb;
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background: var(--ios-bg);
+      color: var(--ios-ink);
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Frame layar mobile-first seperti tampilan aplikasi */
-    .phone-screen {
+    /* ================= FULL SCREEN RESPONSIVE SHELL ================= */
+    .app-viewport {
       width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      background: var(--green-bg);
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      background: linear-gradient(180deg, var(--green-top) 0%, var(--green-deep) 100%);
     }
 
-    @media (min-width: 520px) {
-      body {
-        padding: 20px 14px;
-      }
-      .phone-screen {
-        min-height: 760px;
-        border-radius: 30px;
-        overflow: hidden;
-        border: 6px solid #111827;
-      }
-    }
-
-    /* ================= BAGIAN ATAS HIJAU ================= */
-    .brand-header {
-      padding: 44px 24px 28px;
+    /* ================= HEADER LOGO & JUDUL ================= */
+    .hero-header {
+      width: 100%;
+      padding: calc(32px + env(safe-area-inset-top)) 24px 30px;
       text-align: center;
-      color: var(--white);
-      background: linear-gradient(180deg, #229944 0%, #177e35 100%);
+      color: #ffffff;
     }
 
-    .logo-ring {
-      width: 84px;
-      height: 84px;
+    .logo-plain {
+      width: 88px;
+      height: 88px;
       margin: 0 auto 14px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      display: grid;
-      place-items: center;
-      padding: 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .logo-ring img {
+    .logo-plain img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
     }
 
     .app-title {
-      font-size: 22px;
+      font-size: clamp(22px, 3vw, 28px);
       font-weight: 800;
-      letter-spacing: -0.2px;
-      line-height: 1.25;
-      color: var(--white);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
 
     .app-subtitle {
-      font-size: 12.5px;
+      font-size: clamp(13px, 1.5vw, 14.5px);
       font-weight: 500;
       color: rgba(255, 255, 255, 0.92);
       margin-top: 6px;
       line-height: 1.45;
-      max-width: 310px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
-    /* ================= BAGIAN BAWAH PUTIH ================= */
-    .form-sheet {
+    /* ================= SHEET KONTEN ALA APPLE ================= */
+    .apple-sheet {
       flex: 1;
-      background: var(--white);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 24px 22px 28px;
+      width: 100%;
+      background: var(--ios-card);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 22px 20px calc(24px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.08);
     }
 
-    .role-badge-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #f3f4f6;
+    .sheet-inner {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
-    .active-role-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--green-dark);
-      display: inline-flex;
-      align-items: center;
+    /* ================= 2 BAR PEMILIHAN DI ATAS FORM ================= */
+    .segmented-role-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--ios-fill);
+      margin-bottom: 18px;
+      border: 1px solid var(--ios-sep);
     }
 
-    .hint-small {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .input-field-box {
-      position: relative;
+    .role-tab-btn {
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ios-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      background: var(--white);
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .role-tab-btn.active {
+      background: #ffffff;
+      color: var(--ios-ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    }
+
+    .role-tab-btn.active i {
+      color: var(--green-accent);
+    }
+
+    /* ================= INPUT & TOMBOL GAYA APPLE ================= */
+    .ios-input-row {
+      display: flex;
+      align-items: center;
+      background: #f9fafb;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
       margin-bottom: 12px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .input-field-box:focus-within {
-      border-color: var(--green-btn);
-      box-shadow: 0 0 0 3px rgba(37, 155, 70, 0.14);
+    .ios-input-row:focus-within {
+      background: #ffffff;
+      border-color: var(--green-accent);
+      box-shadow: 0 0 0 4px var(--green-soft);
     }
 
-    .left-icon {
-      width: 42px;
+    .ios-icon {
+      width: 46px;
       text-align: center;
-      color: var(--muted);
-      font-size: 14px;
+      color: var(--ios-muted);
+      font-size: 15px;
       flex-shrink: 0;
     }
 
-    .field-control {
+    .ios-field {
       flex: 1;
       border: none;
       background: transparent;
-      padding: 13px 10px 13px 0;
+      padding: 14px 10px 14px 0;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--ios-ink);
       outline: none;
       min-width: 0;
     }
 
-    .field-control::placeholder {
+    .ios-field::placeholder {
       color: #9ca3af;
     }
 
-    .eye-toggle {
-      width: 40px;
-      height: 40px;
+    .ios-eye-btn {
+      width: 44px;
+      height: 44px;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--ios-muted);
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 14px;
+      font-size: 15px;
     }
 
-    .eye-toggle:hover {
-      color: var(--ink);
+    .ios-eye-btn:hover {
+      color: var(--ios-ink);
     }
 
-    .helper-row {
+    .action-meta {
       display: flex;
-      justify-content: flex-end;
-      margin-top: -4px;
-      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 2px 16px;
+      font-size: 12px;
     }
 
-    .helper-link {
-      font-size: 11.5px;
+    .target-tag {
+      color: var(--ios-muted);
       font-weight: 600;
-      color: var(--green-dark);
-      text-decoration: none;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: inherit;
     }
 
-    .helper-link:hover {
+    .ios-link-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-accent);
+      cursor: pointer;
+    }
+
+    .ios-link-btn:hover {
       text-decoration: underline;
     }
 
-    .btn-login-primary {
+    .btn-apple-primary {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 10px;
+      padding: 14px 18px;
       border: none;
-      background: var(--green-btn);
-      color: var(--white);
+      border-radius: 14px;
+      background: var(--green-accent);
+      color: #ffffff;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 14px rgba(37, 155, 70, 0.25);
-      transition: background 0.18s ease;
+      box-shadow: 0 8px 20px rgba(34, 153, 68, 0.24);
+      transition: transform 0.12s ease, background 0.18s ease;
     }
 
-    .btn-login-primary:hover {
-      background: var(--green-btn-hover);
+    .btn-apple-primary:hover {
+      background: var(--green-accent-hover);
     }
 
-    .btn-login-primary:disabled {
+    .btn-apple-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-apple-primary:disabled {
       opacity: 0.65;
       cursor: not-allowed;
+      transform: none;
     }
 
-    .btn-login-secondary {
-      width: 100%;
-      margin-top: 10px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1.5px solid var(--line);
-      background: var(--white);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.18s ease;
-    }
-
-    .btn-login-secondary:hover {
-      background: #f9fafb;
-      border-color: #9ca3af;
-    }
-
-    .alert-msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
+    .ios-alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
-    .alert-msg.err {
+    .ios-alert.err {
       background: #fef2f2;
       color: var(--danger);
       border: 1px solid #fecaca;
     }
 
-    .alert-msg.info {
-      background: var(--green-light);
-      color: var(--green-dark);
-      border: 1px solid #bbf7d0;
+    .ios-alert.info {
+      background: var(--green-soft);
+      color: var(--green-deep);
+      border: 1px solid rgba(34, 153, 68, 0.24);
     }
 
-    .sheet-footer {
+    /* ================= FOOTER ================= */
+    .powered-footer {
+      width: 100%;
       text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 20px;
-      line-height: 1.5;
+      padding-top: 24px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ios-muted);
+      letter-spacing: 0.01em;
+    }
+
+    @media (min-width: 768px) {
+      .hero-header {
+        padding-top: 42px;
+        padding-bottom: 34px;
+      }
+
+      .apple-sheet {
+        border-top-left-radius: 34px;
+        border-top-right-radius: 34px;
+        padding: 32px 28px 28px;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="phone-screen">
-    <!-- HEADER HIJAU -->
-    <header class="brand-header">
-      <div class="logo-ring">
+  <div class="app-viewport">
+    <!-- HEADER HIJAU + LOGO TANPA LINGKARAN -->
+    <header class="hero-header">
+      <div class="logo-plain">
         <img
           src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png"
           alt="Logo PPS. NU Raden Keunyeup"
@@ -322,23 +332,26 @@
       <p class="app-subtitle">Sistem Pencatatan Keuangan Santri PPS. NU Raden Keunyeup</p>
     </header>
 
-    <!-- AREA FORM PUTIH -->
-    <section class="form-sheet">
-      <div>
-        <div class="role-badge-bar">
-          <span id="roleLabel" class="active-role-label">
-            <i class="fa-solid fa-user-group"></i> Login Wali Santri
-          </span>
-          <span id="roleHint" class="hint-small">Masuk ke wali.html</span>
+    <!-- KONTEN PUTIH FULL SCREEN -->
+    <main class="apple-sheet">
+      <div class="sheet-inner">
+        <!-- 2 BAR PEMILIHAN DI ATAS FORM -->
+        <div class="segmented-role-bar" role="tablist" aria-label="Pilih Jenis Akun">
+          <button id="barWaliSantri" class="role-tab-btn active" type="button" role="tab" aria-selected="true">
+            <i class="fa-solid fa-user-group"></i> Wali Santri
+          </button>
+          <button id="barAdmin" class="role-tab-btn" type="button" role="tab" aria-selected="false">
+            <i class="fa-solid fa-user-shield"></i> Admin
+          </button>
         </div>
 
         <!-- FORM 1: WALI SANTRI -> wali.html -->
         <form id="formWaliLogin" autocomplete="on">
-          <div class="input-field-box">
-            <span class="left-icon"><i class="fa-solid fa-id-card"></i></span>
+          <div class="ios-input-row">
+            <span class="ios-icon"><i class="fa-solid fa-id-card"></i></span>
             <input
               id="waliNis"
-              class="field-control"
+              class="ios-field"
               type="text"
               inputmode="numeric"
               placeholder="NIS Santri (Contoh: 2026001)"
@@ -346,102 +359,96 @@
             />
           </div>
 
-          <div class="input-field-box">
-            <span class="left-icon"><i class="fa-solid fa-lock"></i></span>
+          <div class="ios-input-row">
+            <span class="ios-icon"><i class="fa-solid fa-lock"></i></span>
             <input
               id="waliPin"
-              class="field-control"
+              class="ios-field"
               type="password"
               inputmode="numeric"
               maxlength="6"
               placeholder="PIN Kartu Santri"
               required
             />
-            <button id="toggleWaliPin" class="eye-toggle" type="button" aria-label="Tampilkan atau sembunyikan PIN">
+            <button id="toggleWaliPin" class="ios-eye-btn" type="button" aria-label="Tampilkan atau sembunyikan PIN">
               <i class="fa-solid fa-eye"></i>
             </button>
           </div>
 
-          <div class="helper-row">
-            <button type="button" class="helper-link" onclick="showInfoHelp('wali')">
-              Lupa PIN / Kendala Akses Wali?
+          <div class="action-meta">
+            <span class="target-tag">Akses: wali.html</span>
+            <button type="button" class="ios-link-btn" onclick="showHelp('wali')">
+              Lupa PIN Wali?
             </button>
           </div>
 
-          <button id="btnSubmitWali" class="btn-login-primary" type="submit">
-            <i class="fa-solid fa-user-check"></i> Login Wali Santri
-          </button>
-
-          <button id="btnSwitchToAdmin" class="btn-login-secondary" type="button">
-            <i class="fa-solid fa-user-shield"></i> Login Admin / Pengurus
+          <button id="btnSubmitWali" class="btn-apple-primary" type="submit">
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk Wali Santri
           </button>
         </form>
 
-        <!-- FORM 2: ADMIN / PENGURUS -> index.html -->
+        <!-- FORM 2: ADMIN -> index.html -->
         <form id="formAdminLogin" class="hidden" autocomplete="on">
-          <div class="input-field-box">
-            <span class="left-icon"><i class="fa-solid fa-user"></i></span>
+          <div class="ios-input-row">
+            <span class="ios-icon"><i class="fa-solid fa-user"></i></span>
             <input
               id="adminUsername"
-              class="field-control"
+              class="ios-field"
               type="text"
-              placeholder="Username Pengurus / Admin"
+              placeholder="Username Admin / Pengurus"
               required
             />
           </div>
 
-          <div class="input-field-box">
-            <span class="left-icon"><i class="fa-solid fa-lock"></i></span>
+          <div class="ios-input-row">
+            <span class="ios-icon"><i class="fa-solid fa-lock"></i></span>
             <input
               id="adminPassword"
-              class="field-control"
+              class="ios-field"
               type="password"
               placeholder="Password"
               required
             />
-            <button id="toggleAdminPass" class="eye-toggle" type="button" aria-label="Tampilkan atau sembunyikan password">
+            <button id="toggleAdminPass" class="ios-eye-btn" type="button" aria-label="Tampilkan atau sembunyikan password">
               <i class="fa-solid fa-eye"></i>
             </button>
           </div>
 
-          <div class="helper-row">
-            <button type="button" class="helper-link" onclick="showInfoHelp('admin')">
-              Lupa Password Pengurus?
+          <div class="action-meta">
+            <span class="target-tag">Akses: index.html</span>
+            <button type="button" class="ios-link-btn" onclick="showHelp('admin')">
+              Lupa Password?
             </button>
           </div>
 
-          <button id="btnSubmitAdmin" class="btn-login-primary" type="submit">
-            <i class="fa-solid fa-right-to-bracket"></i> Login Admin / Pengurus
-          </button>
-
-          <button id="btnSwitchToWali" class="btn-login-secondary" type="button">
-            <i class="fa-solid fa-user-group"></i> Kembali ke Login Wali Santri
+          <button id="btnSubmitAdmin" class="btn-apple-primary" type="submit">
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk Admin
           </button>
         </form>
 
-        <div id="loginAlert" class="alert-msg hidden"></div>
+        <div id="loginAlert" class="ios-alert hidden"></div>
       </div>
 
-      <footer class="sheet-footer">
-        Portal Sangu Pecil &bull; PPS. NU Raden Keunyeup
+      <footer class="powered-footer">
+        Powered by Sohad Studio
       </footer>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const ADMIN_SESSION_KEY = 'atm_santri_session_v1';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
 
+    const barWali = document.getElementById('barWaliSantri');
+    const barAdmin = document.getElementById('barAdmin');
     const formWali = document.getElementById('formWaliLogin');
     const formAdmin = document.getElementById('formAdminLogin');
-    const roleLabel = document.getElementById('roleLabel');
-    const roleHint = document.getElementById('roleHint');
     const alertBox = document.getElementById('loginAlert');
 
     function showAlert(msg, type = 'err') {
       alertBox.textContent = msg;
-      alertBox.className = `alert-msg ${type}`;
+      alertBox.className = `ios-alert ${type}`;
       alertBox.classList.remove('hidden');
     }
 
@@ -449,35 +456,38 @@
       alertBox.classList.add('hidden');
     }
 
-    window.showInfoHelp = function (mode) {
-      if (mode === 'wali') {
-        showAlert('Gunakan NIS putra/putri dan PIN kartu ATM Santri. Jika lupa PIN, silakan hubungi pengurus bendahara pondok.', 'info');
+    window.showHelp = function (role) {
+      if (role === 'wali') {
+        showAlert('Gunakan NIS putra/putri dan PIN kartu santri. Jika lupa PIN, silakan hubungi pengurus/bendahara pondok.', 'info');
       } else {
-        showAlert('Gunakan akun username & password yang terdaftar pada tab Users di Google Sheet pondok.', 'info');
+        showAlert('Gunakan username dan password yang terdaftar pada tab Users di database Google Sheet.', 'info');
       }
     };
 
-    function switchForm(targetMode) {
+    function selectRoleTab(role) {
       hideAlert();
-      if (targetMode === 'admin') {
-        formWali.classList.add('hidden');
-        formAdmin.classList.remove('hidden');
-        roleLabel.innerHTML = '<i class="fa-solid fa-user-shield"></i> Login Admin / Pengurus';
-        roleHint.textContent = 'Masuk ke index.html';
-        document.getElementById('adminUsername').focus();
-      } else {
-        formAdmin.classList.add('hidden');
-        formWali.classList.remove('hidden');
-        roleLabel.innerHTML = '<i class="fa-solid fa-user-group"></i> Login Wali Santri';
-        roleHint.textContent = 'Masuk ke wali.html';
+      const isWali = role === 'wali';
+
+      barWali.classList.toggle('active', isWali);
+      barWali.setAttribute('aria-selected', String(isWali));
+
+      barAdmin.classList.toggle('active', !isWali);
+      barAdmin.setAttribute('aria-selected', String(!isWali));
+
+      formWali.classList.toggle('hidden', !isWali);
+      formAdmin.classList.toggle('hidden', isWali);
+
+      if (isWali) {
         document.getElementById('waliNis').focus();
+      } else {
+        document.getElementById('adminUsername').focus();
       }
     }
 
-    document.getElementById('btnSwitchToAdmin').addEventListener('click', () => switchForm('admin'));
-    document.getElementById('btnSwitchToWali').addEventListener('click', () => switchForm('wali'));
+    barWali.addEventListener('click', () => selectRoleTab('wali'));
+    barAdmin.addEventListener('click', () => selectRoleTab('admin'));
 
-    function bindPasswordToggle(btnId, inputId) {
+    function bindEyeToggle(btnId, inputId) {
       document.getElementById(btnId).addEventListener('click', () => {
         const inp = document.getElementById(inputId);
         const icon = document.querySelector(`#${btnId} i`);
@@ -486,10 +496,10 @@
         icon.className = isPwd ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
       });
     }
-    bindPasswordToggle('toggleWaliPin', 'waliPin');
-    bindPasswordToggle('toggleAdminPass', 'adminPassword');
+    bindEyeToggle('toggleWaliPin', 'waliPin');
+    bindEyeToggle('toggleAdminPass', 'adminPassword');
 
-    // 1. SUBMIT FORM WALI SANTRI -> wali.html
+    // Login Wali Santri -> wali.html
     formWali.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert();
@@ -504,7 +514,7 @@
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi Wali...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...';
 
       try {
         const res = await fetch(SCRIPT_URL, {
@@ -525,13 +535,13 @@
         localStorage.setItem(WALI_SESSION_KEY, JSON.stringify({ nis, pin }));
         window.location.href = 'wali.html';
       } catch (err) {
-        showAlert(err.message || 'Gagal masuk ke Portal Wali Santri.', 'err');
+        showAlert(err.message || 'Gagal login wali santri.', 'err');
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-user-check"></i> Login Wali Santri';
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk Wali Santri';
       }
     });
 
-    // 2. SUBMIT FORM ADMIN / PENGURUS -> index.html
+    // Login Admin -> index.html
     formAdmin.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert();
@@ -561,7 +571,7 @@
         const json = await res.json();
 
         if (!json || !json.ok || !json.user) {
-          throw new Error((json && json.message) || 'Username atau password salah!');
+          throw new Error((json && json.message) || 'Username atau password salah.');
         }
 
         const sessionPayload = JSON.stringify(json.user);
@@ -569,9 +579,9 @@
         sessionStorage.setItem(ADMIN_SESSION_KEY, sessionPayload);
         window.location.href = 'index.html';
       } catch (err) {
-        showAlert(err.message || 'Gagal login akun pengurus.', 'err');
+        showAlert(err.message || 'Gagal login admin.', 'err');
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Login Admin / Pengurus';
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk Admin';
       }
     });
   </script>
