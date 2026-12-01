@@ -52,6 +52,7 @@
   </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-0 md:p-6 bg-slate-100">
+
   <!-- Main Login Card -->
   <div class="w-full max-w-5xl bg-white md:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-screen md:min-h-[600px]">
     
@@ -62,15 +63,13 @@
       <div class="absolute -top-24 -left-24 w-64 h-64 bg-nu-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
       <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-nu-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
 
-      <!-- Kiri Atas: Logo Lembaga -->
-      <div class="relative z-10 flex items-center gap-3">
-        <div class="bg-white/95 p-2 rounded-2xl shadow-md backdrop-blur-sm">
-          <img 
-            src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" 
-            alt="Logo NU Raden Keunyeup" 
-            class="h-10 w-auto object-contain"
-          />
-        </div>
+      <!-- Kiri Atas: Logo Lembaga (Tanpa Background Putih) -->
+      <div class="relative z-10 flex items-center gap-3.5">
+        <img 
+          src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" 
+          alt="Logo NU Raden Keunyeup" 
+          class="h-12 w-auto object-contain drop-shadow-md"
+        />
         <div>
           <h2 class="font-bold text-base md:text-lg leading-tight tracking-tight text-white">Raden Keunyeup</h2>
           <p class="text-xs text-nu-200 font-medium">Sistem Informasi & Manajemen</p>
@@ -102,12 +101,12 @@
       </div>
 
       <!-- Kiri Bawah: Footer Info -->
-      <div class="relative z-10 flex items-center justify-between text-xs text-nu-200/70 pt-4 border-t border-nu-800">
+      <div class="relative z-10 flex items-center text-xs text-nu-200/70 pt-4 border-t border-nu-800">
         <span>&copy; 2026 Raden Keunyeup</span>
-        <span>Portal Utama (index.html)</span>
       </div>
 
     </div>
+
     <!-- SISI KANAN: Form Login -->
     <div class="w-full md:w-1/2 p-8 sm:p-10 md:p-12 flex flex-col justify-center bg-white">
       
@@ -187,15 +186,12 @@
             </div>
           </div>
 
-          <!-- Remember Me & Link ke Portal Wali -->
-          <div class="flex items-center justify-between text-xs">
+          <!-- Remember Me -->
+          <div class="flex items-center text-xs">
             <label class="flex items-center gap-2 text-slate-600 cursor-pointer select-none">
               <input type="checkbox" id="rememberMe" class="w-4 h-4 rounded border-slate-300 text-nu-600 focus:ring-nu-500">
               <span>Ingat sesi saya</span>
             </label>
-            <a href="login.html" class="font-semibold text-nu-700 hover:text-nu-800 hover:underline transition-colors">
-              Login Wali Santri &rarr;
-            </a>
           </div>
 
           <!-- Tombol Submit -->
@@ -209,20 +205,13 @@
           </button>
 
         </form>
-
-        <!-- Catatan Bawah -->
-        <div class="mt-8 pt-6 border-t border-slate-100 text-center">
-          <p class="text-xs text-slate-400">
-            Mengalami kendala akses? Hubungi <span class="font-semibold text-slate-600">Operator / Admin Lembaga</span>.
-          </p>
-        </div>
       </div>
 
     </div>
   </div>
+
   <!-- SCRIPT LOGIKA LOGIN -->
   <script>
-    // Ganti URL ini dengan URL Web App Google Apps Script kamu
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
 
     // 1. Cek apakah user sudah login sebelumnya (Auto-Redirect)
@@ -277,7 +266,7 @@
       alertMessage.textContent = message;
     }
 
-    // 4. Fungsi Proses Submit Login
+    // 4. Fungsi Proses Submit Login ke Sheet "Users"
     async function handleLogin(event) {
       event.preventDefault();
 
@@ -301,11 +290,11 @@
       btnIcon.className = "fa-solid fa-circle-notch fa-spin";
 
       try {
-        // Kirim request ke Google Apps Script
+        // Kirim request POST ke Google Apps Script (Sheet: Users)
         const response = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "loginAdmin",
+            action: "login",
             username: username,
             password: password
           })
@@ -313,13 +302,25 @@
 
         const result = await response.json();
 
-        if (result.status === "success") {
+        if (result.status === "success" || result.success === true) {
+          const userObj = result.data || result.user || {};
+
+          // Cek kolom status di Sheet Users (jika dikembalikan oleh GAS)
+          if (userObj.status && userObj.status.toUpperCase() !== "AKTIF") {
+            showAlert("Akun Anda sedang nonaktif. Hubungi pengelola sistem.", "error");
+            resetButton();
+            return;
+          }
+
           showAlert("Login berhasil! Mengalihkan ke dashboard...", "success");
 
+          // Menyesuaikan kolom Sheet Users: username, nama_lengkap, role, status, foto_url
           const sessionPayload = JSON.stringify({
-            username: result.data.username || username,
-            nama: result.data.nama || "Pengurus",
-            role: result.data.role || "admin",
+            username: userObj.username || username,
+            nama_lengkap: userObj.nama_lengkap || userObj.nama || username,
+            role: userObj.role || "Pengurus",
+            status: userObj.status || "AKTIF",
+            foto_url: userObj.foto_url || "",
             loginTime: new Date().toISOString()
           });
 
@@ -329,7 +330,7 @@
             sessionStorage.setItem("rk_admin_session", sessionPayload);
           }
 
-          // Redirect ke halaman utama / beranda
+          // Redirect ke halaman beranda.html
           setTimeout(() => {
             window.location.href = "beranda.html";
           }, 800);
@@ -341,7 +342,7 @@
 
       } catch (error) {
         console.error("Login Error:", error);
-        showAlert("Gagal terhubung ke server. Periksa koneksi internet atau URL Apps Script.", "error");
+        showAlert("Gagal terhubung ke server. Periksa koneksi internet Anda.", "error");
         resetButton();
       }
 
