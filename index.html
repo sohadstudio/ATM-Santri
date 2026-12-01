@@ -54,7 +54,7 @@
 <body class="min-h-screen flex items-center justify-center p-0 md:p-6 bg-slate-100">
 
   <!-- Main Login Card -->
-  <div class="w-full max-w-5xl bg-white md:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-screen md:min-h-[600px]">
+  <div id="loginScreen" class="w-full max-w-5xl bg-white md:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-screen md:min-h-[600px]">
     
     <!-- SISI KIRI: Branding, Logo & Ilustrasi -->
     <div class="w-full md:w-1/2 bg-pattern text-white p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
@@ -210,22 +210,23 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA LOGIN -->
+  <!-- SCRIPT LOGIKA LOGIN (SINKRON DENGAN Code.gs: action 'loginAdmin') -->
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
+    const SESSION_KEY = "rk_admin_session";
 
-    // 1. Cek apakah user sudah login sebelumnya (Auto-Redirect)
+    // 1. Cek apakah user sudah login sebelumnya
     window.addEventListener("DOMContentLoaded", () => {
-      const savedUser = localStorage.getItem("rk_admin_session") || sessionStorage.getItem("rk_admin_session");
+      const savedUser = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
       if (savedUser) {
         try {
           const userData = JSON.parse(savedUser);
           if (userData && userData.username) {
-            window.location.href = "beranda.html";
+            onLoginSuccess(userData, false);
           }
         } catch (e) {
-          localStorage.removeItem("rk_admin_session");
-          sessionStorage.removeItem("rk_admin_session");
+          localStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(SESSION_KEY);
         }
       }
     });
@@ -252,7 +253,11 @@
       const alertIcon = document.getElementById("alertIcon");
       const alertMessage = document.getElementById("alertMessage");
 
-      alertBox.classList.remove("hidden", "bg-red-50", "text-red-700", "border-red-200", "bg-emerald-50", "text-emerald-700", "border-emerald-200");
+      alertBox.classList.remove(
+        "hidden",
+        "bg-red-50", "text-red-700", "border-red-200",
+        "bg-emerald-50", "text-emerald-700", "border-emerald-200"
+      );
       alertIcon.classList.remove("fa-circle-exclamation", "fa-circle-check");
 
       if (type === "error") {
@@ -266,7 +271,7 @@
       alertMessage.textContent = message;
     }
 
-    // 4. Fungsi Proses Submit Login ke Sheet "Users"
+    // 4. Fungsi Proses Submit Login (Menggunakan action: 'loginAdmin' sesuai Code.gs)
     async function handleLogin(event) {
       event.preventDefault();
 
@@ -283,18 +288,17 @@
         return;
       }
 
-      // Set status loading pada tombol
+      // Status loading pada tombol
       btnSubmit.disabled = true;
       btnSubmit.classList.add("opacity-75", "cursor-not-allowed");
       btnText.textContent = "Memverifikasi Akun...";
       btnIcon.className = "fa-solid fa-circle-notch fa-spin";
 
       try {
-        // Kirim request POST ke Google Apps Script (Sheet: Users)
         const response = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "login",
+            action: "loginAdmin",
             username: username,
             password: password
           })
@@ -302,41 +306,31 @@
 
         const result = await response.json();
 
-        if (result.status === "success" || result.success === true) {
-          const userObj = result.data || result.user || {};
+        // Sesuai Code.gs: mengembalikan { ok: true, user: { username, nama_lengkap, role, foto_url } }
+        if (result.ok === true && result.user) {
+          showAlert("Login berhasil! Membuka dashboard...", "success");
 
-          // Cek kolom status di Sheet Users (jika dikembalikan oleh GAS)
-          if (userObj.status && userObj.status.toUpperCase() !== "AKTIF") {
-            showAlert("Akun Anda sedang nonaktif. Hubungi pengelola sistem.", "error");
-            resetButton();
-            return;
-          }
-
-          showAlert("Login berhasil! Mengalihkan ke dashboard...", "success");
-
-          // Menyesuaikan kolom Sheet Users: username, nama_lengkap, role, status, foto_url
-          const sessionPayload = JSON.stringify({
-            username: userObj.username || username,
-            nama_lengkap: userObj.nama_lengkap || userObj.nama || username,
-            role: userObj.role || "Pengurus",
-            status: userObj.status || "AKTIF",
-            foto_url: userObj.foto_url || "",
+          const userSession = {
+            username: result.user.username,
+            nama_lengkap: result.user.nama_lengkap || result.user.username,
+            role: result.user.role || "ADMIN",
+            foto_url: result.user.foto_url || "",
             loginTime: new Date().toISOString()
-          });
+          };
 
+          const sessionPayload = JSON.stringify(userSession);
           if (rememberMe) {
-            localStorage.setItem("rk_admin_session", sessionPayload);
+            localStorage.setItem(SESSION_KEY, sessionPayload);
           } else {
-            sessionStorage.setItem("rk_admin_session", sessionPayload);
+            sessionStorage.setItem(SESSION_KEY, sessionPayload);
           }
 
-          // Redirect ke halaman beranda.html
           setTimeout(() => {
-            window.location.href = "beranda.html";
-          }, 800);
+            onLoginSuccess(userSession, true);
+          }, 600);
 
         } else {
-          showAlert(result.message || "Username atau kata sandi salah!", "error");
+          showAlert(result.message || "Username atau password salah!", "error");
           resetButton();
         }
 
@@ -351,6 +345,23 @@
         btnSubmit.classList.remove("opacity-75", "cursor-not-allowed");
         btnText.textContent = "Masuk ke Dashboard";
         btnIcon.className = "fa-solid fa-arrow-right-to-bracket";
+      }
+    }
+
+    // 5. Handler setelah login berhasil
+    function onLoginSuccess(userSession, isFreshLogin) {
+      // Jika kamu menggabungkan halaman login ini ke dalam file index.html dashboard utama:
+      // Sembunyikan #loginScreen dan tampilkan kontainer utama dashboard (#mainDashboard)
+      const mainDashboard = document.getElementById("mainDashboard");
+      if (mainDashboard) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        mainDashboard.classList.remove("hidden");
+        if (typeof initDashboard === "function") {
+          initDashboard(userSession);
+        }
+      } else {
+        // Jika terpisah file, arahkan ke halaman tujuan (misal: beranda.html atau dashboard.html)
+        window.location.href = "beranda.html";
       }
     }
   </script>
