@@ -227,26 +227,6 @@
       line-height: 1.5;
     }
 
-    .sangu-chip-mini {
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 11px 4px 6px;
-      border-radius: 999px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: var(--green-dark);
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .sangu-chip-mini img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-    }
-
     .field-group {
       margin-bottom: 15px;
     }
@@ -457,14 +437,6 @@
         />
         <h2 class="login-title">Selamat Datang</h2>
         <p class="login-desc">Masuk menggunakan NIS dan PIN santri untuk mengakses layanan Sangu Pecil.</p>
-        <div class="sangu-chip-mini">
-          <img
-            src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png"
-            alt="Logo Sangu Pecil"
-            onerror="this.style.display='none'"
-          />
-          <span>Layanan Sangu Pecil</span>
-        </div>
       </div>
 
       <form id="formWaliLogin" autocomplete="on">
@@ -526,7 +498,7 @@
     </div>
 
     <footer class="page-footer">
-      PPS. NU Raden Keunyeup • Powered by Sohad Studio
+      Powered by Sohad Studio
     </footer>
   </section>
 
@@ -577,7 +549,7 @@
     }
 
     window.openForgotPin = function () {
-      showAlert('silahkan hubungi pengurus/admin untuk reset pin', 'info', true);
+      showAlert('Lupa PIN? Silakan hubungi pengurus pondok atau admin untuk bantuan reset PIN.', 'info', true);
     };
 
     document.getElementById('toggleWaliPin').addEventListener('click', () => {
