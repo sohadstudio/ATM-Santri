@@ -101,13 +101,13 @@
             class="w-44 sm:w-56 md:w-64 h-auto object-contain drop-shadow-xl transition-transform duration-300 hover:scale-105"
           />
           <div class="mt-4 bg-white/95 backdrop-blur-xs px-5 py-3 rounded-2xl shadow-md max-w-xs border border-nu-100">
-            <p class="text-xs font-extrabold text-nu-900">ATM & Kas Santri Terpadu</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">Kelola saldo, transaksi kasir & kas bulanan secara real-time.</p>
+            <p class="text-xs font-extrabold text-nu-900">ATM dan Uang Kas Santri</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Kelola saldo, transaksi kasir &amp; kas bulanan secara real-time.</p>
           </div>
         </div>
 
         <div class="relative z-10 text-center md:text-left">
-          <span class="text-[11px] font-medium text-white/90">&copy; 2026 PPS. NU Raden Keunyep 2026-2027</span>
+          <span class="text-[11px] font-medium text-white/90">&copy; 2026 PPS. NU Raden Keunyep • Tahun 2026-2027</span>
         </div>
       </div>
 
@@ -189,44 +189,43 @@
     <!-- SIDEBAR KIRI -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 h-screen sidebar-green text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
       <div class="overflow-y-auto">
-        <!-- Brand Header -->
-        <div class="px-4 py-4 flex items-center justify-between border-b border-nu-800/80 gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <img 
-              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png" 
-              alt="Logo Sangu Pecil" class="h-10 w-10 rounded-xl bg-white/95 p-1 object-contain shrink-0 shadow-xs"
-            />
-            <div class="min-w-0">
-              <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-tight truncate">Sangu Pecil</span>
-              <span class="text-[11px] text-nu-200 font-medium block leading-tight mt-0.5">ATM &amp; Kas Santri</span>
-              <span class="text-[10px] text-nu-300/90 font-medium block leading-tight mt-0.5 truncate">PPS. NU Raden Keunyep 2026-2027</span>
-            </div>
-          </div>
-          <button onclick="toggleSidebar()" class="lg:hidden text-nu-200 hover:text-white p-1 shrink-0">
+        <!-- Brand Header (Sesuai Desain Gambar) -->
+        <div class="relative px-4 pt-6 pb-5 flex flex-col items-center text-center border-b border-nu-800/80">
+          <button onclick="toggleSidebar()" class="lg:hidden absolute top-3.5 right-3.5 text-nu-200 hover:text-white p-1.5 cursor-pointer" aria-label="Tutup Menu">
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
+
+          <img 
+            src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png" 
+            alt="Logo Sangu Pecil" 
+            class="w-36 h-auto object-contain drop-shadow-lg mb-2"
+          />
+          <span class="font-extrabold text-xl tracking-tight text-white leading-tight">Sangu Pecil</span>
+          <span class="text-[11px] text-nu-100 font-semibold mt-0.5 leading-tight">ATM dan Uang Kas Santri</span>
+          <span class="text-[10px] text-nu-300 font-medium mt-1 leading-tight">PPS. NU Raden Keunyep</span>
+          <span class="text-[10px] text-nu-300 font-medium leading-tight">Tahun 2026-2027</span>
         </div>
 
-        <!-- Menu Navigasi -->
+        <!-- Menu Navigasi (Active Pill Putih seperti Gambar) -->
         <nav class="p-3.5 space-y-1.5 text-sm">
-          <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-nu-600 text-white font-semibold shadow-sm transition cursor-pointer">
-            <i class="fa-solid fa-grid-2 w-4 text-center"></i>
+          <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white text-nu-950 font-bold shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-table-columns w-4 text-center"></i>
             <span>Dashboard</span>
           </button>
-          <button onclick="switchSection('santri')" data-nav="santri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
+          <button onclick="switchSection('santri')" data-nav="santri" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-users w-4 text-center"></i>
             <span>Data Santri</span>
           </button>
-          <button onclick="switchSection('transaksi')" data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
+          <button onclick="switchSection('transaksi')" data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-receipt w-4 text-center"></i>
             <span>Transaksi</span>
           </button>
-          <button onclick="switchSection('topup')" data-nav="topup" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
+          <button onclick="switchSection('topup')" data-nav="topup" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-wallet w-4 text-center"></i>
             <span>Top-Up</span>
             <span id="badgePendingTopup" class="ml-auto hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-400 text-nu-950">0</span>
           </button>
-          <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
+          <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-calendar-check w-4 text-center"></i>
             <span>Kas Bulanan</span>
           </button>
@@ -242,88 +241,104 @@
       </div>
     </aside>
 
-    <!-- AREA KANAN: TOPBAR DIAM + KONTEN SCROLLABLE -->
+    <!-- AREA KANAN: TOPBAR + KONTEN SCROLLABLE -->
     <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
 
-      <!-- TOPBAR -->
-      <header class="bg-white border-b border-slate-200/80 px-3.5 sm:px-6 py-3 shrink-0 z-20">
-        <div class="flex items-center justify-between gap-2.5 sm:gap-3">
-          <!-- Kiri: Hamburger + Search -->
-          <div class="flex items-center gap-2.5 flex-1 min-w-0 max-w-md">
+      <!-- TOPBAR (Judul Kiri + Search, Sync & Profil Kanan seperti Gambar) -->
+      <header class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3.5 shrink-0 z-20">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          
+          <!-- Kiri: Hamburger (Mobile) + Judul & Subjudul Halaman -->
+          <div class="flex items-start sm:items-center gap-3 min-w-0">
             <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-700 shrink-0 cursor-pointer" aria-label="Menu">
               <i class="fa-solid fa-bars text-lg"></i>
             </button>
-            <div class="relative w-full">
+            <div class="min-w-0">
+              <h1 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
+                ATM &amp; Kas Santri Dashboard
+              </h1>
+              <p id="pageSubtitle" class="text-xs text-slate-500 mt-0.5 truncate">
+                Pantau saldo santri, transaksi harian, pengajuan top-up, dan kas bulanan secara real-time.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kanan: Search Bar + Tombol Sync + Profil Admin -->
+          <div class="flex items-center justify-between lg:justify-end gap-2.5 sm:gap-3 shrink-0">
+            <div class="relative flex-1 lg:w-72 xl:w-80">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
               <input 
                 type="text" id="globalSearch" oninput="renderAllViews()"
                 placeholder="Cari santri, NIS, kelas, kamar, atau transaksi..."
-                class="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-full text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-nu-600 transition"
+                class="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-full text-xs focus:outline-none focus:bg-white focus:border-nu-600 transition"
               />
             </div>
-          </div>
 
-          <!-- Kanan: Tombol Sync + Profil Admin -->
-          <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button onclick="refreshAllData()" class="p-2.5 rounded-xl bg-nu-50 text-nu-700 hover:bg-nu-100 transition cursor-pointer" title="Sinkronisasi Data Sheet">
+            <button onclick="refreshAllData()" class="p-2.5 rounded-xl bg-nu-50 text-nu-700 hover:bg-nu-100 transition cursor-pointer shrink-0" title="Sinkronisasi Data Sheet">
               <i id="refreshIcon" class="fa-solid fa-arrows-rotate text-sm"></i>
             </button>
 
-            <button type="button" onclick="openAdminModal()" class="flex items-center gap-2.5 pl-2 sm:pl-3 border-l border-slate-200 text-left group cursor-pointer rounded-xl py-1 pr-1.5 hover:bg-slate-50 transition" title="Pengaturan Profil Admin">
+            <button type="button" onclick="openAdminModal()" class="flex items-center gap-2.5 pl-2 sm:pl-3 border-l border-slate-200 text-left group cursor-pointer rounded-xl py-1 pr-1.5 hover:bg-slate-50 transition shrink-0" title="Pengaturan Profil Admin">
               <div id="headerUserAvatarWrap" class="w-9 h-9 rounded-full border-2 border-nu-600 bg-nu-100 text-nu-800 flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
                 <i class="fa-solid fa-user text-sm"></i>
               </div>
-              <div class="hidden md:block leading-tight">
+              <div class="hidden sm:block leading-tight">
                 <div class="flex items-center gap-1">
                   <span id="headerUserName" class="text-xs font-bold text-slate-900 group-hover:text-nu-700">Admin</span>
                   <i class="fa-solid fa-pen text-[9px] text-slate-400 group-hover:text-nu-600"></i>
                 </div>
-                <div id="headerUserRole" class="text-[11px] font-bold text-nu-700">ADMIN</div>
+                <div id="headerUserRole" class="text-[10px] font-bold text-nu-700 uppercase">ADMIN</div>
               </div>
             </button>
           </div>
+
         </div>
       </header>
 
       <!-- MAIN CONTENT AREA -->
       <main class="flex-1 lg:overflow-y-auto p-3.5 sm:p-6 space-y-5 sm:space-y-6">
 
-        <!-- Title + Filter Bar (Filter hanya muncul di tab Data Santri, Transaksi, Top-Up, dan Kas Bulanan; tersembunyi di Dashboard) -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <h1 id="pageTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-              ATM & Kas Santri Dashboard
-            </h1>
-            <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Pantau saldo santri, transaksi harian, pengajuan top-up, dan kas bulanan secara real-time.
-            </p>
+        <!-- Filter Bar (Muncul di tab Data Santri, Transaksi, Top-Up, dan Kas Bulanan) -->
+        <div id="dataFilterBar" class="hidden flex-wrap items-center justify-end gap-2">
+          <!-- Filter Kamar -->
+          <div class="relative">
+            <i class="fa-solid fa-door-open absolute left-3 top-1/2 -translate-y-1/2 text-nu-700 text-xs pointer-events-none"></i>
+            <select id="filterKamar" onchange="renderAllViews()" class="pl-8 pr-7 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 focus:outline-none focus:border-nu-600 cursor-pointer shadow-2xs">
+              <option value="ALL">Semua Kamar</option>
+            </select>
           </div>
 
-          <div id="dataFilterBar" class="hidden flex-wrap items-center gap-2">
-            <!-- Filter Kamar -->
-            <div class="relative">
-              <i class="fa-solid fa-door-open absolute left-3 top-1/2 -translate-y-1/2 text-nu-700 text-xs pointer-events-none"></i>
-              <select id="filterKamar" onchange="renderAllViews()" class="pl-8 pr-7 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 focus:outline-none focus:border-nu-600 cursor-pointer shadow-2xs">
-                <option value="ALL">Semua Kamar</option>
-              </select>
-            </div>
-
-            <!-- Filter Kelas Sekolah -->
-            <div class="relative">
-              <i class="fa-solid fa-graduation-cap absolute left-3 top-1/2 -translate-y-1/2 text-nu-700 text-xs pointer-events-none"></i>
-              <select id="filterKelas" onchange="renderAllViews()" class="pl-8 pr-7 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 focus:outline-none focus:border-nu-600 cursor-pointer shadow-2xs">
-                <option value="ALL">Semua Kelas Sekolah</option>
-              </select>
-            </div>
-
-            <button id="btnResetFilter" onclick="resetFilters()" class="hidden px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition cursor-pointer" title="Reset Filter">
-              <i class="fa-solid fa-filter-circle-xmark"></i>
-            </button>
+          <!-- Filter Kelas Sekolah -->
+          <div class="relative">
+            <i class="fa-solid fa-graduation-cap absolute left-3 top-1/2 -translate-y-1/2 text-nu-700 text-xs pointer-events-none"></i>
+            <select id="filterKelas" onchange="renderAllViews()" class="pl-8 pr-7 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 focus:outline-none focus:border-nu-600 cursor-pointer shadow-2xs">
+              <option value="ALL">Semua Kelas Sekolah</option>
+            </select>
           </div>
+
+          <button id="btnResetFilter" onclick="resetFilters()" class="hidden px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition cursor-pointer" title="Reset Filter">
+            <i class="fa-solid fa-filter-circle-xmark"></i>
+          </button>
         </div>
 
         <!-- ==================== SECTION: DASHBOARD OVERVIEW ==================== -->
         <div id="section-dashboard" class="space-y-5 sm:space-y-6">
+
+          <!-- BANNER SAMBUTAN (Sesuai Desain Gambar) -->
+          <div class="hero-kpi-green text-white rounded-2xl p-5 sm:p-6 shadow-md relative overflow-hidden">
+            <div class="relative z-10">
+              <div id="greetingDate" class="text-xs font-medium text-nu-200/90">Rabu, 2 Desember 2026</div>
+              <h2 id="greetingTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">
+                Selamat sore, Admin
+              </h2>
+              <p class="text-xs text-nu-100/80 mt-1">
+                Pantau ringkasan keuangan masuk dan keluar di Kasir Sangu Pecil hari ini.
+              </p>
+            </div>
+            <div class="hidden sm:flex items-center justify-center w-24 h-24 rounded-full bg-white/5 absolute -right-4 -bottom-6 pointer-events-none">
+              <i class="fa-solid fa-wallet text-4xl text-white/10"></i>
+            </div>
+          </div>
 
           <!-- 4 KPI CARDS -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
@@ -559,7 +574,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
-              <p class="text-[11px] text-slate-500 mt-0.5">Klik baris nama santri untuk membuka rincian tagihan & status bulanan.</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Klik baris nama santri untuk membuka rincian tagihan &amp; status bulanan.</p>
             </div>
             <button onclick="openKasModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
               + Catat Pembayaran Kas
@@ -848,6 +863,8 @@
       return `<img src="${clean}" alt="Avatar" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-user ${iconSizeClass}\\'></i>'" />`;
     }
 
+    const HARI_NAMES = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
     const BULAN_MAP = {
       januari: 1, februari: 2, maret: 3, april: 4,
       mei: 5, juni: 6, juli: 7, agustus: 8,
@@ -861,7 +878,7 @@
 
     let currentUser = null;
     let activeSection = "dashboard";
-    let expandedKasNis = new Set(); // Menyimpan NIS santri yang dropdown bulannya sedang terbuka
+    let expandedKasNis = new Set();
     let dbState = {
       santri: [],
       transaksi: [],
@@ -890,6 +907,27 @@
         return "bg-red-50 text-red-700 border border-red-200";
       }
       return "bg-nu-50 text-nu-800 border border-nu-200";
+    }
+
+    function updateGreetingBanner() {
+      const now = new Date();
+      const hari = HARI_NAMES[now.getDay()];
+      const tgl = now.getDate();
+      const bln = BULAN_NAMES[now.getMonth()];
+      const thn = now.getFullYear();
+
+      const hour = now.getHours();
+      let sapaan = "Selamat malam";
+      if (hour >= 4 && hour < 11) sapaan = "Selamat pagi";
+      else if (hour >= 11 && hour < 15) sapaan = "Selamat siang";
+      else if (hour >= 15 && hour < 18) sapaan = "Selamat sore";
+
+      const namaUser = currentUser?.nama_lengkap || currentUser?.username || "Admin";
+      const dateEl = document.getElementById("greetingDate");
+      const titleEl = document.getElementById("greetingTitle");
+
+      if (dateEl) dateEl.textContent = `${hari}, ${tgl} ${bln} ${thn}`;
+      if (titleEl) titleEl.textContent = `${sapaan}, ${namaUser}`;
     }
 
     function isTagihanJatuhTempo(kasRow) {
@@ -932,6 +970,8 @@
       const now = new Date();
       const lbl = document.getElementById("periodeTunggakanLabel");
       if (lbl) lbl.textContent = `(s.d. ${BULAN_NAMES[now.getMonth()]} ${now.getFullYear()})`;
+
+      updateGreetingBanner();
 
       const saved = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
       if (saved) {
@@ -1043,6 +1083,8 @@
 
       const wrap = document.getElementById("headerUserAvatarWrap");
       if (wrap) wrap.innerHTML = renderAvatarHTML(avatarUrl, "text-sm");
+
+      updateGreetingBanner();
     }
 
     function handleLogout() {
@@ -1195,7 +1237,6 @@
         document.getElementById("section-" + name).classList.toggle("hidden", name !== sec);
       });
 
-      // Tampilkan filter Kamar & Kelas HANYA di Data Santri, Transaksi, Top-Up, dan Kas Bulanan (bukan di Dashboard)
       const filterBar = document.getElementById("dataFilterBar");
       if (sec === "dashboard") {
         filterBar.classList.add("hidden");
@@ -1207,8 +1248,8 @@
 
       document.querySelectorAll(".nav-item").forEach(btn => {
         const active = btn.dataset.nav === sec;
-        btn.className = "nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition cursor-pointer " +
-          (active ? "bg-nu-600 text-white font-semibold shadow-sm" : "text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium");
+        btn.className = "nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition cursor-pointer " +
+          (active ? "bg-white text-nu-950 font-bold shadow-sm" : "text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium");
       });
 
       if (window.innerWidth < 1024) {
@@ -1307,11 +1348,9 @@
       const btnReset = document.getElementById("btnResetFilter");
       if (btnReset) btnReset.classList.toggle("hidden", !hasDropdownFilter);
 
-      // Untuk tab Data Santri, Transaksi, Top-Up, Kas Bulanan -> terapkan filter Kamar & Kelas
       const santriFiltered = getFilteredSantri(false);
       const allowedNisSet = new Set(santriFiltered.map(s => String(s.nis).trim()));
 
-      // Untuk Dashboard -> selalu tampilkan keseluruhan data tanpa terpengaruh dropdown filter tab lain
       const santriAllSearch = getFilteredSantri(true);
 
       const trxAllSearch = dbState.transaksi.filter(t =>
@@ -1332,7 +1371,7 @@
         !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q)
       );
 
-      // KPI Dashboard (menggunakan keseluruhan data)
+      // KPI Dashboard
       const totalSaldo = santriAllSearch.reduce((acc, s) => acc + Number(s.saldo || 0), 0);
       const totalTunggakan = santriAllSearch.reduce((acc, s) => acc + getTunggakanSantriBerjalan(s), 0);
       const volumeTrx = trxAllSearch.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
@@ -1415,7 +1454,7 @@
         `;
       }).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada pengajuan top-up.</p>`;
 
-      // 1. TABLE DATA SANTRI (Menggunakan santriFiltered)
+      // 1. TABLE DATA SANTRI
       document.getElementById("tableSantriBody").innerHTML = santriFiltered.map(s => {
         const tunggakanBerjalan = getTunggakanSantriBerjalan(s);
         return `
@@ -1432,7 +1471,7 @@
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada data santri yang cocok dengan filter.</td></tr>`;
 
-      // 2. TABLE TRANSAKSI (Menggunakan trxFiltered)
+      // 2. TABLE TRANSAKSI
       document.getElementById("tableTrxBody").innerHTML = trxFiltered.map(t => {
         const isTarik = String(t.jenis || "").toLowerCase().includes("tarik");
         return `
@@ -1448,7 +1487,7 @@
         `;
       }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada riwayat transaksi yang cocok dengan filter.</td></tr>`;
 
-      // 3. TABLE TOP-UP (Menggunakan topupFiltered)
+      // 3. TABLE TOP-UP
       document.getElementById("tableTopupBody").innerHTML = topupFiltered.map(tp => {
         const st = String(tp.status || "").toUpperCase();
         const isPending = st === "MENUNGGU" || st === "PROSES";
@@ -1471,13 +1510,12 @@
         `;
       }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada pengajuan top-up yang cocok dengan filter.</td></tr>`;
 
-      // 4. TABLE KAS BULANAN (DAFTAR SANTRI + ACCORDION DROPDOWN DAFTAR BULAN)
+      // 4. TABLE KAS BULANAN
       document.getElementById("tableKasBody").innerHTML = santriFiltered.map(s => {
         const nisStr = String(s.nis || "").trim();
         const isOpen = expandedKasNis.has(nisStr);
         const tunggakanBerjalan = getTunggakanSantriBerjalan(s);
 
-        // Ambil seluruh baris kas milik santri ini, urutkan tahun lalu urutan bulan Januari-Desember
         const kasMilikSantri = dbState.kas_bulanan
           .filter(k => String(k.nis || "").trim() === nisStr)
           .sort((a, b) => {
