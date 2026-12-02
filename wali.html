@@ -24,14 +24,16 @@
   </script>
   <style>
     :root {
-      --green-dark: #0f4c36;
+      --green-dark: #0b4630;
+      --green-card: #116244;
+      --green-box: #0a462f;
       --green-mid: #166549;
       --green-main: #1b7a58;
       --green-soft: #eaf6f1;
       --green-border: #bfe5d5;
       --ink: #111827;
       --muted: #6b7280;
-      --bg: #f4f6f8;
+      --bg: #f6f8fa;
       --card: #ffffff;
       --line: #e5e7eb;
       --danger: #dc2626;
@@ -49,7 +51,7 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
 
     .hidden {
@@ -185,164 +187,221 @@
       border: 1px solid var(--green-border);
     }
 
-    /* ================= DASHBOARD WALI SANTRI ================= */
+    /* ================= CONTAINER UTAMA ================= */
     .wali-container {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 14px 16px 24px;
+      padding: 18px 16px 24px;
     }
 
+    /* ================= TOP HEADER (SESUAI UI.PNG) ================= */
     .top-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-top: 4px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .greet-wrap {
-      display: flex;
-      align-items: center;
-      gap: 11px;
+    .greet-text-wrap {
       min-width: 0;
     }
 
-    .avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      border: 1.5px solid var(--green-border);
-      color: var(--green-dark);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
     .greet-sub {
-      font-size: 11.5px;
-      color: var(--muted);
+      font-size: 13.5px;
+      color: #8b95a5;
       font-weight: 500;
+      margin-bottom: 2px;
     }
 
     .greet-name {
-      font-size: 15.5px;
+      font-size: 20px;
       font-weight: 800;
-      color: var(--ink);
+      color: #14181f;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .top-actions {
-      display: flex;
+    .header-status-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
+      justify-content: center;
+      padding: 5px 14px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 13px;
-      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
-    }
-
-    .icon-btn:hover {
-      border-color: var(--green-main);
-      color: var(--green-dark);
-    }
-
-    .saldo-hero {
-      background: linear-gradient(135deg, #1b7a58 0%, #0d4531 100%);
+      background: #336d57;
+      border: 1.5px solid #165940;
       color: #ffffff;
-      border-radius: 22px;
-      padding: 18px 20px;
-      box-shadow: 0 12px 26px rgba(15, 76, 54, 0.22);
-      margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-top: 4px;
+      cursor: pointer;
     }
 
-    .saldo-hero::after {
-      content: '';
-      position: absolute;
-      right: -28px;
-      top: -28px;
-      width: 110px;
-      height: 110px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      pointer-events: none;
+    /* ================= KARTU UTAMA SANTRI & SALDO (SESUAI UI.PNG) ================= */
+    .hero-card {
+      background: var(--green-card);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 12px 26px rgba(17, 98, 68, 0.18);
+      margin-bottom: 16px;
     }
 
-    .saldo-top-row {
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .saldo-badge {
-      display: inline-flex;
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: #083926;
+      color: #a7f3d0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .hero-info-row {
+      display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-info-row i {
+      width: 13px;
+      text-align: center;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+    }
+
+    .hero-divider {
+      width: 1px;
+      align-self: stretch;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 4px 2px;
+      flex-shrink: 0;
+    }
+
+    .hero-right {
+      flex: 1;
+      min-width: 0;
+      padding-left: 4px;
+    }
+
+    .hero-saldo-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
       font-weight: 700;
       color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 6px;
     }
 
-    .kartu-status-tag {
-      font-size: 10.5px;
+    .hero-saldo-amount {
+      font-size: clamp(20px, 5vw, 25px);
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
+      letter-spacing: -0.02em;
       color: #ffffff;
-      letter-spacing: 0.3px;
+      line-height: 1.15;
     }
 
-    .saldo-amount {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 10px;
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .saldo-meta-line {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.85);
+    .hero-stat-box {
+      background: var(--green-box);
+      border-radius: 10px;
+      padding: 11px 6px;
+      text-align: center;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
+    .hero-stat-box:hover {
+      background: #073825;
+      transform: translateY(-1px);
+    }
+
+    .stat-title {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .stat-sub {
+      font-size: 8.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.2;
+    }
+
+    /* ================= SECTION CARD & MENU CEPAT ================= */
     .section-card {
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
+      border: 1px solid #edf0f4;
+      border-radius: 18px;
       padding: 18px 16px;
-      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.03);
+      box-shadow: 0 4px 18px rgba(17, 24, 39, 0.04);
       margin-bottom: 16px;
     }
 
@@ -351,7 +410,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .section-title {
@@ -376,7 +435,7 @@
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px 8px;
+      gap: 14px 8px;
     }
 
     .menu-item {
@@ -388,8 +447,8 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
-      padding: 4px 2px;
+      gap: 7px;
+      padding: 2px;
     }
 
     .menu-icon {
@@ -398,7 +457,7 @@
       border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: 17px;
       transition: transform 0.15s;
     }
 
@@ -407,12 +466,12 @@
     }
 
     .ic-purple { background: #f3e8ff; color: #7e22ce; }
+    .ic-green  { background: #dcfce7; color: #15803d; }
+    .ic-amber  { background: #fef3c7; color: #b45309; }
     .ic-blue   { background: #e0f2fe; color: #0369a1; }
     .ic-rose   { background: #ffe4e6; color: #be123c; }
-    .ic-amber  { background: #fef3c7; color: #b45309; }
-    .ic-green  { background: #dcfce7; color: #15803d; }
-    .ic-indigo { background: #e0e7ff; color: #4338ca; }
     .ic-teal   { background: #ccfbf1; color: #0f766e; }
+    .ic-indigo { background: #e0e7ff; color: #4338ca; }
     .ic-gray   { background: #f1f5f9; color: #475569; }
 
     .menu-label {
@@ -422,24 +481,7 @@
       line-height: 1.25;
     }
 
-    .santri-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
-      font-size: 12px;
-    }
-
-    .santri-strip strong {
-      color: var(--ink);
-    }
-
-    /* ================= LIST RIWAYAT & KAS ================= */
+    /* ================= LIST RIWAYAT, TOPUP & KAS ================= */
     .filter-pills {
       display: flex;
       gap: 6px;
@@ -654,23 +696,24 @@
       bottom: 0;
       background: var(--card);
       border-top: 1px solid var(--line);
-      box-shadow: 0 -6px 20px rgba(17, 24, 39, 0.06);
+      box-shadow: 0 -6px 20px rgba(17, 24, 39, 0.05);
       z-index: 30;
     }
 
     .bottom-nav-inner {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px;
+      padding: 8px 10px;
+      gap: 6px;
     }
 
     .nav-btn {
       border: none;
       background: transparent;
       font-family: inherit;
-      padding: 6px 4px;
+      padding: 7px 4px;
       border-radius: 12px;
       color: var(--muted);
       font-size: 11px;
@@ -679,7 +722,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
     }
 
     .nav-btn i {
@@ -697,41 +740,74 @@
   <!-- ================= DASHBOARD WALI SANTRI ================= -->
   <main id="dashboardView" class="wali-container">
 
-    <!-- HEADER SAPAAN & PROFIL -->
+    <!-- TOP HEADER: ASSALAMUALAIKUM + NAMA SANTRI + STATUS AKTIF -->
     <header class="top-header">
-      <div class="greet-wrap">
-        <div class="avatar">
-          <img id="waliFoto" src="" alt="Foto Santri" class="hidden" />
-          <span id="waliInisial">SN</span>
-        </div>
-        <div style="min-width:0;">
-          <div class="greet-sub">Assalamualaikum, Wali Santri</div>
-          <div id="waliNamaSantri" class="greet-name">-</div>
-        </div>
+      <div class="greet-text-wrap">
+        <div class="greet-sub">Assalamualaikum, Wali Santri</div>
+        <div id="waliNamaSantri" class="greet-name">-</div>
       </div>
 
-      <div class="top-actions">
-        <button id="btnRefreshWali" class="icon-btn" type="button" title="Perbarui Data">
-          <i class="fa-solid fa-rotate-right"></i>
-        </button>
-      </div>
+      <button id="waliStatusKartu" type="button" class="header-status-pill" title="Ketuk untuk sinkronisasi data">
+        AKTIF
+      </button>
     </header>
 
     <div id="statusAlert" class="alert-box err hidden" style="margin-top:0; margin-bottom:14px;"></div>
 
-    <!-- KARTU SALDO UTAMA -->
-    <section class="saldo-hero">
-      <div class="saldo-top-row">
-        <span class="saldo-badge">
-          <i class="fa-solid fa-wallet"></i> Saldo SantriPay
-        </span>
-        <span id="waliStatusKartu" class="kartu-status-tag">AKTIF</span>
+    <!-- KARTU UTAMA HIJAU GELAP (FOTO + NIS/KAMAR/KELAS + SALDO + 3 KOTAK METRIK) -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="hero-avatar">
+            <img id="waliFoto" src="" alt="Foto Santri" class="hidden" />
+            <span id="waliInisial">SN</span>
+          </div>
+
+          <div class="hero-info-list">
+            <div class="hero-info-row">
+              <i class="fa-solid fa-id-card"></i>
+              <span id="waliInfoNis">NIS: -</span>
+            </div>
+            <div class="hero-info-row">
+              <i class="fa-solid fa-bed"></i>
+              <span id="waliInfoKamar">Kamar: -</span>
+            </div>
+            <div class="hero-info-row">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span id="waliInfoKelas">Kelas: -</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-divider" aria-hidden="true"></div>
+
+        <div class="hero-right">
+          <div class="hero-saldo-label">
+            <i class="fa-solid fa-wallet"></i> Saldo Sangu Pecil
+          </div>
+          <div id="waliSaldo" class="hero-saldo-amount">Rp 0</div>
+        </div>
       </div>
-      <div id="waliSaldo" class="saldo-amount">Rp 0</div>
-      <div class="saldo-meta-line">
-        <span>Limit Harian: <strong id="waliLimitHarian">Rp 0</strong></span>
-        <span>•</span>
-        <span>Sisa Limit: <strong id="waliSisaLimit">Rp 0</strong></span>
+
+      <!-- 3 KOTAK METRIK BAWAH -->
+      <div class="hero-stats-grid">
+        <button type="button" class="hero-stat-box" id="btnStatLimit">
+          <span class="stat-title">Limit Harian:</span>
+          <span id="waliLimitHarian" class="stat-val">Rp 0</span>
+          <span class="stat-sub">Ubah limit harian anak</span>
+        </button>
+
+        <button type="button" class="hero-stat-box" data-jump="riwayat" data-filter="TARIK">
+          <span class="stat-title">Sisa Limit:</span>
+          <span id="waliSisaLimit" class="stat-val">Rp 0</span>
+          <span class="stat-sub">Cek Pengeluaran anak</span>
+        </button>
+
+        <button type="button" class="hero-stat-box" id="btnStatTunggakan">
+          <span class="stat-title">Tunggakan:</span>
+          <span id="waliTunggakan" class="stat-val">Rp 0</span>
+          <span class="stat-sub">Cek tunggakan anak</span>
+        </button>
       </div>
     </section>
 
@@ -740,19 +816,10 @@
       <div class="section-card">
         <div class="section-head">
           <span class="section-title">Menu Cepat</span>
-          <button type="button" class="section-link" data-jump="topup">Top-Up Saldo</button>
-        </div>
-
-        <div class="santri-strip">
-          <div>
-            <div style="font-size:10.5px; color:var(--muted);">Data Putra / Putri</div>
-            <strong id="waliMetaSantri">NIS: - • Kamar: -</strong>
-          </div>
-          <span class="pill ok" id="waliBadgeSantri">Terdaftar</span>
         </div>
 
         <div class="menu-grid">
-          <button type="button" class="menu-item" data-jump="riwayat">
+          <button type="button" class="menu-item" data-jump="riwayat" data-filter="ALL">
             <span class="menu-icon ic-purple"><i class="fa-solid fa-clock-rotate-left"></i></span>
             <span class="menu-label">Riwayat Transaksi</span>
           </button>
@@ -788,7 +855,7 @@
           </button>
 
           <button type="button" class="menu-item" id="btnQuickRefresh">
-            <span class="menu-icon ic-gray"><i class="fa-solid fa-sync"></i></span>
+            <span class="menu-icon ic-gray"><i class="fa-solid fa-rotate"></i></span>
             <span class="menu-label">Sinkron Data</span>
           </button>
         </div>
@@ -797,10 +864,10 @@
       <div class="section-card">
         <div class="section-head">
           <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Aktivitas Terbaru</span>
-          <button type="button" class="section-link" data-jump="riwayat">Lihat Semua</button>
+          <button type="button" class="section-link" data-jump="riwayat" data-filter="ALL">Lihat Semua</button>
         </div>
         <div id="listAktivitasTerbaru">
-          <p class="row-sub">Memuat aktivitas transaksi...</p>
+          <p class="row-sub">Belum ada riwayat transaksi untuk santri ini.</p>
         </div>
       </div>
     </section>
@@ -939,7 +1006,7 @@
       </button>
     </section>
 
-    <!-- MODAL STATUS KAS BULANAN (DARI MENU CEPAT BERANDA) -->
+    <!-- HALAMAN KAS BULANAN (DARI MENU CEPAT & KOTAK TUNGGAKAN) -->
     <section id="tabKas" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-main);"></i> Status Kas Bulanan Santri</span>
@@ -1066,18 +1133,32 @@
       pill.addEventListener('click', () => setRiwayatFilter(pill.dataset.riwayatFilter));
     });
 
-    document.getElementById('btnOpenKasModal').addEventListener('click', () => {
-      switchTab('kas');
-    });
+    document.getElementById('btnOpenKasModal').addEventListener('click', () => switchTab('kas'));
+    document.getElementById('btnStatTunggakan').addEventListener('click', () => switchTab('kas'));
 
-    document.getElementById('btnQuickLimit').addEventListener('click', () => {
+    const showLimitInfo = () => {
       const s = waliState.santri || {};
-      alert(`Limit Harian: ${formatRp(s.limit_harian)}\nSisa Limit Hari Ini: ${formatRp(s.sisa_limit)}`);
-    });
+      alert(`Limit Harian: ${formatRp(s.limit_harian)}\nSisa Limit Hari Ini: ${formatRp(s.sisa_limit)}\n\nUntuk perubahan limit harian santri, silakan hubungi pengurus pondok.`);
+    };
+    document.getElementById('btnQuickLimit').addEventListener('click', showLimitInfo);
+    document.getElementById('btnStatLimit').addEventListener('click', showLimitInfo);
 
-    document.getElementById('btnQuickRefresh').addEventListener('click', () => {
-      document.getElementById('btnRefreshWali').click();
-    });
+    async function syncDataNow() {
+      if (!currentSession) return;
+      const statusBtn = document.getElementById('waliStatusKartu');
+      const prevText = statusBtn.textContent;
+      statusBtn.textContent = 'SINKRON...';
+      try {
+        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+      } catch (err) {
+        showAlert('statusAlert', err.message || 'Gagal memperbarui data santri.', 'err');
+      } finally {
+        statusBtn.textContent = (waliState.santri && waliState.santri.status) || prevText || 'AKTIF';
+      }
+    }
+
+    document.getElementById('btnQuickRefresh').addEventListener('click', syncDataNow);
+    document.getElementById('waliStatusKartu').addEventListener('click', syncDataNow);
 
     document.querySelectorAll('.chip').forEach(ch => {
       ch.addEventListener('click', () => {
@@ -1145,7 +1226,7 @@
         .join('')
         .toUpperCase();
 
-      // Avatar header atas & avatar tab Profile
+      // Avatar kartu utama & avatar tab Profile
       applyPhotoToElement(
         document.getElementById('waliFoto'),
         document.getElementById('waliInisial'),
@@ -1159,12 +1240,16 @@
         initials
       );
 
+      // Header & Kartu Utama (sesuai UI.png)
       document.getElementById('waliNamaSantri').textContent = s.nama || '-';
-      document.getElementById('waliMetaSantri').textContent = `NIS: ${s.nis} • Kamar: ${s.kamar || '-'}`;
+      document.getElementById('waliStatusKartu').textContent = s.status || 'AKTIF';
+      document.getElementById('waliInfoNis').textContent = `NIS: ${s.nis || '-'}`;
+      document.getElementById('waliInfoKamar').textContent = `Kamar: ${s.kamar || '-'}`;
+      document.getElementById('waliInfoKelas').textContent = `Kelas: ${s.kelas_sekolah || s.kelas || '-'}`;
       document.getElementById('waliSaldo').textContent = formatRp(s.saldo);
       document.getElementById('waliLimitHarian').textContent = formatRp(s.limit_harian);
       document.getElementById('waliSisaLimit').textContent = formatRp(s.sisa_limit);
-      document.getElementById('waliStatusKartu').textContent = s.status || 'AKTIF';
+      document.getElementById('waliTunggakan').textContent = formatRp(s.tunggakan);
 
       // Isi Tab Profile lengkap dari sheet Santri
       document.getElementById('profStatusBadge').textContent = s.status || 'AKTIF';
@@ -1317,6 +1402,13 @@
         kas_bulanan: Array.isArray(json.kas_bulanan) ? json.kas_bulanan : []
       };
 
+      // Simpan cache terbaru agar reload berikutnya tetap 0 detik
+      localStorage.setItem(WALI_SESSION_KEY, JSON.stringify({
+        nis,
+        pin,
+        cachedData: waliState
+      }));
+
       renderWaliDashboard();
     }
 
@@ -1366,25 +1458,30 @@
       }
     });
 
-    document.getElementById('btnRefreshWali').addEventListener('click', async () => {
-      if (!currentSession) return;
-      const icon = document.querySelector('#btnRefreshWali i');
-      icon.classList.add('fa-spin');
-      try {
-        await fetchWaliAccount(currentSession.nis, currentSession.pin);
-      } catch (err) {
-        showAlert('statusAlert', err.message || 'Gagal memperbarui data santri.', 'err');
-      } finally {
-        icon.classList.remove('fa-spin');
-      }
-    });
-
     (async function initWaliDashboard() {
       if (!currentSession) return;
+
+      // 1. Render instan 0 detik dari cache login
+      try {
+        const raw = JSON.parse(localStorage.getItem(WALI_SESSION_KEY) || 'null');
+        if (raw && raw.cachedData && raw.cachedData.santri) {
+          waliState = {
+            santri: raw.cachedData.santri,
+            riwayat: Array.isArray(raw.cachedData.riwayat) ? raw.cachedData.riwayat : [],
+            topup: Array.isArray(raw.cachedData.topup) ? raw.cachedData.topup : [],
+            kas_bulanan: Array.isArray(raw.cachedData.kas_bulanan) ? raw.cachedData.kas_bulanan : []
+          };
+          renderWaliDashboard();
+        }
+      } catch (_) {}
+
+      // 2. Sinkron data terbaru di latar belakang tanpa memblokir tampilan
       try {
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
-        showAlert('statusAlert', err.message || 'Gagal memuat data santri.', 'err');
+        if (!waliState.santri) {
+          showAlert('statusAlert', err.message || 'Gagal memuat data santri.', 'err');
+        }
       }
     })();
   </script>
