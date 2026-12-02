@@ -1057,7 +1057,6 @@
         </div>
       </div>
     </section>
-
     <!-- TAB 2: RIWAYAT -->
     <section id="tabRiwayat" class="section-card hidden">
       <div class="section-head">
@@ -1076,7 +1075,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: TOPUP (METODE PEMBAYARAN BARU SEPERTI GAMBAR 3) -->
+    <!-- TAB 3: TOPUP -->
     <section id="tabTopup" class="hidden">
       <div class="section-card">
         <div class="section-head">
@@ -1085,7 +1084,7 @@
 
         <div class="rekening-box">
           <strong>Info Pembayaran Bendahara Pondok:</strong><br />
-          Pilih nominal dan metode pembayaran di bawah ini. Rekening BSI, DANA, atau kode <strong>QRIS Dinamis</strong> akan muncul otomatis sesuai nominal tagihan.
+          Pilih nominal dan metode pembayaran di bawah ini. Biaya admin <strong>Rp 2.500 per Rp 50.000</strong> (berlaku kelipatan) otomatis ditambahkan ke total tagihan TopUp.
         </div>
 
         <form id="formTopupWali">
@@ -1396,6 +1395,14 @@
 
     const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
+    /* HITUNG BIAYA ADMIN TOPUP / SETOR TUNAI: RP 2.500 PER RP 50.000 BERLAKU KELIPATAN */
+    function hitungBiayaAdminTopup(nominal) {
+      const nom = Number(nominal || 0);
+      if (nom <= 0) return 0;
+      const kelipatan = Math.ceil(nom / 50000);
+      return kelipatan * 2500;
+    }
+
     /* =====================================================================
        KONFIGURASI & GENERATOR QRIS DINAMIS + INFO REKENING (BSI / DANA / QRIS)
     ===================================================================== */
@@ -1697,7 +1704,10 @@
       if (!selectEl || !infoBox) return;
 
       var method = selectEl.value;
-      var nominal = Number(config.getNominal() || 0);
+      var nominalPokok = Number(config.getNominal() || 0);
+      var isTopup = Boolean(config.withAdminFee);
+      var biayaAdmin = isTopup ? hitungBiayaAdminTopup(nominalPokok) : 0;
+      var totalBayar = nominalPokok + biayaAdmin;
 
       if (!method) {
         infoBox.classList.add('hidden');
@@ -1713,6 +1723,14 @@
       var NO_DANA    = '08158881421';
       var NAMA_DANA  = 'Shofwatul Hady';
       var LOGO_DANA  = 'https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/dana.png';
+
+      var rincianAdminHtml = isTopup
+        ? '<div style="margin:8px 0; padding:8px 10px; background:#f1f5f9; border-radius:9px; font-size:11.5px; color:#334155;">' +
+            '<div style="display:flex; justify-content:space-between;"><span>Nominal TopUp / Setor:</span><strong>' + formatRp(nominalPokok) + '</strong></div>' +
+            '<div style="display:flex; justify-content:space-between; margin-top:3px;"><span>Biaya Admin (Rp 2.500 / Rp 50rb):</span><strong>' + formatRp(biayaAdmin) + '</strong></div>' +
+            '<div style="display:flex; justify-content:space-between; margin-top:5px; padding-top:5px; border-top:1px dashed #cbd5e1; font-size:12px; color:#0f172a;"><span>Total Pembayaran:</span><strong>' + formatRp(totalBayar) + '</strong></div>' +
+          '</div>'
+        : '';
 
       infoBox.classList.remove('hidden');
 
@@ -1732,7 +1750,8 @@
             '</div>' +
             '<button type="button" class="btn-salin-bayar" data-copy="' + NO_REK_BSI + '" style="background:#111111; color:#ffffff; border:none; padding:7px 12px; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">Salin</button>' +
           '</div>' +
-          '<p>Nominal pembayaran: <strong>' + formatRp(nominal) + '</strong>. Konfirmasi bukti transfer ke pengurus setelah mengirim pengajuan.</p>';
+          rincianAdminHtml +
+          '<p>Nominal pembayaran: <strong>' + formatRp(totalBayar) + '</strong>. Konfirmasi bukti transfer ke pengurus setelah mengirim pengajuan.</p>';
       } else if (method === 'DANA / E-Wallet') {
         infoBox.innerHTML =
           '<h4>DANA / E-Wallet</h4>' +
@@ -1749,29 +1768,32 @@
             '</div>' +
             '<button type="button" class="btn-salin-bayar" data-copy="' + NO_DANA + '" style="background:#111111; color:#ffffff; border:none; padding:7px 12px; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">Salin</button>' +
           '</div>' +
-          '<p>Nominal pembayaran: <strong>' + formatRp(nominal) + '</strong>. Kirim bukti transfer saat konfirmasi di WhatsApp.</p>';
+          rincianAdminHtml +
+          '<p>Nominal pembayaran: <strong>' + formatRp(totalBayar) + '</strong>. Kirim bukti transfer saat konfirmasi di WhatsApp.</p>';
       } else if (method === 'QRIS') {
         infoBox.innerHTML =
           '<div class="qris-header-inline">' +
             '<img src="https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/qris.png" alt="QRIS"/>' +
             '<h4 style="margin:0;">Bayar Pakai QRIS</h4>' +
           '</div>' +
-          '<p>Scan QRIS di bawah (Nominal otomatis terisi sesuai tagihan Anda).</p>';
+          rincianAdminHtml +
+          '<p>Scan QRIS di bawah (Nominal otomatis terisi sesuai total tagihan Anda).</p>';
       } else if (method === 'Potong Saldo Sangu Pecil') {
         var saldoSekarang = Number((waliState.santri && waliState.santri.saldo) || 0);
         infoBox.innerHTML =
           '<h4>Potong Saldo Sangu Pecil</h4>' +
-          '<p>Saldo saat ini: <strong>' + formatRp(saldoSekarang) + '</strong> • Tagihan kas: <strong>' + formatRp(nominal) + '</strong>. Saldo santri akan otomatis terpotong setelah dikonfirmasi.</p>';
+          '<p>Saldo saat ini: <strong>' + formatRp(saldoSekarang) + '</strong> • Tagihan kas: <strong>' + formatRp(nominalPokok) + '</strong>. Saldo santri akan otomatis terpotong setelah dikonfirmasi.</p>';
       } else {
         infoBox.innerHTML =
           '<h4>Titip Tunai ke Pengurus</h4>' +
-          '<p>Nominal setoran: <strong>' + formatRp(nominal) + '</strong>. Serahkan uang tunai langsung kepada pengurus/bendahara pondok.</p>';
+          rincianAdminHtml +
+          '<p>Total setoran: <strong>' + formatRp(totalBayar) + '</strong>. Serahkan uang tunai langsung kepada pengurus/bendahara pondok.</p>';
       }
 
       renderQRISWidget({
         containerId: config.qrisContainerId,
         selectId: config.selectId,
-        nominal: nominal,
+        nominal: totalBayar,
         prefix: config.prefix,
         ctaLabel: config.ctaLabel
       });
@@ -1784,6 +1806,7 @@
         qrisContainerId: 'topupQrisContainer',
         prefix: 'topup',
         ctaLabel: 'Ajukan TopUp',
+        withAdminFee: true,
         getNominal: function () {
           return Number(document.getElementById('topupNominal').value || 0);
         }
@@ -1797,6 +1820,7 @@
         qrisContainerId: 'kasQrisContainer',
         prefix: 'kas',
         ctaLabel: 'Bayar Kas Sekarang',
+        withAdminFee: false,
         getNominal: function () {
           return Number((selectedKasItem && selectedKasItem.nominal) || 0);
         }
@@ -2068,16 +2092,23 @@
     document.getElementById('btnKonfirmasiPengurus').addEventListener('click', () => {
       const s = waliState.santri || currentSession || {};
       const nominalVal = Number(document.getElementById('topupNominal').value || 0);
+      const biayaAdminVal = hitungBiayaAdminTopup(nominalVal);
+      const totalBayarVal = nominalVal + biayaAdminVal;
       const metodeVal = document.getElementById('topupMetode').value || 'Transfer Bank BSI';
       const catatanVal = document.getElementById('topupCatatan').value.trim();
 
       const nominalText = nominalVal > 0 ? formatRp(nominalVal) : '(belum diisi)';
+      const adminText = nominalVal > 0 ? formatRp(biayaAdminVal) : 'Rp 0';
+      const totalText = nominalVal > 0 ? formatRp(totalBayarVal) : '(belum diisi)';
+
       const lines = [
         `Assalamu'alaikum Pengurus Pondok,`,
         `Saya wali santri ingin konfirmasi pengajuan TopUp Sangu Pecil:`,
         `• Nama Santri: ${s.nama || '-'}`,
         `• NIS: ${s.nis || '-'}`,
-        `• Nominal: ${nominalText}`,
+        `• Nominal TopUp: ${nominalText}`,
+        `• Biaya Admin: ${adminText}`,
+        `• Total Transfer / Setor: ${totalText}`,
         `• Metode: ${metodeVal}`,
         catatanVal ? `• Keterangan / Bukti: ${catatanVal}` : null,
         `Mohon bantuannya untuk diproses. Terima kasih.`
@@ -2274,7 +2305,7 @@
       }).join('');
     }
 
-    // ================= KAS BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS =================
+    // ================= KAS BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS (TANPA BIAYA ADMIN) =================
     function renderKasList() {
       const el = document.getElementById('listKasWali');
       const list = waliState.kas_bulanan || [];
@@ -2427,8 +2458,10 @@
       hideAlert('topupAlert');
 
       const nominal = Number(document.getElementById('topupNominal').value || 0);
+      const biayaAdmin = hitungBiayaAdminTopup(nominal);
+      const totalTagihan = nominal + biayaAdmin;
       const metode = document.getElementById('topupMetode').value;
-      const catatan = document.getElementById('topupCatatan').value.trim();
+      const catatanInput = document.getElementById('topupCatatan').value.trim();
 
       if (nominal < 5000) {
         showAlert('topupAlert', 'Minimal pengajuan top-up adalah Rp 5.000.', 'err');
@@ -2438,6 +2471,9 @@
         showAlert('topupAlert', 'Silakan pilih metode pembayaran terlebih dahulu.', 'err');
         return;
       }
+
+      const infoAdmin = `Admin: ${formatRp(biayaAdmin)} | Total Bayar: ${formatRp(totalTagihan)}`;
+      const catatanLengkap = catatanInput ? `${catatanInput} (${infoAdmin})` : infoAdmin;
 
       const btn = document.getElementById('btnKirimTopup');
       btn.disabled = true;
@@ -2451,8 +2487,10 @@
             action: 'ajukanTopup',
             nis: currentSession.nis,
             nominal,
+            biaya_admin: biayaAdmin,
+            total_bayar: totalTagihan,
             metode,
-            catatan
+            catatan: catatanLengkap
           })
         });
         const json = await res.json();
