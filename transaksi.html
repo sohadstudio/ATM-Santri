@@ -871,7 +871,7 @@
               type="password"
               inputmode="numeric"
               maxlength="6"
-              placeholder="Masukkan PIN kartu"
+              placeholder="Masukkan PIN kartu (contoh: 1234)"
               autocomplete="off"
             />
             <button id="btnToggleGatePin" class="btn-eye-pin" type="button" aria-label="Tampilkan PIN">
@@ -1056,7 +1056,6 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
 
-    // Data cadangan yang sudah disesuaikan persis dengan sheet "Santri" di database
     const FALLBACK_SANTRI = [
       {
         nis: '2026001',
@@ -1116,7 +1115,6 @@
     let topupData = [];
     let html5QrScanner = null;
 
-    // Bersihkan format angka dari Google Sheets (misal "Rp100.000" -> 100000)
     function parseRupiahNumber(val) {
       if (typeof val === 'number') return val;
       const cleaned = String(val || '').replace(/[^0-9-]/g, '');
@@ -1125,7 +1123,6 @@
 
     const formatRp = (n) => 'Rp ' + parseRupiahNumber(n).toLocaleString('id-ID');
 
-    // Normalisasi objek santri sesuai kolom sheet: nis, nama, kamar, kelas_sekolah, pin, limit_harian, saldo, status, tunggakan, foto_url
     function normalizeSantriRow(raw) {
       const saldo = parseRupiahNumber(raw.saldo);
       const limitHarian = parseRupiahNumber(raw.limit_harian);
@@ -1270,9 +1267,7 @@
       return nisMatch ? nisMatch[0] : cleaned;
     }
 
-    // Sinkronisasi daftar santri, transaksi, dan topup dari Google Sheets
     async function syncDatabaseFromSheets() {
-      // 1. Coba endpoint getKasirData
       try {
         const resKasir = await fetch(`${SCRIPT_URL}?action=getKasirData`);
         const jsonKasir = await resKasir.json();
@@ -1289,7 +1284,6 @@
         }
       } catch (_) {}
 
-      // 2. Fallback ke endpoint getAdminDashboard (membaca seluruh tab Santri, Transaksi, TopUp di spreadsheet)
       try {
         const resAdmin = await fetch(`${SCRIPT_URL}?action=getAdminDashboard`);
         const jsonAdmin = await resAdmin.json();
@@ -1317,7 +1311,7 @@
       }
 
       if (!pinInput) {
-        showGateAlert('Santri wajib memasukkan PIN kartu untuk verifikasi.', 'warn');
+        showGateAlert('Santri wajib mengisi PIN kartu terlebih dahulu sebelum klik Verifikasi.', 'warn');
         document.getElementById('gatePinInput').focus();
         return;
       }
@@ -1327,25 +1321,6 @@
       btnCek.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memverifikasi...</span>';
 
       try {
-        // 1. Coba verifikasi langsung via endpoint verifySantriKasir
-        try {
-          const resVerify = await fetch(`${SCRIPT_URL}?action=verifySantriKasir&nis=${encodeURIComponent(nis)}&pin=${encodeURIComponent(pinInput)}`);
-          const jsonVerify = await resVerify.json();
-          if (jsonVerify && typeof jsonVerify.ok === 'boolean') {
-            if (!jsonVerify.ok) {
-              showGateAlert(jsonVerify.message || 'NIS atau PIN santri tidak sesuai.', 'err');
-              document.getElementById('gatePinInput').value = '';
-              document.getElementById('gatePinInput').focus();
-              return;
-            }
-            if (Array.isArray(jsonVerify.riwayat)) riwayatData = jsonVerify.riwayat;
-            if (Array.isArray(jsonVerify.topup)) topupData = jsonVerify.topup;
-            enterKasirDashboard(jsonVerify.santri, pinInput);
-            return;
-          }
-        } catch (_) {}
-
-        // 2. Sinkronkan data terbaru dari Spreadsheet lalu validasi NIS + PIN + Status
         await syncDatabaseFromSheets();
 
         const found = santriList.find(s => String(s.nis || '').trim() === nis);
@@ -1356,7 +1331,7 @@
 
         const expectedPin = String(found.pin || '').trim();
         if (expectedPin && expectedPin !== pinInput) {
-          showGateAlert('PIN santri salah! Pastikan santri memasukkan PIN miliknya sendiri.', 'err');
+          showGateAlert('PIN santri salah! Silakan periksa kembali PIN kartu santri.', 'err');
           document.getElementById('gatePinInput').value = '';
           document.getElementById('gatePinInput').focus();
           return;
@@ -1563,7 +1538,6 @@
       showKasirAlert(`Status pengajuan ${idTopup} ditandai ${keputusan}.`, 'ok');
     }
 
-    // Toggle Show/Hide PIN
     function bindPinEye(btnId, inputId) {
       document.getElementById(btnId).addEventListener('click', () => {
         const inp = document.getElementById(inputId);
@@ -1576,7 +1550,6 @@
     bindPinEye('btnToggleGatePin', 'gatePinInput');
     bindPinEye('btnToggleTrxPin', 'inputTrxPin');
 
-    // Event Gate
     document.getElementById('btnToggleQr').addEventListener('click', startQrScanner);
     document.getElementById('btnStopQr').addEventListener('click', stopQrScanner);
     document.getElementById('btnGateCek').addEventListener('click', verifyAndOpenSantri);
@@ -1595,7 +1568,6 @@
       }
     });
 
-    // Event Dashboard Kasir
     document.getElementById('btnGantiSantri').addEventListener('click', backToGateView);
     document.getElementById('btnReloadAll').addEventListener('click', fetchKasirData);
 
@@ -1760,7 +1732,6 @@
       window.print();
     });
 
-    // Pra-muat data santri dari Google Sheets saat halaman pertama kali dibuka
     window.addEventListener('DOMContentLoaded', () => {
       syncDatabaseFromSheets();
     });
