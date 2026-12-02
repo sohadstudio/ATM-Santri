@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Library QRCode untuk generate QRIS Dinamis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     // Proteksi langsung: wajib melewati login.html jika belum ada sesi
     (function () {
@@ -194,6 +196,45 @@
       border: 1px solid var(--green-border);
     }
 
+    /* ================= INFO PEMBAYARAN & QRIS DINAMIS ================= */
+    .payment-info-card {
+      margin-top: 10px;
+      margin-bottom: 14px;
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .payment-info-card h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .payment-info-card p {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .qris-header-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .qris-header-inline img {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+    }
+
     /* ================= CONTAINER UTAMA ================= */
     .wali-container {
       max-width: 540px;
@@ -250,7 +291,7 @@
       cursor: pointer;
     }
 
-    /* ================= KARTU UTAMA SANTRI & SALDO (BACKGROUND ABSTRAK) ================= */
+    /* ================= KARTU UTAMA SANTRI & SALDO ================= */
     .hero-card {
       position: relative;
       overflow: hidden;
@@ -265,7 +306,6 @@
       margin-bottom: 16px;
     }
 
-    /* Ornamen lingkaran abstrak lembut seperti referensi gambar ketiga */
     .hero-card::before {
       content: '';
       position: absolute;
@@ -440,7 +480,6 @@
       color: rgba(255, 255, 255, 0.78);
       line-height: 1.2;
     }
-
     /* ================= SECTION CARD & MENU CEPAT ================= */
     .section-card {
       background: var(--card);
@@ -772,6 +811,7 @@
       justify-content: center;
       padding: 16px;
       z-index: 60;
+      overflow-y: auto;
     }
 
     @media (min-width: 540px) {
@@ -783,6 +823,8 @@
     .modal-card {
       width: 100%;
       max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: #ffffff;
       border-radius: 20px;
       padding: 20px 18px;
@@ -889,7 +931,7 @@
   <!-- ================= DASHBOARD WALI SANTRI ================= -->
   <main id="dashboardView" class="wali-container">
 
-    <!-- TOP HEADER: ASSALAMUALAIKUM + NAMA SANTRI + STATUS AKTIF -->
+    <!-- TOP HEADER -->
     <header class="top-header">
       <div class="greet-text-wrap">
         <div class="greet-sub">Assalamualaikum, Wali Santri</div>
@@ -967,7 +1009,6 @@
           <span class="section-title">Menu Cepat</span>
         </div>
 
-        <!-- SUSUNAN MENU CEPAT BARU -->
         <div class="menu-grid">
           <button type="button" class="menu-item" data-jump="riwayat" data-filter="ALL">
             <span class="menu-icon ic-purple"><i class="fa-solid fa-clock-rotate-left"></i></span>
@@ -1017,7 +1058,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: RIWAYAT (TARIK & SETOR TUNAI) -->
+    <!-- TAB 2: RIWAYAT -->
     <section id="tabRiwayat" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Riwayat Tarik &amp; Setor Tunai</span>
@@ -1035,7 +1076,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: TOPUP -->
+    <!-- TAB 3: TOPUP (METODE PEMBAYARAN BARU SEPERTI GAMBAR 3) -->
     <section id="tabTopup" class="hidden">
       <div class="section-card">
         <div class="section-head">
@@ -1043,8 +1084,8 @@
         </div>
 
         <div class="rekening-box">
-          <strong>Info Rekening Bendahara Pondok:</strong><br />
-          Silakan transfer ke rekening resmi PPS. NU Raden Keunyeup atau titip tunai, lalu isi nominal di bawah ini untuk mengajukan TopUp.
+          <strong>Info Pembayaran Bendahara Pondok:</strong><br />
+          Pilih nominal dan metode pembayaran di bawah ini. Rekening BSI, DANA, atau kode <strong>QRIS Dinamis</strong> akan muncul otomatis sesuai nominal tagihan.
         </div>
 
         <form id="formTopupWali">
@@ -1061,11 +1102,17 @@
 
           <div class="f-group">
             <label class="f-label" for="topupMetode">Metode Pembayaran *</label>
-            <select id="topupMetode" class="f-select">
-              <option value="Transfer Bank">Transfer Bank</option>
-              <option value="QRIS / E-Wallet">QRIS / E-Wallet (DANA, OVO, GoPay)</option>
+            <select id="topupMetode" class="f-select" required>
+              <option value="">Pilih Metode Pembayaran *</option>
+              <option value="Transfer Bank BSI">Transfer Bank BSI</option>
+              <option value="DANA / E-Wallet">DANA / E-Wallet</option>
+              <option value="QRIS">QRIS</option>
               <option value="Titip Tunai ke Pengurus">Titip Tunai ke Pengurus</option>
             </select>
+
+            <!-- Kartu Info Rekening / E-Wallet / QRIS Dinamis -->
+            <div id="topupPaymentInfo" class="payment-info-card hidden"></div>
+            <div id="topupQrisContainer" style="margin-top:10px;"></div>
           </div>
 
           <div class="f-group">
@@ -1162,7 +1209,7 @@
       </div>
     </section>
 
-    <!-- NAVIGASI BAWAH: BERANDA - RIWAYAT - TOPUP - PROFILE -->
+    <!-- NAVIGASI BAWAH -->
     <nav class="bottom-nav" aria-label="Navigasi Utama Wali">
       <div class="bottom-nav-inner">
         <button type="button" class="nav-btn active" data-tab="beranda">
@@ -1270,11 +1317,16 @@
       <form id="formBayarKas">
         <div class="f-group">
           <label class="f-label" for="kasMetodeBayar">Metode Pembayaran *</label>
-          <select id="kasMetodeBayar" class="f-select">
+          <select id="kasMetodeBayar" class="f-select" required>
             <option value="Potong Saldo Sangu Pecil">Potong Saldo Sangu Pecil</option>
-            <option value="Transfer Bank">Transfer Bank (Konfirmasi Admin)</option>
-            <option value="QRIS / E-Wallet">QRIS / E-Wallet (Konfirmasi Admin)</option>
+            <option value="Transfer Bank BSI">Transfer Bank BSI</option>
+            <option value="DANA / E-Wallet">DANA / E-Wallet</option>
+            <option value="QRIS">QRIS</option>
           </select>
+
+          <!-- Kartu Info Rekening / E-Wallet / QRIS Dinamis untuk Kas -->
+          <div id="kasPaymentInfo" class="payment-info-card hidden"></div>
+          <div id="kasQrisContainer" style="margin-top:10px;"></div>
         </div>
 
         <div class="f-group">
@@ -1294,7 +1346,6 @@
       </form>
     </div>
   </div>
-
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
@@ -1345,6 +1396,424 @@
 
     const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
+    /* =====================================================================
+       KONFIGURASI & GENERATOR QRIS DINAMIS + INFO REKENING (BSI / DANA / QRIS)
+    ===================================================================== */
+    var QRIS_STATIS_SOHAD =
+      "00020101021126610016ID.CO.SHOPEE.WWW01189360091800242119780208242119780303UMI" +
+      "51440014ID.CO.QRIS.WWW0215ID10266420735340303UMI5204733853033605802ID" +
+      "5912Sohad Studio6009TANGERANG61051552062070703A016304A4F4";
+
+    function hitungCRC16(str) {
+      var crc = 0xFFFF;
+      for (var c = 0; c < str.length; c++) {
+        crc ^= str.charCodeAt(c) << 8;
+        for (var i = 0; i < 8; i++) {
+          if (crc & 0x8000) {
+            crc = (crc << 1) ^ 0x1021;
+          } else {
+            crc = crc << 1;
+          }
+        }
+      }
+      var hex = (crc & 0xFFFF).toString(16).toUpperCase();
+      return ("0000" + hex).slice(-4);
+    }
+
+    function buatStringQRISDinamis(nominal) {
+      var qris = QRIS_STATIS_SOHAD.slice(0, -4);
+      qris = qris.replace("010211", "010212");
+
+      var nominalStr = Math.round(nominal).toString();
+      var panjangNominal = ("00" + nominalStr.length).slice(-2);
+      var tagNominal = "54" + panjangNominal + nominalStr;
+
+      var posisiNegara = qris.indexOf("5802ID");
+      var qrisBaru = qris.slice(0, posisiNegara) + tagNominal + qris.slice(posisiNegara);
+
+      return qrisBaru + hitungCRC16(qrisBaru);
+    }
+
+    /* FUNGSI SALIN NOMOR REKENING / E-WALLET (ANTI GAGAL) */
+    function salinKeClipboard(teks, onSukses) {
+      var bersih = String(teks || '').replace(/[^0-9]/g, '');
+      if (!bersih) return;
+
+      function pakaiFallback() {
+        try {
+          var textarea = document.createElement('textarea');
+          textarea.value = bersih;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+
+          textarea.focus();
+          textarea.select();
+          textarea.setSelectionRange(0, textarea.value.length);
+
+          var berhasil = document.execCommand('copy');
+          document.body.removeChild(textarea);
+
+          if (berhasil && typeof onSukses === 'function') {
+            onSukses();
+          }
+        } catch (err) {
+          prompt('Salin nomor di bawah ini secara manual:', bersih);
+        }
+      }
+
+      if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(bersih).then(function () {
+          if (typeof onSukses === 'function') onSukses();
+        }).catch(function () {
+          pakaiFallback();
+        });
+      } else {
+        pakaiFallback();
+      }
+    }
+
+    /* DELEGASI KLIK UNTUK TOMBOL SALIN REKENING / E-WALLET */
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.btn-salin-bayar');
+      if (!btn) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      var nomor = btn.getAttribute('data-copy') || '';
+      salinKeClipboard(nomor, function () {
+        var teksAwal = btn.getAttribute('data-label-awal') || 'Salin';
+        btn.setAttribute('data-label-awal', teksAwal);
+        btn.textContent = 'Tersalin!';
+        btn.style.backgroundColor = '#16a34a';
+
+        setTimeout(function () {
+          btn.textContent = teksAwal;
+          btn.style.backgroundColor = '#111111';
+        }, 2000);
+      });
+    });
+
+    /* RENDER QRIS DINAMIS MODULAR (BISA DIPAKAI DI TOPUP & MODAL KAS) */
+    var qrisTimers = {};
+
+    function renderQRISWidget(options) {
+      var containerId = options.containerId;
+      var selectId = options.selectId;
+      var angkaTotal = Number(options.nominal || 0);
+      var prefix = options.prefix || 'topup';
+      var ctaLabel = options.ctaLabel || 'Ajukan TopUp';
+
+      var qrisContainer = document.getElementById(containerId);
+      var paySelect = document.getElementById(selectId);
+      if (!qrisContainer || !paySelect) return;
+
+      if (qrisTimers[prefix]) {
+        clearInterval(qrisTimers[prefix]);
+        qrisTimers[prefix] = null;
+      }
+
+      qrisContainer.innerHTML = '';
+      if (paySelect.value !== 'QRIS') return;
+
+      if (angkaTotal <= 0) {
+        qrisContainer.innerHTML =
+          '<div style="max-width:300px; margin:0 auto; padding:10px 12px; border-radius:10px; background:#fff8e6; border:1px solid #f0c36d; color:#7a4f01; font-size:12px; font-weight:600; text-align:center;">' +
+            'Masukkan nominal terlebih dahulu untuk memunculkan kode QRIS otomatis.' +
+          '</div>';
+        return;
+      }
+
+      var stringQR = buatStringQRISDinamis(angkaTotal);
+      var durasiDetik = 5 * 60; // 5 menit
+      var waktuBerakhir = Date.now() + (durasiDetik * 1000);
+
+      var timerBarId = prefix + '-qris-timer-bar';
+      var countdownId = prefix + '-qris-countdown-text';
+      var cardWrapId = prefix + '-qris-card-wrapper';
+      var canvasId = prefix + '-qris-canvas';
+      var btnUnduhId = prefix + '-btn-unduh-qris';
+      var expiredBoxId = prefix + '-qris-expired-box';
+      var btnRefreshId = prefix + '-btn-refresh-qris';
+
+      qrisContainer.innerHTML =
+        '<div id="' + prefix + '-qris-dynamic-box">' +
+          '<div id="' + timerBarId + '" style="max-width:300px; margin:0 auto 8px auto; padding:8px 12px; border-radius:8px; background:#fff8e6; border:1px solid #f0c36d; color:#7a4f01; font-size:12px; font-weight:600; text-align:center;">' +
+            'Batas waktu bayar QRIS: <span id="' + countdownId + '" style="font-weight:800; color:#b42318;">05:00</span>' +
+          '</div>' +
+          '<div id="' + cardWrapId + '">' +
+            '<div style="position:relative; width:100%; max-width:300px; aspect-ratio: 715 / 1000; margin:0 auto; background-color:#ffffff; background-image:url(\'https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/background%20qris.png\'); background-size:100% 100%; background-position:center; background-repeat:no-repeat; border:1px solid #dcdcdc; border-radius:10px; box-sizing:border-box; overflow:hidden; text-align:center;">' +
+              '<div style="position:absolute; top:14.5%; left:0; width:100%; line-height:1.25;">' +
+                '<div style="font-weight:800; font-size:16px; color:#000000; letter-spacing:0.3px;">SOHAD STUDIO</div>' +
+                '<div style="font-size:10px; color:#555555; margin-top:2px;">NMID: ID1026642073534</div>' +
+                '<div style="font-size:12.5px; color:#141414; margin-top:8px;">Nominal Tagihan: <b style="font-weight:800; font-size:14px; color:#000000;">Rp ' + angkaTotal.toLocaleString('id-ID') + '</b></div>' +
+              '</div>' +
+              '<div style="position:absolute; top:32.5%; left:50%; transform:translateX(-50%); width:66%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;">' +
+                '<div id="' + canvasId + '" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="text-align:center; margin-top:10px;">' +
+              '<button type="button" id="' + btnUnduhId + '" style="width:100%; max-width:300px; background-color:#111111; color:#ffffff; border:none; padding:10px 16px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; box-sizing:border-box;">' +
+                '⬇ Unduh QRIS' +
+              '</button>' +
+            '</div>' +
+            '<div style="font-size:11px; color:#555; margin-top:8px; text-align:center; line-height:1.4;">Scan langsung atau klik <b>Unduh QRIS</b> untuk bayar lewat DANA, GoPay, ShopeePay, OVO, atau M-Banking. Nominal otomatis terkunci. Setelah bayar, klik <b>' + ctaLabel + '</b>.</div>' +
+          '</div>' +
+          '<div id="' + expiredBoxId + '" style="display:none; max-width:300px; margin:10px auto 0 auto; padding:14px; border-radius:10px; background:#fef2f2; border:1px solid #fecaca; text-align:center;">' +
+            '<div style="font-size:13px; font-weight:700; color:#991b1b; margin-bottom:6px;">Waktu QRIS (5 menit) telah habis</div>' +
+            '<div style="font-size:11.5px; color:#7f1d1d; margin-bottom:10px;">Silakan buat ulang kode QRIS jika Anda belum menyelesaikan pembayaran.</div>' +
+            '<button type="button" id="' + btnRefreshId + '" style="width:100%; background-color:#111111; color:#ffffff; border:none; padding:9px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;">Buat Ulang QRIS</button>' +
+          '</div>' +
+        '</div>';
+
+      var canvasEl = document.getElementById(canvasId);
+      if (canvasEl && typeof QRCode !== 'undefined') {
+        canvasEl.innerHTML = '';
+        new QRCode(canvasEl, {
+          text: stringQR,
+          width: 185,
+          height: 185,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      function updateCountdown() {
+        var sisaMs = waktuBerakhir - Date.now();
+        var sisaDetik = Math.max(0, Math.ceil(sisaMs / 1000));
+        var menit = Math.floor(sisaDetik / 60);
+        var detik = sisaDetik % 60;
+        var teksWaktu = ('0' + menit).slice(-2) + ':' + ('0' + detik).slice(-2);
+
+        var countdownEl = document.getElementById(countdownId);
+        if (countdownEl) countdownEl.textContent = teksWaktu;
+
+        if (sisaDetik <= 0) {
+          clearInterval(qrisTimers[prefix]);
+          qrisTimers[prefix] = null;
+
+          var cardWrapper = document.getElementById(cardWrapId);
+          var expiredBox = document.getElementById(expiredBoxId);
+          var timerBar = document.getElementById(timerBarId);
+
+          if (cardWrapper) cardWrapper.style.display = 'none';
+          if (expiredBox) expiredBox.style.display = 'block';
+          if (timerBar) {
+            timerBar.style.background = '#fef2f2';
+            timerBar.style.borderColor = '#fecaca';
+            timerBar.style.color = '#991b1b';
+            timerBar.innerHTML = 'Status QRIS: <b>Kedaluwarsa</b>';
+          }
+        }
+      }
+
+      updateCountdown();
+      qrisTimers[prefix] = setInterval(updateCountdown, 1000);
+
+      var refreshBtn = document.getElementById(btnRefreshId);
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', function () {
+          renderQRISWidget(options);
+        });
+      }
+
+      var dlBtn = document.getElementById(btnUnduhId);
+      if (dlBtn) {
+        dlBtn.addEventListener('click', function () {
+          var btn = this;
+          btn.innerText = 'Memproses...';
+
+          var canvas = document.createElement('canvas');
+          canvas.width = 715;
+          canvas.height = 1000;
+          var ctx = canvas.getContext('2d');
+          var webFont = window.getComputedStyle(document.body).fontFamily || "'Plus Jakarta Sans', sans-serif";
+
+          var bgImg = new Image();
+          bgImg.crossOrigin = 'anonymous';
+          bgImg.src = 'https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/background%20qris.png';
+
+          bgImg.onload = function () {
+            ctx.drawImage(bgImg, 0, 0, 715, 1000);
+
+            ctx.fillStyle = '#000000';
+            ctx.textAlign = 'center';
+            ctx.font = '800 38px ' + webFont;
+            ctx.fillText('SOHAD STUDIO', 357.5, 178);
+
+            ctx.fillStyle = '#555555';
+            ctx.font = '400 23px ' + webFont;
+            ctx.fillText('NMID: ID1026642073534', 357.5, 212);
+
+            var teksLabel = 'Nominal Tagihan: ';
+            var teksNominal = 'Rp ' + angkaTotal.toLocaleString('id-ID');
+
+            ctx.font = '400 29px ' + webFont;
+            var lebarLabel = ctx.measureText(teksLabel).width;
+
+            ctx.font = '800 33px ' + webFont;
+            var lebarNominal = ctx.measureText(teksNominal).width;
+
+            var totalLebar = lebarLabel + lebarNominal;
+            var titikMulaiX = (715 - totalLebar) / 2;
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#141414';
+            ctx.font = '400 29px ' + webFont;
+            ctx.fillText(teksLabel, titikMulaiX, 258);
+
+            ctx.fillStyle = '#000000';
+            ctx.font = '800 33px ' + webFont;
+            ctx.fillText(teksNominal, titikMulaiX + lebarLabel, 258);
+
+            var qrSource = canvasEl.querySelector('canvas') || canvasEl.querySelector('img');
+            if (qrSource) {
+              ctx.drawImage(qrSource, 121.5, 325, 472, 472);
+            }
+
+            var link = document.createElement('a');
+            link.download = 'QRIS-Sohad-Studio-Rp' + angkaTotal + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            btn.innerHTML = '⬇ Unduh QRIS';
+          };
+
+          bgImg.onerror = function () {
+            alert('Gagal memuat template gambar QRIS.');
+            btn.innerHTML = '⬇ Unduh QRIS';
+          };
+        });
+      }
+    }
+
+    /* RENDER DETAIL METODE PEMBAYARAN (BSI / DANA / QRIS / LAINNYA) */
+    function renderPaymentMethodDetail(config) {
+      var selectEl = document.getElementById(config.selectId);
+      var infoBox = document.getElementById(config.infoBoxId);
+      var qrisContainer = document.getElementById(config.qrisContainerId);
+      if (!selectEl || !infoBox) return;
+
+      var method = selectEl.value;
+      var nominal = Number(config.getNominal() || 0);
+
+      if (!method) {
+        infoBox.classList.add('hidden');
+        infoBox.innerHTML = '';
+        if (qrisContainer) qrisContainer.innerHTML = '';
+        return;
+      }
+
+      var NO_REK_BSI = '7315607552';
+      var NAMA_BSI   = 'Shofwatul Hady';
+      var LOGO_BSI   = 'https://upload.wikimedia.org/wikipedia/commons/a/a0/Bank_Syariah_Indonesia.svg';
+
+      var NO_DANA    = '08158881421';
+      var NAMA_DANA  = 'Shofwatul Hady';
+      var LOGO_DANA  = 'https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/dana.png';
+
+      infoBox.classList.remove('hidden');
+
+      if (method === 'Transfer Bank BSI') {
+        infoBox.innerHTML =
+          '<h4>Transfer Bank BSI</h4>' +
+          '<div style="margin:8px 0; padding:10px 12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+            '<div style="display:flex; align-items:center; gap:10px; min-width:0;">' +
+              '<div style="width:52px; height:36px; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; display:flex; align-items:center; justify-content:center; padding:4px; flex-shrink:0;">' +
+                '<img src="' + LOGO_BSI + '" alt="BSI" style="max-width:100%; max-height:100%; object-fit:contain; margin:0; display:block;"/>' +
+              '</div>' +
+              '<div style="min-width:0;">' +
+                '<div style="font-size:11px; color:#64748b;">Nomor Rekening BSI</div>' +
+                '<div style="font-size:13.5px; font-weight:800; color:#0f172a; letter-spacing:0.3px;">' + NO_REK_BSI + '</div>' +
+                '<div style="font-size:11px; color:#334155;">a.n. <strong>' + NAMA_BSI + '</strong></div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="btn-salin-bayar" data-copy="' + NO_REK_BSI + '" style="background:#111111; color:#ffffff; border:none; padding:7px 12px; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">Salin</button>' +
+          '</div>' +
+          '<p>Nominal pembayaran: <strong>' + formatRp(nominal) + '</strong>. Konfirmasi bukti transfer ke pengurus setelah mengirim pengajuan.</p>';
+      } else if (method === 'DANA / E-Wallet') {
+        infoBox.innerHTML =
+          '<h4>DANA / E-Wallet</h4>' +
+          '<div style="margin:8px 0; padding:10px 12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
+            '<div style="display:flex; align-items:center; gap:10px; min-width:0;">' +
+              '<div style="width:52px; height:36px; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; display:flex; align-items:center; justify-content:center; padding:4px; flex-shrink:0;">' +
+                '<img src="' + LOGO_DANA + '" alt="DANA" style="max-width:100%; max-height:100%; object-fit:contain; margin:0; display:block;"/>' +
+              '</div>' +
+              '<div style="min-width:0;">' +
+                '<div style="font-size:11px; color:#64748b;">Nomor DANA / E-Wallet</div>' +
+                '<div style="font-size:13.5px; font-weight:800; color:#0f172a; letter-spacing:0.3px;">' + NO_DANA + '</div>' +
+                '<div style="font-size:11px; color:#334155;">a.n. <strong>' + NAMA_DANA + '</strong></div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="btn-salin-bayar" data-copy="' + NO_DANA + '" style="background:#111111; color:#ffffff; border:none; padding:7px 12px; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">Salin</button>' +
+          '</div>' +
+          '<p>Nominal pembayaran: <strong>' + formatRp(nominal) + '</strong>. Kirim bukti transfer saat konfirmasi di WhatsApp.</p>';
+      } else if (method === 'QRIS') {
+        infoBox.innerHTML =
+          '<div class="qris-header-inline">' +
+            '<img src="https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/qris.png" alt="QRIS"/>' +
+            '<h4 style="margin:0;">Bayar Pakai QRIS</h4>' +
+          '</div>' +
+          '<p>Scan QRIS di bawah (Nominal otomatis terisi sesuai tagihan Anda).</p>';
+      } else if (method === 'Potong Saldo Sangu Pecil') {
+        var saldoSekarang = Number((waliState.santri && waliState.santri.saldo) || 0);
+        infoBox.innerHTML =
+          '<h4>Potong Saldo Sangu Pecil</h4>' +
+          '<p>Saldo saat ini: <strong>' + formatRp(saldoSekarang) + '</strong> • Tagihan kas: <strong>' + formatRp(nominal) + '</strong>. Saldo santri akan otomatis terpotong setelah dikonfirmasi.</p>';
+      } else {
+        infoBox.innerHTML =
+          '<h4>Titip Tunai ke Pengurus</h4>' +
+          '<p>Nominal setoran: <strong>' + formatRp(nominal) + '</strong>. Serahkan uang tunai langsung kepada pengurus/bendahara pondok.</p>';
+      }
+
+      renderQRISWidget({
+        containerId: config.qrisContainerId,
+        selectId: config.selectId,
+        nominal: nominal,
+        prefix: config.prefix,
+        ctaLabel: config.ctaLabel
+      });
+    }
+
+    function updateTopupPaymentUI() {
+      renderPaymentMethodDetail({
+        selectId: 'topupMetode',
+        infoBoxId: 'topupPaymentInfo',
+        qrisContainerId: 'topupQrisContainer',
+        prefix: 'topup',
+        ctaLabel: 'Ajukan TopUp',
+        getNominal: function () {
+          return Number(document.getElementById('topupNominal').value || 0);
+        }
+      });
+    }
+
+    function updateKasPaymentUI() {
+      renderPaymentMethodDetail({
+        selectId: 'kasMetodeBayar',
+        infoBoxId: 'kasPaymentInfo',
+        qrisContainerId: 'kasQrisContainer',
+        prefix: 'kas',
+        ctaLabel: 'Bayar Kas Sekarang',
+        getNominal: function () {
+          return Number((selectedKasItem && selectedKasItem.nominal) || 0);
+        }
+      });
+    }
+
+    document.getElementById('topupMetode').addEventListener('change', updateTopupPaymentUI);
+    document.getElementById('topupNominal').addEventListener('input', function () {
+      if (document.getElementById('topupMetode').value) {
+        updateTopupPaymentUI();
+      }
+    });
+    document.getElementById('kasMetodeBayar').addEventListener('change', updateKasPaymentUI);
+
+    /* =====================================================================
+       LOGIKA PORTAL WALI SANTRI
+    ===================================================================== */
     function normalizePhotoUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
       if (!url) return '';
@@ -1535,7 +2004,6 @@
           throw new Error((json && json.message) || 'Gagal memperbarui PIN di database.');
         }
 
-        // Perbarui PIN pada sesi aktif agar tetap terautentikasi
         currentSession.pin = pinBaru;
         localStorage.setItem(WALI_SESSION_KEY, JSON.stringify({
           nis: currentSession.nis,
@@ -1586,9 +2054,13 @@
 
     document.getElementById('waliStatusKartu').addEventListener('click', syncDataNow);
 
+    // Chip nominal cepat pada TopUp -> otomatis update info rekening / QRIS
     document.querySelectorAll('.chip[data-amt]').forEach(ch => {
       ch.addEventListener('click', () => {
         document.getElementById('topupNominal').value = ch.dataset.amt;
+        if (document.getElementById('topupMetode').value) {
+          updateTopupPaymentUI();
+        }
       });
     });
 
@@ -1596,7 +2068,7 @@
     document.getElementById('btnKonfirmasiPengurus').addEventListener('click', () => {
       const s = waliState.santri || currentSession || {};
       const nominalVal = Number(document.getElementById('topupNominal').value || 0);
-      const metodeVal = document.getElementById('topupMetode').value || 'Transfer Bank';
+      const metodeVal = document.getElementById('topupMetode').value || 'Transfer Bank BSI';
       const catatanVal = document.getElementById('topupCatatan').value.trim();
 
       const nominalText = nominalVal > 0 ? formatRp(nominalVal) : '(belum diisi)';
@@ -1641,7 +2113,6 @@
       }
     }
 
-    // ================= HITUNG TUNGGAKAN TERHITUNG SAMPAI BULAN INI SAJA =================
     function hitungTunggakanSampaiBulanIni(kasList, fallbackTunggakan) {
       if (!Array.isArray(kasList) || kasList.length === 0) {
         return Number(fallbackTunggakan || 0);
@@ -1649,7 +2120,7 @@
 
       const now = new Date();
       const currentYear = now.getFullYear();
-      const currentMonth = now.getMonth() + 1; // 1 - 12
+      const currentMonth = now.getMonth() + 1;
 
       return kasList.reduce((total, item) => {
         const isLunas = String(item.status || '').trim().toLowerCase() === 'lunas';
@@ -1659,7 +2130,6 @@
         const bulanRaw = String(item.bulan || '').trim().toLowerCase();
         const bulanNum = Number(bulanRaw) || BULAN_MAP[bulanRaw] || 0;
 
-        // Jangan hitung bulan yang belum berjalan (bulan mendatang)
         if (tahunItem > currentYear) return total;
         if (tahunItem === currentYear && bulanNum > currentMonth) return total;
 
@@ -1693,7 +2163,6 @@
 
       const tunggakanTerhitung = hitungTunggakanSampaiBulanIni(waliState.kas_bulanan, s.tunggakan);
 
-      // Header & Kartu Utama
       document.getElementById('waliNamaSantri').textContent = s.nama || '-';
       document.getElementById('waliStatusKartu').textContent = s.status || 'AKTIF';
       document.getElementById('waliInfoNis').textContent = `NIS: ${s.nis || '-'}`;
@@ -1704,7 +2173,6 @@
       document.getElementById('waliSisaLimit').textContent = formatRp(s.sisa_limit);
       document.getElementById('waliTunggakan').textContent = formatRp(tunggakanTerhitung);
 
-      // Isi Tab Profile lengkap dari sheet Santri
       document.getElementById('profStatusBadge').textContent = s.status || 'AKTIF';
       document.getElementById('profNamaHeader').textContent = s.nama || '-';
       document.getElementById('profNisHeader').textContent = `NIS: ${s.nis || '-'}`;
@@ -1806,7 +2274,7 @@
       }).join('');
     }
 
-    // ================= KAS BULANAN DENGAN TOMBOL BAYAR DI SEBELAH "BELUM" =================
+    // ================= KAS BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS =================
     function renderKasList() {
       const el = document.getElementById('listKasWali');
       const list = waliState.kas_bulanan || [];
@@ -1849,6 +2317,7 @@
           document.getElementById('kasModalPeriode').textContent = `${item.bulan || '-'} ${item.tahun || '2026'}`;
           document.getElementById('kasModalNominal').textContent = formatRp(item.nominal);
           document.getElementById('kasCatatanBayar').value = '';
+          updateKasPaymentUI();
           openModal('modalBayarKas');
         });
       });
@@ -1965,6 +2434,10 @@
         showAlert('topupAlert', 'Minimal pengajuan top-up adalah Rp 5.000.', 'err');
         return;
       }
+      if (!metode) {
+        showAlert('topupAlert', 'Silakan pilih metode pembayaran terlebih dahulu.', 'err');
+        return;
+      }
 
       const btn = document.getElementById('btnKirimTopup');
       btn.disabled = true;
@@ -1989,6 +2462,7 @@
 
         showAlert('topupAlert', json.message || 'Pengajuan TopUp berhasil dikirim!', 'ok');
         document.getElementById('formTopupWali').reset();
+        updateTopupPaymentUI();
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
         showAlert('topupAlert', err.message, 'err');
@@ -2001,7 +2475,6 @@
     (async function initWaliDashboard() {
       if (!currentSession) return;
 
-      // 1. Render instan 0 detik dari cache login
       try {
         const raw = JSON.parse(localStorage.getItem(WALI_SESSION_KEY) || 'null');
         if (raw && raw.cachedData && raw.cachedData.santri) {
@@ -2015,7 +2488,6 @@
         }
       } catch (_) {}
 
-      // 2. Sinkron data terbaru di latar belakang tanpa memblokir tampilan
       try {
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
