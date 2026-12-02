@@ -149,6 +149,11 @@
       border: none;
     }
 
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--green-main);
       color: #ffffff;
@@ -215,6 +220,10 @@
       color: var(--danger);
     }
 
+    .status-msg.ok {
+      color: var(--green-mid);
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -241,7 +250,7 @@
         <div class="header-title">Generator QR Code Santri</div>
         <div class="header-sub">PPS. NU Raden Keunyeup • Tahun Ajaran 2026-2027</div>
       </div>
-      <div class="badge-qr">Mode QR Code Saja</div>
+      <div class="badge-qr">Terhubung Database</div>
     </header>
 
     <div class="grid-2">
@@ -250,12 +259,12 @@
         <h2 class="card-title">Data Santri untuk QR Code</h2>
 
         <div class="field-group">
-          <label class="field-label" for="selectSantri">Ambil dari Database Santri (Opsional)</label>
+          <label class="field-label" for="selectSantri">Pilih dari Database Santri</label>
           <div style="display:flex; gap:8px;">
             <select id="selectSantri" class="select-control">
-              <option value="">-- Pilih Santri atau Isi Manual --</option>
+              <option value="">-- Memuat data santri... --</option>
             </select>
-            <button id="btnLoadSantri" class="btn btn-soft" type="button">Muat</button>
+            <button id="btnLoadSantri" class="btn btn-soft" type="button" title="Muat ulang data terbaru dari database">Refresh</button>
           </div>
         </div>
 
@@ -267,19 +276,26 @@
 
           <div class="field-group">
             <label class="field-label" for="inputNama">Nama Santri</label>
-            <input id="inputNama" class="input-control" type="text" placeholder="Contoh: Abdul Hadi" />
+            <input id="inputNama" class="input-control" type="text" placeholder="Contoh: Aidil Zakwan" />
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="inputKamar">Kamar / Asrama</label>
-            <input id="inputKamar" class="input-control" type="text" placeholder="Contoh: Aspontren" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="field-group">
+              <label class="field-label" for="inputKamar">Kamar</label>
+              <input id="inputKamar" class="input-control" type="text" placeholder="Contoh: Kamar A" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inputKelas">Kelas Sekolah</label>
+              <input id="inputKelas" class="input-control" type="text" placeholder="Contoh: 2 Mts" />
+            </div>
           </div>
 
           <div class="field-group">
             <label class="field-label" for="selectFormatQr">Isi Data QR Code</label>
             <select id="selectFormatQr" class="select-control">
               <option value="NIS_ONLY">Hanya NIS (Direkomendasikan untuk Kasir)</option>
-              <option value="JSON_SANTRI">Format JSON (NIS, Nama, Kamar)</option>
+              <option value="JSON_SANTRI">Format JSON (NIS, Nama, Kamar, Kelas)</option>
             </select>
           </div>
 
@@ -299,7 +315,7 @@
         <div class="qr-preview-wrap">
           <div id="qrCanvasContainer" class="qr-box"></div>
           <div id="previewNama" class="qr-info-nama">Belum ada QR Code</div>
-          <div id="previewDetail" class="qr-info-sub">Masukkan NIS lalu klik Generate QR Code</div>
+          <div id="previewDetail" class="qr-info-sub">Pilih santri atau masukkan NIS lalu klik Generate QR Code</div>
         </div>
       </section>
     </div>
@@ -311,31 +327,32 @@
     let qrInstance = null;
     let santriCache = [];
 
-    function setStatus(msg, isErr = false) {
+    function setStatus(msg, type = '') {
       const el = document.getElementById('statusMsg');
       el.textContent = msg;
-      el.className = 'status-msg' + (isErr ? ' err' : '');
+      el.className = 'status-msg' + (type ? ' ' + type : '');
     }
 
-    function buildQrPayload(nis, nama, kamar, mode) {
+    function buildQrPayload(nis, nama, kamar, kelas, mode) {
       if (mode === 'JSON_SANTRI') {
         return JSON.stringify({
           nis: String(nis).trim(),
           nama: String(nama || '').trim(),
-          kamar: String(kamar || '').trim()
+          kamar: String(kamar || '').trim(),
+          kelas_sekolah: String(kelas || '').trim()
         });
       }
       return String(nis).trim();
     }
 
-    function renderQrCode(nis, nama, kamar, mode) {
+    function renderQrCode(nis, nama, kamar, kelas, mode) {
       const cleanNis = String(nis || '').trim();
       if (!cleanNis) {
-        setStatus('NIS santri wajib diisi.', true);
+        setStatus('NIS santri wajib diisi.', 'err');
         return;
       }
 
-      const payload = buildQrPayload(cleanNis, nama, kamar, mode);
+      const payload = buildQrPayload(cleanNis, nama, kamar, kelas, mode);
       const container = document.getElementById('qrCanvasContainer');
       container.innerHTML = '';
 
@@ -349,51 +366,105 @@
       });
 
       document.getElementById('previewNama').textContent = nama ? nama.trim() : 'Santri';
-      document.getElementById('previewDetail').textContent =
-        `NIS: ${cleanNis}${kamar ? ' • ' + kamar.trim() : ''}`;
-      setStatus('QR Code berhasil dibuat.');
+      const metaParts = [
+        `NIS: ${cleanNis}`,
+        kamar ? kamar.trim() : '',
+        kelas ? kelas.trim() : ''
+      ].filter(Boolean);
+      document.getElementById('previewDetail').textContent = metaParts.join(' • ');
+      setStatus('QR Code siap digunakan.', 'ok');
+    }
+
+    function applySantriToForm(item) {
+      if (!item) return;
+      const nis = item.nis || '';
+      const nama = item.nama || '';
+      const kamar = item.kamar || '';
+      const kelas = item.kelas_sekolah || item.kelas || '';
+
+      document.getElementById('inputNis').value = nis;
+      document.getElementById('inputNama').value = nama;
+      document.getElementById('inputKamar').value = kamar;
+      document.getElementById('inputKelas').value = kelas;
+
+      renderQrCode(
+        nis,
+        nama,
+        kamar,
+        kelas,
+        document.getElementById('selectFormatQr').value
+      );
     }
 
     async function fetchSantriList() {
       const btn = document.getElementById('btnLoadSantri');
+      const sel = document.getElementById('selectSantri');
       btn.disabled = true;
-      btn.textContent = '...';
+      btn.textContent = 'Memuat...';
+      setStatus('Menyinkronkan data santri dari database...');
+
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=getSantriList`);
-        const json = await res.json();
-        if (json && json.ok && Array.isArray(json.santri)) {
-          santriCache = json.santri;
-          const sel = document.getElementById('selectSantri');
-          sel.innerHTML = '<option value="">-- Pilih Santri --</option>';
+        // Menggunakan endpoint getKasirData yang sudah sinkron dengan Code.gs
+        let res = await fetch(`${SCRIPT_URL}?action=getKasirData`);
+        let json = await res.json();
+
+        let list = (json && json.ok && Array.isArray(json.santri_list))
+          ? json.santri_list
+          : (json && json.ok && Array.isArray(json.santri))
+            ? json.santri
+            : null;
+
+        // Cadangan ke getAdminDashboard jika diperlukan
+        if (!list) {
+          res = await fetch(`${SCRIPT_URL}?action=getAdminDashboard`);
+          json = await res.json();
+          if (json && json.ok && Array.isArray(json.santri)) {
+            list = json.santri;
+          }
+        }
+
+        if (Array.isArray(list) && list.length > 0) {
+          santriCache = list;
+          sel.innerHTML = '<option value="">-- Pilih Santri dari Database --</option>';
           santriCache.forEach((s, idx) => {
             const opt = document.createElement('option');
             opt.value = String(idx);
-            opt.textContent = `${s.nis} - ${s.nama}`;
+            const infoTambahan = [s.kamar, s.kelas_sekolah || s.kelas].filter(Boolean).join(' / ');
+            opt.textContent = `${s.nis} - ${s.nama}${infoTambahan ? ' (' + infoTambahan + ')' : ''}`;
             sel.appendChild(opt);
           });
-          setStatus(`Berhasil memuat ${santriCache.length} data santri.`);
+
+          // Otomatis pilih dan tampilkan QR santri pertama dari database
+          sel.value = '0';
+          applySantriToForm(santriCache[0]);
+          setStatus(`Tersinkron: ${santriCache.length} data santri dimuat dari database.`, 'ok');
         } else {
-          setStatus('Daftar santri belum tersedia di endpoint; silakan ketik NIS/Nama manual.', false);
+          sel.innerHTML = '<option value="">-- Data Santri Kosong / Input Manual --</option>';
+          setStatus('Belum ada data santri di sheet; silakan isi NIS & Nama manual.', 'err');
         }
-      } catch (_) {
-        setStatus('Mode input manual aktif (isi NIS & Nama langsung).', false);
+      } catch (err) {
+        sel.innerHTML = '<option value="">-- Gagal Koneksi (Mode Manual) --</option>';
+        setStatus('Gagal terhubung ke database; silakan ketik NIS & Nama secara manual.', 'err');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Muat';
+        btn.textContent = 'Refresh';
       }
     }
 
     document.getElementById('selectSantri').addEventListener('change', (e) => {
+      if (e.target.value === '') return;
       const idx = Number(e.target.value);
-      const item = santriCache[idx];
-      if (!item) return;
-      document.getElementById('inputNis').value = item.nis || '';
-      document.getElementById('inputNama').value = item.nama || '';
-      document.getElementById('inputKamar').value = item.kamar || '';
+      applySantriToForm(santriCache[idx]);
+    });
+
+    document.getElementById('selectFormatQr').addEventListener('change', () => {
+      const nis = document.getElementById('inputNis').value.trim();
+      if (!nis) return;
       renderQrCode(
-        item.nis,
-        item.nama,
-        item.kamar,
+        nis,
+        document.getElementById('inputNama').value,
+        document.getElementById('inputKamar').value,
+        document.getElementById('inputKelas').value,
         document.getElementById('selectFormatQr').value
       );
     });
@@ -406,12 +477,14 @@
         document.getElementById('inputNis').value,
         document.getElementById('inputNama').value,
         document.getElementById('inputKamar').value,
+        document.getElementById('inputKelas').value,
         document.getElementById('selectFormatQr').value
       );
     });
 
     document.getElementById('btnDownloadQr').addEventListener('click', () => {
       const nis = document.getElementById('inputNis').value.trim();
+      const nama = document.getElementById('inputNama').value.trim().replace(/\s+/g, '-');
       const canvas = document.querySelector('#qrCanvasContainer canvas');
       const img = document.querySelector('#qrCanvasContainer img');
 
@@ -423,13 +496,13 @@
       }
 
       if (!dataUrl) {
-        setStatus('Generate QR Code terlebih dahulu sebelum mengunduh.', true);
+        setStatus('Generate QR Code terlebih dahulu sebelum mengunduh.', 'err');
         return;
       }
 
       const link = document.createElement('a');
       link.href = dataUrl;
-      link.download = `QR-Santri-${nis || 'kode'}.png`;
+      link.download = `QR-${nis || 'Santri'}${nama ? '-' + nama : ''}.png`;
       link.click();
     });
 
@@ -437,8 +510,8 @@
       window.print();
     });
 
-    // Tampilkan contoh awal saat halaman dibuka
-    renderQrCode('2026001', 'Abdul Hadi', 'Aspontren', 'NIS_ONLY');
+    // Otomatis sinkronkan dengan database saat halaman dibuka
+    fetchSantriList();
   </script>
 </body>
 </html>
