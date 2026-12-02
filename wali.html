@@ -8,6 +8,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    // Proteksi langsung: wajib melewati login.html jika belum ada sesi
+    (function () {
+      try {
+        const raw = localStorage.getItem('atm_santri_wali_session_v1');
+        const sess = JSON.parse(raw || 'null');
+        if (!sess || !sess.nis || !sess.pin) {
+          window.location.replace('login.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
   <style>
     :root {
       --green-dark: #0f4c36;
@@ -102,6 +116,55 @@
       cursor: not-allowed;
     }
 
+    .btn-wa-secondary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border: 1.5px solid #16a34a;
+      border-radius: 13px;
+      background: #f0fdf4;
+      color: #15803d;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-wa-secondary:hover {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-logout {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12.5px 16px;
+      border: 1.5px solid #fecaca;
+      border-radius: 13px;
+      background: #fef2f2;
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-logout:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
     .alert-box {
       padding: 10px 12px;
       border-radius: 12px;
@@ -129,7 +192,6 @@
       padding: 14px 16px 24px;
     }
 
-    /* Top Header (Assalamualaikum + Avatar + Refresh) */
     .top-header {
       display: flex;
       align-items: center;
@@ -208,7 +270,6 @@
       color: var(--green-dark);
     }
 
-    /* Kartu Saldo Utama */
     .saldo-hero {
       background: linear-gradient(135deg, #1b7a58 0%, #0d4531 100%);
       color: #ffffff;
@@ -276,7 +337,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* Section & Menu Cepat Grid */
     .section-card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -362,7 +422,6 @@
       line-height: 1.25;
     }
 
-    /* Info Santri Ringkas */
     .santri-strip {
       display: flex;
       align-items: center;
@@ -381,6 +440,31 @@
     }
 
     /* ================= LIST RIWAYAT & KAS ================= */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-color: var(--green-border);
+    }
+
     .list-row {
       display: flex;
       align-items: center;
@@ -486,6 +570,82 @@
       color: var(--green-dark);
     }
 
+    /* ================= PROFIL SANTRI ================= */
+    .profile-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 0 18px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar-lg {
+      width: 84px;
+      height: 84px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 2.5px solid var(--green-main);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .profile-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .profile-nis {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      font-size: 12.5px;
+    }
+
+    .profile-item-label {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .profile-item-val {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
     /* ================= BOTTOM NAVIGATION ================= */
     .bottom-nav {
       position: fixed;
@@ -532,7 +692,7 @@
     }
   </style>
 </head>
-<body>
+  <body>
 
   <!-- ================= DASHBOARD WALI SANTRI ================= -->
   <main id="dashboardView" class="wali-container">
@@ -575,7 +735,7 @@
       </div>
     </section>
 
-    <!-- HALAMAN / TAB 1: BERANDA -->
+    <!-- TAB 1: BERANDA -->
     <section id="tabBeranda">
       <div class="section-card">
         <div class="section-head">
@@ -592,17 +752,17 @@
         </div>
 
         <div class="menu-grid">
-          <button type="button" class="menu-item" data-jump="mutasi">
+          <button type="button" class="menu-item" data-jump="riwayat">
             <span class="menu-icon ic-purple"><i class="fa-solid fa-clock-rotate-left"></i></span>
-            <span class="menu-label">Riwayat Jajan</span>
+            <span class="menu-label">Riwayat Transaksi</span>
           </button>
 
           <button type="button" class="menu-item" data-jump="topup">
             <span class="menu-icon ic-green"><i class="fa-solid fa-circle-plus"></i></span>
-            <span class="menu-label">Top-Up Saldo</span>
+            <span class="menu-label">TopUp Saldo</span>
           </button>
 
-          <button type="button" class="menu-item" data-jump="kas">
+          <button type="button" class="menu-item" id="btnOpenKasModal">
             <span class="menu-icon ic-amber"><i class="fa-solid fa-calendar-check"></i></span>
             <span class="menu-label">Kas Bulanan</span>
           </button>
@@ -612,19 +772,19 @@
             <span class="menu-label">Batas Jajan</span>
           </button>
 
-          <button type="button" class="menu-item" data-jump="mutasi">
-            <span class="menu-icon ic-rose"><i class="fa-solid fa-receipt"></i></span>
-            <span class="menu-label">Mutasi Masuk</span>
+          <button type="button" class="menu-item" data-jump="riwayat" data-filter="SETOR">
+            <span class="menu-icon ic-rose"><i class="fa-solid fa-arrow-down"></i></span>
+            <span class="menu-label">Setor Tunai</span>
           </button>
 
-          <button type="button" class="menu-item" data-jump="topup">
-            <span class="menu-icon ic-teal"><i class="fa-solid fa-hourglass-half"></i></span>
-            <span class="menu-label">Status Top-Up</span>
+          <button type="button" class="menu-item" data-jump="riwayat" data-filter="TARIK">
+            <span class="menu-icon ic-teal"><i class="fa-solid fa-money-bill-wave"></i></span>
+            <span class="menu-label">Tarik Tunai</span>
           </button>
 
-          <button type="button" class="menu-item" data-jump="kas">
-            <span class="menu-icon ic-indigo"><i class="fa-solid fa-file-invoice-dollar"></i></span>
-            <span class="menu-label">Tagihan Kas</span>
+          <button type="button" class="menu-item" data-jump="profile">
+            <span class="menu-icon ic-indigo"><i class="fa-solid fa-id-card"></i></span>
+            <span class="menu-label">Profile Santri</span>
           </button>
 
           <button type="button" class="menu-item" id="btnQuickRefresh">
@@ -637,7 +797,7 @@
       <div class="section-card">
         <div class="section-head">
           <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Aktivitas Terbaru</span>
-          <button type="button" class="section-link" data-jump="mutasi">Lihat Semua</button>
+          <button type="button" class="section-link" data-jump="riwayat">Lihat Semua</button>
         </div>
         <div id="listAktivitasTerbaru">
           <p class="row-sub">Memuat aktivitas transaksi...</p>
@@ -645,27 +805,34 @@
       </div>
     </section>
 
-    <!-- HALAMAN / TAB 2: MUTASI -->
-    <section id="tabMutasi" class="section-card hidden">
+    <!-- TAB 2: RIWAYAT (TARIK & SETOR TUNAI) -->
+    <section id="tabRiwayat" class="section-card hidden">
       <div class="section-head">
-        <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Riwayat Jajan &amp; Setor</span>
+        <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Riwayat Tarik &amp; Setor Tunai</span>
         <span id="countMutasi" style="font-size:11.5px; color:var(--muted); font-weight:700;">0 Transaksi</span>
       </div>
+
+      <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-riwayat-filter="ALL">Semua</button>
+        <button type="button" class="filter-pill" data-riwayat-filter="SETOR">Setor Tunai</button>
+        <button type="button" class="filter-pill" data-riwayat-filter="TARIK">Tarik Tunai</button>
+      </div>
+
       <div id="listMutasiWali">
         <p class="row-sub">Belum ada riwayat transaksi.</p>
       </div>
     </section>
 
-    <!-- HALAMAN / TAB 3: TOP-UP -->
+    <!-- TAB 3: TOPUP -->
     <section id="tabTopup" class="hidden">
       <div class="section-card">
         <div class="section-head">
-          <span class="section-title"><i class="fa-solid fa-circle-plus" style="color:var(--green-main);"></i> Konfirmasi Transfer Top-Up</span>
+          <span class="section-title"><i class="fa-solid fa-circle-plus" style="color:var(--green-main);"></i> Pengajuan TopUp Saldo</span>
         </div>
 
         <div class="rekening-box">
           <strong>Info Rekening Bendahara Pondok:</strong><br />
-          Silakan transfer ke rekening resmi PPS. NU Raden Keunyeup, lalu isi formulir di bawah ini agar saldo segera diproses oleh kasir/admin pondok.
+          Silakan transfer ke rekening resmi PPS. NU Raden Keunyeup atau titip tunai, lalu isi nominal di bawah ini untuk mengajukan TopUp.
         </div>
 
         <form id="formTopupWali">
@@ -690,12 +857,16 @@
           </div>
 
           <div class="f-group">
-            <label class="f-label" for="topupCatatan">Nama Pengirim / Link Bukti Transfer *</label>
-            <input id="topupCatatan" class="f-input" type="text" placeholder="Contoh: Transfer a.n. H. Ahmad / https://drive.google.com/..." required />
+            <label class="f-label" for="topupCatatan">Nama Pengirim / Link Bukti Transfer (Opsional)</label>
+            <input id="topupCatatan" class="f-input" type="text" placeholder="Contoh: Transfer a.n. H. Ahmad / https://drive.google.com/..." />
           </div>
 
           <button id="btnKirimTopup" class="btn-primary" type="submit">
-            <i class="fa-solid fa-paper-plane"></i> Kirim Konfirmasi Top-Up
+            <i class="fa-solid fa-paper-plane"></i> Ajukan TopUp
+          </button>
+
+          <button id="btnKonfirmasiPengurus" class="btn-wa-secondary" type="button">
+            <i class="fa-brands fa-whatsapp"></i> Konfirmasi Pengurus
           </button>
 
           <div id="topupAlert" class="alert-box hidden"></div>
@@ -712,7 +883,63 @@
       </div>
     </section>
 
-    <!-- HALAMAN / TAB 4: KAS BULANAN -->
+    <!-- TAB 4: PROFILE SANTRI -->
+    <section id="tabProfile" class="section-card hidden">
+      <div class="section-head">
+        <span class="section-title"><i class="fa-solid fa-user-graduate" style="color:var(--green-main);"></i> Profile Santri</span>
+        <span id="profStatusBadge" class="pill ok">AKTIF</span>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-avatar-lg">
+          <img id="profFoto" src="" alt="Foto Santri" class="hidden" />
+          <span id="profInisial">SN</span>
+        </div>
+        <div id="profNamaHeader" class="profile-name">-</div>
+        <div id="profNisHeader" class="profile-nis">NIS: -</div>
+      </div>
+
+      <div class="profile-list">
+        <div class="profile-item">
+          <span class="profile-item-label">Nama Lengkap</span>
+          <span id="profNama" class="profile-item-val">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item-label">NIS</span>
+          <span id="profNis" class="profile-item-val">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item-label">Kamar</span>
+          <span id="profKamar" class="profile-item-val">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item-label">Kelas Sekolah</span>
+          <span id="profKelas" class="profile-item-val">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item-label">Nama Ayah</span>
+          <span id="profNamaAyah" class="profile-item-val">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item-label">Nama Ibu</span>
+          <span id="profNamaIbu" class="profile-item-val">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item-label">No. HP Ortu / Wali</span>
+          <span id="profNoHp" class="profile-item-val">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item-label">Alamat</span>
+          <span id="profAlamat" class="profile-item-val">-</span>
+        </div>
+      </div>
+
+      <button id="btnLogoutWali" type="button" class="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Keluar
+      </button>
+    </section>
+
+    <!-- MODAL STATUS KAS BULANAN (DARI MENU CEPAT BERANDA) -->
     <section id="tabKas" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-main);"></i> Status Kas Bulanan Santri</span>
@@ -723,48 +950,53 @@
       </div>
     </section>
 
-    <!-- NAVIGASI BAWAH -->
+    <!-- NAVIGASI BAWAH: BERANDA - RIWAYAT - TOPUP - PROFILE -->
     <nav class="bottom-nav" aria-label="Navigasi Utama Wali">
       <div class="bottom-nav-inner">
         <button type="button" class="nav-btn active" data-tab="beranda">
           <i class="fa-solid fa-house"></i>
           <span>Beranda</span>
         </button>
-        <button type="button" class="nav-btn" data-tab="mutasi">
-          <i class="fa-solid fa-right-left"></i>
-          <span>Mutasi</span>
+        <button type="button" class="nav-btn" data-tab="riwayat">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Riwayat</span>
         </button>
         <button type="button" class="nav-btn" data-tab="topup">
           <i class="fa-solid fa-wallet"></i>
-          <span>Top-Up</span>
+          <span>TopUp</span>
         </button>
-        <button type="button" class="nav-btn" data-tab="kas">
-          <i class="fa-solid fa-file-invoice"></i>
-          <span>Kas</span>
+        <button type="button" class="nav-btn" data-tab="profile">
+          <i class="fa-solid fa-user"></i>
+          <span>Profile</span>
         </button>
       </div>
     </nav>
   </main>
-
-  <script>
+    <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
+    const PENGURUS_WA_NUMBER = '6285111311421';
 
-    // Ambil NIS & PIN dari parameter URL (?nis=...&pin=...), localStorage, atau ganti nilai default di bawah ini
-    const urlParams = new URLSearchParams(window.location.search);
-    const savedSession = (() => {
+    // Wajib masuk lewat login.html: jika tidak ada sesi valid, kembalikan ke login.html
+    const currentSession = (() => {
       try {
-        return JSON.parse(localStorage.getItem(WALI_SESSION_KEY) || 'null');
+        const raw = localStorage.getItem(WALI_SESSION_KEY);
+        const parsed = JSON.parse(raw || 'null');
+        if (!parsed || !parsed.nis || !parsed.pin) {
+          window.location.replace('login.html');
+          return null;
+        }
+        return {
+          nis: String(parsed.nis).trim(),
+          pin: String(parsed.pin).trim()
+        };
       } catch (_) {
+        window.location.replace('login.html');
         return null;
       }
     })();
 
-    let currentSession = {
-      nis: urlParams.get('nis') || (savedSession && savedSession.nis) || '2026001',
-      pin: urlParams.get('pin') || (savedSession && savedSession.pin) || '1234'
-    };
-
+    let riwayatFilter = 'ALL';
     let waliState = {
       santri: null,
       riwayat: [],
@@ -777,9 +1009,9 @@
     function normalizePhotoUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
       if (!url) return '';
-      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-      if (fileMatch && fileMatch[1]) {
-        return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w300`;
+      const fileMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (url.includes('drive.google.com') && fileMatch && fileMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
       }
       return url;
     }
@@ -800,8 +1032,9 @@
         b.classList.toggle('active', b.dataset.tab === target);
       });
       document.getElementById('tabBeranda').classList.toggle('hidden', target !== 'beranda');
-      document.getElementById('tabMutasi').classList.toggle('hidden', target !== 'mutasi');
+      document.getElementById('tabRiwayat').classList.toggle('hidden', target !== 'riwayat');
       document.getElementById('tabTopup').classList.toggle('hidden', target !== 'topup');
+      document.getElementById('tabProfile').classList.toggle('hidden', target !== 'profile');
       document.getElementById('tabKas').classList.toggle('hidden', target !== 'kas');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -811,7 +1044,30 @@
     });
 
     document.querySelectorAll('[data-jump]').forEach(el => {
-      el.addEventListener('click', () => switchTab(el.dataset.jump));
+      el.addEventListener('click', () => {
+        const target = el.dataset.jump;
+        const filterVal = el.dataset.filter;
+        if (target === 'riwayat' && filterVal) {
+          setRiwayatFilter(filterVal);
+        }
+        switchTab(target);
+      });
+    });
+
+    function setRiwayatFilter(val) {
+      riwayatFilter = val;
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.riwayatFilter === val);
+      });
+      renderMutasiList();
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => setRiwayatFilter(pill.dataset.riwayatFilter));
+    });
+
+    document.getElementById('btnOpenKasModal').addEventListener('click', () => {
+      switchTab('kas');
     });
 
     document.getElementById('btnQuickLimit').addEventListener('click', () => {
@@ -829,6 +1085,55 @@
       });
     });
 
+    // Tombol Konfirmasi Pengurus (WhatsApp) di bawah Ajukan TopUp
+    document.getElementById('btnKonfirmasiPengurus').addEventListener('click', () => {
+      const s = waliState.santri || currentSession || {};
+      const nominalVal = Number(document.getElementById('topupNominal').value || 0);
+      const metodeVal = document.getElementById('topupMetode').value || 'Transfer Bank';
+      const catatanVal = document.getElementById('topupCatatan').value.trim();
+
+      const nominalText = nominalVal > 0 ? formatRp(nominalVal) : '(belum diisi)';
+      const lines = [
+        `Assalamu'alaikum Pengurus Pondok,`,
+        `Saya wali santri ingin konfirmasi pengajuan TopUp Sangu Pecil:`,
+        `• Nama Santri: ${s.nama || '-'}`,
+        `• NIS: ${s.nis || '-'}`,
+        `• Nominal: ${nominalText}`,
+        `• Metode: ${metodeVal}`,
+        catatanVal ? `• Keterangan / Bukti: ${catatanVal}` : null,
+        `Mohon bantuannya untuk diproses. Terima kasih.`
+      ].filter(Boolean);
+
+      const waUrl = `https://wa.me/${PENGURUS_WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener');
+    });
+
+    // Tombol Keluar di halaman Profile -> kembali ke login.html
+    document.getElementById('btnLogoutWali').addEventListener('click', () => {
+      localStorage.removeItem(WALI_SESSION_KEY);
+      sessionStorage.removeItem(WALI_SESSION_KEY);
+      window.location.replace('login.html');
+    });
+
+    function applyPhotoToElement(imgEl, initEl, rawUrl, initials) {
+      initEl.textContent = initials || 'SN';
+      const normFoto = normalizePhotoUrl(rawUrl);
+      if (normFoto) {
+        imgEl.onload = () => {
+          imgEl.classList.remove('hidden');
+          initEl.classList.add('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          initEl.classList.remove('hidden');
+        };
+        imgEl.src = normFoto;
+      } else {
+        imgEl.classList.add('hidden');
+        initEl.classList.remove('hidden');
+      }
+    }
+
     function renderWaliDashboard() {
       const s = waliState.santri;
       if (!s) return;
@@ -840,25 +1145,19 @@
         .join('')
         .toUpperCase();
 
-      const fotoEl = document.getElementById('waliFoto');
-      const initEl = document.getElementById('waliInisial');
-      initEl.textContent = initials || 'SN';
-
-      const normFoto = normalizePhotoUrl(s.foto_url);
-      if (normFoto) {
-        fotoEl.onload = () => {
-          fotoEl.classList.remove('hidden');
-          initEl.classList.add('hidden');
-        };
-        fotoEl.onerror = () => {
-          fotoEl.classList.add('hidden');
-          initEl.classList.remove('hidden');
-        };
-        fotoEl.src = normFoto;
-      } else {
-        fotoEl.classList.add('hidden');
-        initEl.classList.remove('hidden');
-      }
+      // Avatar header atas & avatar tab Profile
+      applyPhotoToElement(
+        document.getElementById('waliFoto'),
+        document.getElementById('waliInisial'),
+        s.foto_url,
+        initials
+      );
+      applyPhotoToElement(
+        document.getElementById('profFoto'),
+        document.getElementById('profInisial'),
+        s.foto_url,
+        initials
+      );
 
       document.getElementById('waliNamaSantri').textContent = s.nama || '-';
       document.getElementById('waliMetaSantri').textContent = `NIS: ${s.nis} • Kamar: ${s.kamar || '-'}`;
@@ -866,6 +1165,19 @@
       document.getElementById('waliLimitHarian').textContent = formatRp(s.limit_harian);
       document.getElementById('waliSisaLimit').textContent = formatRp(s.sisa_limit);
       document.getElementById('waliStatusKartu').textContent = s.status || 'AKTIF';
+
+      // Isi Tab Profile lengkap dari sheet Santri
+      document.getElementById('profStatusBadge').textContent = s.status || 'AKTIF';
+      document.getElementById('profNamaHeader').textContent = s.nama || '-';
+      document.getElementById('profNisHeader').textContent = `NIS: ${s.nis || '-'}`;
+      document.getElementById('profNama').textContent = s.nama || '-';
+      document.getElementById('profNis').textContent = s.nis || '-';
+      document.getElementById('profKamar').textContent = s.kamar || '-';
+      document.getElementById('profKelas').textContent = s.kelas_sekolah || s.kelas || '-';
+      document.getElementById('profNamaAyah').textContent = s.nama_ayah || '-';
+      document.getElementById('profNamaIbu').textContent = s.nama_ibu || '-';
+      document.getElementById('profNoHp').textContent = s.no_hp_ortu || '-';
+      document.getElementById('profAlamat').textContent = s.alamat || '-';
 
       renderMutasiList();
       renderTopupList();
@@ -875,25 +1187,35 @@
     function renderMutasiList() {
       const el = document.getElementById('listMutasiWali');
       const recentEl = document.getElementById('listAktivitasTerbaru');
-      const list = waliState.riwayat || [];
-      document.getElementById('countMutasi').textContent = `${list.length} Transaksi`;
+      const allList = waliState.riwayat || [];
 
-      if (!list.length) {
-        const emptyMsg = '<p class="row-sub">Belum ada riwayat transaksi untuk santri ini.</p>';
-        el.innerHTML = emptyMsg;
-        recentEl.innerHTML = emptyMsg;
-        return;
-      }
+      const filteredList = allList.filter(t => {
+        const j = String(t.jenis || '').toUpperCase();
+        if (riwayatFilter === 'SETOR') return j.includes('SETOR') || j.includes('TOPUP');
+        if (riwayatFilter === 'TARIK') return j.includes('TARIK') || j.includes('JAJAN');
+        return true;
+      });
+
+      document.getElementById('countMutasi').textContent = `${filteredList.length} Transaksi`;
 
       const mapRow = (t) => {
         const j = String(t.jenis || '').toUpperCase();
-        const isMasuk = j === 'SETOR' || j === 'TOPUP';
-        const judul = j === 'JAJAN' ? 'Belanja / Jajan' : j === 'TARIK' ? 'Tarik Tunai' : 'Setor / Top-Up Saldo';
+        const isSetor = j.includes('SETOR') || j.includes('TOPUP');
+        const isTarik = j.includes('TARIK');
+        const isKas = j.includes('KAS');
+        const judul = isSetor
+          ? 'Setor Tunai / Top-Up'
+          : isTarik
+            ? 'Tarik Tunai'
+            : isKas
+              ? 'Pembayaran Kas Bulanan'
+              : (t.jenis || 'Transaksi');
+
         return `
           <div class="list-row">
             <div class="row-left">
-              <span class="tx-badge ${isMasuk ? 'in' : 'out'}">
-                <i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-cart-shopping'}"></i>
+              <span class="tx-badge ${isSetor ? 'in' : 'out'}">
+                <i class="fa-solid ${isSetor ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
               </span>
               <div>
                 <div class="row-title">${judul}</div>
@@ -901,8 +1223,8 @@
               </div>
             </div>
             <div class="row-right">
-              <div style="font-size:13.5px; font-weight:800; color:${isMasuk ? 'var(--green-mid)' : 'var(--danger)'};">
-                ${isMasuk ? '+' : '-'}${formatRp(t.nominal)}
+              <div style="font-size:13.5px; font-weight:800; color:${isSetor ? 'var(--green-mid)' : 'var(--danger)'};">
+                ${isSetor ? '+' : '-'}${formatRp(t.nominal)}
               </div>
               <div class="row-sub">Saldo: ${formatRp(t.saldo_akhir)}</div>
             </div>
@@ -910,8 +1232,13 @@
         `;
       };
 
-      el.innerHTML = list.map(mapRow).join('');
-      recentEl.innerHTML = list.slice(0, 3).map(mapRow).join('');
+      el.innerHTML = filteredList.length
+        ? filteredList.map(mapRow).join('')
+        : '<p class="row-sub">Belum ada riwayat tarik atau setor tunai.</p>';
+
+      recentEl.innerHTML = allList.length
+        ? allList.slice(0, 3).map(mapRow).join('')
+        : '<p class="row-sub">Belum ada riwayat transaksi untuk santri ini.</p>';
     }
 
     function renderTopupList() {
@@ -978,7 +1305,9 @@
       const json = await res.json();
 
       if (!json || !json.ok) {
-        throw new Error((json && json.message) || 'Gagal memuat data santri.');
+        localStorage.removeItem(WALI_SESSION_KEY);
+        window.location.replace('login.html');
+        return;
       }
 
       waliState = {
@@ -988,8 +1317,6 @@
         kas_bulanan: Array.isArray(json.kas_bulanan) ? json.kas_bulanan : []
       };
 
-      currentSession = { nis, pin };
-      localStorage.setItem(WALI_SESSION_KEY, JSON.stringify(currentSession));
       renderWaliDashboard();
     }
 
@@ -1028,14 +1355,14 @@
           throw new Error((json && json.message) || 'Gagal mengirim pengajuan top-up.');
         }
 
-        showAlert('topupAlert', json.message || 'Pengajuan top-up berhasil dikirim!', 'ok');
+        showAlert('topupAlert', json.message || 'Pengajuan TopUp berhasil dikirim!', 'ok');
         document.getElementById('formTopupWali').reset();
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
         showAlert('topupAlert', err.message, 'err');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Konfirmasi Top-Up';
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Ajukan TopUp';
       }
     });
 
@@ -1052,12 +1379,12 @@
       }
     });
 
-    // Muat data otomatis saat halaman dibuka
     (async function initWaliDashboard() {
+      if (!currentSession) return;
       try {
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
-        showAlert('statusAlert', err.message || 'Gagal memuat data santri. Pastikan parameter ?nis=...&pin=... sesuai.', 'err');
+        showAlert('statusAlert', err.message || 'Gagal memuat data santri.', 'err');
       }
     })();
   </script>
