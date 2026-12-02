@@ -274,7 +274,7 @@
               />
             </div>
 
-            <button id="btnNotifStatus" onclick="requestNotifPermissionManual()" class="p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0" title="Aktifkan Ringtone & Notif HP (Setor Tunai / Top-Up)">
+            <button id="btnNotifStatus" onclick="requestNotifPermissionManual()" class="p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0" title="Klik untuk Aktifkan Ringtone & Notif HP (Khusus Top-Up)">
               <i id="notifStatusIcon" class="fa-solid fa-bell-slash text-sm"></i>
             </button>
 
@@ -606,17 +606,17 @@
     </div>
   </div>
 
-  <!-- Toast Notifikasi Setor Tunai / Top-Up -->
+  <!-- Toast Notifikasi Khusus Pengajuan Top-Up Baru -->
   <div id="alertToast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm w-full bg-white border-2 border-nu-600 rounded-2xl shadow-2xl p-4 flex items-start gap-3">
     <div class="w-10 h-10 rounded-xl bg-nu-100 text-nu-800 flex items-center justify-center shrink-0">
-      <i class="fa-solid fa-coins text-base"></i>
+      <i class="fa-solid fa-wallet text-base"></i>
     </div>
     <div class="min-w-0 flex-1">
-      <div id="alertToastTitle" class="text-xs font-extrabold text-nu-950">Setor Tunai / Top-Up Baru!</div>
+      <div id="alertToastTitle" class="text-xs font-extrabold text-nu-950">Pengajuan Top-Up Baru!</div>
       <p id="alertToastBody" class="text-xs text-slate-600 mt-0.5 leading-relaxed"></p>
       <div class="mt-2.5 flex items-center gap-2">
-        <button type="button" id="alertToastActionBtn" onclick="hideAlertToast()" class="px-3 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white text-[11px] font-bold cursor-pointer">
-          Lihat Detail
+        <button type="button" id="alertToastActionBtn" onclick="switchSection('topup'); hideAlertToast();" class="px-3 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white text-[11px] font-bold cursor-pointer">
+          Lihat Top-Up
         </button>
         <button type="button" onclick="hideAlertToast()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">
           Tutup
@@ -878,6 +878,12 @@
     const SESSION_KEY = "rk_admin_session";
     const DEFAULT_AVATAR = "";
 
+    // =========================================================================
+    // GANTI LINK SUARA RINGTONE NOTIFIKASI DI SINI (contoh: .mp3 / .wav)
+    // Biarkan "" jika ingin memakai suara chime bawaan sistem.
+    // =========================================================================
+    const CUSTOM_RINGTONE_URL = "";
+
     function renderAvatarHTML(url, iconSizeClass = "text-sm") {
       const clean = String(url || "").trim();
       if (!clean) {
@@ -912,20 +918,12 @@
     let trxChartInstance = null;
     let kasDonutInstance = null;
 
-    // --- NOTIFIKASI & RINGTONE KHUSUS SETOR TUNAI / TOP-UP ---
-    let seenDepositAlertKeys = new Set();
-    let isFirstAlertSync = true;
+    // --- NOTIFIKASI, RINGTONE & SUARA TTS KHUSUS PENGAJUAN TOP-UP ---
+    let seenTopupAlertIds = new Set();
+    let isFirstTopupAlertSync = true;
     let audioCtx = null;
+    let customAudioPlayer = null;
     let autoSyncTimer = null;
-    let toastTargetSection = "transaksi";
-
-    function isSetorTunaiOrTopupJenis(jenisStr) {
-      const clean = String(jenisStr || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      if (!clean) return false;
-      // Kecualikan penarikan / kas / keluar jika ada kata serupa
-      if (clean.includes("tarik") || clean.includes("bayarkas")) return false;
-      return clean.includes("setor") || clean.includes("topup");
-    }
 
     function updateNotifStatusIcon() {
       const btn = document.getElementById("btnNotifStatus");
@@ -936,11 +934,11 @@
       if (isGranted) {
         btn.className = "p-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer shrink-0";
         icon.className = "fa-solid fa-bell text-sm";
-        btn.title = "Ringtone & Notif HP Aktif (Setor Tunai / Top-Up)";
+        btn.title = "Ringtone & Notif HP Aktif (Khusus Top-Up)";
       } else {
         btn.className = "p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0";
         icon.className = "fa-solid fa-bell-slash text-sm";
-        btn.title = "Klik untuk Aktifkan Ringtone & Notif HP (Setor Tunai / Top-Up)";
+        btn.title = "Klik untuk Aktifkan Ringtone & Notif HP (Khusus Top-Up)";
       }
     }
 
@@ -962,10 +960,10 @@
         } catch (e) {}
       }
       updateNotifStatusIcon();
-      playDepositRingtone();
+      playTopupRingtone();
     }
 
-    function playDepositRingtone() {
+    function playFallbackChime() {
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
@@ -995,22 +993,68 @@
           osc.stop(now + n.start + n.dur + 0.02);
         });
       } catch (e) {
-        console.warn("Ringtone tidak dapat diputar:", e);
+        console.warn("Ringtone chime gagal diputar:", e);
       }
     }
 
-    function showAlertToast(title, message, targetSec = "transaksi") {
+    function playTopupRingtone(onEndedCallback = null) {
+      const cleanUrl = String(CUSTOM_RINGTONE_URL || "").trim();
+      if (cleanUrl) {
+        try {
+          if (!customAudioPlayer || customAudioPlayer.src !== cleanUrl) {
+            customAudioPlayer = new Audio(cleanUrl);
+          }
+          customAudioPlayer.currentTime = 0;
+          if (typeof onEndedCallback === "function") {
+            customAudioPlayer.onended = () => {
+              customAudioPlayer.onended = null;
+              onEndedCallback();
+            };
+          }
+          customAudioPlayer.play().catch(() => {
+            playFallbackChime();
+            if (typeof onEndedCallback === "function") setTimeout(onEndedCallback, 650);
+          });
+          return;
+        } catch (e) {
+          // Lanjut ke fallback chime jika gagal
+        }
+      }
+
+      playFallbackChime();
+      if (typeof onEndedCallback === "function") {
+        setTimeout(onEndedCallback, 650);
+      }
+    }
+
+    function speakTopupAlert(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "id-ID";
+        utter.rate = 1.0;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn("TTS tidak didukung:", e);
+      }
+    }
+
+    function showAlertToast(title, message, targetSec = "topup") {
       const toast = document.getElementById("alertToast");
       const titleEl = document.getElementById("alertToastTitle");
       const bodyEl = document.getElementById("alertToastBody");
       const actBtn = document.getElementById("alertToastActionBtn");
       if (!toast || !titleEl || !bodyEl || !actBtn) return;
 
-      toastTargetSection = targetSec;
       titleEl.textContent = title;
       bodyEl.textContent = message;
       actBtn.onclick = () => {
-        switchSection(toastTargetSection);
+        switchSection(targetSec);
         hideAlertToast();
       };
       toast.classList.remove("hidden");
@@ -1027,62 +1071,46 @@
         new Notification(title, {
           body,
           icon: "https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png",
-          tag: "sangu-pecil-setor-topup",
+          tag: "sangu-pecil-topup-only",
           renotify: true
         });
       }
     }
 
-    function checkNewSetorOrTopupAlerts(transaksiRows, topupRows) {
-      const alerts = [];
+    function getTopupAlertKey(tp) {
+      const cleanId = String(tp.id_topup || "").trim();
+      if (cleanId) return cleanId;
+      return `${String(tp.nis || "").trim()}_${String(tp.metode || "").trim()}_${Number(tp.nominal || 0)}`;
+    }
 
-      // 1. Transaksi dari sheet Transaksi yang jenisnya SETOR TUNAI atau TOPUP
-      (transaksiRows || []).forEach(t => {
-        if (!isSetorTunaiOrTopupJenis(t.jenis)) return;
-        const key = "TRX_" + String(t.id_trx || `${t.nis}_${t.waktu}_${t.nominal}`);
-        alerts.push({
-          key,
-          labelJenis: String(t.jenis || "Setor Tunai").trim(),
-          nama: t.nama || "Santri",
-          nis: t.nis || "-",
-          nominal: Number(t.nominal || 0),
-          targetSec: "transaksi"
-        });
-      });
+    // HANYA mengecek pengajuan baru di bagian Top-Up (MENUNGGU / PROSES)
+    function checkNewTopupOnlyAlerts(topupRows) {
+      const pendingTopups = (topupRows || []).filter(tp =>
+        ["MENUNGGU", "PROSES"].includes(String(tp.status || "").toUpperCase())
+      );
 
-      // 2. Pengajuan Top-Up dari sheet TopUp yang masih MENUNGGU / PROSES
-      (topupRows || []).forEach(tp => {
-        const st = String(tp.status || "").toUpperCase();
-        if (!["MENUNGGU", "PROSES"].includes(st)) return;
-        const key = "TOPUP_" + String(tp.id_topup || `${tp.nis}_${tp.waktu}_${tp.nominal}`);
-        alerts.push({
-          key,
-          labelJenis: "Top-Up",
-          nama: tp.nama || "Santri",
-          nis: tp.nis || "-",
-          nominal: Number(tp.nominal || 0),
-          targetSec: "topup"
-        });
-      });
-
-      if (isFirstAlertSync) {
-        alerts.forEach(a => seenDepositAlertKeys.add(a.key));
-        isFirstAlertSync = false;
+      if (isFirstTopupAlertSync) {
+        pendingTopups.forEach(tp => seenTopupAlertIds.add(getTopupAlertKey(tp)));
+        isFirstTopupAlertSync = false;
         return;
       }
 
-      const newlyArrived = alerts.filter(a => !seenDepositAlertKeys.has(a.key));
-      newlyArrived.forEach(a => seenDepositAlertKeys.add(a.key));
+      const newlyArrived = pendingTopups.filter(tp => !seenTopupAlertIds.has(getTopupAlertKey(tp)));
+      newlyArrived.forEach(tp => seenTopupAlertIds.add(getTopupAlertKey(tp)));
 
       if (newlyArrived.length > 0) {
-        const latest = newlyArrived[0];
+        const first = newlyArrived[0];
         const msg = newlyArrived.length === 1
-          ? `${latest.labelJenis} masuk dari ${latest.nama} (${latest.nis}) sebesar ${formatRp(latest.nominal)}.`
-          : `${newlyArrived.length} transaksi Setor Tunai / Top-Up baru masuk! Terbaru: ${latest.labelJenis} ${latest.nama} (${formatRp(latest.nominal)}).`;
+          ? `Top-up baru dari ${first.nama} (${first.nis}) sebesar ${formatRp(first.nominal)} (${first.metode || "-"}).`
+          : `Ada ${newlyArrived.length} pengajuan Top-Up baru! Terbaru: ${first.nama} (${formatRp(first.nominal)}).`;
 
-        playDepositRingtone();
-        showAlertToast("Setor Tunai / Top-Up Baru!", msg, latest.targetSec);
-        triggerPhoneNotification("Sangu Pecil • Setor Tunai / Top-Up", msg);
+        const voiceText = newlyArrived.length === 1
+          ? `Pengajuan top up baru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`
+          : `Ada ${newlyArrived.length} pengajuan top up baru. Terbaru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`;
+
+        playTopupRingtone(() => speakTopupAlert(voiceText));
+        showAlertToast("Pengajuan Top-Up Baru!", msg, "topup");
+        triggerPhoneNotification("Sangu Pecil • Top-Up Baru", msg);
       }
     }
 
@@ -1523,7 +1551,9 @@
           dbState.kas_bulanan = data.kas_bulanan || [];
           dbState.users = data.users || [];
 
-          checkNewSetorOrTopupAlerts(dbState.transaksi, dbState.topup);
+          // HANYA mengecek pengajuan Top-Up baru (bagian Transaksi tidak dipicu notif)
+          checkNewTopupOnlyAlerts(dbState.topup);
+
           updateHeaderProfileUI();
           populateFilterOptions();
           renderAllViews();
@@ -1910,6 +1940,8 @@
 
     // --- AKSI POST KE GOOGLE APPS SCRIPT ---
     async function aksiTopup(id_topup, status) {
+      // Tandai agar tidak memicu notif/suara ulang saat refreshAllData()
+      seenTopupAlertIds.add(String(id_topup || "").trim());
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
