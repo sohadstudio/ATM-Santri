@@ -14,15 +14,12 @@
       --green-dark: #064e3b;
       --green-mid: #059669;
       --green-light: #10b981;
-      --lime-accent: #84cc16;
-      --lime-btn: #95d628;
-      --lime-btn-hover: #84c31e;
       --green-soft: #ecfdf5;
       --green-border: #a7f3d0;
-      --ink: #141414;
+      --ink: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
-      --bg: #f3f6f4;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
@@ -30,10 +27,10 @@
       --warn-soft: #fffbeb;
       --info: #0284c7;
       --info-soft: #f0f9ff;
-      --radius-xl: 24px;
-      --radius-lg: 18px;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
       --radius-md: 12px;
-      --shadow: 0 14px 36px -12px rgba(6, 78, 59, 0.12);
+      --shadow: 0 10px 30px -12px rgba(6, 78, 59, 0.14);
     }
 
     * {
@@ -67,8 +64,8 @@
     }
 
     .app-shell.login-mode {
-      padding: 18px;
-      background: linear-gradient(135deg, #c7ec96 0%, #9ee079 45%, #65c466 100%);
+      padding: 24px 16px;
+      background: radial-gradient(circle at 50% 25%, #16a34a 0%, #0d7a47 52%, #075333 100%);
       justify-content: center;
       align-items: center;
     }
@@ -78,7 +75,7 @@
       background: linear-gradient(135deg, var(--green-dark) 0%, #047857 55%, var(--green-mid) 100%);
       color: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 16px 22px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -104,17 +101,10 @@
       place-items: center;
       font-size: 22px;
       flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .brand-icon img {
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
     }
 
     .brand-title {
-      font-size: clamp(1.1rem, 2vw, 1.38rem);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -135,9 +125,9 @@
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 0.85rem;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -163,242 +153,140 @@
     }
 
     /* =========================================
-       SPLIT-SCREEN MODERN LOGIN GATE
+       LOGIN GATE ALA REFERENSI SANGU PECIL
     ========================================= */
     .gate-wrapper {
       width: 100%;
-      max-width: 1120px;
+      max-width: 440px;
       margin: auto;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
     }
 
-    .login-split-shell {
+    .gate-panel {
       width: 100%;
-      min-height: 620px;
-      border-radius: 32px;
-      background: linear-gradient(160deg, #b8e986 0%, #7cd16b 58%, #1e5f36 58.3%, #174c2b 100%);
-      box-shadow: 0 28px 65px -16px rgba(15, 58, 30, 0.34);
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .login-visual-pane {
-      position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 20px;
-      color: #14361f;
-      min-height: 100%;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+      text-align: center;
     }
 
-    .visual-top-pill {
+    .gate-pill-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      width: fit-content;
-      background: rgba(255, 255, 255, 0.65);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #144525;
-      box-shadow: 0 6px 16px rgba(20, 69, 37, 0.08);
-    }
-
-    .visual-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 12px 0;
-    }
-
-    .visual-glow {
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 72%);
-      pointer-events: none;
-    }
-
-    .hero-vector-img {
-      position: relative;
-      z-index: 2;
-      width: min(330px, 84%);
-      max-height: 330px;
-      object-fit: contain;
-      filter: drop-shadow(0 22px 26px rgba(14, 52, 26, 0.28));
-      animation: floatHero 4.2s ease-in-out infinite;
-    }
-
-    @keyframes floatHero {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
-    }
-
-    .visual-caption-card {
-      position: relative;
-      z-index: 2;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 20px;
-      padding: 14px 18px;
-      box-shadow: 0 12px 28px rgba(10, 42, 22, 0.16);
-    }
-
-    .visual-caption-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .visual-caption-sub {
-      font-size: 0.8rem;
-      color: #475569;
-      margin-top: 3px;
-    }
-
-    /* Right White Card */
-    .gate-card {
-      width: 100%;
-      background: #ffffff;
-      border-radius: 26px;
-      padding: 36px 38px;
-      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-    }
-
-    .login-brand-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-    }
-
-    .login-brand-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #84cc16 0%, #10b981 100%);
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      font-size: 0.78rem;
-      box-shadow: 0 4px 10px rgba(132, 204, 22, 0.35);
-    }
-
-    .login-brand-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .gate-heading-wrap {
-      text-align: center;
-      margin-bottom: 2px;
-    }
-
-    .gate-title {
-      font-size: clamp(1.65rem, 2.5vw, 2.05rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--ink);
-    }
-
-    .gate-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .pill-field-group {
-      display: flex;
-      flex-direction: column;
       gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
     }
 
-    .pill-input-wrap {
+    .gate-hero-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .gate-hero-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 340px;
+      line-height: 1.45;
+    }
+
+    .gate-sticker-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0;
+    }
+
+    .gate-sticker-img {
+      width: min(215px, 62vw);
+      max-height: 215px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.24));
+    }
+
+    .gate-form-stack {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gate-input-box {
       position: relative;
       display: flex;
       align-items: center;
       width: 100%;
     }
 
-    .pill-input {
+    .gate-input {
       width: 100%;
-      height: 50px;
-      padding: 0 52px 0 20px;
-      border-radius: 999px;
-      border: 1.5px solid #e2e8f0;
+      height: 44px;
+      padding: 0 42px 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       background: #ffffff;
-      font-size: 0.94rem;
+      color: #0f172a;
+      font-size: 0.9rem;
       font-weight: 600;
       font-family: inherit;
-      color: var(--ink);
-      transition: all 0.18s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      transition: all 0.16s ease;
     }
 
-    .pill-input::placeholder {
-      color: #94a3b8;
+    .gate-input::placeholder {
+      color: #64748b;
       font-weight: 500;
     }
 
-    .pill-input:focus {
+    .gate-input:focus {
       outline: none;
-      border-color: #7cc424;
-      box-shadow: 0 0 0 4px rgba(149, 214, 40, 0.22);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
     }
 
-    .pill-inside-btn {
+    .gate-eye-btn {
       position: absolute;
-      right: 8px;
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
+      right: 6px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: none;
-      background: #f8fafc;
+      background: transparent;
       color: #475569;
       display: grid;
       place-items: center;
       cursor: pointer;
-      font-size: 0.92rem;
-      transition: all 0.15s ease;
+      font-size: 0.88rem;
     }
 
-    .pill-inside-btn:hover {
-      background: #ecfccb;
-      color: #365314;
+    .gate-eye-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
     }
 
-    .btn-login-pill {
+    .btn-verifikasi-white {
       width: 100%;
-      height: 50px;
+      height: 44px;
+      border-radius: 12px;
       border: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #9be12c 0%, #7bc61e 100%);
-      color: #132a08;
-      font-size: 0.96rem;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.9rem;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
@@ -406,80 +294,88 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 22px -6px rgba(123, 198, 30, 0.55);
-      transition: transform 0.14s ease, filter 0.18s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease, background 0.16s ease;
     }
 
-    .btn-login-pill:hover {
-      filter: brightness(0.97);
+    .btn-verifikasi-white:hover {
+      background: #f8fafc;
     }
 
-    .btn-login-pill:active {
+    .btn-verifikasi-white:active {
       transform: scale(0.99);
     }
 
-    .btn-login-pill:disabled {
+    .btn-verifikasi-white:disabled {
       opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .login-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: #94a3b8;
-      margin: 2px 0;
+    .akses-cepat-label {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.9);
+      text-transform: uppercase;
     }
 
-    .login-divider::before,
-    .login-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #e2e8f0;
-    }
-
-    .quick-action-pills {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .mini-square-btn {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 14px;
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: var(--ink);
-      font-size: 0.82rem;
+    .btn-barcode-scan {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.84rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transition: all 0.15s ease;
+      gap: 8px;
+      align-self: center;
+      transition: all 0.16s ease;
     }
 
-    .mini-square-btn:hover {
-      border-color: #84cc16;
-      background: #f7fee7;
-      color: #365314;
+    .btn-barcode-scan:hover {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: #ffffff;
     }
 
-    .login-footer-note {
-      text-align: center;
-      font-size: 0.76rem;
-      color: #64748b;
-      line-height: 1.5;
+    .gate-powered-by {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.78);
     }
 
-    .login-footer-note strong {
-      color: #16a34a;
+    #qrReaderWrapper {
+      width: 100%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #qr-reader {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .qr-scanned-box {
+      width: 100%;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
@@ -546,32 +442,6 @@
     .btn-primary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
-    }
-
-    #qrReaderWrapper {
-      border: 1.5px dashed #84cc16;
-      background: #f7fee7;
-      border-radius: 18px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    #qr-reader {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .qr-scanned-box {
-      background: #ecfccb;
-      border: 1px solid #bef264;
-      color: #365314;
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 0.83rem;
-      font-weight: 700;
     }
 
     /* Full-width Dashboard Layout */
@@ -992,10 +862,12 @@
     }
 
     .alert-box {
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: left;
     }
 
     .alert-box.ok {
@@ -1299,33 +1171,13 @@
       .dashboard-grid {
         grid-template-columns: minmax(0, 1fr);
       }
-
-      .login-split-shell {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        background: linear-gradient(180deg, #b8e986 0%, #7cd16b 36%, #1e5f36 36.4%, #174c2b 100%);
-      }
-
-      .hero-vector-img {
-        width: 210px;
-        max-height: 210px;
-      }
-
-      .gate-card {
-        padding: 28px 22px;
-      }
     }
 
     @media (max-width: 600px) {
       .app-shell,
       .app-shell.login-mode {
-        padding: 10px;
+        padding: 12px;
         gap: 12px;
-      }
-
-      .login-split-shell {
-        padding: 14px;
-        border-radius: 24px;
       }
 
       .topbar {
@@ -1386,7 +1238,7 @@
     <header id="mainTopbar" class="topbar hidden">
       <div class="brand-left">
         <div class="brand-icon">
-          <img src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png" alt="Logo Sangu Pecil" />
+          <i class="fa-solid fa-mosque"></i>
         </div>
         <div>
           <div class="brand-title">Kasir ATM Santri</div>
@@ -1405,64 +1257,55 @@
       </div>
     </header>
 
-    <!-- Gate Verifikasi Santri (Split-Screen ala Referensi) -->
+    <!-- Gate Verifikasi Santri ala Referensi Sangu Pecil -->
     <section id="gateView" class="gate-wrapper">
-      <div class="login-split-shell">
-        <!-- Panel Kiri: Vector & Visual Hijau -->
-        <div class="login-visual-pane">
-          <div class="visual-top-pill">
-            <i class="fa-solid fa-mosque"></i>
-            <span>PPS. NU Raden Keunyeup</span>
-          </div>
+      <div class="gate-panel">
+        <div class="gate-pill-badge">
+          <i class="fa-solid fa-mosque"></i>
+          <span>PPS. NU Raden Keunyeup</span>
+        </div>
 
-          <div class="visual-stage">
-            <div class="visual-glow"></div>
-            <img
-              src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png"
-              alt="Sangu Pecil Money Celebration Sticker"
-              class="hero-vector-img"
+        <h1 class="gate-hero-title">Sangu Pecil</h1>
+        <p class="gate-hero-sub">Verifikasi kartu santri untuk tarik tunai, setor tunai, dan bayar kas bulanan dengan cepat.</p>
+
+        <div class="gate-sticker-wrap">
+          <img
+            src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png"
+            alt="Sangu Pecil Money Celebration Sticker"
+            class="gate-sticker-img"
+          />
+        </div>
+
+        <div id="gateAlert" class="alert-box err hidden" style="max-width:340px;"></div>
+
+        <div class="gate-form-stack">
+          <div class="gate-input-box">
+            <input
+              type="text"
+              id="gateNisInput"
+              class="gate-input"
+              placeholder="NIS Santri / Kode QR (cth: 2026001)"
+              autocomplete="off"
             />
           </div>
 
-          <div class="visual-caption-card">
-            <div class="visual-caption-title">
-              <i class="fa-solid fa-shield-halved" style="color:#16a34a;"></i>
-              <span>Sangu Pecil — Kasir ATM Santri</span>
-            </div>
-            <div class="visual-caption-sub">
-              Setor tunai, tarik tunai limit harian, dan bayar kas bulanan santri lebih cepat &amp; terstruktur.
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel Kanan: Kartu Putih Login / Verifikasi -->
-        <div class="gate-card">
-          <div class="login-brand-header">
-            <span class="login-brand-dot"><i class="fa-solid fa-coins"></i></span>
-            <span class="login-brand-name">Sangu Pecil</span>
+          <div class="gate-input-box">
+            <input
+              type="password"
+              id="gatePinInput"
+              class="gate-input"
+              placeholder="PIN Kartu Santri"
+              inputmode="numeric"
+            />
+            <button type="button" id="btnToggleGatePin" class="gate-eye-btn" title="Tampilkan/Sembunyikan PIN">
+              <i class="fa-solid fa-eye"></i>
+            </button>
           </div>
 
-          <div class="gate-heading-wrap">
-            <h1 class="gate-title">Verifikasi Santri</h1>
-            <p class="gate-desc">Masukkan NIS atau scan QR kartu lalu isi PIN untuk akses kasir.</p>
-          </div>
-
-          <div id="gateAlert" class="alert-box err hidden"></div>
-
-          <div class="pill-field-group">
-            <div class="pill-input-wrap">
-              <input
-                type="text"
-                id="gateNisInput"
-                class="pill-input"
-                placeholder="NIS Santri atau Kode QR (cth: 2026001)"
-                autocomplete="off"
-              />
-              <button type="button" id="btnToggleQr" class="pill-inside-btn" title="Scan QR Kartu">
-                <i class="fa-solid fa-camera"></i>
-              </button>
-            </div>
-          </div>
+          <button type="button" id="btnGateCek" class="btn-verifikasi-white">
+            <span>Verifikasi</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
 
           <div id="qrReaderWrapper" class="hidden">
             <div id="qr-reader"></div>
@@ -1475,44 +1318,15 @@
             QR terbaca — NIS: <span id="qrScannedNisText">-</span>. Silakan masukkan PIN santri.
           </div>
 
-          <div class="pill-field-group">
-            <div class="pill-input-wrap">
-              <input
-                type="password"
-                id="gatePinInput"
-                class="pill-input"
-                placeholder="PIN Kartu Santri"
-                inputmode="numeric"
-              />
-              <button type="button" id="btnToggleGatePin" class="pill-inside-btn" title="Tampilkan/Sembunyikan PIN">
-                <i class="fa-solid fa-eye"></i>
-              </button>
-            </div>
-          </div>
+          <div class="akses-cepat-label">Akses Cepat</div>
 
-          <button type="button" id="btnGateCek" class="btn-login-pill">
-            <span>Verifikasi</span>
-            <i class="fa-solid fa-arrow-right"></i>
+          <button type="button" id="btnToggleQr" class="btn-barcode-scan" title="Scan Barcode / QR Santri">
+            <i class="fa-solid fa-barcode"></i>
+            <span>Scan Barcode / QR</span>
           </button>
-
-          <div class="login-divider">atau akses cepat</div>
-
-          <div class="quick-action-pills">
-            <button type="button" id="btnQuickScanPill" class="mini-square-btn">
-              <i class="fa-solid fa-qrcode"></i>
-              <span>Scan QR</span>
-            </button>
-            <button type="button" id="btnQuickSyncPill" class="mini-square-btn">
-              <i class="fa-solid fa-rotate"></i>
-              <span>Sinkron Data</span>
-            </button>
-          </div>
-
-          <p class="login-footer-note">
-            Dengan melanjutkan, transaksi tercatat otomatis ke sistem<br />
-            <strong>Keuangan Santri</strong> &amp; <strong>Kas Bulanan</strong>.
-          </p>
         </div>
+
+        <div class="gate-powered-by">Powered by Sohad Studio</div>
       </div>
     </section>
 
@@ -1768,7 +1582,6 @@
       const str = String(rawVal).trim();
       if (!str) return null;
 
-      // Sudah berformat "Rabu, 2 Desember 2026"
       const indoMatch = str.match(/^(?:[A-Za-z]+,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/i);
       if (indoMatch) {
         const day = Number(indoMatch[1]);
@@ -1782,7 +1595,6 @@
         }
       }
 
-      // Format YYYY-MM-DD atau YYYY-MM-DD HH:mm:ss atau ISO
       const isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
       if (isoMatch) {
         const year = Number(isoMatch[1]);
@@ -1795,7 +1607,6 @@
         if (!isNaN(d.getTime())) return d;
       }
 
-      // Format JS Date string seperti "Wed Dec 02 2026 11:49:37 GMT+0700..."
       const jsDateMatch = str.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
       if (jsDateMatch) {
         const monIdx = BULAN_EN_MAP[jsDateMatch[1].toLowerCase()];
@@ -1904,7 +1715,6 @@
         s.tarif_kas || s.nominal_kas || s.kas_bulanan || s.biaya_kas || DEFAULT_KAS_TARIF
       ) || DEFAULT_KAS_TARIF;
 
-      // Prioritas 1: ambil dari kas_bulanan hasil response getKasirData (termasuk LUNAS & BELUM)
       const rowsDariSheet = allKasBulananRows.filter(r => String(r.nis || '').trim() === nisStr);
       if (rowsDariSheet.length > 0) {
         const items = rowsDariSheet.map(r => {
@@ -1930,7 +1740,6 @@
         };
       }
 
-      // Prioritas 2: dari properti kas_tagihan milik objek santri
       if (Array.isArray(s.kas_tagihan) && s.kas_tagihan.length > 0) {
         const items = s.kas_tagihan.map(item => {
           const tahun = String(item.tahun || '').trim();
@@ -1955,7 +1764,6 @@
         };
       }
 
-      // Prioritas 3: fallback dari kas_belum_bayar & kas_terbayar
       const currentYear = String(new Date().getFullYear());
       const belumArr = parseBulanArray(s.kas_belum_bayar || []);
       const lunasArr = parseBulanArray(s.kas_terbayar || []);
@@ -2747,20 +2555,6 @@
     });
 
     document.getElementById('btnToggleQr').addEventListener('click', startQrScanner);
-    document.getElementById('btnQuickScanPill').addEventListener('click', startQrScanner);
-    document.getElementById('btnQuickSyncPill').addEventListener('click', async () => {
-      const btn = document.getElementById('btnQuickSyncPill');
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyinkronkan...</span>';
-      const ok = await syncDatabaseFromSheets();
-      btn.disabled = false;
-      btn.innerHTML = origHtml;
-      showGateAlert(
-        ok ? 'Database santri berhasil diperbarui dari Google Sheets.' : 'Menggunakan data lokal (koneksi server belum merespons).',
-        ok ? 'ok' : 'warn'
-      );
-    });
     document.getElementById('btnStopQr').addEventListener('click', stopQrScanner);
     document.getElementById('btnGateCek').addEventListener('click', verifyAndOpenSantri);
 
