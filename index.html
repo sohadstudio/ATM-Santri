@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Admin - ATM Santri Raden Keunyeup</title>
+  <title>Dashboard Admin - Sangu Pecil</title>
 
   <!-- Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,7 @@
               alt="Logo NU Raden Keunyeup" 
               class="h-7 w-auto object-contain"
             />
-            <span class="font-extrabold text-xs text-nu-900 tracking-tight">Raden Keunyeup</span>
+            <span class="font-extrabold text-xs text-nu-900 tracking-tight">Sangu Pecil</span>
           </div>
           <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-nu-900/10 text-nu-950">
             v2.0
@@ -107,7 +107,7 @@
         </div>
 
         <div class="relative z-10 text-center md:text-left">
-          <span class="text-[11px] font-medium text-white/90">&copy; 2026 Pondok Pesantren Raden Keunyeup</span>
+          <span class="text-[11px] font-medium text-white/90">&copy; 2026 PPS. NU Raden Keunyep 2026-2027</span>
         </div>
       </div>
 
@@ -190,18 +190,19 @@
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 h-screen sidebar-green text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
       <div class="overflow-y-auto">
         <!-- Brand Header -->
-        <div class="px-5 py-5 flex items-center justify-between border-b border-nu-800/80">
-          <div class="flex items-center gap-3">
+        <div class="px-4 py-4 flex items-center justify-between border-b border-nu-800/80 gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
             <img 
-              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" 
-              alt="Logo" class="h-9 w-auto object-contain"
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png" 
+              alt="Logo Sangu Pecil" class="h-10 w-10 rounded-xl bg-white/95 p-1 object-contain shrink-0 shadow-xs"
             />
-            <div>
-              <span class="font-extrabold text-base tracking-tight block leading-none">Raden Keunyeup</span>
-              <span class="text-[11px] text-nu-300 font-medium">ATM & Kas Santri</span>
+            <div class="min-w-0">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-tight truncate">Sangu Pecil</span>
+              <span class="text-[11px] text-nu-200 font-medium block leading-tight mt-0.5">ATM &amp; Kas Santri</span>
+              <span class="text-[10px] text-nu-300/90 font-medium block leading-tight mt-0.5 truncate">PPS. NU Raden Keunyep 2026-2027</span>
             </div>
           </div>
-          <button onclick="toggleSidebar()" class="lg:hidden text-nu-200 hover:text-white p-1">
+          <button onclick="toggleSidebar()" class="lg:hidden text-nu-200 hover:text-white p-1 shrink-0">
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
         </div>
@@ -716,43 +717,69 @@
 
   <!-- ==================== MODAL TAMBAH SANTRI ==================== -->
   <div id="modalSantri" onclick="if(event.target===this) closeSantriModal()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-extrabold text-slate-900">Tambah Santri Baru</h3>
         <button onclick="closeSantriModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="submitSantriBaru(event)" class="space-y-3 text-xs">
-        <div>
-          <label class="font-bold text-slate-700 block mb-1">NIS</label>
-          <input type="text" id="mNis" required placeholder="Contoh: 2026005" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">NIS</label>
+            <input type="text" id="mNis" required placeholder="Contoh: 2026005" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Nama Lengkap</label>
+            <input type="text" id="mNama" required placeholder="Nama santri" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
+          </div>
         </div>
-        <div>
-          <label class="font-bold text-slate-700 block mb-1">Nama Lengkap</label>
-          <input type="text" id="mNama" required placeholder="Nama santri" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="font-bold text-slate-700 block mb-1">Kamar</label>
-            <input type="text" id="mKamar" placeholder="Contoh: Kamar A" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
+            <input type="text" id="mKamar" placeholder="Contoh: Kamar A" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
           </div>
           <div>
             <label class="font-bold text-slate-700 block mb-1">Kelas Sekolah</label>
-            <input type="text" id="mKelas" placeholder="Contoh: 2 MTs" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
+            <input type="text" id="mKelas" placeholder="Contoh: 2 MTs" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2.5">
           <div>
             <label class="font-bold text-slate-700 block mb-1">PIN (4 Digit)</label>
-            <input type="text" id="mPin" value="1234" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
+            <input type="text" id="mPin" value="1234" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
           </div>
           <div>
             <label class="font-bold text-slate-700 block mb-1">Saldo Awal</label>
-            <input type="number" id="mSaldo" value="0" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
+            <input type="number" id="mSaldo" value="0" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
           </div>
           <div>
             <label class="font-bold text-slate-700 block mb-1">Limit Harian</label>
-            <input type="number" id="mLimit" value="30000" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
+            <input type="number" id="mLimit" value="30000" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
           </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Nama Ayah</label>
+            <input type="text" id="mNamaAyah" placeholder="Nama lengkap ayah" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Nama Ibu</label>
+            <input type="text" id="mNamaIbu" placeholder="Nama lengkap ibu" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">No. HP Ortu / Wali</label>
+            <input type="tel" id="mNoHpOrtu" placeholder="Contoh: 081234567890" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">URL Foto Santri</label>
+            <input type="url" id="mFotoUrl" placeholder="https://..." class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Alamat</label>
+          <input type="text" id="mAlamat" placeholder="Alamat lengkap santri / orang tua" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600">
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeSantriModal()" class="px-4 py-2 rounded-xl border border-slate-200 font-bold text-slate-600 cursor-pointer">Batal</button>
@@ -1671,6 +1698,11 @@
             pin: document.getElementById("mPin").value.trim(),
             saldo: Number(document.getElementById("mSaldo").value || 0),
             limit_harian: Number(document.getElementById("mLimit").value || 30000),
+            nama_ayah: document.getElementById("mNamaAyah").value.trim(),
+            nama_ibu: document.getElementById("mNamaIbu").value.trim(),
+            no_hp_ortu: document.getElementById("mNoHpOrtu").value.trim(),
+            foto_url: document.getElementById("mFotoUrl").value.trim(),
+            alamat: document.getElementById("mAlamat").value.trim(),
             petugas: currentUser?.nama_lengkap || "Admin Pondok"
           })
         });
