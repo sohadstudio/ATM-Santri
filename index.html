@@ -263,9 +263,9 @@
             </div>
           </div>
 
-          <!-- Kanan: Search Bar + Tombol Sync + Profil Admin -->
-          <div class="flex items-center justify-between lg:justify-end gap-2.5 sm:gap-3 shrink-0">
-            <div class="relative flex-1 lg:w-72 xl:w-80">
+          <!-- Kanan: Search Bar + Izin Notif HP + Tombol Sync + Profil Admin -->
+          <div class="flex items-center justify-between lg:justify-end gap-2 sm:gap-2.5 shrink-0">
+            <div class="relative flex-1 lg:w-64 xl:w-72">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
               <input 
                 type="text" id="globalSearch" oninput="renderAllViews()"
@@ -273,6 +273,10 @@
                 class="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-full text-xs focus:outline-none focus:bg-white focus:border-nu-600 transition"
               />
             </div>
+
+            <button id="btnNotifStatus" onclick="requestNotifPermissionManual()" class="p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0" title="Aktifkan Ringtone & Notif HP (Setor Tunai / Top-Up)">
+              <i id="notifStatusIcon" class="fa-solid fa-bell-slash text-sm"></i>
+            </button>
 
             <button onclick="refreshAllData()" class="p-2.5 rounded-xl bg-nu-50 text-nu-700 hover:bg-nu-100 transition cursor-pointer shrink-0" title="Sinkronisasi Data Sheet">
               <i id="refreshIcon" class="fa-solid fa-arrows-rotate text-sm"></i>
@@ -602,6 +606,25 @@
     </div>
   </div>
 
+  <!-- Toast Notifikasi Setor Tunai / Top-Up -->
+  <div id="alertToast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm w-full bg-white border-2 border-nu-600 rounded-2xl shadow-2xl p-4 flex items-start gap-3">
+    <div class="w-10 h-10 rounded-xl bg-nu-100 text-nu-800 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-coins text-base"></i>
+    </div>
+    <div class="min-w-0 flex-1">
+      <div id="alertToastTitle" class="text-xs font-extrabold text-nu-950">Setor Tunai / Top-Up Baru!</div>
+      <p id="alertToastBody" class="text-xs text-slate-600 mt-0.5 leading-relaxed"></p>
+      <div class="mt-2.5 flex items-center gap-2">
+        <button type="button" id="alertToastActionBtn" onclick="hideAlertToast()" class="px-3 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white text-[11px] font-bold cursor-pointer">
+          Lihat Detail
+        </button>
+        <button type="button" onclick="hideAlertToast()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL PRATINJAU BUKTI PEMBAYARAN KAS ==================== -->
   <div id="modalBukti" onclick="if(event.target===this) closeBuktiModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100">
@@ -889,6 +912,180 @@
     let trxChartInstance = null;
     let kasDonutInstance = null;
 
+    // --- NOTIFIKASI & RINGTONE KHUSUS SETOR TUNAI / TOP-UP ---
+    let seenDepositAlertKeys = new Set();
+    let isFirstAlertSync = true;
+    let audioCtx = null;
+    let autoSyncTimer = null;
+    let toastTargetSection = "transaksi";
+
+    function isSetorTunaiOrTopupJenis(jenisStr) {
+      const clean = String(jenisStr || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (!clean) return false;
+      // Kecualikan penarikan / kas / keluar jika ada kata serupa
+      if (clean.includes("tarik") || clean.includes("bayarkas")) return false;
+      return clean.includes("setor") || clean.includes("topup");
+    }
+
+    function updateNotifStatusIcon() {
+      const btn = document.getElementById("btnNotifStatus");
+      const icon = document.getElementById("notifStatusIcon");
+      if (!btn || !icon) return;
+
+      const isGranted = ("Notification" in window) && Notification.permission === "granted";
+      if (isGranted) {
+        btn.className = "p-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer shrink-0";
+        icon.className = "fa-solid fa-bell text-sm";
+        btn.title = "Ringtone & Notif HP Aktif (Setor Tunai / Top-Up)";
+      } else {
+        btn.className = "p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0";
+        icon.className = "fa-solid fa-bell-slash text-sm";
+        btn.title = "Klik untuk Aktifkan Ringtone & Notif HP (Setor Tunai / Top-Up)";
+      }
+    }
+
+    function unlockAudioContext() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    async function requestNotifPermissionManual() {
+      unlockAudioContext();
+      if ("Notification" in window) {
+        try {
+          await Notification.requestPermission();
+        } catch (e) {}
+      }
+      updateNotifStatusIcon();
+      playDepositRingtone();
+    }
+
+    function playDepositRingtone() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = [
+          { freq: 659.25, start: 0.00, dur: 0.14 },
+          { freq: 783.99, start: 0.16, dur: 0.14 },
+          { freq: 1046.5, start: 0.32, dur: 0.28 }
+        ];
+
+        notes.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+          gain.gain.setValueAtTime(0.0001, now + n.start);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + n.start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + n.start);
+          osc.stop(now + n.start + n.dur + 0.02);
+        });
+      } catch (e) {
+        console.warn("Ringtone tidak dapat diputar:", e);
+      }
+    }
+
+    function showAlertToast(title, message, targetSec = "transaksi") {
+      const toast = document.getElementById("alertToast");
+      const titleEl = document.getElementById("alertToastTitle");
+      const bodyEl = document.getElementById("alertToastBody");
+      const actBtn = document.getElementById("alertToastActionBtn");
+      if (!toast || !titleEl || !bodyEl || !actBtn) return;
+
+      toastTargetSection = targetSec;
+      titleEl.textContent = title;
+      bodyEl.textContent = message;
+      actBtn.onclick = () => {
+        switchSection(toastTargetSection);
+        hideAlertToast();
+      };
+      toast.classList.remove("hidden");
+    }
+
+    function hideAlertToast() {
+      const toast = document.getElementById("alertToast");
+      if (toast) toast.classList.add("hidden");
+    }
+
+    function triggerPhoneNotification(title, body) {
+      if (!("Notification" in window)) return;
+      if (Notification.permission === "granted") {
+        new Notification(title, {
+          body,
+          icon: "https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png",
+          tag: "sangu-pecil-setor-topup",
+          renotify: true
+        });
+      }
+    }
+
+    function checkNewSetorOrTopupAlerts(transaksiRows, topupRows) {
+      const alerts = [];
+
+      // 1. Transaksi dari sheet Transaksi yang jenisnya SETOR TUNAI atau TOPUP
+      (transaksiRows || []).forEach(t => {
+        if (!isSetorTunaiOrTopupJenis(t.jenis)) return;
+        const key = "TRX_" + String(t.id_trx || `${t.nis}_${t.waktu}_${t.nominal}`);
+        alerts.push({
+          key,
+          labelJenis: String(t.jenis || "Setor Tunai").trim(),
+          nama: t.nama || "Santri",
+          nis: t.nis || "-",
+          nominal: Number(t.nominal || 0),
+          targetSec: "transaksi"
+        });
+      });
+
+      // 2. Pengajuan Top-Up dari sheet TopUp yang masih MENUNGGU / PROSES
+      (topupRows || []).forEach(tp => {
+        const st = String(tp.status || "").toUpperCase();
+        if (!["MENUNGGU", "PROSES"].includes(st)) return;
+        const key = "TOPUP_" + String(tp.id_topup || `${tp.nis}_${tp.waktu}_${tp.nominal}`);
+        alerts.push({
+          key,
+          labelJenis: "Top-Up",
+          nama: tp.nama || "Santri",
+          nis: tp.nis || "-",
+          nominal: Number(tp.nominal || 0),
+          targetSec: "topup"
+        });
+      });
+
+      if (isFirstAlertSync) {
+        alerts.forEach(a => seenDepositAlertKeys.add(a.key));
+        isFirstAlertSync = false;
+        return;
+      }
+
+      const newlyArrived = alerts.filter(a => !seenDepositAlertKeys.has(a.key));
+      newlyArrived.forEach(a => seenDepositAlertKeys.add(a.key));
+
+      if (newlyArrived.length > 0) {
+        const latest = newlyArrived[0];
+        const msg = newlyArrived.length === 1
+          ? `${latest.labelJenis} masuk dari ${latest.nama} (${latest.nis}) sebesar ${formatRp(latest.nominal)}.`
+          : `${newlyArrived.length} transaksi Setor Tunai / Top-Up baru masuk! Terbaru: ${latest.labelJenis} ${latest.nama} (${formatRp(latest.nominal)}).`;
+
+        playDepositRingtone();
+        showAlertToast("Setor Tunai / Top-Up Baru!", msg, latest.targetSec);
+        triggerPhoneNotification("Sangu Pecil • Setor Tunai / Top-Up", msg);
+      }
+    }
+
     function formatRp(num) {
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
     }
@@ -972,6 +1169,7 @@
       if (lbl) lbl.textContent = `(s.d. ${BULAN_NAMES[now.getMonth()]} ${now.getFullYear()})`;
 
       updateGreetingBanner();
+      updateNotifStatusIcon();
 
       const saved = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
       if (saved) {
@@ -1007,6 +1205,8 @@
 
     async function handleLogin(e) {
       e.preventDefault();
+      unlockAudioContext();
+
       const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value.trim();
       const remember = document.getElementById("rememberMe").checked;
@@ -1067,8 +1267,22 @@
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("mainDashboard").classList.remove("hidden");
 
+      unlockAudioContext();
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().then(() => updateNotifStatusIcon()).catch(() => {});
+      }
+      updateNotifStatusIcon();
+
       updateHeaderProfileUI();
       refreshAllData();
+
+      if (!autoSyncTimer) {
+        autoSyncTimer = setInterval(() => {
+          if (!document.getElementById("mainDashboard").classList.contains("hidden")) {
+            refreshAllData();
+          }
+        }, 15000);
+      }
     }
 
     function updateHeaderProfileUI() {
@@ -1309,6 +1523,7 @@
           dbState.kas_bulanan = data.kas_bulanan || [];
           dbState.users = data.users || [];
 
+          checkNewSetorOrTopupAlerts(dbState.transaksi, dbState.topup);
           updateHeaderProfileUI();
           populateFilterOptions();
           renderAllViews();
@@ -1371,7 +1586,6 @@
         !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q)
       );
 
-      // Kas yang sudah jatuh tempo sampai bulan & tahun berjalan (mengabaikan bulan mendatang seperti Jan-Nov 2027)
       const kasJatuhTempoAll = kasAllSearch.filter(k => isTagihanJatuhTempo(k));
 
       // KPI Dashboard
