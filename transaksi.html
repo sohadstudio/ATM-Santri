@@ -38,166 +38,125 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 36px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* ================= TAHAP 1: GATE / FORM SCAN QR, NIS & PIN ================= */
+    /* ================= TAHAP 1: GATE / LOGIN VERIFIKASI GAYA SANGU PECIL ================= */
     .gate-wrap {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px;
+      padding: 28px 18px;
+      background: radial-gradient(circle at 50% 25%, #169c6b 0%, #0a6847 55%, #053e2b 100%);
+      color: #ffffff;
+      text-align: center;
     }
 
-    .gate-card {
+    .gate-inner {
       width: 100%;
       max-width: 400px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 22px 20px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-    }
-
-    .gate-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .gate-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-      margin-bottom: 16px;
-    }
-
-    .btn-scan-qr {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #e5e7eb;
-      color: #111827;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+    }
+
+    .ponpes-pill {
+      display: inline-flex;
+      align-items: center;
       gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .btn-scan-qr:hover {
-      background: #d1d5db;
-    }
-
-    .gate-label {
-      display: block;
-      font-size: 12px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      font-size: 11.5px;
       font-weight: 700;
-      color: #111827;
-      margin-bottom: 6px;
+      color: #ffffff;
+      margin-bottom: 12px;
     }
 
-    .gate-input-row {
+    .gate-hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .gate-hero-sub {
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 330px;
+      margin-top: 8px;
+    }
+
+    .chibi-logo-wrap {
+      margin: 16px 0 14px;
       display: flex;
-      gap: 8px;
+      justify-content: center;
       align-items: center;
     }
 
-    .gate-input {
+    .chibi-logo-img {
+      width: 185px;
+      max-width: 58vw;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 24px rgba(2, 44, 34, 0.42));
+      transition: transform 0.25s ease;
+    }
+
+    .chibi-logo-img:hover {
+      transform: scale(1.03);
+    }
+
+    .gate-form-box {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--ink);
-      outline: none;
+      text-align: left;
     }
 
-    .gate-input:focus {
-      border-color: #111827;
-    }
-
-    .pin-input-wrap {
-      position: relative;
-      margin-top: 12px;
-    }
-
-    .pin-field {
+    .btn-scan-qr-pill {
       width: 100%;
-      padding: 10px 38px 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--ink);
-      outline: none;
-    }
-
-    .pin-field:focus {
-      border-color: var(--green-main);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
-    }
-
-    .btn-eye-pin {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .btn-gate-cek {
-      width: 100%;
-      margin-top: 14px;
       padding: 11px 16px;
-      border-radius: 10px;
-      border: none;
-      background: #111827;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      transition: background 0.2s;
     }
 
-    .btn-gate-cek:hover {
-      background: #1f2937;
+    .btn-scan-qr-pill:hover {
+      background: rgba(255, 255, 255, 0.26);
     }
 
     .qr-reader-box {
       margin-bottom: 14px;
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--line);
+      border: 2px solid rgba(255, 255, 255, 0.35);
       background: #0f172a;
     }
 
     .qr-scanned-pill {
-      margin-top: 10px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: var(--green-light);
-      border: 1px solid var(--green-border);
+      margin-bottom: 12px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(236, 253, 245, 0.96);
       color: var(--green-dark);
       font-size: 12px;
       font-weight: 700;
@@ -207,11 +166,132 @@
       gap: 8px;
     }
 
+    .gate-field {
+      margin-bottom: 12px;
+    }
+
+    .gate-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 6px;
+      padding-left: 6px;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.96);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.16);
+    }
+
+    .gate-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .gate-input:focus {
+      border-color: #a7f3d0;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(167, 243, 208, 0.28);
+    }
+
+    .pin-field-gate {
+      width: 100%;
+      padding: 13px 46px 13px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.96);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--ink);
+      outline: none;
+      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.16);
+    }
+
+    .pin-field-gate::placeholder {
+      letter-spacing: normal;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .pin-field-gate:focus {
+      border-color: #a7f3d0;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(167, 243, 208, 0.28);
+    }
+
+    .btn-eye-pin {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
+    }
+
+    .btn-gate-verifikasi {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: #064e3b;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 26px rgba(2, 44, 34, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-gate-verifikasi:hover {
+      background: #ecfdf5;
+      transform: translateY(-1px);
+    }
+
+    .btn-gate-verifikasi:active {
+      transform: scale(0.99);
+    }
+
+    .btn-gate-verifikasi:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .gate-footer-credit {
+      margin-top: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+    }
+
     /* ================= TAHAP 2: DASHBOARD KASIR LENGKAP ================= */
     .kasir-container {
       max-width: 920px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 16px 16px 36px;
     }
 
     .top-bar {
@@ -352,6 +432,25 @@
     .input-control:focus,
     .select-control:focus {
       background: #ffffff;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .pin-field {
+      width: 100%;
+      padding: 10px 38px 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .pin-field:focus {
       border-color: var(--green-main);
       box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
     }
@@ -643,11 +742,12 @@
     }
 
     .alert-box {
-      padding: 10px 12px;
-      border-radius: 11px;
+      padding: 11px 14px;
+      border-radius: 14px;
       font-size: 12px;
-      font-weight: 600;
-      margin-top: 10px;
+      font-weight: 700;
+      margin-top: 12px;
+      text-align: center;
     }
 
     .alert-box.ok {
@@ -714,48 +814,81 @@
 <body>
   <!-- ================= TAHAP 1: FORM SCAN QR, NIS & PIN SANTRI ================= -->
   <section id="gateView" class="gate-wrap">
-    <div class="gate-card">
-      <div class="gate-title">ATM Santri — Kasir</div>
-      <p class="gate-sub">Scan QR kartu atau input NIS, lalu santri memasukkan PIN</p>
+    <div class="gate-inner">
+      <div class="ponpes-pill">
+        <i class="fa-solid fa-mosque"></i> PPS. NU Raden Keunyeup
+      </div>
 
-      <button id="btnToggleQr" class="btn-scan-qr" type="button">
-        <i class="fa-solid fa-qrcode"></i> Scan QR
-      </button>
+      <h1 class="gate-hero-title">Kasir ATM Santri</h1>
+      <p class="gate-hero-sub">
+        Scan QR kartu atau masukkan NIS, lalu santri mengisi PIN untuk verifikasi transaksi.
+      </p>
 
-      <div id="qrReaderWrapper" class="qr-reader-box hidden">
-        <div id="qr-reader" style="width:100%;"></div>
-        <div style="padding:8px; text-align:center; background:#1e293b;">
-          <button id="btnStopQr" type="button" class="btn-secondary" style="padding:5px 12px; font-size:11.5px;">
-            Tutup Kamera QR
-          </button>
+      <div class="chibi-logo-wrap">
+        <img
+          src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Kasir%20Pondok%20Chibi%20Sticker%20Logo.png"
+          alt="Logo Kasir Pondok Chibi"
+          class="chibi-logo-img"
+        />
+      </div>
+
+      <div class="gate-form-box">
+        <button id="btnToggleQr" class="btn-scan-qr-pill" type="button">
+          <i class="fa-solid fa-qrcode"></i> Scan QR Kartu Santri
+        </button>
+
+        <div id="qrReaderWrapper" class="qr-reader-box hidden">
+          <div id="qr-reader" style="width:100%;"></div>
+          <div style="padding:8px; text-align:center; background:#1e293b;">
+            <button id="btnStopQr" type="button" class="btn-secondary" style="padding:5px 12px; font-size:11.5px;">
+              Tutup Kamera QR
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div id="qrScannedNotice" class="qr-scanned-pill hidden">
-        <span><i class="fa-solid fa-circle-check"></i> QR Terbaca: <strong id="qrScannedNisText">-</strong></span>
-        <span style="font-size:11px;">Silakan input PIN</span>
-      </div>
-
-      <div style="margin-top:10px;">
-        <label class="gate-label" for="gateNisInput">NIS Santri</label>
-        <input id="gateNisInput" class="gate-input" type="text" placeholder="Contoh: 2026001" autocomplete="off" />
-      </div>
-
-      <div class="pin-input-wrap">
-        <label class="gate-label" for="gatePinInput">PIN Santri (Diisi oleh Santri)</label>
-        <div style="position:relative;">
-          <input id="gatePinInput" class="pin-field" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" />
-          <button id="btnToggleGatePin" class="btn-eye-pin" type="button" aria-label="Tampilkan PIN">
-            <i class="fa-solid fa-eye"></i>
-          </button>
+        <div id="qrScannedNotice" class="qr-scanned-pill hidden">
+          <span><i class="fa-solid fa-circle-check"></i> QR Terbaca: <strong id="qrScannedNisText">-</strong></span>
+          <span style="font-size:11px;">Isi PIN di bawah</span>
         </div>
+
+        <div class="gate-field">
+          <label class="gate-label" for="gateNisInput">NIS Santri</label>
+          <input
+            id="gateNisInput"
+            class="gate-input"
+            type="text"
+            placeholder="Masukkan NIS (contoh: 2026001)"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="gate-field">
+          <label class="gate-label" for="gatePinInput">PIN Santri</label>
+          <div style="position:relative;">
+            <input
+              id="gatePinInput"
+              class="pin-field-gate"
+              type="password"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="Masukkan PIN kartu"
+              autocomplete="off"
+            />
+            <button id="btnToggleGatePin" class="btn-eye-pin" type="button" aria-label="Tampilkan PIN">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button id="btnGateCek" class="btn-gate-verifikasi" type="button">
+          <span>Verifikasi</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div id="gateAlert" class="alert-box hidden"></div>
       </div>
 
-      <button id="btnGateCek" class="btn-gate-cek" type="button">
-        <i class="fa-solid fa-shield-halved"></i> Verifikasi &amp; Buka Kasir
-      </button>
-
-      <div id="gateAlert" class="alert-box hidden"></div>
+      <div class="gate-footer-credit">Powered by Sohad Studio</div>
     </div>
   </section>
 
@@ -801,7 +934,7 @@
                 </div>
                 <div style="min-width:0;">
                   <div id="santriNama" class="santri-name">-</div>
-                  <div id="santriMeta" class="santri-meta">NIS: - • Kamar: -</div>
+                  <div id="santriMeta" class="santri-meta">NIS: - • Kamar: - • Kelas: -</div>
                 </div>
               </div>
               <span id="santriStatusBadge" class="badge-status">AKTIF</span>
@@ -923,39 +1056,55 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
 
+    // Data cadangan yang sudah disesuaikan persis dengan sheet "Santri" di database
     const FALLBACK_SANTRI = [
       {
         nis: '2026001',
         nama: 'Abdul Hadi',
-        foto_url: 'https://i.pinimg.com/736x/17/5a/2e/175a2e0da2485ac79f4ba1c8d93afc3a.jpg',
         kamar: 'Aspontren',
+        kelas_sekolah: 'Tahassus',
         pin: '1234',
         limit_harian: 30000,
         sisa_limit: 30000,
-        saldo: 1000000,
-        status: 'AKTIF'
+        saldo: 100000,
+        status: 'AKTIF',
+        foto_url: 'https://i.pinimg.com/736x/17/5a/2e/175a2e0da2485ac79f4ba1c8d93afc3a.jpg'
       },
       {
         nis: '2026002',
         nama: 'Ahmad Dimyati',
-        foto_url: '',
         kamar: 'Aspontren',
+        kelas_sekolah: 'Tahassus',
         pin: '1235',
         limit_harian: 30000,
         sisa_limit: 30000,
-        saldo: 1000000,
-        status: 'AKTIF'
+        saldo: 100000,
+        status: 'AKTIF',
+        foto_url: ''
       },
       {
         nis: '2026003',
         nama: 'Anis Fuad',
-        foto_url: '',
         kamar: 'Kamar Bilik',
+        kelas_sekolah: '2 MTs',
         pin: '1236',
         limit_harian: 30000,
         sisa_limit: 30000,
-        saldo: 1000000,
-        status: 'AKTIF'
+        saldo: 100000,
+        status: 'AKTIF',
+        foto_url: ''
+      },
+      {
+        nis: '2026004',
+        nama: 'Aryadi',
+        kamar: 'Kamar A',
+        kelas_sekolah: '2 MTs',
+        pin: '1234',
+        limit_harian: 30000,
+        sisa_limit: 30000,
+        saldo: 100000,
+        status: 'NONAKTIF',
+        foto_url: ''
       }
     ];
 
@@ -967,7 +1116,37 @@
     let topupData = [];
     let html5QrScanner = null;
 
-    const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    // Bersihkan format angka dari Google Sheets (misal "Rp100.000" -> 100000)
+    function parseRupiahNumber(val) {
+      if (typeof val === 'number') return val;
+      const cleaned = String(val || '').replace(/[^0-9-]/g, '');
+      return Number(cleaned || 0);
+    }
+
+    const formatRp = (n) => 'Rp ' + parseRupiahNumber(n).toLocaleString('id-ID');
+
+    // Normalisasi objek santri sesuai kolom sheet: nis, nama, kamar, kelas_sekolah, pin, limit_harian, saldo, status, tunggakan, foto_url
+    function normalizeSantriRow(raw) {
+      const saldo = parseRupiahNumber(raw.saldo);
+      const limitHarian = parseRupiahNumber(raw.limit_harian);
+      const sisaLimit = raw.sisa_limit !== undefined && raw.sisa_limit !== ''
+        ? parseRupiahNumber(raw.sisa_limit)
+        : (limitHarian > 0 ? Math.min(saldo, limitHarian) : saldo);
+
+      return {
+        ...raw,
+        nis: String(raw.nis || '').trim(),
+        nama: String(raw.nama || '').trim(),
+        kamar: String(raw.kamar || '').trim(),
+        kelas_sekolah: String(raw.kelas_sekolah || raw.kelas || '').trim(),
+        pin: String(raw.pin || '').trim(),
+        limit_harian: limitHarian,
+        sisa_limit: sisaLimit,
+        saldo: saldo,
+        status: String(raw.status || 'AKTIF').toUpperCase().trim(),
+        foto_url: String(raw.foto_url || '').trim()
+      };
+    }
 
     function showGateAlert(msg, type = 'err') {
       const el = document.getElementById('gateAlert');
@@ -994,9 +1173,9 @@
     function normalizePhotoUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
       if (!url) return '';
-      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-      if (fileMatch && fileMatch[1]) {
-        return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w300`;
+      const fileMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (url.includes('drive.google.com') && fileMatch && fileMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
       }
       return url;
     }
@@ -1032,15 +1211,16 @@
       }
 
       document.getElementById('santriNama').textContent = s.nama || '-';
-      document.getElementById('santriMeta').textContent = `NIS: ${s.nis} • Kamar: ${s.kamar || '-'}`;
+      const infoKelas = s.kelas_sekolah ? ` • Kelas: ${s.kelas_sekolah}` : '';
+      document.getElementById('santriMeta').textContent = `NIS: ${s.nis} • Kamar: ${s.kamar || '-'}${infoKelas}`;
 
       const badge = document.getElementById('santriStatusBadge');
       const st = String(s.status || 'AKTIF').toUpperCase();
       badge.textContent = st;
       badge.classList.toggle('blokir', st !== 'AKTIF');
 
-      const saldo = Number(s.saldo || 0);
-      const limitHarian = Number(s.limit_harian || 0);
+      const saldo = parseRupiahNumber(s.saldo);
+      const limitHarian = parseRupiahNumber(s.limit_harian);
       const sisaLimit = typeof s.sisa_limit === 'number'
         ? s.sisa_limit
         : (limitHarian > 0 ? Math.min(saldo, limitHarian) : saldo);
@@ -1051,7 +1231,7 @@
     }
 
     function enterKasirDashboard(santriObj, pinUsed) {
-      selectedSantri = { ...santriObj };
+      selectedSantri = normalizeSantriRow(santriObj);
       verifiedPinSession = String(pinUsed || '').trim();
       hideGateAlert();
       hideKasirAlert();
@@ -1090,6 +1270,42 @@
       return nisMatch ? nisMatch[0] : cleaned;
     }
 
+    // Sinkronisasi daftar santri, transaksi, dan topup dari Google Sheets
+    async function syncDatabaseFromSheets() {
+      // 1. Coba endpoint getKasirData
+      try {
+        const resKasir = await fetch(`${SCRIPT_URL}?action=getKasirData`);
+        const jsonKasir = await resKasir.json();
+        if (jsonKasir && jsonKasir.ok) {
+          if (Array.isArray(jsonKasir.santri_list) && jsonKasir.santri_list.length) {
+            santriList = jsonKasir.santri_list.map(normalizeSantriRow);
+          } else if (Array.isArray(jsonKasir.santri) && jsonKasir.santri.length) {
+            santriList = jsonKasir.santri.map(normalizeSantriRow);
+          }
+          if (Array.isArray(jsonKasir.riwayat)) riwayatData = jsonKasir.riwayat;
+          else if (Array.isArray(jsonKasir.transaksi)) riwayatData = jsonKasir.transaksi;
+          if (Array.isArray(jsonKasir.topup)) topupData = jsonKasir.topup;
+          return true;
+        }
+      } catch (_) {}
+
+      // 2. Fallback ke endpoint getAdminDashboard (membaca seluruh tab Santri, Transaksi, TopUp di spreadsheet)
+      try {
+        const resAdmin = await fetch(`${SCRIPT_URL}?action=getAdminDashboard`);
+        const jsonAdmin = await resAdmin.json();
+        if (jsonAdmin && jsonAdmin.ok) {
+          if (Array.isArray(jsonAdmin.santri) && jsonAdmin.santri.length) {
+            santriList = jsonAdmin.santri.map(normalizeSantriRow);
+          }
+          if (Array.isArray(jsonAdmin.transaksi)) riwayatData = jsonAdmin.transaksi;
+          if (Array.isArray(jsonAdmin.topup)) topupData = jsonAdmin.topup;
+          return true;
+        }
+      } catch (_) {}
+
+      return false;
+    }
+
     async function verifyAndOpenSantri() {
       const nis = extractNisFromQrText(document.getElementById('gateNisInput').value);
       const pinInput = document.getElementById('gatePinInput').value.trim();
@@ -1101,17 +1317,17 @@
       }
 
       if (!pinInput) {
-        showGateAlert('Santri wajib memasukkan PIN kartu untuk membuka kasir.', 'warn');
+        showGateAlert('Santri wajib memasukkan PIN kartu untuk verifikasi.', 'warn');
         document.getElementById('gatePinInput').focus();
         return;
       }
 
       const btnCek = document.getElementById('btnGateCek');
       btnCek.disabled = true;
-      btnCek.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...';
+      btnCek.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memverifikasi...</span>';
 
       try {
-        // 1. Coba verifikasi langsung via endpoint backend GAS (cek NIS + PIN)
+        // 1. Coba verifikasi langsung via endpoint verifySantriKasir
         try {
           const resVerify = await fetch(`${SCRIPT_URL}?action=verifySantriKasir&nis=${encodeURIComponent(nis)}&pin=${encodeURIComponent(pinInput)}`);
           const jsonVerify = await resVerify.json();
@@ -1129,20 +1345,12 @@
           }
         } catch (_) {}
 
-        // 2. Fallback: ambil getKasirData / data lokal dan cocokkan NIS + PIN
-        try {
-          const res = await fetch(`${SCRIPT_URL}?action=getKasirData`);
-          const json = await res.json();
-          if (json && json.ok) {
-            if (Array.isArray(json.santri_list) && json.santri_list.length) santriList = json.santri_list;
-            if (Array.isArray(json.riwayat)) riwayatData = json.riwayat;
-            if (Array.isArray(json.topup)) topupData = json.topup;
-          }
-        } catch (_) {}
+        // 2. Sinkronkan data terbaru dari Spreadsheet lalu validasi NIS + PIN + Status
+        await syncDatabaseFromSheets();
 
         const found = santriList.find(s => String(s.nis || '').trim() === nis);
         if (!found) {
-          showGateAlert(`Data santri dengan NIS "${nis}" tidak ditemukan.`, 'err');
+          showGateAlert(`Data santri dengan NIS "${nis}" tidak ditemukan di database.`, 'err');
           return;
         }
 
@@ -1162,7 +1370,7 @@
         enterKasirDashboard(found, pinInput);
       } finally {
         btnCek.disabled = false;
-        btnCek.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Verifikasi &amp; Buka Kasir';
+        btnCek.innerHTML = '<span>Verifikasi</span> <i class="fa-solid fa-arrow-right"></i>';
       }
     }
 
@@ -1263,7 +1471,7 @@
     function renderTopupPending() {
       const el = document.getElementById('listTopupKasir');
       const countEl = document.getElementById('countTopupPending');
-      const pendingList = topupData.filter(item => String(item.status || 'MENUNGGU').toUpperCase() === 'MENUNGGU');
+      const pendingList = topupData.filter(item => ['MENUNGGU', 'PROSES'].includes(String(item.status || 'MENUNGGU').toUpperCase()));
       countEl.textContent = `${pendingList.length} Menunggu`;
 
       if (!pendingList.length) {
@@ -1290,24 +1498,18 @@
     }
 
     async function fetchKasirData() {
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=getKasirData`);
-        const json = await res.json();
-        if (json && json.ok) {
-          if (Array.isArray(json.santri_list) && json.santri_list.length) santriList = json.santri_list;
-          if (Array.isArray(json.riwayat)) riwayatData = json.riwayat;
-          if (Array.isArray(json.topup)) topupData = json.topup;
-          if (selectedSantri) {
-            const updated = santriList.find(s => String(s.nis) === String(selectedSantri.nis));
-            if (updated) {
-              selectedSantri = { ...updated };
-              renderSantriBox(selectedSantri);
-            }
+      const ok = await syncDatabaseFromSheets();
+      if (ok) {
+        if (selectedSantri) {
+          const updated = santriList.find(s => String(s.nis) === String(selectedSantri.nis));
+          if (updated) {
+            selectedSantri = { ...updated };
+            renderSantriBox(selectedSantri);
           }
-          renderRiwayat();
-          renderTopupPending();
         }
-      } catch (_) {}
+        renderRiwayat();
+        renderTopupPending();
+      }
     }
 
     async function handleKeputusanTopup(idTopup, keputusan) {
@@ -1322,7 +1524,7 @@
             action: 'prosesTopup',
             id_topup: idTopup,
             nis: item.nis,
-            nominal: Number(item.nominal || 0),
+            nominal: parseRupiahNumber(item.nominal),
             status: keputusan,
             petugas: document.getElementById('inputPetugas').value.trim() || 'Kasir Pondok'
           })
@@ -1339,14 +1541,14 @@
       if (keputusan === 'DISETUJUI') {
         const s = santriList.find(x => String(x.nis) === String(item.nis));
         if (s) {
-          s.saldo = Number(s.saldo || 0) + Number(item.nominal || 0);
+          s.saldo = parseRupiahNumber(s.saldo) + parseRupiahNumber(item.nominal);
           riwayatData.unshift({
             id_trx: 'TRX-TOPUP-' + Date.now(),
             waktu: new Date().toLocaleString('id-ID'),
             nis: s.nis,
             nama: s.nama,
             jenis: 'SETOR',
-            nominal: Number(item.nominal || 0),
+            nominal: parseRupiahNumber(item.nominal),
             saldo_akhir: s.saldo,
             petugas: document.getElementById('inputPetugas').value.trim() || 'Kasir Pondok'
           });
@@ -1434,7 +1636,7 @@
         return;
       }
 
-      const nominal = Number(document.getElementById('inputNominal').value || 0);
+      const nominal = parseRupiahNumber(document.getElementById('inputNominal').value);
       const petugas = document.getElementById('inputPetugas').value.trim() || 'Kasir Pondok';
       const isKeluar = selectedJenis === 'JAJAN' || selectedJenis === 'TARIK';
       const trxPin = document.getElementById('inputTrxPin').value.trim();
@@ -1459,8 +1661,8 @@
         }
       }
 
-      const saldoSaatIni = Number(selectedSantri.saldo || 0);
-      const limitHarian = Number(selectedSantri.limit_harian || 0);
+      const saldoSaatIni = parseRupiahNumber(selectedSantri.saldo);
+      const limitHarian = parseRupiahNumber(selectedSantri.limit_harian);
       const sisaLimit = typeof selectedSantri.sisa_limit === 'number'
         ? selectedSantri.sisa_limit
         : (limitHarian > 0 ? Math.min(saldoSaatIni, limitHarian) : saldoSaatIni);
@@ -1487,6 +1689,7 @@
           body: JSON.stringify({
             action: 'prosesTransaksiKasir',
             nis: selectedSantri.nis,
+            nama: selectedSantri.nama,
             pin: trxPin || verifiedPinSession,
             jenis: selectedJenis,
             nominal,
@@ -1506,7 +1709,7 @@
             petugas
           };
           renderStruk(trxObj);
-          showKasirAlert(json.message || 'Transaksi berhasil diproses.', 'ok');
+          showKasirAlert(json.message || 'Transaksi berhasil diproses & tersimpan ke Google Sheets.', 'ok');
           document.getElementById('inputNominal').value = '';
           document.getElementById('inputTrxPin').value = '';
           await fetchKasirData();
@@ -1555,6 +1758,11 @@
 
     document.getElementById('btnPrintStruk').addEventListener('click', () => {
       window.print();
+    });
+
+    // Pra-muat data santri dari Google Sheets saat halaman pertama kali dibuka
+    window.addEventListener('DOMContentLoaded', () => {
+      syncDatabaseFromSheets();
     });
   </script>
 </body>
