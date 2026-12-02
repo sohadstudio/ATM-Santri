@@ -436,25 +436,6 @@
       box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
     }
 
-    .pin-field {
-      width: 100%;
-      padding: 10px 38px 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--ink);
-      outline: none;
-    }
-
-    .pin-field:focus {
-      border-color: var(--green-main);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
-    }
-
     .btn-primary {
       width: 100%;
       padding: 12px 15px;
@@ -605,40 +586,35 @@
       color: var(--green-mid);
     }
 
-    /* ================= JENIS TRANSAKSI & NOMINAL CEPAT ================= */
+    /* ================= JENIS TRANSAKSI (2 PILIHAN SESUAI SHEET) ================= */
     .type-switch {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       margin-bottom: 13px;
     }
 
     .type-btn {
-      padding: 10px 8px;
+      padding: 11px 10px;
       border-radius: 12px;
       border: 1.5px solid var(--line);
       background: #f8fafc;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-    }
-
-    .type-btn.active.jajan {
-      border-color: #e11d48;
-      background: #fff1f2;
-      color: #be123c;
+      gap: 7px;
+      transition: all 0.15s ease;
     }
 
     .type-btn.active.tarik {
-      border-color: #d97706;
-      background: #fffbeb;
-      color: #b45309;
+      border-color: #e11d48;
+      background: #fff1f2;
+      color: #be123c;
     }
 
     .type-btn.active.setor {
@@ -672,19 +648,38 @@
       color: var(--green-dark);
     }
 
-    .pin-security-box {
+    /* ================= INFO BIAYA ADMIN SETOR TUNAI ================= */
+    .admin-fee-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 11px 13px;
       margin-bottom: 13px;
+      font-size: 12px;
+      color: #92400e;
     }
 
-    .pin-security-hint {
-      font-size: 11px;
-      color: #92400e;
-      margin-top: 4px;
-      font-weight: 600;
+    .admin-fee-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .admin-fee-calc {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #fcd34d;
+      display: grid;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+
+    .admin-fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     /* ================= LIST & BADGE ================= */
@@ -871,7 +866,7 @@
               type="password"
               inputmode="numeric"
               maxlength="6"
-              placeholder="Masukkan PIN kartu (contoh: 1234)"
+              placeholder="Masukkan PIN kartu"
               autocomplete="off"
             />
             <button id="btnToggleGatePin" class="btn-eye-pin" type="button" aria-label="Tampilkan PIN">
@@ -901,7 +896,7 @@
         </div>
         <div>
           <div class="brand-title">Kasir ATM Santri</div>
-          <div class="brand-sub">PPS. NU Raden Keunyeup • Layanan Jajan, Tarik &amp; Setor Saldo</div>
+          <div class="brand-sub">PPS. NU Raden Keunyeup • Layanan Tarik Tunai &amp; Setor Tunai</div>
         </div>
       </div>
       <div class="top-actions">
@@ -969,14 +964,11 @@
             <div class="field-group">
               <label class="field-label">Jenis Transaksi</label>
               <div class="type-switch">
-                <button type="button" class="type-btn jajan active" data-jenis="JAJAN">
-                  <i class="fa-solid fa-bag-shopping"></i> Jajan
-                </button>
-                <button type="button" class="type-btn tarik" data-jenis="TARIK">
+                <button type="button" class="type-btn tarik active" data-jenis="TARIK TUNAI">
                   <i class="fa-solid fa-money-bill-transfer"></i> Tarik Tunai
                 </button>
-                <button type="button" class="type-btn setor" data-jenis="SETOR">
-                  <i class="fa-solid fa-coins"></i> Setor Saldo
+                <button type="button" class="type-btn setor" data-jenis="SETOR TUNAI">
+                  <i class="fa-solid fa-coins"></i> Setor Tunai
                 </button>
               </div>
             </div>
@@ -987,29 +979,39 @@
               <div class="quick-amounts">
                 <button type="button" class="chip-amt" data-amt="5000">Rp 5.000</button>
                 <button type="button" class="chip-amt" data-amt="10000">Rp 10.000</button>
-                <button type="button" class="chip-amt" data-amt="15000">Rp 15.000</button>
                 <button type="button" class="chip-amt" data-amt="20000">Rp 20.000</button>
                 <button type="button" class="chip-amt" data-amt="50000">Rp 50.000</button>
+                <button type="button" class="chip-amt" data-amt="100000">Rp 100.000</button>
               </div>
             </div>
 
-            <!-- KONFIRMASI PIN SANTRI SEBELUM POTONG SALDO -->
-            <div id="trxPinBox" class="pin-security-box">
-              <label class="field-label" for="inputTrxPin" style="color:#92400e;">
-                <i class="fa-solid fa-key"></i> Konfirmasi PIN Santri *
-              </label>
-              <div style="position:relative;">
-                <input id="inputTrxPin" class="pin-field" type="password" inputmode="numeric" maxlength="6" placeholder="Santri masukkan PIN" autocomplete="off" required />
-                <button id="btnToggleTrxPin" class="btn-eye-pin" type="button" aria-label="Tampilkan PIN">
-                  <i class="fa-solid fa-eye"></i>
-                </button>
+            <!-- PEMBERITAHUAN BIAYA ADMIN KHUSUS SETOR TUNAI -->
+            <div id="setorAdminNotice" class="admin-fee-box hidden">
+              <div class="admin-fee-title">
+                <i class="fa-solid fa-circle-info"></i> Ketentuan Biaya Admin Setor Tunai
               </div>
-              <div class="pin-security-hint">Wajib diisi oleh santri sendiri untuk otorisasi Jajan / Tarik Tunai.</div>
+              <div>
+                Setor tunai dikenakan biaya admin <strong>Rp 2.500 per kelipatan Rp 50.000</strong>.
+              </div>
+              <div id="setorAdminCalc" class="admin-fee-calc hidden">
+                <div class="admin-fee-row">
+                  <span>Uang Disetor:</span>
+                  <strong id="calcNominalSetor">Rp 0</strong>
+                </div>
+                <div class="admin-fee-row">
+                  <span>Biaya Admin (Rp 2.500 / Rp 50.000):</span>
+                  <strong id="calcBiayaAdmin" style="color:#b91c1c;">- Rp 0</strong>
+                </div>
+                <div class="admin-fee-row" style="font-size:12px; color:#065f46; padding-top:2px;">
+                  <span>Saldo Bersih Masuk Kartu:</span>
+                  <strong id="calcSaldoMasuk">Rp 0</strong>
+                </div>
+              </div>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="inputPetugas">Nama Petugas Kasir</label>
-              <input id="inputPetugas" class="input-control" type="text" value="Kasir Koperasi / Pondok" required />
+              <input id="inputPetugas" class="input-control" type="text" value="Pengurus" required />
             </div>
 
             <button id="btnSubmitTrx" class="btn-primary" type="submit">
@@ -1110,7 +1112,7 @@
     let santriList = [...FALLBACK_SANTRI];
     let selectedSantri = null;
     let verifiedPinSession = '';
-    let selectedJenis = 'JAJAN';
+    let selectedJenis = 'TARIK TUNAI';
     let riwayatData = [];
     let topupData = [];
     let html5QrScanner = null;
@@ -1122,6 +1124,36 @@
     }
 
     const formatRp = (n) => 'Rp ' + parseRupiahNumber(n).toLocaleString('id-ID');
+
+    // Hitung biaya admin Setor Tunai: Rp 2.500 per kelipatan Rp 50.000
+    function hitungAdminSetor(nominal) {
+      const nom = parseRupiahNumber(nominal);
+      if (nom <= 0) return { nominalKotor: 0, biayaAdmin: 0, saldoBersih: 0 };
+      const kelipatan = Math.floor(nom / 50000);
+      const biayaAdmin = kelipatan * 2500;
+      const saldoBersih = Math.max(0, nom - biayaAdmin);
+      return { nominalKotor: nom, biayaAdmin, saldoBersih };
+    }
+
+    function updateSetorAdminPreview() {
+      const box = document.getElementById('setorAdminNotice');
+      const calcBox = document.getElementById('setorAdminCalc');
+      if (selectedJenis !== 'SETOR TUNAI') {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const nom = parseRupiahNumber(document.getElementById('inputNominal').value);
+      if (nom <= 0) {
+        calcBox.classList.add('hidden');
+        return;
+      }
+      const { nominalKotor, biayaAdmin, saldoBersih } = hitungAdminSetor(nom);
+      document.getElementById('calcNominalSetor').textContent = formatRp(nominalKotor);
+      document.getElementById('calcBiayaAdmin').textContent = biayaAdmin > 0 ? `- ${formatRp(biayaAdmin)}` : 'Rp 0';
+      document.getElementById('calcSaldoMasuk').textContent = formatRp(saldoBersih);
+      calcBox.classList.remove('hidden');
+    }
 
     function normalizeSantriRow(raw) {
       const saldo = parseRupiahNumber(raw.saldo);
@@ -1234,12 +1266,12 @@
       hideKasirAlert();
       stopQrScanner();
 
-      document.getElementById('inputTrxPin').value = '';
       document.getElementById('gateView').classList.add('hidden');
       document.getElementById('kasirDashboard').classList.remove('hidden');
       renderSantriBox(selectedSantri);
       renderRiwayat();
       renderTopupPending();
+      updateSetorAdminPreview();
     }
 
     function backToGateView() {
@@ -1248,7 +1280,6 @@
       verifiedPinSession = '';
       document.getElementById('gateNisInput').value = '';
       document.getElementById('gatePinInput').value = '';
-      document.getElementById('inputTrxPin').value = '';
       document.getElementById('inputNominal').value = '';
       document.getElementById('qrScannedNotice').classList.add('hidden');
       hideGateAlert();
@@ -1393,12 +1424,23 @@
       }
     }
 
+    function isSetorType(jenis) {
+      return String(jenis || '').toUpperCase().includes('SETOR');
+    }
+
     function renderStruk(trx) {
       const card = document.getElementById('strukCard');
       const content = document.getElementById('strukContent');
       card.classList.remove('hidden');
 
-      const isSetor = String(trx.jenis || '').toUpperCase() === 'SETOR';
+      const isSetor = isSetorType(trx.jenis);
+      const adminRowHtml = isSetor && trx.biaya_admin > 0
+        ? `
+          <div class="struk-row"><span>Uang Disetor</span><span>${formatRp(trx.nominal_kotor || (trx.nominal + trx.biaya_admin))}</span></div>
+          <div class="struk-row"><span>Biaya Admin</span><span style="color:var(--danger);">- ${formatRp(trx.biaya_admin)}</span></div>
+        `
+        : '';
+
       content.innerHTML = `
         <div style="text-align:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #cbd5e1;">
           <div style="font-weight:800; font-size:14px;">PPS. NU RADEN KEUNYEUP</div>
@@ -1409,8 +1451,9 @@
         <div class="struk-row"><span>Santri</span><strong>${trx.nama || '-'} (${trx.nis || '-'})</strong></div>
         <div class="struk-row"><span>Jenis</span><strong>${trx.jenis || '-'}</strong></div>
         <div class="struk-row"><span>Petugas</span><span>${trx.petugas || '-'}</span></div>
+        ${adminRowHtml}
         <div class="struk-total">
-          <span>Nominal</span>
+          <span>${isSetor ? 'Saldo Masuk' : 'Nominal Tarik'}</span>
           <span style="color:${isSetor ? 'var(--green-mid)' : 'var(--danger)'};">${isSetor ? '+' : '-'}${formatRp(trx.nominal)}</span>
         </div>
         <div class="struk-row" style="margin-top:6px;">
@@ -1427,7 +1470,7 @@
         return;
       }
       el.innerHTML = riwayatData.slice(0, 15).map(t => {
-        const isSetor = String(t.jenis || '').toUpperCase() === 'SETOR';
+        const isSetor = isSetorType(t.jenis);
         return `
           <div class="trx-item">
             <div>
@@ -1501,7 +1544,7 @@
             nis: item.nis,
             nominal: parseRupiahNumber(item.nominal),
             status: keputusan,
-            petugas: document.getElementById('inputPetugas').value.trim() || 'Kasir Pondok'
+            petugas: document.getElementById('inputPetugas').value.trim() || 'Pengurus'
           })
         });
         const json = await res.json();
@@ -1522,10 +1565,10 @@
             waktu: new Date().toLocaleString('id-ID'),
             nis: s.nis,
             nama: s.nama,
-            jenis: 'SETOR',
+            jenis: 'SETOR TUNAI',
             nominal: parseRupiahNumber(item.nominal),
             saldo_akhir: s.saldo,
-            petugas: document.getElementById('inputPetugas').value.trim() || 'Kasir Pondok'
+            petugas: document.getElementById('inputPetugas').value.trim() || 'Pengurus'
           });
           if (selectedSantri && String(selectedSantri.nis) === String(s.nis)) {
             selectedSantri = { ...s };
@@ -1538,18 +1581,16 @@
       showKasirAlert(`Status pengajuan ${idTopup} ditandai ${keputusan}.`, 'ok');
     }
 
-    function bindPinEye(btnId, inputId) {
-      document.getElementById(btnId).addEventListener('click', () => {
-        const inp = document.getElementById(inputId);
-        const icon = document.querySelector(`#${btnId} i`);
-        const isPwd = inp.type === 'password';
-        inp.type = isPwd ? 'text' : 'password';
-        icon.className = isPwd ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
-      });
-    }
-    bindPinEye('btnToggleGatePin', 'gatePinInput');
-    bindPinEye('btnToggleTrxPin', 'inputTrxPin');
+    // Toggle Show/Hide PIN di Gate
+    document.getElementById('btnToggleGatePin').addEventListener('click', () => {
+      const inp = document.getElementById('gatePinInput');
+      const icon = document.querySelector('#btnToggleGatePin i');
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      icon.className = isPwd ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    });
 
+    // Event Gate
     document.getElementById('btnToggleQr').addEventListener('click', startQrScanner);
     document.getElementById('btnStopQr').addEventListener('click', stopQrScanner);
     document.getElementById('btnGateCek').addEventListener('click', verifyAndOpenSantri);
@@ -1568,6 +1609,7 @@
       }
     });
 
+    // Event Dashboard Kasir
     document.getElementById('btnGantiSantri').addEventListener('click', backToGateView);
     document.getElementById('btnReloadAll').addEventListener('click', fetchKasirData);
 
@@ -1576,22 +1618,16 @@
         selectedJenis = btn.dataset.jenis;
         document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
-        const trxPinBox = document.getElementById('trxPinBox');
-        const trxPinInput = document.getElementById('inputTrxPin');
-        if (selectedJenis === 'SETOR') {
-          trxPinBox.classList.add('hidden');
-          trxPinInput.required = false;
-        } else {
-          trxPinBox.classList.remove('hidden');
-          trxPinInput.required = true;
-        }
+        updateSetorAdminPreview();
       });
     });
+
+    document.getElementById('inputNominal').addEventListener('input', updateSetorAdminPreview);
 
     document.querySelectorAll('.chip-amt').forEach(chip => {
       chip.addEventListener('click', () => {
         document.getElementById('inputNominal').value = chip.dataset.amt;
+        updateSetorAdminPreview();
       });
     });
 
@@ -1608,29 +1644,13 @@
         return;
       }
 
-      const nominal = parseRupiahNumber(document.getElementById('inputNominal').value);
-      const petugas = document.getElementById('inputPetugas').value.trim() || 'Kasir Pondok';
-      const isKeluar = selectedJenis === 'JAJAN' || selectedJenis === 'TARIK';
-      const trxPin = document.getElementById('inputTrxPin').value.trim();
+      const nominalInput = parseRupiahNumber(document.getElementById('inputNominal').value);
+      const petugas = document.getElementById('inputPetugas').value.trim() || 'Pengurus';
+      const isTarik = selectedJenis === 'TARIK TUNAI';
 
-      if (nominal <= 0) {
+      if (nominalInput <= 0) {
         showKasirAlert('Nominal transaksi harus lebih dari Rp 0.', 'err');
         return;
-      }
-
-      if (isKeluar) {
-        if (!trxPin) {
-          showKasirAlert('Santri wajib memasukkan PIN konfirmasi terlebih dahulu!', 'err');
-          document.getElementById('inputTrxPin').focus();
-          return;
-        }
-        const expectedPin = String(selectedSantri.pin || verifiedPinSession || '').trim();
-        if (expectedPin && trxPin !== expectedPin) {
-          showKasirAlert('PIN konfirmasi salah! Transaksi dibatalkan demi keamanan.', 'err');
-          document.getElementById('inputTrxPin').value = '';
-          document.getElementById('inputTrxPin').focus();
-          return;
-        }
       }
 
       const saldoSaatIni = parseRupiahNumber(selectedSantri.saldo);
@@ -1639,13 +1659,25 @@
         ? selectedSantri.sisa_limit
         : (limitHarian > 0 ? Math.min(saldoSaatIni, limitHarian) : saldoSaatIni);
 
-      if (isKeluar) {
-        if (nominal > saldoSaatIni) {
+      // Hitung nominal efektif: Tarik Tunai utuh, Setor Tunai dipotong admin Rp 2.500 per Rp 50.000
+      let nominalEfektif = nominalInput;
+      let biayaAdmin = 0;
+
+      if (isTarik) {
+        if (nominalInput > saldoSaatIni) {
           showKasirAlert(`Saldo santri tidak mencukupi (Saldo: ${formatRp(saldoSaatIni)}).`, 'err');
           return;
         }
-        if (limitHarian > 0 && nominal > sisaLimit) {
+        if (limitHarian > 0 && nominalInput > sisaLimit) {
           showKasirAlert(`Nominal melebihi sisa limit harian hari ini (Sisa limit: ${formatRp(sisaLimit)}).`, 'err');
+          return;
+        }
+      } else {
+        const hasilAdmin = hitungAdminSetor(nominalInput);
+        biayaAdmin = hasilAdmin.biayaAdmin;
+        nominalEfektif = hasilAdmin.saldoBersih;
+        if (nominalEfektif <= 0) {
+          showKasirAlert('Nominal setor terlalu kecil setelah dikurangi biaya admin.', 'err');
           return;
         }
       }
@@ -1662,28 +1694,36 @@
             action: 'prosesTransaksiKasir',
             nis: selectedSantri.nis,
             nama: selectedSantri.nama,
-            pin: trxPin || verifiedPinSession,
+            pin: verifiedPinSession,
             jenis: selectedJenis,
-            nominal,
+            nominal: nominalEfektif,
+            nominal_kotor: nominalInput,
+            biaya_admin: biayaAdmin,
             petugas
           })
         });
         const json = await res.json();
         if (json && json.ok) {
+          const saldoBaruServer = json.saldo_akhir ?? (isTarik ? saldoSaatIni - nominalEfektif : saldoSaatIni + nominalEfektif);
           const trxObj = json.transaksi || {
             id_trx: json.id_trx || ('TRX-' + Date.now()),
             waktu: new Date().toLocaleString('id-ID'),
             nis: selectedSantri.nis,
             nama: selectedSantri.nama,
             jenis: selectedJenis,
-            nominal,
-            saldo_akhir: json.saldo_akhir ?? (isKeluar ? saldoSaatIni - nominal : saldoSaatIni + nominal),
+            nominal: nominalEfektif,
+            nominal_kotor: nominalInput,
+            biaya_admin: biayaAdmin,
+            saldo_akhir: saldoBaruServer,
             petugas
           };
           renderStruk(trxObj);
-          showKasirAlert(json.message || 'Transaksi berhasil diproses & tersimpan ke Google Sheets.', 'ok');
+          const pesanSukses = !isTarik && biayaAdmin > 0
+            ? `Setor Tunai berhasil! Saldo masuk ${formatRp(nominalEfektif)} (biaya admin ${formatRp(biayaAdmin)}).`
+            : (json.message || 'Transaksi berhasil diproses & tersimpan ke Google Sheets.');
+          showKasirAlert(pesanSukses, 'ok');
           document.getElementById('inputNominal').value = '';
-          document.getElementById('inputTrxPin').value = '';
+          updateSetorAdminPreview();
           await fetchKasirData();
           btn.disabled = false;
           btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
@@ -1697,8 +1737,8 @@
         }
       } catch (_) {}
 
-      const saldoBaru = isKeluar ? saldoSaatIni - nominal : saldoSaatIni + nominal;
-      const sisaLimitBaru = isKeluar && limitHarian > 0 ? Math.max(0, sisaLimit - nominal) : sisaLimit;
+      const saldoBaru = isTarik ? saldoSaatIni - nominalEfektif : saldoSaatIni + nominalEfektif;
+      const sisaLimitBaru = isTarik && limitHarian > 0 ? Math.max(0, sisaLimit - nominalEfektif) : sisaLimit;
 
       selectedSantri.saldo = saldoBaru;
       selectedSantri.sisa_limit = sisaLimitBaru;
@@ -1712,7 +1752,9 @@
         nis: selectedSantri.nis,
         nama: selectedSantri.nama,
         jenis: selectedJenis,
-        nominal,
+        nominal: nominalEfektif,
+        nominal_kotor: nominalInput,
+        biaya_admin: biayaAdmin,
         saldo_akhir: saldoBaru,
         petugas
       };
@@ -1722,8 +1764,11 @@
       renderRiwayat();
       renderStruk(trxBaru);
       document.getElementById('inputNominal').value = '';
-      document.getElementById('inputTrxPin').value = '';
-      showKasirAlert('Transaksi berhasil diproses.', 'ok');
+      updateSetorAdminPreview();
+      const pesanLokal = !isTarik && biayaAdmin > 0
+        ? `Setor Tunai berhasil! Saldo masuk ${formatRp(nominalEfektif)} (biaya admin ${formatRp(biayaAdmin)}).`
+        : 'Transaksi berhasil diproses.';
+      showKasirAlert(pesanLokal, 'ok');
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Proses Transaksi';
     });
