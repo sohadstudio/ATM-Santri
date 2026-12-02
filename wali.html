@@ -42,62 +42,6 @@
       display: none !important;
     }
 
-    /* ================= HALAMAN LOGIN WALI ================= */
-    .login-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-      background: linear-gradient(180deg, #e7f3ee 0%, var(--bg) 55%);
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 28px 22px;
-      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
-    }
-
-    .login-brand {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .login-logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      display: grid;
-      place-items: center;
-      margin: 0 auto 12px;
-      padding: 7px;
-    }
-
-    .login-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .login-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .login-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
     .f-group {
       margin-bottom: 14px;
     }
@@ -129,27 +73,6 @@
       background: #ffffff;
       border-color: var(--green-main);
       box-shadow: 0 0 0 3px rgba(27, 122, 88, 0.14);
-    }
-
-    .pin-wrap {
-      position: relative;
-    }
-
-    .pin-input {
-      letter-spacing: 3px;
-      font-weight: 700;
-      padding-right: 40px;
-    }
-
-    .btn-eye {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
     }
 
     .btn-primary {
@@ -206,7 +129,7 @@
       padding: 14px 16px 24px;
     }
 
-    /* Top Header (Assalamualaikum + Avatar + Aksi) */
+    /* Top Header (Assalamualaikum + Avatar + Refresh) */
     .top-header {
       display: flex;
       align-items: center;
@@ -285,29 +208,7 @@
       color: var(--green-dark);
     }
 
-    .pill-logout {
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill-logout:hover {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: var(--danger);
-    }
-
-    /* Kartu Saldo Utama ala Referensi */
+    /* Kartu Saldo Utama */
     .saldo-hero {
       background: linear-gradient(135deg, #1b7a58 0%, #0d4531 100%);
       color: #ffffff;
@@ -633,44 +534,8 @@
 </head>
 <body>
 
-  <!-- ================= TAHAP 1: LOGIN WALI SANTRI ================= -->
-  <section id="loginView" class="login-wrap">
-    <div class="login-card">
-      <div class="login-brand">
-        <div class="login-logo">
-          <img src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" alt="Logo Ponpes" />
-        </div>
-        <div class="login-title">Portal Wali Santri</div>
-        <p class="login-sub">PPS. NU Raden Keunyeup • Pantau Saldo, Jajan &amp; Kas Putra/Putri</p>
-      </div>
-
-      <form id="formLoginWali">
-        <div class="f-group">
-          <label class="f-label" for="loginNis">NIS Santri *</label>
-          <input id="loginNis" class="f-input" type="text" placeholder="Masukkan NIS (Contoh: 2026001)" required />
-        </div>
-
-        <div class="f-group">
-          <label class="f-label" for="loginPin">PIN Kartu Santri *</label>
-          <div class="pin-wrap">
-            <input id="loginPin" class="f-input pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required />
-            <button id="btnTogglePin" class="btn-eye" type="button" aria-label="Lihat PIN">
-              <i class="fa-solid fa-eye"></i>
-            </button>
-          </div>
-        </div>
-
-        <button id="btnLoginWali" class="btn-primary" type="submit">
-          <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Portal Wali
-        </button>
-
-        <div id="loginAlert" class="alert-box err hidden"></div>
-      </form>
-    </div>
-  </section>
-
-  <!-- ================= TAHAP 2: DASHBOARD WALI SANTRI ================= -->
-  <main id="dashboardView" class="wali-container hidden">
+  <!-- ================= DASHBOARD WALI SANTRI ================= -->
+  <main id="dashboardView" class="wali-container">
 
     <!-- HEADER SAPAAN & PROFIL -->
     <header class="top-header">
@@ -689,11 +554,10 @@
         <button id="btnRefreshWali" class="icon-btn" type="button" title="Perbarui Data">
           <i class="fa-solid fa-rotate-right"></i>
         </button>
-        <button id="btnLogoutWali" class="pill-logout" type="button">
-          <i class="fa-solid fa-right-from-bracket"></i> Keluar
-        </button>
       </div>
     </header>
+
+    <div id="statusAlert" class="alert-box err hidden" style="margin-top:0; margin-bottom:14px;"></div>
 
     <!-- KARTU SALDO UTAMA -->
     <section class="saldo-hero">
@@ -776,7 +640,7 @@
           <button type="button" class="section-link" data-jump="mutasi">Lihat Semua</button>
         </div>
         <div id="listAktivitasTerbaru">
-          <p class="row-sub">Belum ada aktivitas transaksi.</p>
+          <p class="row-sub">Memuat aktivitas transaksi...</p>
         </div>
       </div>
     </section>
@@ -886,7 +750,21 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
 
-    let currentSession = null;
+    // Ambil NIS & PIN dari parameter URL (?nis=...&pin=...), localStorage, atau ganti nilai default di bawah ini
+    const urlParams = new URLSearchParams(window.location.search);
+    const savedSession = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(WALI_SESSION_KEY) || 'null');
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    let currentSession = {
+      nis: urlParams.get('nis') || (savedSession && savedSession.nis) || '2026001',
+      pin: urlParams.get('pin') || (savedSession && savedSession.pin) || '1234'
+    };
+
     let waliState = {
       santri: null,
       riwayat: [],
@@ -927,14 +805,6 @@
       document.getElementById('tabKas').classList.toggle('hidden', target !== 'kas');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    document.getElementById('btnTogglePin').addEventListener('click', () => {
-      const inp = document.getElementById('loginPin');
-      const icon = document.querySelector('#btnTogglePin i');
-      const isPwd = inp.type === 'password';
-      inp.type = isPwd ? 'text' : 'password';
-      icon.className = isPwd ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
-    });
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -1102,7 +972,8 @@
       }).join('');
     }
 
-    async function fetchWaliAccount(nis, pin, isInitialLogin = false) {
+    async function fetchWaliAccount(nis, pin) {
+      hideAlert('statusAlert');
       const res = await fetch(`${SCRIPT_URL}?action=getWaliData&nis=${encodeURIComponent(nis)}&pin=${encodeURIComponent(pin)}`);
       const json = await res.json();
 
@@ -1119,39 +990,12 @@
 
       currentSession = { nis, pin };
       localStorage.setItem(WALI_SESSION_KEY, JSON.stringify(currentSession));
-
-      if (isInitialLogin) {
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('dashboardView').classList.remove('hidden');
-        switchTab('beranda');
-      }
       renderWaliDashboard();
     }
 
-    document.getElementById('formLoginWali').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      hideAlert('loginAlert');
-
-      const nis = document.getElementById('loginNis').value.trim();
-      const pin = document.getElementById('loginPin').value.trim();
-      const btn = document.getElementById('btnLoginWali');
-
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa Data...';
-
-      try {
-        await fetchWaliAccount(nis, pin, true);
-      } catch (err) {
-        showAlert('loginAlert', err.message || 'NIS atau PIN tidak sesuai.', 'err');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk ke Portal Wali';
-      }
-    });
-
     document.getElementById('formTopupWali').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentSession) return;
+      if (!currentSession || !currentSession.nis) return;
       hideAlert('topupAlert');
 
       const nominal = Number(document.getElementById('topupNominal').value || 0);
@@ -1186,7 +1030,7 @@
 
         showAlert('topupAlert', json.message || 'Pengajuan top-up berhasil dikirim!', 'ok');
         document.getElementById('formTopupWali').reset();
-        await fetchWaliAccount(currentSession.nis, currentSession.pin, false);
+        await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
         showAlert('topupAlert', err.message, 'err');
       } finally {
@@ -1200,30 +1044,20 @@
       const icon = document.querySelector('#btnRefreshWali i');
       icon.classList.add('fa-spin');
       try {
-        await fetchWaliAccount(currentSession.nis, currentSession.pin, false);
+        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+      } catch (err) {
+        showAlert('statusAlert', err.message || 'Gagal memperbarui data santri.', 'err');
       } finally {
         icon.classList.remove('fa-spin');
       }
     });
 
-    document.getElementById('btnLogoutWali').addEventListener('click', () => {
-      localStorage.removeItem(WALI_SESSION_KEY);
-      currentSession = null;
-      document.getElementById('dashboardView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-      document.getElementById('loginPin').value = '';
-    });
-
-    (async function restoreWaliSession() {
-      const saved = localStorage.getItem(WALI_SESSION_KEY);
-      if (!saved) return;
+    // Muat data otomatis saat halaman dibuka
+    (async function initWaliDashboard() {
       try {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.nis && parsed.pin) {
-          await fetchWaliAccount(parsed.nis, parsed.pin, true);
-        }
-      } catch (_) {
-        localStorage.removeItem(WALI_SESSION_KEY);
+        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+      } catch (err) {
+        showAlert('statusAlert', err.message || 'Gagal memuat data santri. Pastikan parameter ?nis=...&pin=... sesuai.', 'err');
       }
     })();
   </script>
