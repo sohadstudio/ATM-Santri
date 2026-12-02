@@ -1419,27 +1419,36 @@
       return { nominalKotor: nom, biayaAdmin, saldoBersih };
     }
 
-    function renderQuickAmounts() {
+function renderQuickAmounts() {
       const box = document.getElementById('quickAmountsBox');
       if (!box) return;
 
       let chips = [];
       if (selectedJenis === 'TARIK TUNAI') {
+        const saldoSaatIni = selectedSantri ? parseRupiahNumber(selectedSantri.saldo) : 30000;
         const limitHarian = selectedSantri ? parseRupiahNumber(selectedSantri.limit_harian) : 30000;
-        const maxTarik = limitHarian > 0 ? limitHarian : 30000;
-        for (let amt = 5000; amt <= maxTarik; amt += 5000) {
+        const sisaLimit = selectedSantri
+          ? (typeof selectedSantri.sisa_limit === 'number'
+              ? parseRupiahNumber(selectedSantri.sisa_limit)
+              : (limitHarian > 0 ? Math.min(saldoSaatIni, limitHarian) : saldoSaatIni))
+          : 30000;
+
+        // Batas atas chip tarik tunai mengikuti Sisa Limit (dan tidak melebihi Saldo Total jika saldo lebih kecil)
+        const batasEfektif = Math.max(0, Math.min(sisaLimit, saldoSaatIni));
+        const maxKelipatan = Math.floor(batasEfektif / 5000) * 5000;
+
+        for (let amt = 5000; amt <= maxKelipatan; amt += 5000) {
           chips.push(amt);
-        }
-        if (!chips.length) {
-          chips = [5000, 10000, 15000, 20000, 25000, 30000];
         }
       } else {
         chips = [5000, 10000, 20000, 50000, 100000];
       }
 
-      box.innerHTML = chips
-        .map(amt => `<button type="button" class="chip-amt" data-amt="${amt}">${formatRp(amt)}</button>`)
-        .join('');
+      box.innerHTML = chips.length
+        ? chips
+            .map(amt => `<button type="button" class="chip-amt" data-amt="${amt}">${formatRp(amt)}</button>`)
+            .join('')
+        : '<span class="trx-sub">Sisa limit harian sudah habis atau saldo tidak mencukupi.</span>';
 
       box.querySelectorAll('.chip-amt').forEach(chip => {
         chip.addEventListener('click', () => {
