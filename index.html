@@ -37,6 +37,13 @@
               800: '#065f46',
               900: '#064e3b',
               950: '#022c22',
+            },
+            limefresh: {
+              100: '#e9f7d9',
+              200: '#d5f0b5',
+              400: '#a3e635',
+              500: '#98df43',
+              600: '#84cc16',
             }
           }
         }
@@ -56,6 +63,9 @@
     .hero-kpi-green {
       background: linear-gradient(135deg, #065f46 0%, #022c22 100%);
     }
+    .login-scene-bg {
+      background: linear-gradient(180deg, #e7f6d8 0%, #d2ecb8 72%, #2d6a3e 72%, #245732 100%);
+    }
     /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -65,132 +75,129 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- ==================== 1. LAYAR LOGIN (Tampil jika belum login) ==================== -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-0 md:p-6 bg-slate-100">
-    <div class="w-full max-w-5xl bg-white md:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-screen md:min-h-[600px]">
+  <!-- ==================== 1. LAYAR LOGIN (Gaya Referensi Modern Minimalis) ==================== -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-3 sm:p-6 md:p-10 bg-[#d8f1be]">
+    <div class="w-full max-w-5xl bg-white rounded-[2rem] shadow-2xl border-[6px] sm:border-[10px] border-slate-900 overflow-hidden flex flex-col md:flex-row min-h-[580px]">
       
-      <!-- Sisi Kiri -->
-      <div class="w-full md:w-1/2 bg-nu-900 text-white p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
-        <div class="relative z-10 flex items-center gap-3.5">
-          <img 
-            src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" 
-            alt="Logo NU Raden Keunyeup" 
-            class="h-12 w-auto object-contain"
-          />
-          <div>
-            <h2 class="font-bold text-base md:text-lg leading-tight">Raden Keunyeup</h2>
-            <p class="text-xs text-nu-200 font-medium">Sistem Informasi & Manajemen</p>
+      <!-- Sisi Kiri: Ilustrasi & Visual -->
+      <div class="w-full md:w-[48%] login-scene-bg p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <!-- Header Logo Kecil -->
+        <div class="relative z-10 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 bg-white/85 backdrop-blur-xs px-3.5 py-1.5 rounded-full shadow-xs">
+            <img 
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" 
+              alt="Logo NU Raden Keunyeup" 
+              class="h-7 w-auto object-contain"
+            />
+            <span class="font-extrabold text-xs text-nu-900 tracking-tight">Raden Keunyeup</span>
+          </div>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-nu-900/10 text-nu-950">
+            v2.0
+          </span>
+        </div>
+
+        <!-- Ilustrasi Utama di Tengah -->
+        <div class="relative z-10 my-6 md:my-2 flex flex-col items-center justify-center text-center">
+          <div class="relative">
+            <img 
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png" 
+              alt="Ilustrasi Sangu Pecil" 
+              class="w-44 sm:w-56 md:w-64 h-auto object-contain drop-shadow-xl transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+          <div class="mt-4 bg-white/95 backdrop-blur-xs px-5 py-3 rounded-2xl shadow-md max-w-xs border border-nu-100">
+            <p class="text-xs font-extrabold text-nu-900">ATM & Kas Santri Terpadu</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Kelola saldo, transaksi kasir & kas bulanan secara real-time.</p>
           </div>
         </div>
 
-        <div class="relative z-10 my-8 md:my-4 flex flex-col items-center justify-center text-center">
-          <img 
-            src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png" 
-            alt="Ilustrasi Sangu Pecil" 
-            class="w-52 sm:w-64 md:w-72 h-auto object-contain drop-shadow-2xl"
-          />
-          <div class="mt-6 max-w-sm">
-            <span class="inline-block px-3 py-1 bg-nu-800 border border-nu-600/50 rounded-full text-xs font-semibold text-nu-200 mb-2">
-              Portal Internal & Administrasi
-            </span>
-            <h1 class="text-xl md:text-2xl font-bold text-white leading-snug">
-              Kelola Data & Keuangan Lebih Mudah
-            </h1>
-            <p class="text-xs md:text-sm text-nu-100/80 mt-2 leading-relaxed">
-              Akses dashboard pengurus, administrasi, dan pencatatan terpadu dalam satu pintu.
-            </p>
-          </div>
-        </div>
-
-        <div class="relative z-10 flex items-center text-xs text-nu-200/70 pt-4 border-t border-nu-800">
-          <span>&copy; 2026 Raden Keunyeup</span>
+        <!-- Footer Kiri -->
+        <div class="relative z-10 text-center md:text-left">
+          <span class="text-[11px] font-medium text-white/90">&copy; 2026 Pondok Pesantren Raden Keunyeup</span>
         </div>
       </div>
 
-      <!-- Sisi Kanan: Form Login -->
-      <div class="w-full md:w-1/2 p-8 sm:p-10 md:p-12 flex flex-col justify-center bg-white">
-        <div class="max-w-md w-full mx-auto">
-          <div class="mb-8">
-            <div class="inline-flex items-center gap-2 text-nu-700 bg-nu-50 px-3 py-1.5 rounded-lg text-xs font-bold mb-3">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span>AKSES PENGURUS / ADMIN</span>
-            </div>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Selamat Datang Kembali
-            </h2>
-            <p class="text-sm text-slate-500 mt-1.5">
-              Silakan masuk menggunakan akun resmi untuk mengakses dashboard utama.
+      <!-- Sisi Kanan: Form Login Bersih (Pill Inputs) -->
+      <div class="w-full md:w-[52%] p-7 sm:p-10 md:p-12 flex flex-col justify-center bg-white">
+        <div class="max-w-sm w-full mx-auto">
+          
+          <!-- Brand Mark Tengah -->
+          <div class="flex items-center justify-center gap-2 mb-5">
+            <span class="w-6 h-6 rounded-lg bg-limefresh-500 flex items-center justify-center text-nu-950 text-xs shadow-xs">
+              <i class="fa-solid fa-wallet"></i>
+            </span>
+            <span class="font-extrabold text-base text-slate-900 tracking-tight">Sangu Pecil Admin</span>
+          </div>
+
+          <!-- Heading Besar Terpusat -->
+          <div class="text-center mb-7">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Masuk Akun
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2">
+              Gunakan kredensial pengurus untuk mengakses dashboard
             </p>
           </div>
 
-          <div id="alertBox" class="hidden mb-5 p-3.5 rounded-xl text-xs font-medium flex items-center gap-2.5 border">
+          <!-- Notifikasi Alert -->
+          <div id="alertBox" class="hidden mb-5 p-3.5 rounded-2xl text-xs font-medium flex items-center gap-2.5 border">
             <i id="alertIcon" class="fa-solid text-base"></i>
             <span id="alertMessage">Pesan notifikasi</span>
           </div>
 
-          <form id="loginForm" class="space-y-5" onsubmit="handleLogin(event)">
+          <!-- Form Login Pill-Style -->
+          <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
             <div>
-              <label for="username" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                Username atau ID Pengguna
-              </label>
-              <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <i class="fa-solid fa-user text-sm"></i>
-                </div>
-                <input 
-                  type="text" id="username" name="username" required autocomplete="username"
-                  placeholder="Masukkan username..."
-                  class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-nu-600 focus:ring-2 focus:ring-nu-600/20"
-                />
-              </div>
+              <input 
+                type="text" id="username" name="username" required autocomplete="username"
+                placeholder="Username atau ID Admin"
+                class="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-full text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-nu-600 focus:ring-4 focus:ring-limefresh-200/60 transition"
+              />
             </div>
 
-            <div>
-              <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                Kata Sandi
-              </label>
-              <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <i class="fa-solid fa-lock text-sm"></i>
-                </div>
-                <input 
-                  type="password" id="password" name="password" required autocomplete="current-password"
-                  placeholder="••••••••"
-                  class="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-nu-600 focus:ring-2 focus:ring-nu-600/20"
-                />
-                <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-nu-700">
-                  <i id="eyeIcon" class="fa-solid fa-eye text-sm"></i>
-                </button>
-              </div>
+            <div class="relative">
+              <input 
+                type="password" id="password" name="password" required autocomplete="current-password"
+                placeholder="Kata Sandi / PIN"
+                class="w-full pl-5 pr-12 py-3.5 bg-white border border-slate-200 rounded-full text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-nu-600 focus:ring-4 focus:ring-limefresh-200/60 transition"
+              />
+              <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                <i id="eyeIcon" class="fa-solid fa-eye text-sm"></i>
+              </button>
             </div>
 
-            <div class="flex items-center text-xs">
-              <label class="flex items-center gap-2 text-slate-600 cursor-pointer select-none">
-                <input type="checkbox" id="rememberMe" class="w-4 h-4 rounded border-slate-300 text-nu-600 focus:ring-nu-500">
+            <div class="flex items-center justify-between px-2 text-xs">
+              <label class="flex items-center gap-2 text-slate-500 cursor-pointer select-none">
+                <input type="checkbox" id="rememberMe" class="w-4 h-4 rounded-full border-slate-300 text-nu-600 focus:ring-nu-500">
                 <span>Ingat sesi saya</span>
               </label>
+              <span class="text-slate-400 font-medium">Portal Pengurus</span>
             </div>
 
             <button 
               type="submit" id="btnSubmit"
-              class="w-full py-3.5 px-4 bg-nu-700 hover:bg-nu-800 active:bg-nu-900 text-white font-bold text-sm rounded-xl shadow-lg shadow-nu-700/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full py-3.5 px-6 bg-limefresh-500 hover:bg-limefresh-600 active:scale-[0.99] text-slate-950 font-extrabold text-sm rounded-full shadow-md shadow-limefresh-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
-              <span id="btnText">Masuk ke Dashboard</span>
-              <i id="btnIcon" class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span id="btnText">Masuk Dashboard</span>
+              <i id="btnIcon" class="fa-solid fa-arrow-right text-xs"></i>
             </button>
           </form>
+
+          <p class="text-[11px] text-center text-slate-400 mt-7 leading-relaxed">
+            Sistem terhubung langsung dengan database <span class="text-nu-700 font-semibold">Google Sheets</span> &amp; <span class="text-nu-700 font-semibold">ATM Santri</span>.
+          </p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 2. DASHBOARD UTAMA (Tampil setelah login) ==================== -->
+  <!-- ==================== 2. DASHBOARD UTAMA ==================== -->
   <div id="mainDashboard" class="hidden min-h-screen flex bg-[#f4f7f5]">
 
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
 
-    <!-- SIDEBAR KIRI (Hijau Raden Keunyeup) -->
+    <!-- SIDEBAR KIRI (Hijau Raden Keunyeup - Tanpa kartu Database Terhubung di bawah) -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 sidebar-green text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
       <div>
         <!-- Brand Header -->
@@ -205,108 +212,121 @@
               <span class="text-[11px] text-nu-300 font-medium">ATM & Kas Santri</span>
             </div>
           </div>
-          <button onclick="toggleSidebar()" class="lg:hidden text-nu-200 hover:text-white">
+          <button onclick="toggleSidebar()" class="lg:hidden text-nu-200 hover:text-white p-1">
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
         </div>
 
         <!-- Menu Navigasi -->
-        <nav class="p-3.5 space-y-1 text-sm">
-          <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-nu-600 text-white font-semibold shadow-sm transition">
+        <nav class="p-3.5 space-y-1.5 text-sm">
+          <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-nu-600 text-white font-semibold shadow-sm transition cursor-pointer">
             <i class="fa-solid fa-grid-2 w-4 text-center"></i>
             <span>Dashboard</span>
           </button>
-          <button onclick="switchSection('santri')" data-nav="santri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
+          <button onclick="switchSection('santri')" data-nav="santri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-users w-4 text-center"></i>
             <span>Data Santri</span>
           </button>
-          <button onclick="switchSection('transaksi')" data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
+          <button onclick="switchSection('transaksi')" data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-receipt w-4 text-center"></i>
             <span>Transaksi</span>
           </button>
-          <button onclick="switchSection('topup')" data-nav="topup" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
+          <button onclick="switchSection('topup')" data-nav="topup" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-wallet w-4 text-center"></i>
             <span>Top-Up</span>
             <span id="badgePendingTopup" class="ml-auto hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-400 text-nu-950">0</span>
           </button>
-          <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
+          <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-calendar-check w-4 text-center"></i>
             <span>Kas Bulanan</span>
           </button>
         </nav>
       </div>
 
-      <!-- Bawah Sidebar: Info & Tombol Keluar -->
-      <div class="p-4 m-3.5 rounded-2xl bg-nu-950/60 border border-nu-800">
-        <div class="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1">
-          <i class="fa-solid fa-database"></i>
-          <span>Database Terhubung</span>
-        </div>
-        <p class="text-[11px] text-nu-200/75 leading-relaxed mb-3">
-          Sinkronisasi langsung dengan Google Sheet ATM Santri.
-        </p>
-        <div class="flex gap-2">
-          <button onclick="refreshAllData()" class="flex-1 py-2 px-2.5 rounded-xl bg-nu-600 hover:bg-nu-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <i id="refreshIcon" class="fa-solid fa-rotate"></i>
-            <span>Sync</span>
-          </button>
-          <button onclick="handleLogout()" class="py-2 px-3 rounded-xl bg-nu-900 hover:bg-red-600 text-nu-200 hover:text-white text-xs font-bold transition cursor-pointer" title="Keluar">
-            <i class="fa-solid fa-right-from-bracket"></i>
-          </button>
-        </div>
+      <!-- Bawah Sidebar: Hanya Tombol Keluar Ringkas -->
+      <div class="p-4 border-t border-nu-800/70">
+        <button onclick="handleLogout()" class="w-full py-2.5 px-3.5 rounded-xl bg-nu-900/90 hover:bg-red-600/90 text-nu-200 hover:text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Keluar Akun</span>
+        </button>
       </div>
     </aside>
 
     <!-- AREA KANAN: TOPBAR + KONTEN -->
     <div class="flex-1 flex flex-col min-w-0">
 
-      <!-- TOPBAR -->
-      <header class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 sticky top-0 z-20">
-        <div class="flex items-center gap-3 flex-1 max-w-md">
-          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-700">
-            <i class="fa-solid fa-bars text-lg"></i>
-          </button>
-          <div class="relative w-full">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input 
-              type="text" id="globalSearch" oninput="renderAllViews()"
-              placeholder="Cari santri, NIS, kamar, atau transaksi..."
-              class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-nu-600"
-            />
+      <!-- TOPBAR RESPONSIF -->
+      <header class="bg-white border-b border-slate-200/80 px-3.5 sm:px-6 py-3 sticky top-0 z-20">
+        <div class="flex items-center justify-between gap-2.5 sm:gap-3">
+          <!-- Kiri: Hamburger + Search -->
+          <div class="flex items-center gap-2.5 flex-1 min-w-0 max-w-md">
+            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-700 shrink-0 cursor-pointer" aria-label="Menu">
+              <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+            <div class="relative w-full">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input 
+                type="text" id="globalSearch" oninput="renderAllViews()"
+                placeholder="Cari santri, NIS, kelas, atau transaksi..."
+                class="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-full text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-nu-600 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Kanan: Filter Kelas + Tombol Sync + Profil Admin (Klik untuk Pop-up) -->
+          <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <!-- Filter Kelas / Kamar (Desktop & Tablet) -->
+            <div class="relative hidden sm:block">
+              <select id="filterKelas" onchange="syncFilterValue(this.value)" class="appearance-none pl-3.5 pr-8 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full text-xs font-bold text-slate-700 focus:outline-none focus:border-nu-600 cursor-pointer transition">
+                <option value="ALL">Semua Kelas</option>
+              </select>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+
+            <!-- Tombol Sinkronisasi -->
+            <button onclick="refreshAllData()" class="p-2.5 rounded-xl bg-nu-50 text-nu-700 hover:bg-nu-100 transition cursor-pointer" title="Sinkronisasi Data Sheet">
+              <i id="refreshIcon" class="fa-solid fa-arrows-rotate text-sm"></i>
+            </button>
+
+            <!-- Profil Admin (Klik membuka modal pengaturan admin) -->
+            <button type="button" onclick="openAdminModal()" class="flex items-center gap-2.5 pl-2 sm:pl-3 border-l border-slate-200 text-left group cursor-pointer rounded-xl py-1 pr-1.5 hover:bg-slate-50 transition" title="Pengaturan Profil Admin">
+              <img 
+                id="headerUserAvatar"
+                src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png" 
+                alt="Avatar Admin"
+                onerror="this.src='https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png'"
+                class="w-9 h-9 rounded-full object-cover border-2 border-nu-600 bg-nu-100 group-hover:scale-105 transition-transform"
+              />
+              <div class="hidden md:block leading-tight">
+                <div class="flex items-center gap-1">
+                  <span id="headerUserName" class="text-xs font-bold text-slate-900 group-hover:text-nu-700">Admin</span>
+                  <i class="fa-solid fa-pen text-[9px] text-slate-400 group-hover:text-nu-600"></i>
+                </div>
+                <div id="headerUserRole" class="text-[11px] font-bold text-nu-700">ADMIN</div>
+              </div>
+            </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
-          <select id="filterKamar" onchange="renderAllViews()" class="hidden sm:block px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-nu-600">
-            <option value="ALL">Semua Kamar</option>
-          </select>
-
-          <button onclick="refreshAllData()" class="p-2.5 rounded-xl bg-nu-50 text-nu-700 hover:bg-nu-100 transition" title="Muat Ulang Data">
-            <i class="fa-solid fa-arrows-rotate text-sm"></i>
-          </button>
-
-          <!-- Profil User dari Sheet Users -->
-          <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
-            <img 
-              id="headerUserAvatar"
-              src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png" 
-              alt="Avatar"
-              class="w-9 h-9 rounded-full object-cover border-2 border-nu-600 bg-nu-100"
-            />
-            <div class="hidden md:block leading-tight">
-              <div id="headerUserName" class="text-xs font-bold text-slate-900">Admin</div>
-              <div id="headerUserRole" class="text-[11px] font-semibold text-nu-700">ADMIN</div>
-            </div>
+        <!-- Filter Kelas Khusus Mobile (Tampil rapi di bawah search bar saat layar < 640px) -->
+        <div class="mt-2.5 sm:hidden">
+          <div class="relative">
+            <i class="fa-solid fa-filter text-[11px] text-nu-700 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <select id="filterKelasMobile" onchange="syncFilterValue(this.value)" class="w-full appearance-none pl-8 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-full text-xs font-bold text-slate-700 focus:outline-none focus:border-nu-600">
+              <option value="ALL">Semua Kelas</option>
+            </select>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
         </div>
       </header>
+
       <!-- MAIN CONTENT AREA -->
-      <main class="p-4 sm:p-6 space-y-6 flex-1">
+      <main class="p-3.5 sm:p-6 space-y-5 sm:space-y-6 flex-1">
 
         <!-- Title + Action Buttons -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
           <div>
-            <h1 id="pageTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h1 id="pageTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
               ATM & Kas Santri Dashboard
             </h1>
             <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -314,12 +334,12 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="openKasModal()" class="px-4 py-2.5 rounded-xl bg-white border border-nu-200 hover:bg-nu-50 text-nu-800 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition cursor-pointer">
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <button onclick="openKasModal()" class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 rounded-xl bg-white border border-nu-200 hover:bg-nu-50 text-nu-800 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition cursor-pointer">
               <i class="fa-solid fa-file-invoice-dollar text-nu-600"></i>
               <span>Catat Kas</span>
             </button>
-            <button onclick="openSantriModal()" class="px-4 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shadow-nu-700/25 transition cursor-pointer">
+            <button onclick="openSantriModal()" class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shadow-nu-700/25 transition cursor-pointer">
               <i class="fa-solid fa-user-plus"></i>
               <span>Tambah Santri</span>
             </button>
@@ -327,12 +347,12 @@
         </div>
 
         <!-- ==================== SECTION: DASHBOARD OVERVIEW ==================== -->
-        <div id="section-dashboard" class="space-y-6">
+        <div id="section-dashboard" class="space-y-5 sm:space-y-6">
 
-          <!-- 4 KPI CARDS (Kartu #1 Hijau Gelap Hero seperti kartu gelap di referensi) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- 4 KPI CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
             
-            <!-- KPI 1: Total Saldo Santri (Hero Hijau Gelap) -->
+            <!-- KPI 1: Total Saldo Santri -->
             <div class="hero-kpi-green text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
               <div class="flex items-center justify-between mb-4">
                 <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-nu-200">
@@ -406,30 +426,29 @@
 
           </div>
 
-          <!-- CHARTS ROW: Grafik Area Tren (Kiri) + Grafik Donut Kas Bulanan (Kanan) -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            
-            <!-- Grafik Tren Transaksi (2 Kolom) -->
-            <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+          <!-- CHARTS ROW -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Grafik Tren Transaksi -->
+            <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
-                  <h2 class="text-base font-bold text-slate-900">Ringkasan Arus Transaksi</h2>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Ringkasan Arus Transaksi</h2>
                   <p class="text-xs text-slate-500">Pergerakan nominal transaksi dari sheet Transaksi</p>
                 </div>
                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-nu-50 text-nu-800 border border-nu-200">
                   Real-time Sheet
                 </span>
               </div>
-              <div class="h-64">
+              <div class="h-56 sm:h-64">
                 <canvas id="trxChart"></canvas>
               </div>
             </div>
 
-            <!-- Grafik Donut Status Kas Bulanan (1 Kolom) -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+            <!-- Grafik Donut Status Kas Bulanan -->
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <h2 class="text-base font-bold text-slate-900">Status Kas Bulanan</h2>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Status Kas Bulanan</h2>
                   <p class="text-xs text-slate-500">Perbandingan Lunas vs Belum</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-nu-50 text-nu-700">
@@ -439,18 +458,14 @@
               <div class="h-44 flex items-center justify-center">
                 <canvas id="kasDonutChart"></canvas>
               </div>
-              <div id="kasLegendList" class="mt-3 space-y-2 text-xs border-t border-slate-100 pt-3">
-                <!-- Diisi otomatis via JS -->
-              </div>
+              <div id="kasLegendList" class="mt-3 space-y-2 text-xs border-t border-slate-100 pt-3"></div>
             </div>
-
           </div>
 
-          <!-- BOTTOM 3 COLUMNS: Daftar Santri | Transaksi Terbaru | Antrean Top-Up -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
+          <!-- BOTTOM 3 COLUMNS -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
             <!-- Kolom 1: Daftar Santri & Saldo -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                   <i class="fa-solid fa-users text-nu-600"></i>
@@ -466,7 +481,7 @@
             </div>
 
             <!-- Kolom 2: Transaksi Terbaru -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                   <i class="fa-solid fa-clock-rotate-left text-nu-600"></i>
@@ -482,7 +497,7 @@
             </div>
 
             <!-- Kolom 3: Pengajuan Top-Up -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                   <i class="fa-solid fa-wallet text-nu-600"></i>
@@ -496,25 +511,24 @@
                 <p class="py-6 text-center text-slate-400">Memuat pengajuan top-up...</p>
               </div>
             </div>
-
           </div>
         </div>
 
         <!-- ==================== SECTION: DATA SANTRI ==================== -->
-        <div id="section-santri" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-extrabold text-slate-900">Database Santri (Sheet: Santri)</h2>
+        <div id="section-santri" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Database Santri (Sheet: Santri)</h2>
             <button onclick="openSantriModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
               + Tambah Santri
             </button>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-nu-50 text-nu-900 border-b border-nu-100">
                   <th class="py-3 px-3 font-bold">NIS</th>
                   <th class="py-3 px-3 font-bold">Nama Santri</th>
-                  <th class="py-3 px-3 font-bold">Kamar</th>
+                  <th class="py-3 px-3 font-bold">Kelas / Kamar</th>
                   <th class="py-3 px-3 font-bold">Limit Harian</th>
                   <th class="py-3 px-3 font-bold">Saldo</th>
                   <th class="py-3 px-3 font-bold">Tunggakan</th>
@@ -527,10 +541,10 @@
         </div>
 
         <!-- ==================== SECTION: TRANSAKSI ==================== -->
-        <div id="section-transaksi" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-          <h2 class="text-base font-extrabold text-slate-900 mb-4">Riwayat Transaksi (Sheet: Transaksi)</h2>
+        <div id="section-transaksi" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-4">Riwayat Transaksi (Sheet: Transaksi)</h2>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-nu-50 text-nu-900 border-b border-nu-100">
                   <th class="py-3 px-3 font-bold">ID Trx</th>
@@ -548,10 +562,10 @@
         </div>
 
         <!-- ==================== SECTION: TOP-UP ==================== -->
-        <div id="section-topup" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-          <h2 class="text-base font-extrabold text-slate-900 mb-4">Daftar Pengajuan Top-Up (Sheet: TopUp)</h2>
+        <div id="section-topup" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-4">Daftar Pengajuan Top-Up (Sheet: TopUp)</h2>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-nu-50 text-nu-900 border-b border-nu-100">
                   <th class="py-3 px-3 font-bold">ID Top-Up</th>
@@ -569,15 +583,15 @@
         </div>
 
         <!-- ==================== SECTION: KAS BULANAN ==================== -->
-        <div id="section-kas" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
+        <div id="section-kas" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
             <button onclick="openKasModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
               + Catat Pembayaran Kas
             </button>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-nu-50 text-nu-900 border-b border-nu-100">
                   <th class="py-3 px-3 font-bold">NIS</th>
@@ -598,12 +612,99 @@
       </main>
     </div>
   </div>
+
+  <!-- ==================== MODAL PENGATURAN PROFIL ADMIN ==================== -->
+  <div id="modalAdmin" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-nu-50 text-nu-700 flex items-center justify-center">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Pengaturan Admin</h3>
+            <p class="text-[11px] text-slate-400">Ubah profil, foto, username, dan PIN akses</p>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitAdminSettings(event)" class="space-y-4 text-xs">
+        <!-- Live Preview Foto Profil -->
+        <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+          <img 
+            id="adminPreviewAvatar"
+            src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png" 
+            alt="Preview Foto"
+            onerror="this.src='https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png'"
+            class="w-20 h-20 rounded-full object-cover border-4 border-nu-600 shadow-md bg-white"
+          />
+          <span class="text-[11px] text-slate-500 mt-2 font-medium">Pratinjau Foto Profil</span>
+        </div>
+
+        <div>
+          <label class="font-bold text-slate-700 block mb-1.5">Link Foto Profil (URL)</label>
+          <div class="relative">
+            <i class="fa-solid fa-link absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input 
+              type="url" id="admFotoUrl" oninput="previewAdminPhoto(this.value)"
+              placeholder="https://raw.githubusercontent.com/..."
+              class="w-full pl-9 pr-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold text-slate-700 block mb-1.5">Nama Lengkap Admin</label>
+          <input 
+            type="text" id="admNama" required placeholder="Nama tampilan admin"
+            class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1.5">Username Login</label>
+            <input 
+              type="text" id="admUsername" required placeholder="Username"
+              class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600"
+            />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1.5">PIN / Password Baru</label>
+            <div class="relative">
+              <input 
+                type="password" id="admPin" placeholder="Kosongkan jika tetap"
+                class="w-full pl-3.5 pr-9 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-nu-600"
+              />
+              <button type="button" onclick="toggleAdminPinVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                <i id="admPinEye" class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" id="btnSaveAdmin" class="px-5 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-bold shadow-md shadow-nu-700/20 cursor-pointer flex items-center gap-2">
+            <i class="fa-solid fa-check"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL TAMBAH SANTRI ==================== -->
-  <div id="modalSantri" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+  <div id="modalSantri" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-extrabold text-slate-900">Tambah Santri Baru</h3>
-        <button onclick="closeSantriModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+        <button onclick="closeSantriModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="submitSantriBaru(event)" class="space-y-3 text-xs">
         <div>
@@ -616,8 +717,8 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Kamar</label>
-            <input type="text" id="mKamar" placeholder="Contoh: Kamar A" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
+            <label class="font-bold text-slate-700 block mb-1">Kelas / Kamar</label>
+            <input type="text" id="mKamar" placeholder="Contoh: Kelas 1 / Kamar A" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
           </div>
           <div>
             <label class="font-bold text-slate-700 block mb-1">PIN (4 Digit)</label>
@@ -643,11 +744,11 @@
   </div>
 
   <!-- ==================== MODAL CATAT KAS BULANAN ==================== -->
-  <div id="modalKas" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+  <div id="modalKas" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-extrabold text-slate-900">Catat Kas Bulanan</h3>
-        <button onclick="closeKasModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+        <button onclick="closeKasModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="submitUpdateKas(event)" class="space-y-3 text-xs">
         <div>
@@ -694,6 +795,7 @@
     const DEFAULT_AVATAR = "https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png";
 
     let currentUser = null;
+    let selectedKelasFilter = "ALL";
     let dbState = {
       santri: [],
       transaksi: [],
@@ -706,6 +808,11 @@
 
     function formatRp(num) {
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    // Helper membaca kolom kelas atau kamar dari sheet Santri
+    function getSantriKelas(s) {
+      return String(s.kelas || s.kamar || s.rombel || "").trim();
     }
 
     // --- LOGIN & SESSION ---
@@ -736,7 +843,7 @@
       const box = document.getElementById("alertBox");
       const icon = document.getElementById("alertIcon");
       const text = document.getElementById("alertMessage");
-      box.className = "mb-5 p-3.5 rounded-xl text-xs font-medium flex items-center gap-2.5 border " +
+      box.className = "mb-5 p-3.5 rounded-2xl text-xs font-medium flex items-center gap-2.5 border " +
         (type === "error" ? "bg-red-50 text-red-700 border-red-200" : "bg-emerald-50 text-emerald-700 border-emerald-200");
       icon.className = "fa-solid text-base " + (type === "error" ? "fa-circle-exclamation" : "fa-circle-check");
       text.textContent = msg;
@@ -770,12 +877,10 @@
             role: data.user.role || "ADMIN",
             foto_url: data.user.foto_url || ""
           };
-          const payload = JSON.stringify(sessionObj);
-          if (remember) localStorage.setItem(SESSION_KEY, payload);
-          else sessionStorage.setItem(SESSION_KEY, payload);
+          saveSession(sessionObj, remember);
 
           showLoginAlert("Login berhasil! Membuka dashboard...", "success");
-          setTimeout(() => enterDashboard(sessionObj), 500);
+          setTimeout(() => enterDashboard(sessionObj), 450);
         } else {
           showLoginAlert(data.message || "Username atau password salah!", "error");
           resetLoginBtn();
@@ -787,8 +892,17 @@
 
       function resetLoginBtn() {
         btn.disabled = false;
-        btnText.textContent = "Masuk ke Dashboard";
-        btnIcon.className = "fa-solid fa-arrow-right-to-bracket";
+        btnText.textContent = "Masuk Dashboard";
+        btnIcon.className = "fa-solid fa-arrow-right text-xs";
+      }
+    }
+
+    function saveSession(sessionObj, forceRemember = null) {
+      const payload = JSON.stringify(sessionObj);
+      if (forceRemember === true || localStorage.getItem(SESSION_KEY)) {
+        localStorage.setItem(SESSION_KEY, payload);
+      } else {
+        sessionStorage.setItem(SESSION_KEY, payload);
       }
     }
 
@@ -797,21 +911,124 @@
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("mainDashboard").classList.remove("hidden");
 
-      document.getElementById("headerUserName").textContent = userObj.nama_lengkap || userObj.username;
-      document.getElementById("headerUserRole").textContent = userObj.role || "ADMIN";
-
-      // Cari foto_url dari userObj atau pencocokan username di sheet Users
-      const matchedUser = dbState.users.find(u => String(u.username).toLowerCase() === String(userObj.username).toLowerCase());
-      const avatarUrl = userObj.foto_url || (matchedUser && matchedUser.foto_url) || DEFAULT_AVATAR;
-      document.getElementById("headerUserAvatar").src = avatarUrl;
-
+      updateHeaderProfileUI();
       refreshAllData();
+    }
+
+    function updateHeaderProfileUI() {
+      if (!currentUser) return;
+      document.getElementById("headerUserName").textContent = currentUser.nama_lengkap || currentUser.username || "Admin";
+      document.getElementById("headerUserRole").textContent = currentUser.role || "ADMIN";
+
+      const matchedUser = dbState.users.find(u => String(u.username).toLowerCase() === String(currentUser.username).toLowerCase());
+      const avatarUrl = currentUser.foto_url || (matchedUser && matchedUser.foto_url) || DEFAULT_AVATAR;
+      document.getElementById("headerUserAvatar").src = avatarUrl;
     }
 
     function handleLogout() {
       localStorage.removeItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
       location.reload();
+    }
+
+    // --- POP-UP PENGATURAN ADMIN ---
+    function openAdminModal() {
+      if (!currentUser) return;
+      const matchedUser = dbState.users.find(u => String(u.username).toLowerCase() === String(currentUser.username).toLowerCase());
+      const currentFoto = currentUser.foto_url || (matchedUser && matchedUser.foto_url) || DEFAULT_AVATAR;
+
+      document.getElementById("admFotoUrl").value = currentFoto;
+      document.getElementById("adminPreviewAvatar").src = currentFoto;
+      document.getElementById("admNama").value = currentUser.nama_lengkap || "";
+      document.getElementById("admUsername").value = currentUser.username || "";
+      document.getElementById("admPin").value = "";
+
+      const m = document.getElementById("modalAdmin");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeAdminModal() {
+      const m = document.getElementById("modalAdmin");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function previewAdminPhoto(url) {
+      const img = document.getElementById("adminPreviewAvatar");
+      img.src = url.trim() || DEFAULT_AVATAR;
+    }
+
+    function toggleAdminPinVisibility() {
+      const input = document.getElementById("admPin");
+      const icon = document.getElementById("admPinEye");
+      const isPass = input.type === "password";
+      input.type = isPass ? "text" : "password";
+      icon.className = isPass ? "fa-solid fa-eye-slash text-xs" : "fa-solid fa-eye text-xs";
+    }
+
+    async function submitAdminSettings(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSaveAdmin");
+      const oldUsername = currentUser.username;
+
+      const newFoto = document.getElementById("admFotoUrl").value.trim() || DEFAULT_AVATAR;
+      const newNama = document.getElementById("admNama").value.trim();
+      const newUsername = document.getElementById("admUsername").value.trim();
+      const newPin = document.getElementById("admPin").value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Menyimpan...</span>`;
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "updateAdminProfile",
+            old_username: oldUsername,
+            username: newUsername,
+            nama_lengkap: newNama,
+            foto_url: newFoto,
+            password: newPin,
+            pin: newPin
+          })
+        });
+        const data = await res.json();
+
+        // Perbarui sesi lokal agar tampilan langsung berubah
+        currentUser = {
+          ...currentUser,
+          username: newUsername,
+          nama_lengkap: newNama,
+          foto_url: newFoto
+        };
+        saveSession(currentUser);
+        updateHeaderProfileUI();
+
+        if (data.ok) {
+          alert(data.message || "Profil admin berhasil diperbarui!");
+          closeAdminModal();
+          refreshAllData();
+        } else {
+          alert(data.message || "Profil diperbarui di sesi lokal.");
+          closeAdminModal();
+        }
+      } catch (err) {
+        // Fallback update sesi lokal jika endpoint Apps Script belum disesuaikan
+        currentUser = {
+          ...currentUser,
+          username: newUsername,
+          nama_lengkap: newNama,
+          foto_url: newFoto
+        };
+        saveSession(currentUser);
+        updateHeaderProfileUI();
+        alert("Perubahan profil tersimpan di sesi perangkat. Pastikan fungsi updateAdminProfile juga aktif di Apps Script.");
+        closeAdminModal();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-check"></i><span>Simpan Perubahan</span>`;
+      }
     }
 
     // --- NAVIGASI & SIDEBAR ---
@@ -835,7 +1052,7 @@
       }
     }
 
-    // --- AMBIL DATA DARI GOOGLE SHEETS (getAdminDashboard) ---
+    // --- AMBIL DATA DARI GOOGLE SHEETS ---
     async function refreshAllData() {
       const icon = document.getElementById("refreshIcon");
       if (icon) icon.classList.add("fa-spin");
@@ -850,14 +1067,8 @@
           dbState.kas_bulanan = data.kas_bulanan || [];
           dbState.users = data.users || [];
 
-          if (currentUser && !currentUser.foto_url) {
-            const uRow = dbState.users.find(u => String(u.username).toLowerCase() === String(currentUser.username).toLowerCase());
-            if (uRow && uRow.foto_url) {
-              document.getElementById("headerUserAvatar").src = uRow.foto_url;
-            }
-          }
-
-          populateKamarFilter();
+          updateHeaderProfileUI();
+          populateKelasFilter();
           renderAllViews();
         }
       } catch (err) {
@@ -867,49 +1078,76 @@
       }
     }
 
-    function populateKamarFilter() {
-      const select = document.getElementById("filterKamar");
-      const currentVal = select.value;
-      const kamars = [...new Set(dbState.santri.map(s => s.kamar).filter(Boolean))];
-      select.innerHTML = `<option value="ALL">Semua Kamar</option>` +
-        kamars.map(k => `<option value="${k}">${k}</option>`).join("");
-      if (kamars.includes(currentVal)) select.value = currentVal;
+    // Mengisi opsi filter kelas dari kolom kelas/kamar pada sheet Santri
+    function populateKelasFilter() {
+      const desktopSelect = document.getElementById("filterKelas");
+      const mobileSelect = document.getElementById("filterKelasMobile");
+      const kelasList = [...new Set(dbState.santri.map(s => getSantriKelas(s)).filter(Boolean))].sort();
+
+      const optionsHtml = `<option value="ALL">Semua Kelas (${kelasList.length})</option>` +
+        kelasList.map(k => `<option value="${k}">${k}</option>`).join("");
+
+      desktopSelect.innerHTML = optionsHtml;
+      mobileSelect.innerHTML = optionsHtml;
+
+      if (kelasList.includes(selectedKelasFilter)) {
+        desktopSelect.value = selectedKelasFilter;
+        mobileSelect.value = selectedKelasFilter;
+      } else {
+        selectedKelasFilter = "ALL";
+        desktopSelect.value = "ALL";
+        mobileSelect.value = "ALL";
+      }
+    }
+
+    function syncFilterValue(val) {
+      selectedKelasFilter = val;
+      document.getElementById("filterKelas").value = val;
+      document.getElementById("filterKelasMobile").value = val;
+      renderAllViews();
     }
 
     function getFilteredSantri() {
       const q = (document.getElementById("globalSearch")?.value || "").toLowerCase().trim();
-      const kamar = document.getElementById("filterKamar")?.value || "ALL";
       return dbState.santri.filter(s => {
-        const matchKamar = kamar === "ALL" || s.kamar === kamar;
+        const kelasVal = getSantriKelas(s);
+        const matchKelas = selectedKelasFilter === "ALL" || kelasVal === selectedKelasFilter;
         const matchQ = !q ||
           String(s.nis).toLowerCase().includes(q) ||
           String(s.nama).toLowerCase().includes(q) ||
-          String(s.kamar).toLowerCase().includes(q);
-        return matchKamar && matchQ;
+          kelasVal.toLowerCase().includes(q);
+        return matchKelas && matchQ;
       });
     }
 
     function renderAllViews() {
       const santriList = getFilteredSantri();
+      const allowedNisSet = new Set(santriList.map(s => String(s.nis)));
       const q = (document.getElementById("globalSearch")?.value || "").toLowerCase().trim();
 
-      const trxList = dbState.transaksi.filter(t =>
-        !q || String(t.nis).includes(q) || String(t.nama).toLowerCase().includes(q) || String(t.jenis).toLowerCase().includes(q)
-      );
+      const trxList = dbState.transaksi.filter(t => {
+        const matchKelas = selectedKelasFilter === "ALL" || allowedNisSet.has(String(t.nis));
+        const matchQ = !q || String(t.nis).includes(q) || String(t.nama).toLowerCase().includes(q) || String(t.jenis).toLowerCase().includes(q);
+        return matchKelas && matchQ;
+      });
 
-      const topupList = dbState.topup.filter(tp =>
-        !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q)
-      );
+      const topupList = dbState.topup.filter(tp => {
+        const matchKelas = selectedKelasFilter === "ALL" || allowedNisSet.has(String(tp.nis));
+        const matchQ = !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q);
+        return matchKelas && matchQ;
+      });
 
-      const kasList = dbState.kas_bulanan.filter(k =>
-        !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q)
-      );
+      const kasList = dbState.kas_bulanan.filter(k => {
+        const matchKelas = selectedKelasFilter === "ALL" || allowedNisSet.has(String(k.nis));
+        const matchQ = !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q);
+        return matchKelas && matchQ;
+      });
 
       // KPI Calculations
       const totalSaldo = santriList.reduce((acc, s) => acc + Number(s.saldo || 0), 0);
       const totalTunggakan = santriList.reduce((acc, s) => acc + Number(s.tunggakan || 0), 0);
       const volumeTrx = trxList.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
-      const pendingTopup = dbState.topup.filter(tp => String(tp.status).toUpperCase() === "MENUNGGU");
+      const pendingTopup = topupList.filter(tp => String(tp.status).toUpperCase() === "MENUNGGU");
 
       const kasLunasRows = kasList.filter(k => String(k.status).toLowerCase() === "lunas");
       const totalKasLunas = kasLunasRows.reduce((acc, k) => acc + Number(k.nominal || 0), 0);
@@ -938,11 +1176,11 @@
       // Dashboard 3-Column Lists
       document.getElementById("dashSantriList").innerHTML = santriList.slice(0, 5).map(s => `
         <div class="py-2.5 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-bold text-slate-800">${s.nama}</div>
-            <div class="text-[11px] text-slate-400">NIS ${s.nis} • ${s.kamar || "-"}</div>
+          <div class="min-w-0">
+            <div class="font-bold text-slate-800 truncate">${s.nama}</div>
+            <div class="text-[11px] text-slate-400">NIS ${s.nis} • ${getSantriKelas(s) || "-"}</div>
           </div>
-          <div class="text-right">
+          <div class="text-right shrink-0">
             <div class="font-extrabold text-nu-700">${formatRp(s.saldo)}</div>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s.status === "AKTIF" ? "bg-nu-50 text-nu-700" : "bg-red-50 text-red-600"}">${s.status}</span>
           </div>
@@ -951,11 +1189,11 @@
 
       document.getElementById("dashTrxList").innerHTML = trxList.slice(0, 5).map(t => `
         <div class="py-2.5 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-bold text-slate-800">${t.nama} <span class="text-[10px] px-1.5 py-0.5 rounded bg-nu-50 text-nu-800 ml-1">${t.jenis}</span></div>
+          <div class="min-w-0">
+            <div class="font-bold text-slate-800 truncate">${t.nama} <span class="text-[10px] px-1.5 py-0.5 rounded bg-nu-50 text-nu-800 ml-1">${t.jenis}</span></div>
             <div class="text-[11px] text-slate-400">${t.waktu}</div>
           </div>
-          <div class="font-extrabold ${["SETOR", "TOPUP"].includes(t.jenis) ? "text-emerald-600" : "text-slate-800"}">
+          <div class="font-extrabold shrink-0 ${["SETOR", "TOPUP"].includes(t.jenis) ? "text-emerald-600" : "text-slate-800"}">
             ${formatRp(t.nominal)}
           </div>
         </div>
@@ -963,11 +1201,11 @@
 
       document.getElementById("dashTopupList").innerHTML = topupList.slice(0, 5).map(tp => `
         <div class="py-2.5 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-bold text-slate-800">${tp.nama}</div>
+          <div class="min-w-0">
+            <div class="font-bold text-slate-800 truncate">${tp.nama}</div>
             <div class="text-[11px] text-slate-400">${tp.metode} • ${formatRp(tp.nominal)}</div>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 shrink-0">
             ${tp.status === "MENUNGGU" ? `
               <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
               <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
@@ -981,7 +1219,7 @@
         <tr class="hover:bg-nu-50/40">
           <td class="py-2.5 px-3 font-semibold">${s.nis}</td>
           <td class="py-2.5 px-3 font-bold text-slate-900">${s.nama}</td>
-          <td class="py-2.5 px-3">${s.kamar || "-"}</td>
+          <td class="py-2.5 px-3">${getSantriKelas(s) || "-"}</td>
           <td class="py-2.5 px-3">${formatRp(s.limit_harian)}</td>
           <td class="py-2.5 px-3 font-extrabold text-nu-700">${formatRp(s.saldo)}</td>
           <td class="py-2.5 px-3 text-amber-700 font-semibold">${formatRp(s.tunggakan)}</td>
@@ -1035,7 +1273,6 @@
     }
 
     function renderCharts(trxList, kasList) {
-      // 1. Line Chart Transaksi Terbaru (diurutkan kronologis)
       const recentTrx = [...trxList].slice(0, 10).reverse();
       const labels = recentTrx.map(t => t.id_trx.slice(-7) || t.nama);
       const values = recentTrx.map(t => Number(t.nominal || 0));
@@ -1069,7 +1306,6 @@
         }
       });
 
-      // 2. Donut Chart Kas Bulanan (Lunas vs Belum)
       const lunasCount = kasList.filter(k => String(k.status).toLowerCase() === "lunas").length;
       const belumCount = kasList.filter(k => String(k.status).toLowerCase() !== "lunas").length;
 
@@ -1139,13 +1375,15 @@
       const btn = document.getElementById("btnSaveSantri");
       btn.disabled = true;
       try {
+        const kelasInput = document.getElementById("mKamar").value.trim();
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
           body: JSON.stringify({
             action: "tambahSantriBaru",
             nis: document.getElementById("mNis").value.trim(),
             nama: document.getElementById("mNama").value.trim(),
-            kamar: document.getElementById("mKamar").value.trim(),
+            kelas: kelasInput,
+            kamar: kelasInput,
             pin: document.getElementById("mPin").value.trim(),
             saldo: Number(document.getElementById("mSaldo").value || 0),
             limit_harian: Number(document.getElementById("mLimit").value || 30000),
