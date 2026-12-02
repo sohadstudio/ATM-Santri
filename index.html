@@ -66,7 +66,6 @@
     .login-scene-bg {
       background: linear-gradient(180deg, #e7f6d8 0%, #d2ecb8 72%, #2d6a3e 72%, #245732 100%);
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -292,14 +291,38 @@
       <!-- MAIN CONTENT AREA -->
       <main class="flex-1 lg:overflow-y-auto p-3.5 sm:p-6 space-y-5 sm:space-y-6">
 
-        <!-- Title Saja (Bagian yang dibulati merah pada gambar pertama dihapus) -->
-        <div>
-          <h1 id="pageTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            ATM & Kas Santri Dashboard
-          </h1>
-          <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Pantau saldo santri, transaksi harian, pengajuan top-up, dan kas bulanan secara real-time.
-          </p>
+        <!-- Title + Filter Bar (Filter hanya muncul di tab Data Santri, Transaksi, Top-Up, dan Kas Bulanan; tersembunyi di Dashboard) -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h1 id="pageTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              ATM & Kas Santri Dashboard
+            </h1>
+            <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Pantau saldo santri, transaksi harian, pengajuan top-up, dan kas bulanan secara real-time.
+            </p>
+          </div>
+
+          <div id="dataFilterBar" class="hidden flex-wrap items-center gap-2">
+            <!-- Filter Kamar -->
+            <div class="relative">
+              <i class="fa-solid fa-door-open absolute left-3 top-1/2 -translate-y-1/2 text-nu-700 text-xs pointer-events-none"></i>
+              <select id="filterKamar" onchange="renderAllViews()" class="pl-8 pr-7 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 focus:outline-none focus:border-nu-600 cursor-pointer shadow-2xs">
+                <option value="ALL">Semua Kamar</option>
+              </select>
+            </div>
+
+            <!-- Filter Kelas Sekolah -->
+            <div class="relative">
+              <i class="fa-solid fa-graduation-cap absolute left-3 top-1/2 -translate-y-1/2 text-nu-700 text-xs pointer-events-none"></i>
+              <select id="filterKelas" onchange="renderAllViews()" class="pl-8 pr-7 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 focus:outline-none focus:border-nu-600 cursor-pointer shadow-2xs">
+                <option value="ALL">Semua Kelas Sekolah</option>
+              </select>
+            </div>
+
+            <button id="btnResetFilter" onclick="resetFilters()" class="hidden px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition cursor-pointer" title="Reset Filter">
+              <i class="fa-solid fa-filter-circle-xmark"></i>
+            </button>
+          </div>
         </div>
 
         <!-- ==================== SECTION: DASHBOARD OVERVIEW ==================== -->
@@ -534,10 +557,13 @@
           </div>
         </div>
 
-        <!-- ==================== SECTION: KAS BULANAN ==================== -->
+        <!-- ==================== SECTION: KAS BULANAN (ACCORDION PER SANTRI) ==================== -->
         <div id="section-kas" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
+              <p class="text-[11px] text-slate-500 mt-0.5">Klik baris nama santri untuk membuka rincian tagihan & status bulanan.</p>
+            </div>
             <button onclick="openKasModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
               + Catat Pembayaran Kas
             </button>
@@ -547,13 +573,12 @@
               <thead>
                 <tr class="bg-nu-50 text-nu-900 border-b border-nu-100">
                   <th class="py-3 px-3 font-bold">NIS</th>
-                  <th class="py-3 px-3 font-bold">Nama</th>
-                  <th class="py-3 px-3 font-bold">Tahun</th>
-                  <th class="py-3 px-3 font-bold">Bulan</th>
-                  <th class="py-3 px-3 font-bold">Nominal</th>
-                  <th class="py-3 px-3 font-bold">Status</th>
-                  <th class="py-3 px-3 font-bold">Tanggal Bayar</th>
-                  <th class="py-3 px-3 font-bold">Bukti</th>
+                  <th class="py-3 px-3 font-bold">Nama Santri</th>
+                  <th class="py-3 px-3 font-bold">Kamar</th>
+                  <th class="py-3 px-3 font-bold">Kelas Sekolah</th>
+                  <th class="py-3 px-3 font-bold">Tagihan Lunas</th>
+                  <th class="py-3 px-3 font-bold">Tunggakan (s.d. Bulan Ini)</th>
+                  <th class="py-3 px-3 font-bold text-right">Rincian Bulan</th>
                 </tr>
               </thead>
               <tbody id="tableKasBody" class="divide-y divide-slate-100"></tbody>
@@ -774,8 +799,8 @@
         <div>
           <label class="font-bold text-slate-700 block mb-1">Status</label>
           <select id="kStatus" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl">
-            <option value="Lunas">Lunas</option>
-            <option value="Belum">Belum</option>
+            <option value="LUNAS">LUNAS</option>
+            <option value="BELUM">BELUM</option>
           </select>
         </div>
         <div>
@@ -808,6 +833,8 @@
     ];
 
     let currentUser = null;
+    let activeSection = "dashboard";
+    let expandedKasNis = new Set(); // Menyimpan NIS santri yang dropdown bulannya sedang terbuka
     let dbState = {
       santri: [],
       transaksi: [],
@@ -1126,25 +1153,74 @@
       }
     }
 
-    // --- NAVIGASI & SIDEBAR ---
+    // --- NAVIGASI, SIDEBAR & FILTER ---
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("-translate-x-full");
       document.getElementById("sidebarBackdrop").classList.toggle("hidden");
     }
 
     function switchSection(sec) {
+      activeSection = sec;
       ["dashboard", "santri", "transaksi", "topup", "kas"].forEach(name => {
         document.getElementById("section-" + name).classList.toggle("hidden", name !== sec);
       });
+
+      // Tampilkan filter Kamar & Kelas HANYA di Data Santri, Transaksi, Top-Up, dan Kas Bulanan (bukan di Dashboard)
+      const filterBar = document.getElementById("dataFilterBar");
+      if (sec === "dashboard") {
+        filterBar.classList.add("hidden");
+        filterBar.classList.remove("flex");
+      } else {
+        filterBar.classList.remove("hidden");
+        filterBar.classList.add("flex");
+      }
+
       document.querySelectorAll(".nav-item").forEach(btn => {
         const active = btn.dataset.nav === sec;
         btn.className = "nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition cursor-pointer " +
           (active ? "bg-nu-600 text-white font-semibold shadow-sm" : "text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium");
       });
+
       if (window.innerWidth < 1024) {
         document.getElementById("sidebar").classList.add("-translate-x-full");
         document.getElementById("sidebarBackdrop").classList.add("hidden");
       }
+      renderAllViews();
+    }
+
+    function populateFilterOptions() {
+      const selKamar = document.getElementById("filterKamar");
+      const selKelas = document.getElementById("filterKelas");
+      const prevKamar = selKamar.value;
+      const prevKelas = selKelas.value;
+
+      const kamarList = [...new Set(dbState.santri.map(s => getSantriKamar(s)).filter(Boolean))].sort();
+      const kelasList = [...new Set(dbState.santri.map(s => getSantriKelas(s)).filter(Boolean))].sort();
+
+      selKamar.innerHTML = `<option value="ALL">Semua Kamar (${kamarList.length})</option>` +
+        kamarList.map(k => `<option value="${k}">${k}</option>`).join("");
+
+      selKelas.innerHTML = `<option value="ALL">Semua Kelas Sekolah (${kelasList.length})</option>` +
+        kelasList.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      if ([...selKamar.options].some(o => o.value === prevKamar)) selKamar.value = prevKamar;
+      if ([...selKelas.options].some(o => o.value === prevKelas)) selKelas.value = prevKelas;
+    }
+
+    function resetFilters() {
+      document.getElementById("filterKamar").value = "ALL";
+      document.getElementById("filterKelas").value = "ALL";
+      renderAllViews();
+    }
+
+    function toggleKasRow(nis) {
+      const key = String(nis).trim();
+      if (expandedKasNis.has(key)) {
+        expandedKasNis.delete(key);
+      } else {
+        expandedKasNis.add(key);
+      }
+      renderAllViews();
     }
 
     // --- AMBIL DATA DARI GOOGLE SHEETS ---
@@ -1163,6 +1239,7 @@
           dbState.users = data.users || [];
 
           updateHeaderProfileUI();
+          populateFilterOptions();
           renderAllViews();
         }
       } catch (err) {
@@ -1172,48 +1249,73 @@
       }
     }
 
-    function getFilteredSantri() {
+    function getFilteredSantri(ignoreDropdown = false) {
       const q = (document.getElementById("globalSearch")?.value || "").toLowerCase().trim();
+      const fKamar = ignoreDropdown ? "ALL" : (document.getElementById("filterKamar")?.value || "ALL");
+      const fKelas = ignoreDropdown ? "ALL" : (document.getElementById("filterKelas")?.value || "ALL");
+
       return dbState.santri.filter(s => {
         const kamarVal = getSantriKamar(s);
         const kelasVal = getSantriKelas(s);
-        return !q ||
+        const matchSearch = !q ||
           String(s.nis).toLowerCase().includes(q) ||
           String(s.nama).toLowerCase().includes(q) ||
           kamarVal.toLowerCase().includes(q) ||
           kelasVal.toLowerCase().includes(q);
+        const matchKamar = fKamar === "ALL" || kamarVal === fKamar;
+        const matchKelas = fKelas === "ALL" || kelasVal === fKelas;
+        return matchSearch && matchKamar && matchKelas;
       });
     }
 
     function renderAllViews() {
-      const santriList = getFilteredSantri();
       const q = (document.getElementById("globalSearch")?.value || "").toLowerCase().trim();
+      const fKamar = document.getElementById("filterKamar")?.value || "ALL";
+      const fKelas = document.getElementById("filterKelas")?.value || "ALL";
+      const hasDropdownFilter = fKamar !== "ALL" || fKelas !== "ALL";
 
-      const trxList = dbState.transaksi.filter(t =>
+      const btnReset = document.getElementById("btnResetFilter");
+      if (btnReset) btnReset.classList.toggle("hidden", !hasDropdownFilter);
+
+      // Untuk tab Data Santri, Transaksi, Top-Up, Kas Bulanan -> terapkan filter Kamar & Kelas
+      const santriFiltered = getFilteredSantri(false);
+      const allowedNisSet = new Set(santriFiltered.map(s => String(s.nis).trim()));
+
+      // Untuk Dashboard -> selalu tampilkan keseluruhan data tanpa terpengaruh dropdown filter tab lain
+      const santriAllSearch = getFilteredSantri(true);
+
+      const trxAllSearch = dbState.transaksi.filter(t =>
         !q || String(t.nis).includes(q) || String(t.nama).toLowerCase().includes(q) || String(t.jenis).toLowerCase().includes(q)
       );
-
-      const topupList = dbState.topup.filter(tp =>
-        !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q)
+      const trxFiltered = trxAllSearch.filter(t =>
+        !hasDropdownFilter || allowedNisSet.has(String(t.nis).trim())
       );
 
-      const kasList = dbState.kas_bulanan.filter(k =>
+      const topupAllSearch = dbState.topup.filter(tp =>
+        !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q)
+      );
+      const topupFiltered = topupAllSearch.filter(tp =>
+        !hasDropdownFilter || allowedNisSet.has(String(tp.nis).trim())
+      );
+
+      const kasAllSearch = dbState.kas_bulanan.filter(k =>
         !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q)
       );
 
-      const totalSaldo = santriList.reduce((acc, s) => acc + Number(s.saldo || 0), 0);
-      const totalTunggakan = santriList.reduce((acc, s) => acc + getTunggakanSantriBerjalan(s), 0);
-      const volumeTrx = trxList.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
-      const pendingTopup = topupList.filter(tp => String(tp.status).toUpperCase() === "MENUNGGU");
+      // KPI Dashboard (menggunakan keseluruhan data)
+      const totalSaldo = santriAllSearch.reduce((acc, s) => acc + Number(s.saldo || 0), 0);
+      const totalTunggakan = santriAllSearch.reduce((acc, s) => acc + getTunggakanSantriBerjalan(s), 0);
+      const volumeTrx = trxAllSearch.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
+      const pendingTopup = topupAllSearch.filter(tp => ["MENUNGGU", "PROSES"].includes(String(tp.status).toUpperCase()));
 
-      const kasLunasRows = kasList.filter(k => String(k.status).toLowerCase() === "lunas");
+      const kasLunasRows = kasAllSearch.filter(k => String(k.status).toLowerCase() === "lunas");
       const totalKasLunas = kasLunasRows.reduce((acc, k) => acc + Number(k.nominal || 0), 0);
 
       document.getElementById("kpiTotalSaldo").textContent = formatRp(totalSaldo);
-      document.getElementById("kpiJumlahSantri").innerHTML = `<i class="fa-solid fa-user-check"></i><span>${santriList.length} santri terdaftar</span>`;
+      document.getElementById("kpiJumlahSantri").innerHTML = `<i class="fa-solid fa-user-check"></i><span>${santriAllSearch.length} santri terdaftar</span>`;
 
       document.getElementById("kpiVolumeTrx").textContent = formatRp(volumeTrx);
-      document.getElementById("kpiCountTrx").innerHTML = `<i class="fa-solid fa-receipt"></i><span>${trxList.length} transaksi tercatat</span>`;
+      document.getElementById("kpiCountTrx").innerHTML = `<i class="fa-solid fa-receipt"></i><span>${trxAllSearch.length} transaksi tercatat</span>`;
 
       document.getElementById("kpiTotalTunggakan").textContent = formatRp(totalTunggakan);
       document.getElementById("kpiPendingInfo").innerHTML = `<i class="fa-solid fa-hourglass-half"></i><span>${pendingTopup.length} top-up menunggu</span>`;
@@ -1231,7 +1333,7 @@
       document.getElementById("kpiKasProgress").innerHTML = `<i class="fa-solid fa-check-circle"></i><span>${kasLunasRows.length} tagihan lunas</span>`;
 
       // Dashboard 3-Column Lists
-      document.getElementById("dashSantriList").innerHTML = santriList.slice(0, 5).map(s => {
+      document.getElementById("dashSantriList").innerHTML = santriAllSearch.slice(0, 5).map(s => {
         const infoLokasi = [getSantriKamar(s), getSantriKelas(s)].filter(Boolean).join(" • ") || "-";
         return `
           <div class="py-2.5 flex items-center justify-between gap-2">
@@ -1247,7 +1349,7 @@
         `;
       }).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada data santri.</p>`;
 
-      document.getElementById("dashTrxList").innerHTML = trxList.slice(0, 5).map(t => {
+      document.getElementById("dashTrxList").innerHTML = trxAllSearch.slice(0, 5).map(t => {
         const isTarik = String(t.jenis || "").toLowerCase().includes("tarik");
         const isSetor = ["setor", "topup"].some(k => String(t.jenis || "").toLowerCase().includes(k));
         return `
@@ -1263,23 +1365,28 @@
         `;
       }).join("") || `<p class="py-6 text-center text-slate-400">Belum ada transaksi.</p>`;
 
-      document.getElementById("dashTopupList").innerHTML = topupList.slice(0, 5).map(tp => `
-        <div class="py-2.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="font-bold text-slate-800 truncate">${tp.nama}</div>
-            <div class="text-[11px] text-slate-400">${tp.metode} • ${formatRp(tp.nominal)}</div>
+      document.getElementById("dashTopupList").innerHTML = topupAllSearch.slice(0, 5).map(tp => {
+        const st = String(tp.status || "").toUpperCase();
+        const isPending = st === "MENUNGGU" || st === "PROSES";
+        const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-800 truncate">${tp.nama}</div>
+              <div class="text-[11px] text-slate-400">${tp.metode} • ${formatRp(tp.nominal)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${isPending ? `
+                <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
+                <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
+              ` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isOk ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}">${tp.status}</span>`}
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${tp.status === "MENUNGGU" ? `
-              <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
-              <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
-            ` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${tp.status === "DISETUJUI" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}">${tp.status}</span>`}
-          </div>
-        </div>
-      `).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada pengajuan top-up.</p>`;
+        `;
+      }).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada pengajuan top-up.</p>`;
 
-      // Full Tables
-      document.getElementById("tableSantriBody").innerHTML = santriList.map(s => {
+      // 1. TABLE DATA SANTRI (Menggunakan santriFiltered)
+      document.getElementById("tableSantriBody").innerHTML = santriFiltered.map(s => {
         const tunggakanBerjalan = getTunggakanSantriBerjalan(s);
         return `
           <tr class="hover:bg-nu-50/40">
@@ -1293,9 +1400,10 @@
             <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === "AKTIF" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}">${s.status}</span></td>
           </tr>
         `;
-      }).join("");
+      }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada data santri yang cocok dengan filter.</td></tr>`;
 
-      document.getElementById("tableTrxBody").innerHTML = trxList.map(t => {
+      // 2. TABLE TRANSAKSI (Menggunakan trxFiltered)
+      document.getElementById("tableTrxBody").innerHTML = trxFiltered.map(t => {
         const isTarik = String(t.jenis || "").toLowerCase().includes("tarik");
         return `
           <tr class="hover:bg-nu-50/40">
@@ -1308,51 +1416,142 @@
             <td class="py-2.5 px-3 text-slate-500">${t.petugas}</td>
           </tr>
         `;
-      }).join("");
+      }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada riwayat transaksi yang cocok dengan filter.</td></tr>`;
 
-      document.getElementById("tableTopupBody").innerHTML = topupList.map(tp => `
-        <tr class="hover:bg-nu-50/40">
-          <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
-          <td class="py-2.5 px-3">${tp.waktu}</td>
-          <td class="py-2.5 px-3 font-bold">${tp.nama} (${tp.nis})</td>
-          <td class="py-2.5 px-3 font-extrabold text-nu-700">${formatRp(tp.nominal)}</td>
-          <td class="py-2.5 px-3">${tp.metode}</td>
-          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${tp.status === "DISETUJUI" ? "bg-emerald-50 text-emerald-700" : tp.status === "MENUNGGU" ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}">${tp.status}</span></td>
-          <td class="py-2.5 px-3 text-right">
-            ${tp.status === "MENUNGGU" ? `
-              <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
-              <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
-            ` : "-"}
-          </td>
-        </tr>
-      `).join("");
-
-      document.getElementById("tableKasBody").innerHTML = kasList.map(k => {
-        const safeUrl = String(k.bukti_url || "").replace(/'/g, "\\'");
-        const safeNama = String(k.nama || "").replace(/'/g, "\\'");
-        const periode = `${k.bulan} ${k.tahun}`;
+      // 3. TABLE TOP-UP (Menggunakan topupFiltered)
+      document.getElementById("tableTopupBody").innerHTML = topupFiltered.map(tp => {
+        const st = String(tp.status || "").toUpperCase();
+        const isPending = st === "MENUNGGU" || st === "PROSES";
+        const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
         return `
           <tr class="hover:bg-nu-50/40">
-            <td class="py-2.5 px-3 font-semibold">${k.nis}</td>
-            <td class="py-2.5 px-3 font-bold">${k.nama}</td>
-            <td class="py-2.5 px-3">${k.tahun}</td>
-            <td class="py-2.5 px-3">${k.bulan}</td>
-            <td class="py-2.5 px-3 font-semibold">${formatRp(k.nominal)}</td>
-            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${String(k.status).toLowerCase() === "lunas" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${k.status}</span></td>
-            <td class="py-2.5 px-3">${k.tanggal_bayar || "-"}</td>
-            <td class="py-2.5 px-3">
-              ${k.bukti_url ? `
-                <button type="button" onclick="openBuktiModal('${safeUrl}', '${safeNama}', '${periode}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-nu-50 hover:bg-nu-100 text-nu-700 font-bold text-[11px] transition cursor-pointer">
-                  <i class="fa-solid fa-eye text-[10px]"></i>
-                  <span>Lihat</span>
-                </button>
+            <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
+            <td class="py-2.5 px-3">${tp.waktu}</td>
+            <td class="py-2.5 px-3 font-bold">${tp.nama} (${tp.nis})</td>
+            <td class="py-2.5 px-3 font-extrabold text-nu-700">${formatRp(tp.nominal)}</td>
+            <td class="py-2.5 px-3">${tp.metode}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOk ? "bg-emerald-50 text-emerald-700" : isPending ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}">${tp.status}</span></td>
+            <td class="py-2.5 px-3 text-right">
+              ${isPending ? `
+                <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
+                <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
               ` : "-"}
             </td>
           </tr>
         `;
-      }).join("");
+      }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada pengajuan top-up yang cocok dengan filter.</td></tr>`;
 
-      renderCharts(trxList, kasList);
+      // 4. TABLE KAS BULANAN (DAFTAR SANTRI + ACCORDION DROPDOWN DAFTAR BULAN)
+      document.getElementById("tableKasBody").innerHTML = santriFiltered.map(s => {
+        const nisStr = String(s.nis || "").trim();
+        const isOpen = expandedKasNis.has(nisStr);
+        const tunggakanBerjalan = getTunggakanSantriBerjalan(s);
+
+        // Ambil seluruh baris kas milik santri ini, urutkan tahun lalu urutan bulan Januari-Desember
+        const kasMilikSantri = dbState.kas_bulanan
+          .filter(k => String(k.nis || "").trim() === nisStr)
+          .sort((a, b) => {
+            if (Number(a.tahun) !== Number(b.tahun)) return Number(a.tahun) - Number(b.tahun);
+            const mA = BULAN_MAP[String(a.bulan || "").toLowerCase().trim()] || 99;
+            const mB = BULAN_MAP[String(b.bulan || "").toLowerCase().trim()] || 99;
+            return mA - mB;
+          });
+
+        const jmlLunas = kasMilikSantri.filter(k => String(k.status || "").toLowerCase() === "lunas").length;
+        const totalBulan = kasMilikSantri.length;
+
+        const detailBulanHtml = kasMilikSantri.length > 0 ? `
+          <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-3 sm:p-4 my-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-[11px] font-extrabold text-nu-900">
+                <i class="fa-solid fa-calendar-days mr-1 text-nu-600"></i> Rincian Kas Bulanan — ${s.nama} (${nisStr})
+              </span>
+              <button type="button" onclick="event.stopPropagation(); openKasModalWithData('${nisStr}')" class="px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[11px] cursor-pointer">
+                + Update Kas Santri Ini
+              </button>
+            </div>
+            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200/70">
+              <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
+                <thead>
+                  <tr class="bg-nu-50/80 text-nu-900 border-b border-nu-100">
+                    <th class="py-2 px-3 font-bold">Tahun</th>
+                    <th class="py-2 px-3 font-bold">Bulan</th>
+                    <th class="py-2 px-3 font-bold">Nominal</th>
+                    <th class="py-2 px-3 font-bold">Status</th>
+                    <th class="py-2 px-3 font-bold">Tanggal Bayar</th>
+                    <th class="py-2 px-3 font-bold">Bukti</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${kasMilikSantri.map(k => {
+                    const isLunas = String(k.status || "").toLowerCase() === "lunas";
+                    const safeUrl = String(k.bukti_url || "").replace(/'/g, "\\'");
+                    const safeNama = String(s.nama || "").replace(/'/g, "\\'");
+                    const periode = `${k.bulan} ${k.tahun}`;
+                    return `
+                      <tr class="hover:bg-slate-50">
+                        <td class="py-2 px-3 font-medium">${k.tahun}</td>
+                        <td class="py-2 px-3 font-bold text-slate-800">${k.bulan}</td>
+                        <td class="py-2 px-3 font-semibold">${formatRp(k.nominal)}</td>
+                        <td class="py-2 px-3">
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isLunas ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">
+                            ${String(k.status || "BELUM").toUpperCase()}
+                          </span>
+                        </td>
+                        <td class="py-2 px-3 text-slate-500">${k.tanggal_bayar || "-"}</td>
+                        <td class="py-2 px-3">
+                          ${k.bukti_url ? `
+                            <button type="button" onclick="event.stopPropagation(); openBuktiModal('${safeUrl}', '${safeNama}', '${periode}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-nu-50 hover:bg-nu-100 text-nu-700 font-bold text-[11px] transition cursor-pointer">
+                              <i class="fa-solid fa-eye text-[10px]"></i>
+                              <span>Lihat</span>
+                            </button>
+                          ` : "-"}
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : `<div class="p-4 text-center text-slate-400 bg-slate-50 rounded-xl my-1">Belum ada catatan tagihan bulanan untuk santri ini.</div>`;
+
+        return `
+          <tr onclick="toggleKasRow('${nisStr}')" class="hover:bg-nu-50/60 transition cursor-pointer ${isOpen ? "bg-nu-50/40" : ""}">
+            <td class="py-3 px-3 font-semibold">${nisStr}</td>
+            <td class="py-3 px-3 font-bold text-slate-900">
+              <div class="flex items-center gap-2">
+                <span>${s.nama}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3">${getSantriKamar(s) || "-"}</td>
+            <td class="py-3 px-3">${getSantriKelas(s) || "-"}</td>
+            <td class="py-3 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-nu-50 text-nu-800 border border-nu-200">
+                ${jmlLunas} / ${totalBulan} Bulan Lunas
+              </span>
+            </td>
+            <td class="py-3 px-3 font-bold ${tunggakanBerjalan > 0 ? "text-amber-700" : "text-emerald-700"}">
+              ${formatRp(tunggakanBerjalan)}
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-nu-100 text-slate-700 hover:text-nu-800 font-bold text-[11px] transition">
+                <span>${isOpen ? "Tutup" : "Lihat Bulan"}</span>
+                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 ${isOpen ? "rotate-180" : ""}"></i>
+              </span>
+            </td>
+          </tr>
+          ${isOpen ? `
+            <tr>
+              <td colspan="7" class="px-3 pb-3 pt-0 bg-white">
+                ${detailBulanHtml}
+              </td>
+            </tr>
+          ` : ""}
+        `;
+      }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada data santri yang cocok dengan filter.</td></tr>`;
+
+      renderCharts(trxAllSearch, kasAllSearch);
     }
 
     function renderCharts(trxList, kasList) {
@@ -1489,6 +1688,10 @@
     function openKasModal() {
       const m = document.getElementById("modalKas");
       m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function openKasModalWithData(nis) {
+      document.getElementById("kNis").value = nis;
+      openKasModal();
     }
     function closeKasModal() {
       const m = document.getElementById("modalKas");
