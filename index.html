@@ -1243,7 +1243,7 @@
       text.textContent = msg;
     }
 
-    async function handleLogin(e) {
+async function handleLogin(e) {
       e.preventDefault();
       unlockAudioContext();
 
@@ -1257,11 +1257,12 @@
 
       btn.disabled = true;
       btnText.textContent = "Memverifikasi...";
-      btnIcon.className = "fa-solid fa-circle-notch fa-spin";
+      if (btnIcon) btnIcon.className = "fa-solid fa-circle-notch fa-spin";
 
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "loginAdmin", username, password })
         });
         const data = await res.json();
@@ -1288,8 +1289,8 @@
 
       function resetLoginBtn() {
         btn.disabled = false;
-        btnText.textContent = "Masuk Dashboard";
-        btnIcon.className = "fa-solid fa-arrow-right text-xs";
+        btnText.textContent = "Masuk";
+        if (btnIcon) btnIcon.className = "fa-solid fa-arrow-right text-xs";
       }
     }
 
