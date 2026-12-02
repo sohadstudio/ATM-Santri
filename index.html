@@ -269,13 +269,9 @@
             </button>
 
             <button type="button" onclick="openAdminModal()" class="flex items-center gap-2.5 pl-2 sm:pl-3 border-l border-slate-200 text-left group cursor-pointer rounded-xl py-1 pr-1.5 hover:bg-slate-50 transition" title="Pengaturan Profil Admin">
-              <img 
-                id="headerUserAvatar"
-                src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png" 
-                alt="Avatar Admin"
-                onerror="this.src='https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png'"
-                class="w-9 h-9 rounded-full object-cover border-2 border-nu-600 bg-nu-100 group-hover:scale-105 transition-transform"
-              />
+              <div id="headerUserAvatarWrap" class="w-9 h-9 rounded-full border-2 border-nu-600 bg-nu-100 text-nu-800 flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-user text-sm"></i>
+              </div>
               <div class="hidden md:block leading-tight">
                 <div class="flex items-center gap-1">
                   <span id="headerUserName" class="text-xs font-bold text-slate-900 group-hover:text-nu-700">Admin</span>
@@ -657,13 +653,9 @@
 
       <form onsubmit="submitAdminSettings(event)" class="space-y-4 text-xs">
         <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-          <img 
-            id="adminPreviewAvatar"
-            src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png" 
-            alt="Preview Foto"
-            onerror="this.src='https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png'"
-            class="w-20 h-20 rounded-full object-cover border-4 border-nu-600 shadow-md bg-white"
-          />
+          <div id="adminPreviewAvatarWrap" class="w-20 h-20 rounded-full border-4 border-nu-600 shadow-md bg-nu-100 text-nu-800 flex items-center justify-center overflow-hidden">
+            <i class="fa-solid fa-user text-2xl"></i>
+          </div>
           <span class="text-[11px] text-slate-500 mt-2 font-medium">Pratinjau Foto Profil</span>
         </div>
 
@@ -819,7 +811,15 @@
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
     const SESSION_KEY = "rk_admin_session";
-    const DEFAULT_AVATAR = "https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png";
+    const DEFAULT_AVATAR = "";
+
+    function renderAvatarHTML(url, iconSizeClass = "text-sm") {
+      const clean = String(url || "").trim();
+      if (!clean) {
+        return `<i class="fa-solid fa-user ${iconSizeClass}"></i>`;
+      }
+      return `<img src="${clean}" alt="Avatar" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-user ${iconSizeClass}\\'></i>'" />`;
+    }
 
     const BULAN_MAP = {
       januari: 1, februari: 2, maret: 3, april: 4,
@@ -1010,8 +1010,12 @@
       document.getElementById("headerUserRole").textContent = currentUser.role || "ADMIN";
 
       const matchedUser = dbState.users.find(u => String(u.username).toLowerCase() === String(currentUser.username).toLowerCase());
-      const avatarUrl = currentUser.foto_url || (matchedUser && matchedUser.foto_url) || DEFAULT_AVATAR;
-      document.getElementById("headerUserAvatar").src = avatarUrl;
+      const avatarUrl = matchedUser ? String(matchedUser.foto_url || "").trim() : String(currentUser.foto_url || "").trim();
+      currentUser.foto_url = avatarUrl;
+      saveSession(currentUser);
+
+      const wrap = document.getElementById("headerUserAvatarWrap");
+      if (wrap) wrap.innerHTML = renderAvatarHTML(avatarUrl, "text-sm");
     }
 
     function handleLogout() {
@@ -1064,10 +1068,10 @@
     function openAdminModal() {
       if (!currentUser) return;
       const matchedUser = dbState.users.find(u => String(u.username).toLowerCase() === String(currentUser.username).toLowerCase());
-      const currentFoto = currentUser.foto_url || (matchedUser && matchedUser.foto_url) || DEFAULT_AVATAR;
+      const currentFoto = matchedUser ? String(matchedUser.foto_url || "").trim() : String(currentUser.foto_url || "").trim();
 
       document.getElementById("admFotoUrl").value = currentFoto;
-      document.getElementById("adminPreviewAvatar").src = currentFoto;
+      document.getElementById("adminPreviewAvatarWrap").innerHTML = renderAvatarHTML(currentFoto, "text-2xl");
       document.getElementById("admNama").value = currentUser.nama_lengkap || "";
       document.getElementById("admUsername").value = currentUser.username || "";
       document.getElementById("admPin").value = "";
@@ -1084,8 +1088,7 @@
     }
 
     function previewAdminPhoto(url) {
-      const img = document.getElementById("adminPreviewAvatar");
-      img.src = url.trim() || DEFAULT_AVATAR;
+      document.getElementById("adminPreviewAvatarWrap").innerHTML = renderAvatarHTML(url, "text-2xl");
     }
 
     function toggleAdminPinVisibility() {
