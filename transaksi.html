@@ -490,7 +490,7 @@
 
     .santri-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
@@ -498,7 +498,7 @@
 
     .santri-left {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 11px;
       min-width: 0;
     }
@@ -532,10 +532,28 @@
       text-overflow: ellipsis;
     }
 
-    .santri-meta {
+    .santri-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 4px;
+    }
+
+    .santri-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .santri-meta-item i {
+      width: 14px;
+      text-align: center;
+      color: var(--green-main);
+      font-size: 11px;
+      flex-shrink: 0;
     }
 
     .badge-status {
@@ -1166,7 +1184,20 @@
                 </div>
                 <div style="min-width:0;">
                   <div id="santriNama" class="santri-name">-</div>
-                  <div id="santriMeta" class="santri-meta">NIS: - • Kamar: - • Kelas: -</div>
+                  <div class="santri-meta-list">
+                    <div id="santriMetaNis" class="santri-meta-item">
+                      <i class="fa-solid fa-id-card"></i>
+                      <span>NIS: -</span>
+                    </div>
+                    <div id="santriMetaKamar" class="santri-meta-item">
+                      <i class="fa-solid fa-door-open"></i>
+                      <span>Kamar: -</span>
+                    </div>
+                    <div id="santriMetaKelas" class="santri-meta-item">
+                      <i class="fa-solid fa-graduation-cap"></i>
+                      <span>Kelas: -</span>
+                    </div>
+                  </div>
                 </div>
               </div>
               <span id="santriStatusBadge" class="badge-status">AKTIF</span>
@@ -1213,12 +1244,13 @@
             <div class="field-group">
               <label class="field-label" for="inputNominal">Nominal Transaksi (Rp)</label>
               <input id="inputNominal" class="input-control" type="number" min="500" step="500" placeholder="Contoh: 10000" required />
-              <div class="quick-amounts">
+              <div id="quickAmountsBox" class="quick-amounts">
                 <button type="button" class="chip-amt" data-amt="5000">Rp 5.000</button>
                 <button type="button" class="chip-amt" data-amt="10000">Rp 10.000</button>
+                <button type="button" class="chip-amt" data-amt="15000">Rp 15.000</button>
                 <button type="button" class="chip-amt" data-amt="20000">Rp 20.000</button>
-                <button type="button" class="chip-amt" data-amt="50000">Rp 50.000</button>
-                <button type="button" class="chip-amt" data-amt="100000">Rp 100.000</button>
+                <button type="button" class="chip-amt" data-amt="25000">Rp 25.000</button>
+                <button type="button" class="chip-amt" data-amt="30000">Rp 30.000</button>
               </div>
             </div>
 
@@ -1227,7 +1259,7 @@
                 <i class="fa-solid fa-circle-info"></i> Ketentuan Biaya Admin Setor Tunai
               </div>
               <div>
-                Setor tunai dikenakan biaya admin <strong>Rp 2.500 per kelipatan Rp 100.000</strong>.
+                Setor tunai dikenakan biaya admin <strong>Rp 2.500 per kelipatan Rp 50.000</strong>.
               </div>
               <div id="setorAdminCalc" class="admin-fee-calc hidden">
                 <div class="admin-fee-row">
@@ -1235,7 +1267,7 @@
                   <strong id="calcNominalSetor">Rp 0</strong>
                 </div>
                 <div class="admin-fee-row">
-                  <span>Biaya Admin (Rp 2.500 / Rp 100.000):</span>
+                  <span>Biaya Admin (Rp 2.500 / Rp 50.000):</span>
                   <strong id="calcBiayaAdmin" style="color:#b91c1c;">- Rp 0</strong>
                 </div>
                 <div class="admin-fee-row" style="font-size:12px; color:#065f46; padding-top:2px;">
@@ -1377,13 +1409,44 @@
       return cleaned || 'Pengurus';
     }
 
+    // Biaya admin Rp 2.500 per kelipatan Rp 50.000 (pembulatan ke atas agar nominal < Rp 50.000 seperti Rp 25.000 tetap kena Rp 2.500)
     function hitungAdminSetor(nominal) {
       const nom = parseRupiahNumber(nominal);
       if (nom <= 0) return { nominalKotor: 0, biayaAdmin: 0, saldoBersih: 0 };
-      const kelipatan = Math.floor(nom / 100000);
+      const kelipatan = Math.ceil(nom / 50000);
       const biayaAdmin = kelipatan * 2500;
       const saldoBersih = Math.max(0, nom - biayaAdmin);
       return { nominalKotor: nom, biayaAdmin, saldoBersih };
+    }
+
+    function renderQuickAmounts() {
+      const box = document.getElementById('quickAmountsBox');
+      if (!box) return;
+
+      let chips = [];
+      if (selectedJenis === 'TARIK TUNAI') {
+        const limitHarian = selectedSantri ? parseRupiahNumber(selectedSantri.limit_harian) : 30000;
+        const maxTarik = limitHarian > 0 ? limitHarian : 30000;
+        for (let amt = 5000; amt <= maxTarik; amt += 5000) {
+          chips.push(amt);
+        }
+        if (!chips.length) {
+          chips = [5000, 10000, 15000, 20000, 25000, 30000];
+        }
+      } else {
+        chips = [5000, 10000, 20000, 50000, 100000];
+      }
+
+      box.innerHTML = chips
+        .map(amt => `<button type="button" class="chip-amt" data-amt="${amt}">${formatRp(amt)}</button>`)
+        .join('');
+
+      box.querySelectorAll('.chip-amt').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.getElementById('inputNominal').value = chip.dataset.amt;
+          updateSetorAdminPreview();
+        });
+      });
     }
 
     function updateSetorAdminPreview() {
@@ -1491,8 +1554,9 @@
       }
 
       document.getElementById('santriNama').textContent = s.nama || '-';
-      const infoKelas = s.kelas_sekolah ? ` • Kelas: ${s.kelas_sekolah}` : '';
-      document.getElementById('santriMeta').textContent = `NIS: ${s.nis} • Kamar: ${s.kamar || '-'}${infoKelas}`;
+      document.querySelector('#santriMetaNis span').textContent = `NIS: ${s.nis || '-'}`;
+      document.querySelector('#santriMetaKamar span').textContent = `Kamar: ${s.kamar || '-'}`;
+      document.querySelector('#santriMetaKelas span').textContent = `Kelas: ${s.kelas_sekolah || '-'}`;
 
       const badge = document.getElementById('santriStatusBadge');
       const st = String(s.status || 'AKTIF').toUpperCase();
@@ -1508,6 +1572,8 @@
       document.getElementById('valSaldo').textContent = formatRp(saldo);
       document.getElementById('valLimit').textContent = formatRp(limitHarian);
       document.getElementById('valSisaLimit').textContent = formatRp(sisaLimit);
+
+      renderQuickAmounts();
     }
 
     function enterKasirDashboard(santriObj, pinUsed) {
@@ -1952,18 +2018,12 @@
         selectedJenis = btn.dataset.jenis;
         document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        renderQuickAmounts();
         updateSetorAdminPreview();
       });
     });
 
     document.getElementById('inputNominal').addEventListener('input', updateSetorAdminPreview);
-
-    document.querySelectorAll('.chip-amt').forEach(chip => {
-      chip.addEventListener('click', () => {
-        document.getElementById('inputNominal').value = chip.dataset.amt;
-        updateSetorAdminPreview();
-      });
-    });
 
     document.getElementById('kasirForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2115,6 +2175,7 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
+      renderQuickAmounts();
       syncDatabaseFromSheets();
     });
   </script>
