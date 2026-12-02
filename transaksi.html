@@ -53,7 +53,6 @@
       display: none !important;
     }
 
-    /* Full-screen responsive wrapper */
     .app-shell {
       width: 100%;
       min-height: 100dvh;
@@ -152,9 +151,6 @@
       background: var(--green-soft);
     }
 
-    /* =========================================
-       LOGIN GATE ALA REFERENSI SANGU PECIL
-    ========================================= */
     .gate-wrapper {
       width: 100%;
       max-width: 440px;
@@ -379,7 +375,6 @@
       font-weight: 700;
     }
 
-    /* Standard form controls for dashboard */
     .field-group {
       display: flex;
       flex-direction: column;
@@ -444,7 +439,6 @@
       cursor: not-allowed;
     }
 
-    /* Full-width Dashboard Layout */
     .dashboard-grid {
       width: 100%;
       display: grid;
@@ -679,7 +673,6 @@
       color: var(--green-dark);
     }
 
-    /* Bayar Kas Panel */
     .kas-panel {
       background: #f8fafc;
       border: 1px solid var(--line);
@@ -973,7 +966,6 @@
       border: 1px solid #fecaca;
     }
 
-    /* Struk / Nota 58mm */
     .struk-overlay {
       background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
       border-radius: var(--radius-xl);
@@ -1257,7 +1249,7 @@
       </div>
     </header>
 
-    <!-- Gate Verifikasi Santri ala Referensi Sangu Pecil -->
+    <!-- Gate Verifikasi Santri -->
     <section id="gateView" class="gate-wrapper">
       <div class="gate-panel">
         <div class="gate-pill-badge">
@@ -1398,7 +1390,6 @@
               </div>
             </div>
 
-            <!-- Panel Bayar Kas (menampilkan bulan BELUM & LUNAS) -->
             <div id="bayarKasPanel" class="kas-panel hidden">
               <div class="kas-panel-head">
                 <span class="field-label"><i class="fa-solid fa-list-check"></i> Pilih Bulan Kas Santri</span>
@@ -1501,11 +1492,6 @@
     const NOTA_LOGO_URL = 'https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png';
 
     const DEFAULT_KAS_TARIF = 30000;
-    const DEFAULT_BULAN_KAS = [
-      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-    ];
-
     const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const BULAN_ID = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -1557,6 +1543,7 @@
     let riwayatData = [];
     let topupData = [];
     let html5QrScanner = null;
+    let isHandlingQrScan = false;
 
     function parseRupiahNumber(val) {
       if (typeof val === 'number') return isFinite(val) ? val : 0;
@@ -1582,7 +1569,7 @@
       const str = String(rawVal).trim();
       if (!str) return null;
 
-      const indoMatch = str.match(/^(?:[A-Za-z]+,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/i);
+      const indoMatch = str.match(/^(?:[A-Za-z]+,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+\(?(\d{1,2})[:.](\d{2}))?/i);
       if (indoMatch) {
         const day = Number(indoMatch[1]);
         const monIdx = BULAN_EN_MAP[indoMatch[2].toLowerCase()];
@@ -1607,28 +1594,15 @@
         if (!isNaN(d.getTime())) return d;
       }
 
-      const jsDateMatch = str.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
-      if (jsDateMatch) {
-        const monIdx = BULAN_EN_MAP[jsDateMatch[1].toLowerCase()];
-        const day = Number(jsDateMatch[2]);
-        const year = Number(jsDateMatch[3]);
-        const hour = jsDateMatch[4] !== undefined ? Number(jsDateMatch[4]) : 0;
-        const minute = jsDateMatch[5] !== undefined ? Number(jsDateMatch[5]) : 0;
-        const second = jsDateMatch[6] !== undefined ? Number(jsDateMatch[6]) : 0;
-        if (monIdx !== undefined) {
-          const d = new Date(year, monIdx, day, hour, minute, second);
-          if (!isNaN(d.getTime())) return d;
-        }
-      }
-
       const fallbackDate = new Date(str);
       return isNaN(fallbackDate.getTime()) ? null : fallbackDate;
     }
 
     function formatTanggalSimpel(rawVal) {
       const str = String(rawVal || '').trim();
-      if (/^[A-Za-z]+,\s*\d{1,2}\s+[A-Za-z]+\s+\d{4}$/.test(str)) {
-        return str;
+      const prefixMatch = str.match(/^([A-Za-z]+,\s*\d{1,2}\s+[A-Za-z]+\s+\d{4})/);
+      if (prefixMatch) {
+        return prefixMatch[1];
       }
       const d = parseFlexibleDate(str) || new Date();
       const hari = HARI_ID[d.getDay()];
@@ -1640,27 +1614,22 @@
 
     function formatJamSimpel(rawVal) {
       const str = String(rawVal || '').trim();
-      const wibMatch = str.match(/\b(\d{1,2}):(\d{2})(?::\d{2})?\s*WIB\b/i);
+      const wibMatch = str.match(/\(?\b(\d{1,2})[:.](\d{2})(?::\d{2})?\s*WIB\b\)?/i);
       if (wibMatch) {
         const hh = String(wibMatch[1]).padStart(2, '0');
         const mm = String(wibMatch[2]).padStart(2, '0');
-        return `${hh}:${mm} WIB`;
+        return `(${hh}.${mm} WIB)`;
       }
 
       const d = parseFlexibleDate(str);
       if (d) {
         const hh = String(d.getHours()).padStart(2, '0');
         const mm = String(d.getMinutes()).padStart(2, '0');
-        return `${hh}:${mm} WIB`;
-      }
-
-      const timeMatch = str.match(/\b(\d{1,2}):(\d{2})\b/);
-      if (timeMatch) {
-        return `${String(timeMatch[1]).padStart(2, '0')}:${String(timeMatch[2]).padStart(2, '0')} WIB`;
+        return `(${hh}.${mm} WIB)`;
       }
 
       const now = new Date();
-      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} WIB`;
+      return `(${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WIB)`;
     }
 
     function formatTanggalJamDatabase() {
@@ -2234,7 +2203,9 @@
     async function startQrScanner() {
       const wrapper = document.getElementById('qrReaderWrapper');
       wrapper.classList.remove('hidden');
+      document.getElementById('qrScannedNotice').classList.add('hidden');
       hideGateAlert();
+      isHandlingQrScan = false;
 
       if (typeof Html5Qrcode === 'undefined') {
         showGateAlert('Kamera QR tidak tersedia di browser ini. Silakan ketik NIS santri secara manual.', 'warn');
@@ -2248,16 +2219,43 @@
         await html5QrScanner.start(
           { facingMode: 'environment' },
           { fps: 10, qrbox: { width: 220, height: 220 } },
-          (decodedText) => {
+          async (decodedText) => {
+            if (isHandlingQrScan) return;
+            isHandlingQrScan = true;
+
             const nisFromQr = extractNisFromQrText(decodedText);
-            if (nisFromQr) {
-              document.getElementById('gateNisInput').value = nisFromQr;
-              document.getElementById('qrScannedNisText').textContent = nisFromQr;
-              document.getElementById('qrScannedNotice').classList.remove('hidden');
-              stopQrScanner();
-              document.getElementById('gatePinInput').value = '';
-              document.getElementById('gatePinInput').focus();
+            stopQrScanner();
+
+            if (!nisFromQr) {
+              showGateAlert('Scan QR gagal! Kode QR tidak berisi NIS santri yang valid.', 'err');
+              return;
             }
+
+            showGateAlert(`Memeriksa NIS ${nisFromQr} di database...`, 'warn');
+            await syncDatabaseFromSheets();
+
+            const found = santriList.find(s => String(s.nis || '').trim() === nisFromQr);
+            if (!found) {
+              document.getElementById('gateNisInput').value = '';
+              document.getElementById('qrScannedNotice').classList.add('hidden');
+              showGateAlert(`Scan QR gagal! NIS "${nisFromQr}" tidak ditemukan di database.`, 'err');
+              return;
+            }
+
+            const statusKartu = String(found.status || 'AKTIF').toUpperCase();
+            if (statusKartu !== 'AKTIF') {
+              document.getElementById('gateNisInput').value = '';
+              document.getElementById('qrScannedNotice').classList.add('hidden');
+              showGateAlert(`Scan QR gagal! Kartu santri ${found.nama} (${nisFromQr}) berstatus ${statusKartu}.`, 'err');
+              return;
+            }
+
+            hideGateAlert();
+            document.getElementById('gateNisInput').value = nisFromQr;
+            document.getElementById('qrScannedNisText').textContent = `${nisFromQr} (${found.nama})`;
+            document.getElementById('qrScannedNotice').classList.remove('hidden');
+            document.getElementById('gatePinInput').value = '';
+            document.getElementById('gatePinInput').focus();
           },
           () => {}
         );
