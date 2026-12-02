@@ -189,7 +189,7 @@
     <!-- SIDEBAR KIRI -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 h-screen sidebar-green text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
       <div class="overflow-y-auto">
-        <!-- Brand Header (Sesuai Desain Gambar) -->
+        <!-- Brand Header -->
         <div class="relative px-4 pt-6 pb-5 flex flex-col items-center text-center border-b border-nu-800/80">
           <button onclick="toggleSidebar()" class="lg:hidden absolute top-3.5 right-3.5 text-nu-200 hover:text-white p-1.5 cursor-pointer" aria-label="Tutup Menu">
             <i class="fa-solid fa-xmark text-lg"></i>
@@ -206,7 +206,7 @@
           <span class="text-[10px] text-nu-300 font-medium leading-tight">Tahun 2026-2027</span>
         </div>
 
-        <!-- Menu Navigasi (Active Pill Putih seperti Gambar) -->
+        <!-- Menu Navigasi -->
         <nav class="p-3.5 space-y-1.5 text-sm">
           <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white text-nu-950 font-bold shadow-sm transition cursor-pointer">
             <i class="fa-solid fa-table-columns w-4 text-center"></i>
@@ -244,7 +244,7 @@
     <!-- AREA KANAN: TOPBAR + KONTEN SCROLLABLE -->
     <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
 
-      <!-- TOPBAR (Judul Kiri + Search, Sync & Profil Kanan seperti Gambar) -->
+      <!-- TOPBAR -->
       <header class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3.5 shrink-0 z-20">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           
@@ -298,7 +298,7 @@
       <!-- MAIN CONTENT AREA -->
       <main class="flex-1 lg:overflow-y-auto p-3.5 sm:p-6 space-y-5 sm:space-y-6">
 
-        <!-- Filter Bar (Muncul di tab Data Santri, Transaksi, Top-Up, dan Kas Bulanan) -->
+        <!-- Filter Bar -->
         <div id="dataFilterBar" class="hidden flex-wrap items-center justify-end gap-2">
           <!-- Filter Kamar -->
           <div class="relative">
@@ -324,7 +324,7 @@
         <!-- ==================== SECTION: DASHBOARD OVERVIEW ==================== -->
         <div id="section-dashboard" class="space-y-5 sm:space-y-6">
 
-          <!-- BANNER SAMBUTAN (Sesuai Desain Gambar) -->
+          <!-- BANNER SAMBUTAN -->
           <div class="hero-kpi-green text-white rounded-2xl p-5 sm:p-6 shadow-md relative overflow-hidden">
             <div class="relative z-10">
               <div id="greetingDate" class="text-xs font-medium text-nu-200/90">Rabu, 2 Desember 2026</div>
@@ -438,7 +438,7 @@
               <div class="flex items-center justify-between mb-2">
                 <div>
                   <h2 class="text-sm sm:text-base font-bold text-slate-900">Status Kas Bulanan</h2>
-                  <p class="text-xs text-slate-500">Perbandingan Lunas vs Belum</p>
+                  <p class="text-xs text-slate-500">Perbandingan Lunas vs Belum (s.d. bulan ini)</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-nu-50 text-nu-700">
                   KasBulanan
@@ -1371,13 +1371,16 @@
         !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q)
       );
 
+      // Kas yang sudah jatuh tempo sampai bulan & tahun berjalan (mengabaikan bulan mendatang seperti Jan-Nov 2027)
+      const kasJatuhTempoAll = kasAllSearch.filter(k => isTagihanJatuhTempo(k));
+
       // KPI Dashboard
       const totalSaldo = santriAllSearch.reduce((acc, s) => acc + Number(s.saldo || 0), 0);
       const totalTunggakan = santriAllSearch.reduce((acc, s) => acc + getTunggakanSantriBerjalan(s), 0);
       const volumeTrx = trxAllSearch.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
       const pendingTopup = topupAllSearch.filter(tp => ["MENUNGGU", "PROSES"].includes(String(tp.status).toUpperCase()));
 
-      const kasLunasRows = kasAllSearch.filter(k => String(k.status).toLowerCase() === "lunas");
+      const kasLunasRows = kasJatuhTempoAll.filter(k => String(k.status).toLowerCase() === "lunas");
       const totalKasLunas = kasLunasRows.reduce((acc, k) => acc + Number(k.nominal || 0), 0);
 
       document.getElementById("kpiTotalSaldo").textContent = formatRp(totalSaldo);
@@ -1619,7 +1622,7 @@
         `;
       }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada data santri yang cocok dengan filter.</td></tr>`;
 
-      renderCharts(trxAllSearch, kasAllSearch);
+      renderCharts(trxAllSearch, kasJatuhTempoAll);
     }
 
     function renderCharts(trxList, kasList) {
