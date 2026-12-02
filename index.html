@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Admin - ATM Santri Raden Keunyeup</title>
+  <title>Dashboard - ATM & Kas Santri Raden Keunyeup</title>
 
   <!-- Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +30,7 @@
               50: '#ecfdf5',
               100: '#d1fae5',
               200: '#a7f3d0',
+              300: '#6ee7b7',
               400: '#34d399',
               500: '#10b981',
               600: '#059669',
@@ -47,16 +48,15 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f4f7f5;
+      background-color: #f2f7f4;
       color: #0f172a;
     }
-    .sidebar-green {
-      background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
+    .card-soft {
+      background: #ffffff;
+      border: 1px solid #e2ece6;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(6, 78, 59, 0.04);
     }
-    .hero-kpi-green {
-      background: linear-gradient(135deg, #065f46 0%, #022c22 100%);
-    }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -65,7 +65,7 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- ==================== 1. LAYAR LOGIN (Tampil jika belum login) ==================== -->
+  <!-- ==================== 1. LAYAR LOGIN ==================== -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-0 md:p-6 bg-slate-100">
     <div class="w-full max-w-5xl bg-white md:rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-screen md:min-h-[600px]">
       
@@ -184,87 +184,88 @@
     </div>
   </div>
 
-  <!-- ==================== 2. DASHBOARD UTAMA (Tampil setelah login) ==================== -->
-  <div id="mainDashboard" class="hidden min-h-screen flex bg-[#f4f7f5]">
+  <!-- ==================== 2. DASHBOARD UTAMA (Gaya Project Dashboard Hijau) ==================== -->
+  <div id="mainDashboard" class="hidden min-h-screen flex bg-[#f2f7f4]">
 
-    <!-- Mobile Sidebar Backdrop -->
-    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
 
-    <!-- SIDEBAR KIRI (Hijau Raden Keunyeup) -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 sidebar-green text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+    <!-- SIDEBAR KIRI -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-60 bg-white border-r border-slate-200/80 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
       <div>
-        <!-- Brand Header -->
-        <div class="px-5 py-5 flex items-center justify-between border-b border-nu-800/80">
-          <div class="flex items-center gap-3">
-            <img 
-              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" 
-              alt="Logo" class="h-9 w-auto object-contain"
-            />
+        <!-- Brand Logo -->
+        <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-nu-700 flex items-center justify-center shadow-xs">
+              <img 
+                src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" 
+                alt="Logo" class="h-6 w-auto object-contain"
+              />
+            </div>
             <div>
-              <span class="font-extrabold text-base tracking-tight block leading-none">Raden Keunyeup</span>
-              <span class="text-[11px] text-nu-300 font-medium">ATM & Kas Santri</span>
+              <span class="font-extrabold text-sm text-slate-900 tracking-tight block leading-none">Raden Keunyeup</span>
+              <span class="text-[11px] font-semibold text-nu-700">ATM & Kas Santri</span>
             </div>
           </div>
-          <button onclick="toggleSidebar()" class="lg:hidden text-nu-200 hover:text-white">
-            <i class="fa-solid fa-xmark text-lg"></i>
+          <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-slate-700">
+            <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
         <!-- Menu Navigasi -->
-        <nav class="p-3.5 space-y-1 text-sm">
-          <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-nu-600 text-white font-semibold shadow-sm transition">
-            <i class="fa-solid fa-grid-2 w-4 text-center"></i>
+        <nav class="p-3 space-y-1 text-xs sm:text-sm">
+          <button onclick="switchSection('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-nu-700 text-white font-semibold shadow-xs transition cursor-pointer">
+            <i class="fa-solid fa-house w-4 text-center"></i>
             <span>Dashboard</span>
           </button>
-          <button onclick="switchSection('santri')" data-nav="santri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
-            <i class="fa-solid fa-users w-4 text-center"></i>
+          <button onclick="switchSection('santri')" data-nav="santri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-800 font-medium transition cursor-pointer">
+            <i class="fa-solid fa-folder-open w-4 text-center"></i>
             <span>Data Santri</span>
           </button>
-          <button onclick="switchSection('transaksi')" data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
+          <button onclick="switchSection('transaksi')" data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-800 font-medium transition cursor-pointer">
             <i class="fa-solid fa-receipt w-4 text-center"></i>
             <span>Transaksi</span>
           </button>
-          <button onclick="switchSection('topup')" data-nav="topup" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
-            <i class="fa-solid fa-wallet w-4 text-center"></i>
+          <button onclick="switchSection('topup')" data-nav="topup" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-800 font-medium transition cursor-pointer">
+            <i class="fa-solid fa-columns w-4 text-center"></i>
             <span>Top-Up</span>
-            <span id="badgePendingTopup" class="ml-auto hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-400 text-nu-950">0</span>
+            <span id="badgePendingTopup" class="ml-auto hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">0</span>
           </button>
-          <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition">
-            <i class="fa-solid fa-calendar-check w-4 text-center"></i>
+          <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-800 font-medium transition cursor-pointer">
+            <i class="fa-solid fa-calendar-days w-4 text-center"></i>
             <span>Kas Bulanan</span>
           </button>
         </nav>
       </div>
 
-      <!-- Bawah Sidebar: Info & Tombol Keluar -->
-      <div class="p-4 m-3.5 rounded-2xl bg-nu-950/60 border border-nu-800">
-        <div class="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1">
-          <i class="fa-solid fa-database"></i>
-          <span>Database Terhubung</span>
+      <!-- Kartu Bawah Sidebar (Nuansa Hijau) -->
+      <div class="p-3.5 m-3 rounded-2xl bg-gradient-to-br from-nu-700 to-nu-900 text-white shadow-md">
+        <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center mb-2.5 text-amber-300">
+          <i class="fa-solid fa-crown text-xs"></i>
         </div>
-        <p class="text-[11px] text-nu-200/75 leading-relaxed mb-3">
-          Sinkronisasi langsung dengan Google Sheet ATM Santri.
+        <div class="text-xs font-extrabold mb-1">Sinkronisasi Sheet</div>
+        <p class="text-[11px] text-nu-100/85 leading-relaxed mb-3">
+          Data santri, transaksi, top-up & kas bulanan terhubung otomatis.
         </p>
-        <div class="flex gap-2">
-          <button onclick="refreshAllData()" class="flex-1 py-2 px-2.5 rounded-xl bg-nu-600 hover:bg-nu-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <i id="refreshIcon" class="fa-solid fa-rotate"></i>
+        <div class="flex gap-1.5">
+          <button onclick="refreshAllData()" class="flex-1 py-2 px-2.5 rounded-xl bg-white text-nu-900 hover:bg-nu-50 text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i id="refreshIcon" class="fa-solid fa-rotate text-nu-700"></i>
             <span>Sync</span>
           </button>
-          <button onclick="handleLogout()" class="py-2 px-3 rounded-xl bg-nu-900 hover:bg-red-600 text-nu-200 hover:text-white text-xs font-bold transition cursor-pointer" title="Keluar">
+          <button onclick="handleLogout()" class="py-2 px-2.5 rounded-xl bg-nu-950/60 hover:bg-red-600 text-white text-xs font-bold transition cursor-pointer" title="Keluar">
             <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
       </div>
     </aside>
 
-    <!-- AREA KANAN: TOPBAR + KONTEN -->
+    <!-- KANAN: TOPBAR + KONTEN -->
     <div class="flex-1 flex flex-col min-w-0">
 
       <!-- TOPBAR -->
       <header class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 sticky top-0 z-20">
         <div class="flex items-center gap-3 flex-1 max-w-md">
           <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-nu-50 hover:text-nu-700">
-            <i class="fa-solid fa-bars text-lg"></i>
+            <i class="fa-solid fa-bars"></i>
           </button>
           <div class="relative w-full">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -281,21 +282,18 @@
             <option value="ALL">Semua Kamar</option>
           </select>
 
-          <button onclick="refreshAllData()" class="p-2.5 rounded-xl bg-nu-50 text-nu-700 hover:bg-nu-100 transition" title="Muat Ulang Data">
-            <i class="fa-solid fa-arrows-rotate text-sm"></i>
+          <button onclick="refreshAllData()" class="p-2 rounded-xl text-slate-500 hover:bg-nu-50 hover:text-nu-700 transition cursor-pointer" title="Refresh Data">
+            <i class="fa-solid fa-bell text-sm"></i>
           </button>
 
-          <!-- Profil User dari Sheet Users -->
+          <!-- Profil User: Jika ada foto_url pakai foto, jika kosong kosongkan -->
           <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
-            <img 
-              id="headerUserAvatar"
-              src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png" 
-              alt="Avatar"
-              class="w-9 h-9 rounded-full object-cover border-2 border-nu-600 bg-nu-100"
-            />
-            <div class="hidden md:block leading-tight">
-              <div id="headerUserName" class="text-xs font-bold text-slate-900">Admin</div>
-              <div id="headerUserRole" class="text-[11px] font-semibold text-nu-700">ADMIN</div>
+            <div id="headerAvatarWrap" class="hidden w-9 h-9 rounded-full overflow-hidden border-2 border-nu-600 shrink-0">
+              <img id="headerUserAvatar" src="" alt="" class="w-full h-full object-cover" />
+            </div>
+            <div class="leading-tight">
+              <div id="headerUserName" class="text-xs font-bold text-slate-900"></div>
+              <div id="headerUserRole" class="text-[11px] font-semibold text-nu-700"></div>
             </div>
           </div>
         </div>
@@ -303,24 +301,24 @@
       <!-- MAIN CONTENT AREA -->
       <main class="p-4 sm:p-6 space-y-6 flex-1">
 
-        <!-- Title + Action Buttons -->
+        <!-- Greeting Header + Tombol Aksi -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 id="pageTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-              ATM & Kas Santri Dashboard
+            <h1 id="greetingTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Assalamu'alaikum, Admin! 👋
             </h1>
-            <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Pantau saldo santri, transaksi harian, pengajuan top-up, dan kas bulanan secara real-time.
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Ringkasan saldo santri, transaksi harian, top-up, dan kas bulanan hari ini.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="openKasModal()" class="px-4 py-2.5 rounded-xl bg-white border border-nu-200 hover:bg-nu-50 text-nu-800 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition cursor-pointer">
+            <button onclick="openKasModal()" class="px-4 py-2.5 rounded-xl bg-white border border-nu-200 hover:bg-nu-50 text-nu-800 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-2xs transition cursor-pointer">
               <i class="fa-solid fa-file-invoice-dollar text-nu-600"></i>
               <span>Catat Kas</span>
             </button>
             <button onclick="openSantriModal()" class="px-4 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md shadow-nu-700/25 transition cursor-pointer">
-              <i class="fa-solid fa-user-plus"></i>
+              <i class="fa-solid fa-plus"></i>
               <span>Tambah Santri</span>
             </button>
           </div>
@@ -329,191 +327,208 @@
         <!-- ==================== SECTION: DASHBOARD OVERVIEW ==================== -->
         <div id="section-dashboard" class="space-y-6">
 
-          <!-- 4 KPI CARDS (Kartu #1 Hijau Gelap Hero seperti kartu gelap di referensi) -->
+          <!-- 4 KPI CARDS (Bergaya seperti gambar referensi dengan warna hijau) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             
-            <!-- KPI 1: Total Saldo Santri (Hero Hijau Gelap) -->
-            <div class="hero-kpi-green text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-nu-200">
-                  <i class="fa-solid fa-coins text-base"></i>
+            <!-- Card 1 -->
+            <div class="card-soft p-5">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-nu-100 text-nu-700 flex items-center justify-center text-base shrink-0">
+                  <i class="fa-solid fa-wallet"></i>
                 </div>
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-nu-500/20 text-nu-200">
-                  Saldo Aktif
-                </span>
-              </div>
-              <div class="text-xs text-nu-200/80 font-medium">Total Saldo Santri</div>
-              <div id="kpiTotalSaldo" class="text-2xl font-extrabold tracking-tight mt-1">Rp0</div>
-              <div id="kpiJumlahSantri" class="text-xs text-nu-300 mt-3 flex items-center gap-1.5">
-                <i class="fa-solid fa-user-check"></i>
-                <span>0 santri terdaftar</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-slate-500">Total Saldo Santri</div>
+                  <div id="kpiTotalSaldo" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5 truncate">Rp0</div>
+                  <div id="kpiJumlahSantri" class="text-[11px] font-bold text-nu-700 mt-1">0 santri aktif</div>
+                </div>
               </div>
             </div>
 
-            <!-- KPI 2: Total Transaksi -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-10 h-10 rounded-xl bg-nu-50 flex items-center justify-center text-nu-700">
-                  <i class="fa-solid fa-arrow-right-arrow-left text-base"></i>
+            <!-- Card 2 -->
+            <div class="card-soft p-5">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base shrink-0">
+                  <i class="fa-solid fa-circle-check"></i>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-nu-50 text-nu-700">
-                  Kasir
-                </span>
-              </div>
-              <div class="text-xs text-slate-500 font-medium">Volume Transaksi</div>
-              <div id="kpiVolumeTrx" class="text-2xl font-extrabold text-slate-900 tracking-tight mt-1">Rp0</div>
-              <div id="kpiCountTrx" class="text-xs text-nu-600 font-semibold mt-3 flex items-center gap-1.5">
-                <i class="fa-solid fa-receipt"></i>
-                <span>0 transaksi tercatat</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-slate-500">Volume Transaksi</div>
+                  <div id="kpiVolumeTrx" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5 truncate">Rp0</div>
+                  <div id="kpiCountTrx" class="text-[11px] font-bold text-emerald-700 mt-1">0 transaksi</div>
+                </div>
               </div>
             </div>
 
-            <!-- KPI 3: Total Tunggakan Santri -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
-                  <i class="fa-solid fa-clock-rotate-left text-base"></i>
+            <!-- Card 3 -->
+            <div class="card-soft p-5">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base shrink-0">
+                  <i class="fa-solid fa-clock"></i>
                 </div>
-                <span id="badgeTopupCount" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">
-                  0 Top-Up
-                </span>
-              </div>
-              <div class="text-xs text-slate-500 font-medium">Total Tunggakan</div>
-              <div id="kpiTotalTunggakan" class="text-2xl font-extrabold text-slate-900 tracking-tight mt-1">Rp0</div>
-              <div id="kpiPendingInfo" class="text-xs text-amber-600 font-semibold mt-3 flex items-center gap-1.5">
-                <i class="fa-solid fa-hourglass-half"></i>
-                <span>0 top-up menunggu</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-slate-500">Total Tunggakan</div>
+                  <div id="kpiTotalTunggakan" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5 truncate">Rp0</div>
+                  <div id="kpiPendingInfo" class="text-[11px] font-bold text-amber-700 mt-1">0 top-up menunggu</div>
+                </div>
               </div>
             </div>
 
-            <!-- KPI 4: Kas Bulanan Terkumpul -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700">
-                  <i class="fa-solid fa-sack-dollar text-base"></i>
+            <!-- Card 4 -->
+            <div class="card-soft p-5">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-base shrink-0">
+                  <i class="fa-solid fa-sack-dollar"></i>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
-                  Kas Bulanan
-                </span>
-              </div>
-              <div class="text-xs text-slate-500 font-medium">Kas Lunas Terkumpul</div>
-              <div id="kpiKasLunas" class="text-2xl font-extrabold text-slate-900 tracking-tight mt-1">Rp0</div>
-              <div id="kpiKasProgress" class="text-xs text-emerald-700 font-semibold mt-3 flex items-center gap-1.5">
-                <i class="fa-solid fa-check-circle"></i>
-                <span>0 bulan lunas</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-slate-500">Kas Bulanan Lunas</div>
+                  <div id="kpiKasLunas" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5 truncate">Rp0</div>
+                  <div id="kpiKasProgress" class="text-[11px] font-bold text-teal-700 mt-1">0 bulan lunas</div>
+                </div>
               </div>
             </div>
 
           </div>
 
-          <!-- CHARTS ROW: Grafik Area Tren (Kiri) + Grafik Donut Kas Bulanan (Kanan) -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            
-            <!-- Grafik Tren Transaksi (2 Kolom) -->
-            <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div>
-                  <h2 class="text-base font-bold text-slate-900">Ringkasan Arus Transaksi</h2>
-                  <p class="text-xs text-slate-500">Pergerakan nominal transaksi dari sheet Transaksi</p>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-nu-50 text-nu-800 border border-nu-200">
-                  Real-time Sheet
-                </span>
-              </div>
-              <div class="h-64">
-                <canvas id="trxChart"></canvas>
-              </div>
-            </div>
-
-            <!-- Grafik Donut Status Kas Bulanan (1 Kolom) -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-              <div class="flex items-center justify-between mb-2">
-                <div>
-                  <h2 class="text-base font-bold text-slate-900">Status Kas Bulanan</h2>
-                  <p class="text-xs text-slate-500">Perbandingan Lunas vs Belum</p>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-nu-50 text-nu-700">
-                  KasBulanan
-                </span>
-              </div>
-              <div class="h-44 flex items-center justify-center">
-                <canvas id="kasDonutChart"></canvas>
-              </div>
-              <div id="kasLegendList" class="mt-3 space-y-2 text-xs border-t border-slate-100 pt-3">
-                <!-- Diisi otomatis via JS -->
-              </div>
-            </div>
-
-          </div>
-
-          <!-- BOTTOM 3 COLUMNS: Daftar Santri | Transaksi Terbaru | Antrean Top-Up -->
+          <!-- ROW TENGAH 3 KOLOM: Saldo Santri Progress | Overview Donut | Jadwal Kas -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
-            <!-- Kolom 1: Daftar Santri & Saldo -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+            <!-- Kolom 1: Saldo & Limit Santri (seperti Project Progress) -->
+            <div class="card-soft p-5">
               <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <i class="fa-solid fa-users text-nu-600"></i>
-                  <span>Saldo Santri</span>
-                </h3>
+                <h2 class="text-sm font-extrabold text-slate-900">Saldo Santri</h2>
                 <button onclick="switchSection('santri')" class="text-xs font-bold text-nu-700 hover:underline cursor-pointer">
-                  Lihat Semua &rarr;
+                  View All &rarr;
                 </button>
               </div>
-              <div id="dashSantriList" class="divide-y divide-slate-100 text-xs">
-                <p class="py-6 text-center text-slate-400">Memuat data santri...</p>
+              <div id="progressSantriList" class="space-y-4 text-xs">
+                <p class="py-8 text-center text-slate-400">Memuat data santri...</p>
               </div>
             </div>
 
-            <!-- Kolom 2: Transaksi Terbaru -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <i class="fa-solid fa-clock-rotate-left text-nu-600"></i>
-                  <span>Transaksi Terbaru</span>
-                </h3>
-                <button onclick="switchSection('transaksi')" class="text-xs font-bold text-nu-700 hover:underline cursor-pointer">
-                  Lihat Semua &rarr;
-                </button>
+            <!-- Kolom 2: Overview Donut (seperti Tasks Overview) -->
+            <div class="card-soft p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-sm font-extrabold text-slate-900">Ringkasan Kas</h2>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-nu-50 text-nu-700">KasBulanan</span>
               </div>
-              <div id="dashTrxList" class="divide-y divide-slate-100 text-xs">
-                <p class="py-6 text-center text-slate-400">Memuat transaksi...</p>
+              <div class="relative h-44 flex items-center justify-center">
+                <canvas id="kasDonutChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span id="donutCenterTotal" class="text-lg font-extrabold text-slate-900">0</span>
+                  <span class="text-[10px] font-semibold text-slate-400">Total Tagihan</span>
+                </div>
               </div>
+              <div id="kasDonutLegend" class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs"></div>
             </div>
 
-            <!-- Kolom 3: Pengajuan Top-Up -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <i class="fa-solid fa-wallet text-nu-600"></i>
-                  <span>Pengajuan Top-Up</span>
-                </h3>
-                <button onclick="switchSection('topup')" class="text-xs font-bold text-nu-700 hover:underline cursor-pointer">
-                  Kelola &rarr;
-                </button>
-              </div>
-              <div id="dashTopupList" class="divide-y divide-slate-100 text-xs">
-                <p class="py-6 text-center text-slate-400">Memuat pengajuan top-up...</p>
+            <!-- Kolom 3: Kalender / Bulan Kas Aktif (seperti This Week) -->
+            <div class="card-soft p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 id="calendarMonthTitle" class="text-sm font-extrabold text-slate-900">Desember 2026</h2>
+                  <button onclick="switchSection('kas')" class="text-xs font-bold text-nu-700 hover:underline cursor-pointer">
+                    Lihat Kas &rarr;
+                  </button>
+                </div>
+                <div id="weekDaysStrip" class="grid grid-cols-7 gap-1 text-center text-[11px] mb-4"></div>
+                <div id="recentKasSchedule" class="space-y-2.5 text-xs"></div>
               </div>
             </div>
 
           </div>
+
+          <!-- ROW BAWAH 2 KOLOM: Daftar Users/Pengurus | Grafik Batang Aktivitas -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+            <!-- Kolom 1: Daftar Akun Users (Foto hanya muncul jika ada foto_url) -->
+            <div class="card-soft p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-sm font-extrabold text-slate-900">Pengurus & Admin</h2>
+                <span class="text-[11px] font-semibold text-slate-400">Sheet Users</span>
+              </div>
+              <div id="usersListBox" class="space-y-3 text-xs"></div>
+            </div>
+
+            <!-- Kolom 2: Grafik Batang Aktivitas Transaksi (2 Kolom) -->
+            <div class="lg:col-span-2 card-soft p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="text-sm font-extrabold text-slate-900">Aktivitas Transaksi</h2>
+                  <p class="text-[11px] text-slate-500">Nominal transaksi terbaru dari sheet Transaksi</p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-nu-50 text-nu-700">Transaksi</span>
+              </div>
+              <div class="h-52">
+                <canvas id="activityBarChart"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- KANBAN / PAPAN STATUS TOP-UP & TRANSAKSI (4 Kolom seperti bagian bawah gambar) -->
+          <div class="card-soft p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-table-columns text-nu-700"></i>
+                <h2 class="text-sm font-extrabold text-slate-900">Papan Status Top-Up & Transaksi</h2>
+              </div>
+              <button onclick="switchSection('topup')" class="text-xs font-bold text-nu-700 hover:underline cursor-pointer">
+                Kelola Top-Up &rarr;
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 text-xs">
+              <!-- Kolom 1: Menunggu Top-Up -->
+              <div class="rounded-2xl bg-amber-50/60 border border-amber-200/70 p-3.5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-extrabold text-amber-900">Menunggu Top-Up</span>
+                  <span id="kanbanPendingCount" class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 font-bold text-[10px]">0</span>
+                </div>
+                <div id="kanbanPendingList" class="space-y-2.5"></div>
+              </div>
+
+              <!-- Kolom 2: Top-Up Disetujui -->
+              <div class="rounded-2xl bg-nu-50/70 border border-nu-200/80 p-3.5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-extrabold text-nu-900">Top-Up Disetujui</span>
+                  <span id="kanbanApprovedCount" class="px-2 py-0.5 rounded-full bg-nu-200 text-nu-900 font-bold text-[10px]">0</span>
+                </div>
+                <div id="kanbanApprovedList" class="space-y-2.5"></div>
+              </div>
+
+              <!-- Kolom 3: Top-Up Ditolak -->
+              <div class="rounded-2xl bg-red-50/50 border border-red-200/70 p-3.5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-extrabold text-red-900">Ditolak</span>
+                  <span id="kanbanRejectedCount" class="px-2 py-0.5 rounded-full bg-red-200/70 text-red-900 font-bold text-[10px]">0</span>
+                </div>
+                <div id="kanbanRejectedList" class="space-y-2.5"></div>
+              </div>
+
+              <!-- Kolom 4: Transaksi Kasir Terbaru -->
+              <div class="rounded-2xl bg-emerald-50/60 border border-emerald-200/80 p-3.5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-extrabold text-emerald-900">Transaksi Kasir</span>
+                  <span id="kanbanTrxCount" class="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 font-bold text-[10px]">0</span>
+                </div>
+                <div id="kanbanTrxList" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        <!-- ==================== SECTION: DATA SANTRI ==================== -->
-        <div id="section-santri" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+        <!-- ==================== SECTION TABEL LENGKAP ==================== -->
+        <div id="section-santri" class="hidden card-soft p-5">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-extrabold text-slate-900">Database Santri (Sheet: Santri)</h2>
-            <button onclick="openSantriModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
-              + Tambah Santri
-            </button>
+            <h2 class="text-base font-extrabold text-slate-900">Data Santri (Sheet: Santri)</h2>
+            <button onclick="openSantriModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">+ Tambah Santri</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-nu-50 text-nu-900 border-b border-nu-100">
                   <th class="py-3 px-3 font-bold">NIS</th>
-                  <th class="py-3 px-3 font-bold">Nama Santri</th>
+                  <th class="py-3 px-3 font-bold">Nama</th>
                   <th class="py-3 px-3 font-bold">Kamar</th>
                   <th class="py-3 px-3 font-bold">Limit Harian</th>
                   <th class="py-3 px-3 font-bold">Saldo</th>
@@ -526,8 +541,7 @@
           </div>
         </div>
 
-        <!-- ==================== SECTION: TRANSAKSI ==================== -->
-        <div id="section-transaksi" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+        <div id="section-transaksi" class="hidden card-soft p-5">
           <h2 class="text-base font-extrabold text-slate-900 mb-4">Riwayat Transaksi (Sheet: Transaksi)</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -547,9 +561,8 @@
           </div>
         </div>
 
-        <!-- ==================== SECTION: TOP-UP ==================== -->
-        <div id="section-topup" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-          <h2 class="text-base font-extrabold text-slate-900 mb-4">Daftar Pengajuan Top-Up (Sheet: TopUp)</h2>
+        <div id="section-topup" class="hidden card-soft p-5">
+          <h2 class="text-base font-extrabold text-slate-900 mb-4">Pengajuan Top-Up (Sheet: TopUp)</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
@@ -568,13 +581,10 @@
           </div>
         </div>
 
-        <!-- ==================== SECTION: KAS BULANAN ==================== -->
-        <div id="section-kas" class="hidden bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
+        <div id="section-kas" class="hidden card-soft p-5">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
-            <button onclick="openKasModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
-              + Catat Pembayaran Kas
-            </button>
+            <h2 class="text-base font-extrabold text-slate-900">Kas Bulanan (Sheet: KasBulanan)</h2>
+            <button onclick="openKasModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">+ Catat Kas</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -691,7 +701,6 @@
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
     const SESSION_KEY = "rk_admin_session";
-    const DEFAULT_AVATAR = "https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/shofwatul%20hady.png";
 
     let currentUser = null;
     let dbState = {
@@ -701,15 +710,51 @@
       kas_bulanan: [],
       users: []
     };
-    let trxChartInstance = null;
     let kasDonutInstance = null;
+    let activityBarInstance = null;
 
     function formatRp(num) {
       return "Rp" + Number(num || 0).toLocaleString("id-ID");
     }
 
+    // Helper: Jika foto_url ada dan valid, tampilkan <img>; jika kosong, kosongkan
+    function renderUserAvatarHtml(fotoUrl, sizeClass = "w-9 h-9", textSize = "text-xs") {
+      const clean = String(fotoUrl || "").trim();
+      if (clean) {
+        return `<img src="${clean}" alt="" class="${sizeClass} rounded-full object-cover border border-nu-500 shrink-0" onerror="this.parentElement.innerHTML='';" />`;
+      }
+      return `<div class="${sizeClass} rounded-full bg-nu-50 border border-nu-200 text-nu-700 font-extrabold ${textSize} flex items-center justify-center shrink-0"></div>`;
+    }
+
+    function applyHeaderProfile(userObj) {
+      const nameEl = document.getElementById("headerUserName");
+      const roleEl = document.getElementById("headerUserRole");
+      const greetEl = document.getElementById("greetingTitle");
+      const wrapEl = document.getElementById("headerAvatarWrap");
+      const imgEl = document.getElementById("headerUserAvatar");
+
+      const nama = (userObj && userObj.nama_lengkap) ? userObj.nama_lengkap : (userObj && userObj.username) || "";
+      const role = (userObj && userObj.role) ? userObj.role : "";
+      const foto = (userObj && userObj.foto_url) ? String(userObj.foto_url).trim() : "";
+
+      nameEl.textContent = nama;
+      roleEl.textContent = role;
+      if (nama) {
+        greetEl.textContent = `Assalamu'alaikum, ${nama}! 👋`;
+      }
+
+      if (foto) {
+        imgEl.src = foto;
+        wrapEl.classList.remove("hidden");
+      } else {
+        imgEl.removeAttribute("src");
+        wrapEl.classList.add("hidden");
+      }
+    }
+
     // --- LOGIN & SESSION ---
     window.addEventListener("DOMContentLoaded", () => {
+      renderWeekStrip();
       const saved = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
       if (saved) {
         try {
@@ -767,7 +812,7 @@
           const sessionObj = {
             username: data.user.username,
             nama_lengkap: data.user.nama_lengkap || data.user.username,
-            role: data.user.role || "ADMIN",
+            role: data.user.role || "",
             foto_url: data.user.foto_url || ""
           };
           const payload = JSON.stringify(sessionObj);
@@ -775,7 +820,7 @@
           else sessionStorage.setItem(SESSION_KEY, payload);
 
           showLoginAlert("Login berhasil! Membuka dashboard...", "success");
-          setTimeout(() => enterDashboard(sessionObj), 500);
+          setTimeout(() => enterDashboard(sessionObj), 450);
         } else {
           showLoginAlert(data.message || "Username atau password salah!", "error");
           resetLoginBtn();
@@ -796,15 +841,7 @@
       currentUser = userObj;
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("mainDashboard").classList.remove("hidden");
-
-      document.getElementById("headerUserName").textContent = userObj.nama_lengkap || userObj.username;
-      document.getElementById("headerUserRole").textContent = userObj.role || "ADMIN";
-
-      // Cari foto_url dari userObj atau pencocokan username di sheet Users
-      const matchedUser = dbState.users.find(u => String(u.username).toLowerCase() === String(userObj.username).toLowerCase());
-      const avatarUrl = userObj.foto_url || (matchedUser && matchedUser.foto_url) || DEFAULT_AVATAR;
-      document.getElementById("headerUserAvatar").src = avatarUrl;
-
+      applyHeaderProfile(userObj);
       refreshAllData();
     }
 
@@ -814,7 +851,7 @@
       location.reload();
     }
 
-    // --- NAVIGASI & SIDEBAR ---
+    // --- SIDEBAR & SECTION ---
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("-translate-x-full");
       document.getElementById("sidebarBackdrop").classList.toggle("hidden");
@@ -826,8 +863,8 @@
       });
       document.querySelectorAll(".nav-item").forEach(btn => {
         const active = btn.dataset.nav === sec;
-        btn.className = "nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition cursor-pointer " +
-          (active ? "bg-nu-600 text-white font-semibold shadow-sm" : "text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium");
+        btn.className = "nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer " +
+          (active ? "bg-nu-700 text-white font-semibold shadow-xs" : "text-slate-600 hover:bg-nu-50 hover:text-nu-800 font-medium");
       });
       if (window.innerWidth < 1024) {
         document.getElementById("sidebar").classList.add("-translate-x-full");
@@ -835,7 +872,29 @@
       }
     }
 
-    // --- AMBIL DATA DARI GOOGLE SHEETS (getAdminDashboard) ---
+    function renderWeekStrip() {
+      const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      const now = new Date();
+      const start = new Date(now);
+      start.setDate(now.getDate() - now.getDay());
+
+      const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      document.getElementById("calendarMonthTitle").textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      document.getElementById("weekDaysStrip").innerHTML = days.map((d, idx) => {
+        const dt = new Date(start);
+        dt.setDate(start.getDate() + idx);
+        const isToday = dt.toDateString() === now.toDateString();
+        return `
+          <div class="flex flex-col items-center gap-1 py-1.5 rounded-xl ${isToday ? "bg-nu-700 text-white font-extrabold" : "text-slate-500"}">
+            <span class="text-[10px]">${d}</span>
+            <span class="text-xs font-bold">${dt.getDate()}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- FETCH DATA (getAdminDashboard) ---
     async function refreshAllData() {
       const icon = document.getElementById("refreshIcon");
       if (icon) icon.classList.add("fa-spin");
@@ -850,10 +909,14 @@
           dbState.kas_bulanan = data.kas_bulanan || [];
           dbState.users = data.users || [];
 
-          if (currentUser && !currentUser.foto_url) {
-            const uRow = dbState.users.find(u => String(u.username).toLowerCase() === String(currentUser.username).toLowerCase());
-            if (uRow && uRow.foto_url) {
-              document.getElementById("headerUserAvatar").src = uRow.foto_url;
+          // Sinkronkan foto_url dari sheet Users jika ada
+          if (currentUser) {
+            const matched = dbState.users.find(u => String(u.username).toLowerCase() === String(currentUser.username).toLowerCase());
+            if (matched) {
+              currentUser.foto_url = matched.foto_url || "";
+              currentUser.nama_lengkap = matched.nama_lengkap || currentUser.nama_lengkap;
+              currentUser.role = matched.role || currentUser.role;
+              applyHeaderProfile(currentUser);
             }
           }
 
@@ -861,7 +924,7 @@
           renderAllViews();
         }
       } catch (err) {
-        console.error("Gagal memuat dashboard:", err);
+        console.error("Gagal memuat data dashboard:", err);
       } finally {
         if (icon) icon.classList.remove("fa-spin");
       }
@@ -896,33 +959,32 @@
       const trxList = dbState.transaksi.filter(t =>
         !q || String(t.nis).includes(q) || String(t.nama).toLowerCase().includes(q) || String(t.jenis).toLowerCase().includes(q)
       );
-
       const topupList = dbState.topup.filter(tp =>
         !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q)
       );
-
       const kasList = dbState.kas_bulanan.filter(k =>
         !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q)
       );
 
-      // KPI Calculations
+      // 4 KPI Cards
       const totalSaldo = santriList.reduce((acc, s) => acc + Number(s.saldo || 0), 0);
       const totalTunggakan = santriList.reduce((acc, s) => acc + Number(s.tunggakan || 0), 0);
       const volumeTrx = trxList.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
       const pendingTopup = dbState.topup.filter(tp => String(tp.status).toUpperCase() === "MENUNGGU");
-
-      const kasLunasRows = kasList.filter(k => String(k.status).toLowerCase() === "lunas");
-      const totalKasLunas = kasLunasRows.reduce((acc, k) => acc + Number(k.nominal || 0), 0);
+      const kasLunas = kasList.filter(k => String(k.status).toLowerCase() === "lunas");
+      const totalKasLunas = kasLunas.reduce((acc, k) => acc + Number(k.nominal || 0), 0);
 
       document.getElementById("kpiTotalSaldo").textContent = formatRp(totalSaldo);
-      document.getElementById("kpiJumlahSantri").innerHTML = `<i class="fa-solid fa-user-check"></i><span>${santriList.length} santri terdaftar</span>`;
+      document.getElementById("kpiJumlahSantri").textContent = `${santriList.length} santri aktif`;
 
       document.getElementById("kpiVolumeTrx").textContent = formatRp(volumeTrx);
-      document.getElementById("kpiCountTrx").innerHTML = `<i class="fa-solid fa-receipt"></i><span>${trxList.length} transaksi tercatat</span>`;
+      document.getElementById("kpiCountTrx").textContent = `${trxList.length} transaksi`;
 
       document.getElementById("kpiTotalTunggakan").textContent = formatRp(totalTunggakan);
-      document.getElementById("kpiPendingInfo").innerHTML = `<i class="fa-solid fa-hourglass-half"></i><span>${pendingTopup.length} top-up menunggu</span>`;
-      document.getElementById("badgeTopupCount").textContent = `${pendingTopup.length} Menunggu`;
+      document.getElementById("kpiPendingInfo").textContent = `${pendingTopup.length} top-up menunggu`;
+
+      document.getElementById("kpiKasLunas").textContent = formatRp(totalKasLunas);
+      document.getElementById("kpiKasProgress").textContent = `${kasLunas.length} tagihan lunas`;
 
       const badgeNav = document.getElementById("badgePendingTopup");
       if (pendingTopup.length > 0) {
@@ -932,51 +994,97 @@
         badgeNav.classList.add("hidden");
       }
 
-      document.getElementById("kpiKasLunas").textContent = formatRp(totalKasLunas);
-      document.getElementById("kpiKasProgress").innerHTML = `<i class="fa-solid fa-check-circle"></i><span>${kasLunasRows.length} tagihan lunas</span>`;
-
-      // Dashboard 3-Column Lists
-      document.getElementById("dashSantriList").innerHTML = santriList.slice(0, 5).map(s => `
-        <div class="py-2.5 flex items-center justify-between gap-2">
+      // Kolom 1 Tengah: Saldo Santri Progress
+      const maxSaldo = Math.max(...santriList.map(s => Number(s.saldo || 0)), 100000);
+      document.getElementById("progressSantriList").innerHTML = santriList.slice(0, 4).map(s => {
+        const pct = Math.min(100, Math.round((Number(s.saldo || 0) / maxSaldo) * 100));
+        return `
           <div>
-            <div class="font-bold text-slate-800">${s.nama}</div>
-            <div class="text-[11px] text-slate-400">NIS ${s.nis} • ${s.kamar || "-"}</div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-slate-800">${s.nama} <span class="text-[10px] font-normal text-slate-400">(${s.kamar || "-"})</span></span>
+              <span class="font-extrabold text-nu-700">${formatRp(s.saldo)}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-nu-100 overflow-hidden">
+              <div class="h-full rounded-full bg-nu-600" style="width:${pct}%"></div>
+            </div>
           </div>
-          <div class="text-right">
-            <div class="font-extrabold text-nu-700">${formatRp(s.saldo)}</div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s.status === "AKTIF" ? "bg-nu-50 text-nu-700" : "bg-red-50 text-red-600"}">${s.status}</span>
+        `;
+      }).join("") || `<p class="py-6 text-center text-slate-400">Belum ada data santri.</p>`;
+
+      // Kolom 3 Tengah: Jadwal / Kas Terbaru
+      document.getElementById("recentKasSchedule").innerHTML = kasList.slice(0, 3).map(k => `
+        <div class="p-2.5 rounded-xl bg-nu-50/70 border border-nu-100 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-800">${k.nama} — ${k.bulan} ${k.tahun}</div>
+            <div class="text-[11px] text-slate-500">${formatRp(k.nominal)}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${String(k.status).toLowerCase() === "lunas" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${k.status}</span>
+        </div>
+      `).join("") || `<p class="text-slate-400 text-center py-4">Belum ada data kas.</p>`;
+
+      // Bawah Kiri: Daftar Users dari Sheet Users (pakai foto jika ada, kosongkan jika tidak ada)
+      document.getElementById("usersListBox").innerHTML = dbState.users.map(u => `
+        <div class="flex items-center justify-between gap-2.5 py-1.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${renderUserAvatarHtml(u.foto_url, "w-9 h-9", "text-xs")}
+            <div class="truncate">
+              <div class="font-bold text-slate-800 truncate">${u.nama_lengkap || u.username}</div>
+              <div class="text-[11px] text-slate-400">${u.role || ""} • ${u.username}</div>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-nu-50 text-nu-700 shrink-0">${u.status || "AKTIF"}</span>
+        </div>
+      `).join("") || `<p class="text-slate-400 text-center py-4">Belum ada user.</p>`;
+
+      // Kanban 4 Kolom
+      const approvedTopup = topupList.filter(tp => String(tp.status).toUpperCase() === "DISETUJUI");
+      const rejectedTopup = topupList.filter(tp => String(tp.status).toUpperCase() === "DITOLAK");
+
+      document.getElementById("kanbanPendingCount").textContent = pendingTopup.length;
+      document.getElementById("kanbanApprovedCount").textContent = approvedTopup.length;
+      document.getElementById("kanbanRejectedCount").textContent = rejectedTopup.length;
+      document.getElementById("kanbanTrxCount").textContent = trxList.length;
+
+      document.getElementById("kanbanPendingList").innerHTML = pendingTopup.slice(0, 3).map(tp => `
+        <div class="bg-white rounded-xl p-3 border border-amber-200/70 shadow-2xs">
+          <div class="font-bold text-slate-800">${tp.nama}</div>
+          <div class="text-nu-700 font-extrabold mt-0.5">${formatRp(tp.nominal)}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${tp.metode}</div>
+          <div class="flex gap-1.5 mt-2">
+            <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="flex-1 py-1 rounded-lg bg-nu-700 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
+            <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="flex-1 py-1 rounded-lg bg-red-50 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
           </div>
         </div>
-      `).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada data santri.</p>`;
+      `).join("") || `<p class="text-[11px] text-slate-400 text-center py-3">Kosong</p>`;
 
-      document.getElementById("dashTrxList").innerHTML = trxList.slice(0, 5).map(t => `
-        <div class="py-2.5 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-bold text-slate-800">${t.nama} <span class="text-[10px] px-1.5 py-0.5 rounded bg-nu-50 text-nu-800 ml-1">${t.jenis}</span></div>
-            <div class="text-[11px] text-slate-400">${t.waktu}</div>
-          </div>
-          <div class="font-extrabold ${["SETOR", "TOPUP"].includes(t.jenis) ? "text-emerald-600" : "text-slate-800"}">
-            ${formatRp(t.nominal)}
-          </div>
+      document.getElementById("kanbanApprovedList").innerHTML = approvedTopup.slice(0, 3).map(tp => `
+        <div class="bg-white rounded-xl p-3 border border-nu-200 shadow-2xs">
+          <div class="font-bold text-slate-800">${tp.nama}</div>
+          <div class="text-nu-700 font-extrabold mt-0.5">${formatRp(tp.nominal)}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${tp.metode}</div>
         </div>
-      `).join("") || `<p class="py-6 text-center text-slate-400">Belum ada transaksi.</p>`;
+      `).join("") || `<p class="text-[11px] text-slate-400 text-center py-3">Kosong</p>`;
 
-      document.getElementById("dashTopupList").innerHTML = topupList.slice(0, 5).map(tp => `
-        <div class="py-2.5 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-bold text-slate-800">${tp.nama}</div>
-            <div class="text-[11px] text-slate-400">${tp.metode} • ${formatRp(tp.nominal)}</div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            ${tp.status === "MENUNGGU" ? `
-              <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
-              <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
-            ` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${tp.status === "DISETUJUI" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}">${tp.status}</span>`}
-          </div>
+      document.getElementById("kanbanRejectedList").innerHTML = rejectedTopup.slice(0, 3).map(tp => `
+        <div class="bg-white rounded-xl p-3 border border-red-200/70 shadow-2xs">
+          <div class="font-bold text-slate-800">${tp.nama}</div>
+          <div class="text-red-600 font-extrabold mt-0.5">${formatRp(tp.nominal)}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${tp.metode}</div>
         </div>
-      `).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada pengajuan top-up.</p>`;
+      `).join("") || `<p class="text-[11px] text-slate-400 text-center py-3">Kosong</p>`;
 
-      // Full Tables
+      document.getElementById("kanbanTrxList").innerHTML = trxList.slice(0, 3).map(t => `
+        <div class="bg-white rounded-xl p-3 border border-emerald-200/80 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800">${t.nama}</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-nu-50 text-nu-800">${t.jenis}</span>
+          </div>
+          <div class="text-emerald-700 font-extrabold mt-0.5">${formatRp(t.nominal)}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${t.waktu}</div>
+        </div>
+      `).join("") || `<p class="text-[11px] text-slate-400 text-center py-3">Kosong</p>`;
+
+      // Tabel Lengkap
       document.getElementById("tableSantriBody").innerHTML = santriList.map(s => `
         <tr class="hover:bg-nu-50/40">
           <td class="py-2.5 px-3 font-semibold">${s.nis}</td>
@@ -1035,53 +1143,13 @@
     }
 
     function renderCharts(trxList, kasList) {
-      // 1. Line Chart Transaksi Terbaru (diurutkan kronologis)
-      const recentTrx = [...trxList].slice(0, 10).reverse();
-      const labels = recentTrx.map(t => t.id_trx.slice(-7) || t.nama);
-      const values = recentTrx.map(t => Number(t.nominal || 0));
-
-      const ctxTrx = document.getElementById("trxChart").getContext("2d");
-      if (trxChartInstance) trxChartInstance.destroy();
-      trxChartInstance = new Chart(ctxTrx, {
-        type: "line",
-        data: {
-          labels,
-          datasets: [{
-            label: "Nominal Transaksi (Rp)",
-            data: values,
-            borderColor: "#059669",
-            backgroundColor: "rgba(16, 185, 129, 0.15)",
-            borderWidth: 2.5,
-            fill: true,
-            tension: 0.35,
-            pointBackgroundColor: "#064e3b",
-            pointRadius: 4
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-
-      // 2. Donut Chart Kas Bulanan (Lunas vs Belum)
+      // Donut Kas Bulanan
       const lunasCount = kasList.filter(k => String(k.status).toLowerCase() === "lunas").length;
       const belumCount = kasList.filter(k => String(k.status).toLowerCase() !== "lunas").length;
-
-      document.getElementById("kasLegendList").innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-nu-600"></span>Lunas</span>
-          <span class="font-extrabold text-nu-800">${lunasCount}</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Belum Lunas</span>
-          <span class="font-extrabold text-amber-700">${belumCount}</span>
-        </div>
+      document.getElementById("donutCenterTotal").textContent = kasList.length;
+      document.getElementById("kasDonutLegend").innerHTML = `
+        <div class="flex items-center gap-1.5 font-semibold text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-nu-600"></span>Lunas (${lunasCount})</div>
+        <div class="flex items-center gap-1.5 font-semibold text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Belum (${belumCount})</div>
       `;
 
       const ctxDonut = document.getElementById("kasDonutChart").getContext("2d");
@@ -1099,8 +1167,38 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: "70%",
+          cutout: "74%",
           plugins: { legend: { display: false } }
+        }
+      });
+
+      // Bar Chart Aktivitas Transaksi
+      const recentTrx = [...trxList].slice(0, 8).reverse();
+      const labels = recentTrx.map(t => t.nama.split(" ")[0] || t.id_trx.slice(-5));
+      const values = recentTrx.map(t => Number(t.nominal || 0));
+
+      const ctxBar = document.getElementById("activityBarChart").getContext("2d");
+      if (activityBarInstance) activityBarInstance.destroy();
+      activityBarInstance = new Chart(ctxBar, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Nominal (Rp)",
+            data: values,
+            backgroundColor: "#10b981",
+            borderRadius: 8,
+            maxBarThickness: 32
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: "#f1f5f9" } },
+            x: { grid: { display: false } }
+          }
         }
       });
     }
@@ -1206,4 +1304,4 @@
     }
   </script>
 </body>
-</html>
+</html>  
