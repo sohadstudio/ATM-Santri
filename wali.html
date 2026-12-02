@@ -46,8 +46,15 @@
       padding: 0;
     }
 
-    body {
+    body,
+    button,
+    input,
+    select,
+    textarea {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
@@ -194,7 +201,7 @@
       padding: 18px 16px 24px;
     }
 
-    /* ================= TOP HEADER (SESUAI UI.PNG) ================= */
+    /* ================= TOP HEADER ================= */
     .top-header {
       display: flex;
       align-items: flex-start;
@@ -225,6 +232,7 @@
     }
 
     .header-status-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -235,21 +243,57 @@
       color: #ffffff;
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       flex-shrink: 0;
       margin-top: 4px;
       cursor: pointer;
     }
 
-    /* ================= KARTU UTAMA SANTRI & SALDO (SESUAI UI.PNG) ================= */
+    /* ================= KARTU UTAMA SANTRI & SALDO (BACKGROUND ABSTRAK) ================= */
     .hero-card {
-      background: var(--green-card);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(6, 78, 59, 0.75) 0%, transparent 55%),
+        linear-gradient(135deg, #167550 0%, #0d5036 55%, #073322 100%);
       color: #ffffff;
       border-radius: 16px;
       padding: 18px 16px 16px;
-      box-shadow: 0 12px 26px rgba(17, 98, 68, 0.18);
+      box-shadow: 0 12px 26px rgba(17, 98, 68, 0.22);
       margin-bottom: 16px;
+    }
+
+    /* Ornamen lingkaran abstrak lembut seperti referensi gambar ketiga */
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -42px;
+      right: -34px;
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.065);
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      bottom: -58px;
+      left: -28px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .hero-top,
+    .hero-stats-grid {
+      position: relative;
+      z-index: 1;
     }
 
     .hero-top {
@@ -272,7 +316,8 @@
       width: 68px;
       height: 68px;
       border-radius: 999px;
-      background: #083926;
+      background: rgba(6, 46, 31, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       color: #a7f3d0;
       display: grid;
       place-items: center;
@@ -318,7 +363,7 @@
     .hero-divider {
       width: 1px;
       align-self: stretch;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       margin: 4px 2px;
       flex-shrink: 0;
     }
@@ -354,11 +399,12 @@
     }
 
     .hero-stat-box {
-      background: var(--green-box);
+      background: rgba(6, 48, 32, 0.72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       padding: 11px 6px;
       text-align: center;
-      border: none;
       color: #ffffff;
       font-family: inherit;
       cursor: pointer;
@@ -370,7 +416,7 @@
     }
 
     .hero-stat-box:hover {
-      background: #073825;
+      background: rgba(4, 37, 25, 0.88);
       transform: translateY(-1px);
     }
 
@@ -472,7 +518,6 @@
     .ic-rose   { background: #ffe4e6; color: #be123c; }
     .ic-teal   { background: #ccfbf1; color: #0f766e; }
     .ic-indigo { background: #e0e7ff; color: #4338ca; }
-    .ic-gray   { background: #f1f5f9; color: #475569; }
 
     .menu-label {
       font-size: 11px;
@@ -563,6 +608,34 @@
     .row-right {
       text-align: right;
       white-space: nowrap;
+    }
+
+    .kas-status-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .btn-bayar-kas {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      background: var(--green-main);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .btn-bayar-kas:hover {
+      background: var(--green-dark);
     }
 
     .pill {
@@ -688,6 +761,82 @@
       word-break: break-word;
     }
 
+    /* ================= MODAL PENGATURAN & BAYAR KAS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    @media (min-width: 540px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: popUp 0.18s ease-out;
+    }
+
+    @keyframes popUp {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+      color: var(--muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .modal-info-pill {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green-dark);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
     /* ================= BOTTOM NAVIGATION ================= */
     .bottom-nav {
       position: fixed;
@@ -735,7 +884,7 @@
     }
   </style>
 </head>
-  <body>
+<body>
 
   <!-- ================= DASHBOARD WALI SANTRI ================= -->
   <main id="dashboardView" class="wali-container">
@@ -747,14 +896,14 @@
         <div id="waliNamaSantri" class="greet-name">-</div>
       </div>
 
-      <button id="waliStatusKartu" type="button" class="header-status-pill" title="Ketuk untuk sinkronisasi data">
+      <button id="waliStatusKartu" type="button" class="header-status-pill" title="Ketuk untuk memperbarui data">
         AKTIF
       </button>
     </header>
 
     <div id="statusAlert" class="alert-box err hidden" style="margin-top:0; margin-bottom:14px;"></div>
 
-    <!-- KARTU UTAMA HIJAU GELAP (FOTO + NIS/KAMAR/KELAS + SALDO + 3 KOTAK METRIK) -->
+    <!-- KARTU UTAMA HIJAU GELAP ABSTRAK -->
     <section class="hero-card">
       <div class="hero-top">
         <div class="hero-left">
@@ -818,6 +967,7 @@
           <span class="section-title">Menu Cepat</span>
         </div>
 
+        <!-- SUSUNAN MENU CEPAT BARU -->
         <div class="menu-grid">
           <button type="button" class="menu-item" data-jump="riwayat" data-filter="ALL">
             <span class="menu-icon ic-purple"><i class="fa-solid fa-clock-rotate-left"></i></span>
@@ -826,7 +976,7 @@
 
           <button type="button" class="menu-item" data-jump="topup">
             <span class="menu-icon ic-green"><i class="fa-solid fa-circle-plus"></i></span>
-            <span class="menu-label">TopUp Saldo</span>
+            <span class="menu-label">TopUp / Setor</span>
           </button>
 
           <button type="button" class="menu-item" id="btnOpenKasModal">
@@ -836,27 +986,22 @@
 
           <button type="button" class="menu-item" id="btnQuickLimit">
             <span class="menu-icon ic-blue"><i class="fa-solid fa-sliders"></i></span>
-            <span class="menu-label">Batas Jajan</span>
+            <span class="menu-label">Ubah Limit</span>
           </button>
 
-          <button type="button" class="menu-item" data-jump="riwayat" data-filter="SETOR">
-            <span class="menu-icon ic-rose"><i class="fa-solid fa-arrow-down"></i></span>
-            <span class="menu-label">Setor Tunai</span>
+          <button type="button" class="menu-item" id="btnQuickPin">
+            <span class="menu-icon ic-rose"><i class="fa-solid fa-key"></i></span>
+            <span class="menu-label">Ubah PIN</span>
           </button>
 
-          <button type="button" class="menu-item" data-jump="riwayat" data-filter="TARIK">
-            <span class="menu-icon ic-teal"><i class="fa-solid fa-money-bill-wave"></i></span>
-            <span class="menu-label">Tarik Tunai</span>
+          <button type="button" class="menu-item" id="btnQuickBantuan">
+            <span class="menu-icon ic-teal"><i class="fa-brands fa-whatsapp"></i></span>
+            <span class="menu-label">Bantuan / Admin</span>
           </button>
 
           <button type="button" class="menu-item" data-jump="profile">
             <span class="menu-icon ic-indigo"><i class="fa-solid fa-id-card"></i></span>
-            <span class="menu-label">Profile Santri</span>
-          </button>
-
-          <button type="button" class="menu-item" id="btnQuickRefresh">
-            <span class="menu-icon ic-gray"><i class="fa-solid fa-rotate"></i></span>
-            <span class="menu-label">Sinkron Data</span>
+            <span class="menu-label">Profil</span>
           </button>
         </div>
       </div>
@@ -1006,7 +1151,7 @@
       </button>
     </section>
 
-    <!-- HALAMAN KAS BULANAN (DARI MENU CEPAT & KOTAK TUNGGAKAN) -->
+    <!-- HALAMAN KAS BULANAN -->
     <section id="tabKas" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-main);"></i> Status Kas Bulanan Santri</span>
@@ -1039,13 +1184,139 @@
       </div>
     </nav>
   </main>
-    <script>
+
+  <!-- ================= MODAL UBAH LIMIT HARIAN ================= -->
+  <div id="modalLimit" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title"><i class="fa-solid fa-sliders" style="color:var(--green-main);"></i> Ubah Limit Harian Anak</span>
+        <button type="button" class="modal-close" data-close-modal="modalLimit"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-info-pill">
+        Limit harian saat ini: <strong id="modalLimitCurrent">Rp 0</strong><br />
+        Perubahan akan langsung diperbarui ke database santri.
+      </div>
+
+      <form id="formUbahLimit">
+        <div class="f-group">
+          <label class="f-label" for="inputLimitBaru">Nominal Limit Harian Baru (Rp) *</label>
+          <input id="inputLimitBaru" class="f-input" type="number" min="0" step="1000" placeholder="Contoh: 25000" required />
+          <div class="quick-chips">
+            <button type="button" class="chip limit-chip" data-limit="15000">Rp 15.000</button>
+            <button type="button" class="chip limit-chip" data-limit="20000">Rp 20.000</button>
+            <button type="button" class="chip limit-chip" data-limit="30000">Rp 30.000</button>
+            <button type="button" class="chip limit-chip" data-limit="50000">Rp 50.000</button>
+          </div>
+        </div>
+
+        <button id="btnSimpanLimit" type="submit" class="btn-primary">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Limit
+        </button>
+        <div id="limitAlert" class="alert-box hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL UBAH PIN ANAK ================= -->
+  <div id="modalPin" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title"><i class="fa-solid fa-key" style="color:var(--danger);"></i> Ubah PIN Santri</span>
+        <button type="button" class="modal-close" data-close-modal="modalPin"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-info-pill">
+        PIN digunakan santri untuk transaksi ATM dan login Portal Wali. Gunakan 4–6 digit angka yang mudah diingat.
+      </div>
+
+      <form id="formUbahPin">
+        <div class="f-group">
+          <label class="f-label" for="inputPinLama">PIN Lama *</label>
+          <input id="inputPinLama" class="f-input" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN saat ini" required />
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="inputPinBaru">PIN Baru (4–6 Digit Angka) *</label>
+          <input id="inputPinBaru" class="f-input" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" placeholder="Contoh: 123456" required />
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="inputPinKonfirmasi">Konfirmasi PIN Baru *</label>
+          <input id="inputPinKonfirmasi" class="f-input" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" placeholder="Ulangi PIN baru" required />
+        </div>
+
+        <button id="btnSimpanPin" type="submit" class="btn-primary">
+          <i class="fa-solid fa-shield-halved"></i> Simpan PIN Baru
+        </button>
+        <div id="pinAlert" class="alert-box hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL BAYAR KAS BULANAN ================= -->
+  <div id="modalBayarKas" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title"><i class="fa-solid fa-calendar-check" style="color:var(--green-main);"></i> Bayar Kas Bulanan</span>
+        <button type="button" class="modal-close" data-close-modal="modalBayarKas"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-info-pill">
+        Tagihan: <strong id="kasModalPeriode">-</strong><br />
+        Nominal Kas: <strong id="kasModalNominal">Rp 0</strong>
+      </div>
+
+      <form id="formBayarKas">
+        <div class="f-group">
+          <label class="f-label" for="kasMetodeBayar">Metode Pembayaran *</label>
+          <select id="kasMetodeBayar" class="f-select">
+            <option value="Potong Saldo Sangu Pecil">Potong Saldo Sangu Pecil</option>
+            <option value="Transfer Bank">Transfer Bank (Konfirmasi Admin)</option>
+            <option value="QRIS / E-Wallet">QRIS / E-Wallet (Konfirmasi Admin)</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="kasCatatanBayar">Catatan / Link Bukti Transfer (Opsional)</label>
+          <input id="kasCatatanBayar" class="f-input" type="text" placeholder="Contoh: Bayar kas bulan ini / link bukti" />
+        </div>
+
+        <button id="btnProsesBayarKas" type="submit" class="btn-primary">
+          <i class="fa-solid fa-check-circle"></i> Bayar Kas Sekarang
+        </button>
+
+        <button id="btnWaKasPengurus" type="button" class="btn-wa-secondary">
+          <i class="fa-brands fa-whatsapp"></i> Konfirmasi Pembayaran via WA
+        </button>
+
+        <div id="kasBayarAlert" class="alert-box hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
     const PENGURUS_WA_NUMBER = '6285111311421';
 
+    const BULAN_MAP = {
+      januari: 1, jan: 1,
+      februari: 2, feb: 2,
+      maret: 3, mar: 3,
+      april: 4, apr: 4,
+      mei: 5,
+      juni: 6, jun: 6,
+      juli: 7, jul: 7,
+      agustus: 8, agu: 8, agt: 8,
+      september: 9, sep: 9,
+      oktober: 10, okt: 10,
+      november: 11, nov: 11,
+      desember: 12, des: 12
+    };
+
     // Wajib masuk lewat login.html: jika tidak ada sesi valid, kembalikan ke login.html
-    const currentSession = (() => {
+    let currentSession = (() => {
       try {
         const raw = localStorage.getItem(WALI_SESSION_KEY);
         const parsed = JSON.parse(raw || 'null');
@@ -1064,6 +1335,7 @@
     })();
 
     let riwayatFilter = 'ALL';
+    let selectedKasItem = null;
     let waliState = {
       santri: null,
       riwayat: [],
@@ -1093,6 +1365,24 @@
     function hideAlert(elId) {
       document.getElementById(elId).classList.add('hidden');
     }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.add('hidden');
+      });
+    });
 
     function switchTab(target) {
       document.querySelectorAll('.nav-btn').forEach(b => {
@@ -1136,18 +1426,155 @@
     document.getElementById('btnOpenKasModal').addEventListener('click', () => switchTab('kas'));
     document.getElementById('btnStatTunggakan').addEventListener('click', () => switchTab('kas'));
 
-    const showLimitInfo = () => {
+    // ================= UBAH LIMIT HARIAN ANAK =================
+    function openUbahLimitModal() {
       const s = waliState.santri || {};
-      alert(`Limit Harian: ${formatRp(s.limit_harian)}\nSisa Limit Hari Ini: ${formatRp(s.sisa_limit)}\n\nUntuk perubahan limit harian santri, silakan hubungi pengurus pondok.`);
-    };
-    document.getElementById('btnQuickLimit').addEventListener('click', showLimitInfo);
-    document.getElementById('btnStatLimit').addEventListener('click', showLimitInfo);
+      hideAlert('limitAlert');
+      document.getElementById('modalLimitCurrent').textContent = formatRp(s.limit_harian || 0);
+      document.getElementById('inputLimitBaru').value = Number(s.limit_harian || 0) || '';
+      openModal('modalLimit');
+    }
 
+    document.getElementById('btnQuickLimit').addEventListener('click', openUbahLimitModal);
+    document.getElementById('btnStatLimit').addEventListener('click', openUbahLimitModal);
+
+    document.querySelectorAll('.limit-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.getElementById('inputLimitBaru').value = ch.dataset.limit;
+      });
+    });
+
+    document.getElementById('formUbahLimit').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentSession) return;
+      hideAlert('limitAlert');
+
+      const limitBaru = Number(document.getElementById('inputLimitBaru').value);
+      if (isNaN(limitBaru) || limitBaru < 0) {
+        showAlert('limitAlert', 'Masukkan nominal limit harian yang valid.', 'err');
+        return;
+      }
+
+      const btn = document.getElementById('btnSimpanLimit');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updateLimitHarian',
+            nis: currentSession.nis,
+            pin: currentSession.pin,
+            limit_harian: limitBaru
+          })
+        });
+        const json = await res.json();
+        if (!json || !json.ok) {
+          throw new Error((json && json.message) || 'Gagal memperbarui limit harian di database.');
+        }
+
+        showAlert('limitAlert', json.message || 'Limit harian anak berhasil diperbarui!', 'ok');
+        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+        setTimeout(() => closeModal('modalLimit'), 900);
+      } catch (err) {
+        showAlert('limitAlert', err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Limit';
+      }
+    });
+
+    // ================= UBAH PIN ANAK =================
+    document.getElementById('btnQuickPin').addEventListener('click', () => {
+      hideAlert('pinAlert');
+      document.getElementById('formUbahPin').reset();
+      openModal('modalPin');
+    });
+
+    document.getElementById('formUbahPin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentSession) return;
+      hideAlert('pinAlert');
+
+      const pinLama = document.getElementById('inputPinLama').value.trim();
+      const pinBaru = document.getElementById('inputPinBaru').value.trim();
+      const pinKonf = document.getElementById('inputPinKonfirmasi').value.trim();
+
+      if (pinLama !== currentSession.pin) {
+        showAlert('pinAlert', 'PIN lama tidak sesuai.', 'err');
+        return;
+      }
+      if (!/^\d{4,6}$/.test(pinBaru)) {
+        showAlert('pinAlert', 'PIN baru harus terdiri dari 4 sampai 6 digit angka.', 'err');
+        return;
+      }
+      if (pinBaru !== pinKonf) {
+        showAlert('pinAlert', 'Konfirmasi PIN baru tidak cocok.', 'err');
+        return;
+      }
+
+      const btn = document.getElementById('btnSimpanPin');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan PIN...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updatePinSantri',
+            nis: currentSession.nis,
+            pin_lama: pinLama,
+            pin_baru: pinBaru
+          })
+        });
+        const json = await res.json();
+        if (!json || !json.ok) {
+          throw new Error((json && json.message) || 'Gagal memperbarui PIN di database.');
+        }
+
+        // Perbarui PIN pada sesi aktif agar tetap terautentikasi
+        currentSession.pin = pinBaru;
+        localStorage.setItem(WALI_SESSION_KEY, JSON.stringify({
+          nis: currentSession.nis,
+          pin: pinBaru,
+          cachedData: waliState
+        }));
+
+        showAlert('pinAlert', json.message || 'PIN santri berhasil diubah!', 'ok');
+        await fetchWaliAccount(currentSession.nis, pinBaru);
+        setTimeout(() => closeModal('modalPin'), 900);
+      } catch (err) {
+        showAlert('pinAlert', err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Simpan PIN Baru';
+      }
+    });
+
+    // ================= BANTUAN / ADMIN (WHATSAPP) =================
+    document.getElementById('btnQuickBantuan').addEventListener('click', () => {
+      const s = waliState.santri || currentSession || {};
+      const msg = [
+        `Assalamu'alaikum Admin / Pengurus PPS. NU Raden Keunyeup,`,
+        `Saya wali santri dari:`,
+        `• Nama Santri: ${s.nama || '-'}`,
+        `• NIS: ${s.nis || '-'}`,
+        `• Kamar / Kelas: ${s.kamar || '-'} / ${s.kelas_sekolah || s.kelas || '-'}`,
+        `Ingin meminta bantuan terkait layanan Portal Wali Santri. Terima kasih.`
+      ].join('\n');
+
+      window.open(`https://wa.me/${PENGURUS_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    // ================= SINKRONISASI KETIKA PILL AKTIF DIKETUK =================
     async function syncDataNow() {
       if (!currentSession) return;
       const statusBtn = document.getElementById('waliStatusKartu');
       const prevText = statusBtn.textContent;
-      statusBtn.textContent = 'SINKRON...';
+      statusBtn.textContent = 'MEMUAT...';
       try {
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
@@ -1157,10 +1584,9 @@
       }
     }
 
-    document.getElementById('btnQuickRefresh').addEventListener('click', syncDataNow);
     document.getElementById('waliStatusKartu').addEventListener('click', syncDataNow);
 
-    document.querySelectorAll('.chip').forEach(ch => {
+    document.querySelectorAll('.chip[data-amt]').forEach(ch => {
       ch.addEventListener('click', () => {
         document.getElementById('topupNominal').value = ch.dataset.amt;
       });
@@ -1215,6 +1641,32 @@
       }
     }
 
+    // ================= HITUNG TUNGGAKAN TERHITUNG SAMPAI BULAN INI SAJA =================
+    function hitungTunggakanSampaiBulanIni(kasList, fallbackTunggakan) {
+      if (!Array.isArray(kasList) || kasList.length === 0) {
+        return Number(fallbackTunggakan || 0);
+      }
+
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth() + 1; // 1 - 12
+
+      return kasList.reduce((total, item) => {
+        const isLunas = String(item.status || '').trim().toLowerCase() === 'lunas';
+        if (isLunas) return total;
+
+        const tahunItem = Number(item.tahun || currentYear);
+        const bulanRaw = String(item.bulan || '').trim().toLowerCase();
+        const bulanNum = Number(bulanRaw) || BULAN_MAP[bulanRaw] || 0;
+
+        // Jangan hitung bulan yang belum berjalan (bulan mendatang)
+        if (tahunItem > currentYear) return total;
+        if (tahunItem === currentYear && bulanNum > currentMonth) return total;
+
+        return total + Number(item.nominal || 0);
+      }, 0);
+    }
+
     function renderWaliDashboard() {
       const s = waliState.santri;
       if (!s) return;
@@ -1226,7 +1678,6 @@
         .join('')
         .toUpperCase();
 
-      // Avatar kartu utama & avatar tab Profile
       applyPhotoToElement(
         document.getElementById('waliFoto'),
         document.getElementById('waliInisial'),
@@ -1240,7 +1691,9 @@
         initials
       );
 
-      // Header & Kartu Utama (sesuai UI.png)
+      const tunggakanTerhitung = hitungTunggakanSampaiBulanIni(waliState.kas_bulanan, s.tunggakan);
+
+      // Header & Kartu Utama
       document.getElementById('waliNamaSantri').textContent = s.nama || '-';
       document.getElementById('waliStatusKartu').textContent = s.status || 'AKTIF';
       document.getElementById('waliInfoNis').textContent = `NIS: ${s.nis || '-'}`;
@@ -1249,7 +1702,7 @@
       document.getElementById('waliSaldo').textContent = formatRp(s.saldo);
       document.getElementById('waliLimitHarian').textContent = formatRp(s.limit_harian);
       document.getElementById('waliSisaLimit').textContent = formatRp(s.sisa_limit);
-      document.getElementById('waliTunggakan').textContent = formatRp(s.tunggakan);
+      document.getElementById('waliTunggakan').textContent = formatRp(tunggakanTerhitung);
 
       // Isi Tab Profile lengkap dari sheet Santri
       document.getElementById('profStatusBadge').textContent = s.status || 'AKTIF';
@@ -1353,6 +1806,7 @@
       }).join('');
     }
 
+    // ================= KAS BULANAN DENGAN TOMBOL BAYAR DI SEBELAH "BELUM" =================
     function renderKasList() {
       const el = document.getElementById('listKasWali');
       const list = waliState.kas_bulanan || [];
@@ -1364,7 +1818,7 @@
         return;
       }
 
-      el.innerHTML = list.map(k => {
+      el.innerHTML = list.map((k, idx) => {
         const isLunas = String(k.status || '').toLowerCase() === 'lunas';
         return `
           <div class="list-row">
@@ -1376,13 +1830,100 @@
               </div>
             </div>
             <div class="row-right">
-              <div style="font-size:13px; font-weight:800; margin-bottom:3px;">${formatRp(k.nominal)}</div>
-              <span class="pill ${isLunas ? 'ok' : 'warn'}">${isLunas ? 'Lunas' : 'Belum'}</span>
+              <div style="font-size:13px; font-weight:800;">${formatRp(k.nominal)}</div>
+              <div class="kas-status-actions">
+                <span class="pill ${isLunas ? 'ok' : 'warn'}">${isLunas ? 'Lunas' : 'Belum'}</span>
+                ${!isLunas ? `<button type="button" class="btn-bayar-kas" data-kas-index="${idx}"><i class="fa-solid fa-wallet"></i> Bayar</button>` : ''}
+              </div>
             </div>
           </div>
         `;
       }).join('');
+
+      el.querySelectorAll('.btn-bayar-kas').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = list[Number(btn.dataset.kasIndex)];
+          if (!item) return;
+          selectedKasItem = item;
+          hideAlert('kasBayarAlert');
+          document.getElementById('kasModalPeriode').textContent = `${item.bulan || '-'} ${item.tahun || '2026'}`;
+          document.getElementById('kasModalNominal').textContent = formatRp(item.nominal);
+          document.getElementById('kasCatatanBayar').value = '';
+          openModal('modalBayarKas');
+        });
+      });
     }
+
+    document.getElementById('formBayarKas').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentSession || !selectedKasItem) return;
+      hideAlert('kasBayarAlert');
+
+      const metode = document.getElementById('kasMetodeBayar').value;
+      const catatan = document.getElementById('kasCatatanBayar').value.trim();
+      const nominalKas = Number(selectedKasItem.nominal || 0);
+      const saldoSaatIni = Number((waliState.santri && waliState.santri.saldo) || 0);
+
+      if (metode === 'Potong Saldo Sangu Pecil' && saldoSaatIni < nominalKas) {
+        showAlert('kasBayarAlert', `Saldo Sangu Pecil (${formatRp(saldoSaatIni)}) tidak mencukupi untuk membayar kas sebesar ${formatRp(nominalKas)}.`, 'err');
+        return;
+      }
+
+      const btn = document.getElementById('btnProsesBayarKas');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'bayarKasBulanan',
+            nis: currentSession.nis,
+            pin: currentSession.pin,
+            bulan: selectedKasItem.bulan,
+            tahun: selectedKasItem.tahun || '2026',
+            nominal: nominalKas,
+            metode,
+            catatan
+          })
+        });
+        const json = await res.json();
+        if (!json || !json.ok) {
+          throw new Error((json && json.message) || 'Gagal memproses pembayaran kas bulanan.');
+        }
+
+        showAlert('kasBayarAlert', json.message || 'Pembayaran kas bulanan berhasil dikirim!', 'ok');
+        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+        setTimeout(() => closeModal('modalBayarKas'), 1000);
+      } catch (err) {
+        showAlert('kasBayarAlert', err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Bayar Kas Sekarang';
+      }
+    });
+
+    document.getElementById('btnWaKasPengurus').addEventListener('click', () => {
+      const s = waliState.santri || currentSession || {};
+      const item = selectedKasItem || {};
+      const metode = document.getElementById('kasMetodeBayar').value;
+      const catatan = document.getElementById('kasCatatanBayar').value.trim();
+
+      const lines = [
+        `Assalamu'alaikum Pengurus Pondok,`,
+        `Saya wali santri ingin konfirmasi pembayaran Kas Bulanan:`,
+        `• Nama Santri: ${s.nama || '-'}`,
+        `• NIS: ${s.nis || '-'}`,
+        `• Bulan / Tahun: ${item.bulan || '-'} ${item.tahun || '2026'}`,
+        `• Nominal: ${formatRp(item.nominal || 0)}`,
+        `• Metode: ${metode}`,
+        catatan ? `• Catatan / Bukti: ${catatan}` : null,
+        `Mohon bantuannya untuk verifikasi. Terima kasih.`
+      ].filter(Boolean);
+
+      window.open(`https://wa.me/${PENGURUS_WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
 
     async function fetchWaliAccount(nis, pin) {
       hideAlert('statusAlert');
@@ -1402,7 +1943,6 @@
         kas_bulanan: Array.isArray(json.kas_bulanan) ? json.kas_bulanan : []
       };
 
-      // Simpan cache terbaru agar reload berikutnya tetap 0 detik
       localStorage.setItem(WALI_SESSION_KEY, JSON.stringify({
         nis,
         pin,
