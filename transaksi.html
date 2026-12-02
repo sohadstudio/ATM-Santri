@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --green-dark: #064e3b;
@@ -787,7 +786,7 @@
       border: 1px solid #fde68a;
     }
 
-    /* ================= TAMPILAN NOTA / STRUK ALA GAMBAR + TERMAL 58MM ================= */
+    /* ================= TAMPILAN NOTA / STRUK + TERMAL 58MM ================= */
     .nota-frame-outer {
       background: #10b981;
       border-radius: 20px;
@@ -828,45 +827,56 @@
     }
 
     .nota-logo-wrap img {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
     }
 
-    .nota-store-name {
+    .nota-brand-title {
       text-align: center;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: #111827;
+      line-height: 1.25;
     }
 
-    .nota-store-addr {
+    .nota-brand-sub {
       text-align: center;
       font-size: 10.5px;
+      font-weight: 600;
       color: #374151;
       margin-top: 2px;
       line-height: 1.35;
     }
 
-    .nota-welcome {
+    .nota-ponpes-name {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2px;
+    }
+
+    .nota-receipt-label {
       text-align: center;
       font-size: 10.5px;
+      font-weight: 700;
       color: #111827;
-      margin-top: 4px;
-      font-weight: 600;
+      margin-top: 2px;
     }
 
     .nota-trx-code {
       text-align: center;
-      font-size: 10px;
-      color: #4b5563;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #111827;
       margin-top: 2px;
       word-break: break-all;
     }
 
     .nota-dash {
       border-top: 1px dashed #374151;
-      margin: 9px 0;
+      margin: 8px 0;
     }
 
     .nota-meta-grid {
@@ -883,8 +893,8 @@
 
     .nota-santri-line {
       margin-top: 5px;
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       text-align: center;
       color: #111827;
     }
@@ -921,14 +931,7 @@
       font-size: 10.5px;
       font-weight: 600;
       color: #111827;
-      margin: 8px 0 10px;
-    }
-
-    .nota-qr-box {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 4px 0;
+      margin-top: 8px;
     }
 
     /* ================= KHUSUS CETAK PRINTER TERMAL 58MM ================= */
@@ -992,15 +995,16 @@
         line-height: 1.35 !important;
       }
 
-      .nota-store-name {
+      .nota-brand-title {
         font-size: 11px !important;
       }
 
       .nota-row,
       .nota-meta-grid,
       .nota-santri-line,
-      .nota-store-addr,
-      .nota-welcome,
+      .nota-brand-sub,
+      .nota-ponpes-name,
+      .nota-receipt-label,
       .nota-trx-code,
       .nota-thanks {
         font-size: 9px !important;
@@ -1008,12 +1012,6 @@
 
       .nota-row-bold {
         font-size: 10.5px !important;
-      }
-
-      .nota-qr-box canvas,
-      .nota-qr-box img {
-        width: 78px !important;
-        height: 78px !important;
       }
     }
   </style>
@@ -1277,6 +1275,7 @@
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
+    const NOTA_LOGO_URL = 'https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png';
 
     const FALLBACK_SANTRI = [
       {
@@ -1344,6 +1343,13 @@
     }
 
     const formatRp = (n) => 'Rp ' + parseRupiahNumber(n).toLocaleString('id-ID');
+
+    function bersihkanNamaKasir(rawKasir) {
+      const cleaned = String(rawKasir || 'Pengurus')
+        .replace(/\s*\(Admin\s*Rp\s*[0-9.]+\)/gi, '')
+        .trim();
+      return cleaned || 'Pengurus';
+    }
 
     function hitungAdminSetor(nominal) {
       const nom = parseRupiahNumber(nominal);
@@ -1672,8 +1678,8 @@
       const { tgl, jam } = splitTanggalJam(trx.waktu);
       const nominalEfektif = parseRupiahNumber(trx.nominal);
       const saldoAkhir = parseRupiahNumber(trx.saldo_akhir);
+      const namaKasirBersih = bersihkanNamaKasir(trx.petugas);
 
-      // Deteksi biaya admin dari objek atau dari teks petugas misal "(Admin Rp5.000)"
       let biayaAdmin = parseRupiahNumber(trx.biaya_admin || 0);
       if (!biayaAdmin && isSetor) {
         const matchAdmin = String(trx.petugas || '').match(/Admin\s*Rp\s*([0-9.]+)/i);
@@ -1688,16 +1694,20 @@
         `
         : '';
 
+      const logoUrl = normalizePhotoUrl(NOTA_LOGO_URL);
+      const logoHtml = logoUrl && !logoUrl.includes('GANTI_LINK_LOGO_ANDA_DI_SINI')
+        ? `<div class="nota-logo-wrap"><img src="${logoUrl}" alt="Logo Sangu Pecil" /></div>`
+        : '';
+
       content.innerHTML = `
-        <div class="nota-logo-wrap">
-          <img src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" alt="Logo Ponpes" />
-        </div>
-        <div class="nota-store-name">PPS. NU Raden Keunyeup</div>
-        <div class="nota-store-addr">
-          Layanan ATM &amp; Kas Santri<br/>
-          Desa Waliwis, Kec. Mekar Baru, Kab. Tangerang
-        </div>
-        <div class="nota-welcome">Bukti Transaksi Resmi Santri</div>
+        ${logoHtml}
+        <div class="nota-brand-title">Sangu Pecil</div>
+        <div class="nota-brand-sub">Layanan Keungan &amp; Pembayaran Kas Santri</div>
+        <div class="nota-ponpes-name">PPS. NU Raden Keunyeup</div>
+
+        <div class="nota-dash"></div>
+
+        <div class="nota-receipt-label">Bukti Transaksi Resmi Santri</div>
         <div class="nota-trx-code">${trx.id_trx || '-'}</div>
 
         <div class="nota-dash"></div>
@@ -1708,7 +1718,7 @@
             <div>${jam || '-'}</div>
           </div>
           <div class="nota-meta-right">
-            <div>Kasir : <strong>${trx.petugas || 'Pengurus'}</strong></div>
+            <div>Kasir : <strong>${namaKasirBersih}</strong></div>
             <div>NIS : <strong>${trx.nis || '-'}</strong></div>
           </div>
         </div>
@@ -1739,25 +1749,7 @@
         </div>
 
         <div class="nota-thanks">Terima kasih telah menggunakan layanan kas pondok</div>
-
-        <div class="nota-qr-box">
-          <div id="notaQrCanvas"></div>
-        </div>
       `;
-
-      const qrTarget = document.getElementById('notaQrCanvas');
-      qrTarget.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        const qrPayload = `${trx.id_trx || ''}|${trx.nis || ''}|${trx.jenis || ''}|${nominalEfektif}|${saldoAkhir}`;
-        new QRCode(qrTarget, {
-          text: qrPayload,
-          width: 96,
-          height: 96,
-          colorDark: '#111827',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      }
 
       card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1771,11 +1763,12 @@
 
       el.innerHTML = riwayatData.slice(0, 20).map((t, idx) => {
         const isSetor = isSetorType(t.jenis);
+        const kasirBersih = bersihkanNamaKasir(t.petugas);
         return `
           <div class="trx-item">
             <div>
               <div class="trx-title">${t.nama || '-'} (${t.nis || '-'}) • <span style="color:${isSetor ? 'var(--green-mid)' : '#be123c'};">${t.jenis || 'TRANSAKSI'}</span></div>
-              <div class="trx-sub">${t.waktu || ''} • Petugas: ${t.petugas || '-'} • ${t.id_trx || ''}</div>
+              <div class="trx-sub">${t.waktu || ''} • Kasir: ${kasirBersih} • ${t.id_trx || ''}</div>
             </div>
             <div class="trx-right">
               <span style="color:${isSetor ? 'var(--green-mid)' : 'var(--ink)'};">
@@ -1856,7 +1849,7 @@
             nis: item.nis,
             nominal: parseRupiahNumber(item.nominal),
             status: keputusan,
-            petugas: document.getElementById('inputPetugas').value.trim() || 'Pengurus'
+            petugas: bersihkanNamaKasir(document.getElementById('inputPetugas').value)
           })
         });
         const json = await res.json();
@@ -1880,7 +1873,7 @@
             jenis: 'SETOR TUNAI',
             nominal: parseRupiahNumber(item.nominal),
             saldo_akhir: s.saldo,
-            petugas: document.getElementById('inputPetugas').value.trim() || 'Pengurus'
+            petugas: bersihkanNamaKasir(document.getElementById('inputPetugas').value)
           });
           if (selectedSantri && String(selectedSantri.nis) === String(s.nis)) {
             selectedSantri = { ...s };
@@ -1954,7 +1947,7 @@
       }
 
       const nominalInput = parseRupiahNumber(document.getElementById('inputNominal').value);
-      const petugas = document.getElementById('inputPetugas').value.trim() || 'Pengurus';
+      const petugas = bersihkanNamaKasir(document.getElementById('inputPetugas').value);
       const isTarik = selectedJenis === 'TARIK TUNAI';
 
       if (nominalInput <= 0) {
