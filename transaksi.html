@@ -14,12 +14,15 @@
       --green-dark: #064e3b;
       --green-mid: #059669;
       --green-light: #10b981;
+      --lime-accent: #84cc16;
+      --lime-btn: #95d628;
+      --lime-btn-hover: #84c31e;
       --green-soft: #ecfdf5;
       --green-border: #a7f3d0;
-      --ink: #0f172a;
+      --ink: #141414;
       --muted: #64748b;
       --line: #e2e8f0;
-      --bg: #f1f5f9;
+      --bg: #f3f6f4;
       --card: #ffffff;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
@@ -27,10 +30,10 @@
       --warn-soft: #fffbeb;
       --info: #0284c7;
       --info-soft: #f0f9ff;
-      --radius-xl: 20px;
-      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
       --radius-md: 12px;
-      --shadow: 0 10px 30px -12px rgba(6, 78, 59, 0.12);
+      --shadow: 0 14px 36px -12px rgba(6, 78, 59, 0.12);
     }
 
     * {
@@ -63,12 +66,19 @@
       gap: 16px;
     }
 
+    .app-shell.login-mode {
+      padding: 18px;
+      background: linear-gradient(135deg, #c7ec96 0%, #9ee079 45%, #65c466 100%);
+      justify-content: center;
+      align-items: center;
+    }
+
     .topbar {
       width: 100%;
       background: linear-gradient(135deg, var(--green-dark) 0%, #047857 55%, var(--green-mid) 100%);
       color: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 18px 22px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -94,10 +104,17 @@
       place-items: center;
       font-size: 22px;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-icon img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
     }
 
     .brand-title {
-      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-size: clamp(1.1rem, 2vw, 1.38rem);
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -118,9 +135,9 @@
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -145,53 +162,328 @@
       background: var(--green-soft);
     }
 
-    /* Gate View */
+    /* =========================================
+       SPLIT-SCREEN MODERN LOGIN GATE
+    ========================================= */
     .gate-wrapper {
       width: 100%;
-      flex: 1;
-      display: grid;
-      place-items: center;
-      padding: 8px 0;
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .gate-card {
+    .login-split-shell {
       width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 26px;
-      box-shadow: var(--shadow);
+      min-height: 620px;
+      border-radius: 32px;
+      background: linear-gradient(160deg, #b8e986 0%, #7cd16b 58%, #1e5f36 58.3%, #174c2b 100%);
+      box-shadow: 0 28px 65px -16px rgba(15, 58, 30, 0.34);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-visual-pane {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      justify-content: space-between;
+      padding: 18px 20px;
+      color: #14361f;
+      min-height: 100%;
     }
 
-    .gate-badge {
+    .visual-top-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      padding: 6px 12px;
+      gap: 8px;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
-      width: fit-content;
+      font-weight: 800;
+      color: #144525;
+      box-shadow: 0 6px 16px rgba(20, 69, 37, 0.08);
+    }
+
+    .visual-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 12px 0;
+    }
+
+    .visual-glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 72%);
+      pointer-events: none;
+    }
+
+    .hero-vector-img {
+      position: relative;
+      z-index: 2;
+      width: min(330px, 84%);
+      max-height: 330px;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 26px rgba(14, 52, 26, 0.28));
+      animation: floatHero 4.2s ease-in-out infinite;
+    }
+
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .visual-caption-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 28px rgba(10, 42, 22, 0.16);
+    }
+
+    .visual-caption-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .visual-caption-sub {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    /* Right White Card */
+    .gate-card {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 36px 38px;
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .login-brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .login-brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #84cc16 0%, #10b981 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-size: 0.78rem;
+      box-shadow: 0 4px 10px rgba(132, 204, 22, 0.35);
+    }
+
+    .login-brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .gate-heading-wrap {
+      text-align: center;
+      margin-bottom: 2px;
     }
 
     .gate-title {
-      font-size: 1.35rem;
+      font-size: clamp(1.65rem, 2.5vw, 2.05rem);
       font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       color: var(--ink);
     }
 
     .gate-desc {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--muted);
+      margin-top: 8px;
     }
 
+    .pill-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pill-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .pill-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 52px 0 20px;
+      border-radius: 999px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+
+    .pill-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .pill-input:focus {
+      outline: none;
+      border-color: #7cc424;
+      box-shadow: 0 0 0 4px rgba(149, 214, 40, 0.22);
+    }
+
+    .pill-inside-btn {
+      position: absolute;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: #f8fafc;
+      color: #475569;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .pill-inside-btn:hover {
+      background: #ecfccb;
+      color: #365314;
+    }
+
+    .btn-login-pill {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9be12c 0%, #7bc61e 100%);
+      color: #132a08;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px -6px rgba(123, 198, 30, 0.55);
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+
+    .btn-login-pill:hover {
+      filter: brightness(0.97);
+    }
+
+    .btn-login-pill:active {
+      transform: scale(0.99);
+    }
+
+    .btn-login-pill:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin: 2px 0;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .quick-action-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .mini-square-btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .mini-square-btn:hover {
+      border-color: #84cc16;
+      background: #f7fee7;
+      color: #365314;
+    }
+
+    .login-footer-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .login-footer-note strong {
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    /* Standard form controls for dashboard */
     .field-group {
       display: flex;
       flex-direction: column;
@@ -202,12 +494,6 @@
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--ink);
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
     }
 
     .input-control,
@@ -235,25 +521,6 @@
       color: var(--green-dark);
     }
 
-    .btn-icon {
-      min-width: 46px;
-      border: 1.5px solid var(--line);
-      background: #f8fafc;
-      color: var(--ink);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      transition: all 0.15s ease;
-    }
-
-    .btn-icon:hover {
-      border-color: var(--green-mid);
-      background: var(--green-soft);
-      color: var(--green-dark);
-    }
-
     .btn-primary {
       width: 100%;
       padding: 13px 18px;
@@ -276,19 +543,15 @@
       opacity: 0.96;
     }
 
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
     .btn-primary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
     #qrReaderWrapper {
-      border: 1.5px dashed var(--green-mid);
-      background: var(--green-soft);
-      border-radius: var(--radius-md);
+      border: 1.5px dashed #84cc16;
+      background: #f7fee7;
+      border-radius: 18px;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -297,18 +560,18 @@
 
     #qr-reader {
       width: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
     }
 
     .qr-scanned-box {
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      color: var(--green-dark);
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      font-weight: 600;
+      background: #ecfccb;
+      border: 1px solid #bef264;
+      color: #365314;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
     }
 
     /* Full-width Dashboard Layout */
@@ -486,7 +749,6 @@
       color: var(--green-dark);
     }
 
-    /* Transaction type selector */
     .type-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -729,11 +991,10 @@
       font-size: 0.82rem;
     }
 
-    /* Alerts */
     .alert-box {
       padding: 11px 14px;
-      border-radius: var(--radius-md);
-      font-size: 0.86rem;
+      border-radius: 14px;
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
@@ -755,7 +1016,6 @@
       border: 1px solid #fde68a;
     }
 
-    /* Riwayat & TopUp */
     .list-scroll {
       display: flex;
       flex-direction: column;
@@ -1039,12 +1299,33 @@
       .dashboard-grid {
         grid-template-columns: minmax(0, 1fr);
       }
+
+      .login-split-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        background: linear-gradient(180deg, #b8e986 0%, #7cd16b 36%, #1e5f36 36.4%, #174c2b 100%);
+      }
+
+      .hero-vector-img {
+        width: 210px;
+        max-height: 210px;
+      }
+
+      .gate-card {
+        padding: 28px 22px;
+      }
     }
 
     @media (max-width: 600px) {
-      .app-shell {
+      .app-shell,
+      .app-shell.login-mode {
         padding: 10px;
         gap: 12px;
+      }
+
+      .login-split-shell {
+        padding: 14px;
+        border-radius: 24px;
       }
 
       .topbar {
@@ -1052,19 +1333,13 @@
         border-radius: 16px;
       }
 
-      .card, .gate-card, .struk-overlay {
+      .card, .struk-overlay {
         padding: 15px;
         border-radius: 16px;
       }
 
-      .stats-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .type-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
+      .stats-grid,
+      .type-grid,
       .kas-bulan-grid {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1106,12 +1381,12 @@
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
+  <body>
+  <div id="appShell" class="app-shell login-mode">
+    <header id="mainTopbar" class="topbar hidden">
       <div class="brand-left">
         <div class="brand-icon">
-          <i class="fa-solid fa-mosque"></i>
+          <img src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png" alt="Logo Sangu Pecil" />
         </div>
         <div>
           <div class="brand-title">Kasir ATM Santri</div>
@@ -1130,55 +1405,114 @@
       </div>
     </header>
 
-    <!-- Gate Verifikasi Santri -->
+    <!-- Gate Verifikasi Santri (Split-Screen ala Referensi) -->
     <section id="gateView" class="gate-wrapper">
-      <div class="gate-card">
-        <div class="gate-badge">
-          <i class="fa-solid fa-shield-halved"></i>
-          <span>Verifikasi Kartu &amp; PIN Santri</span>
-        </div>
-        <div>
-          <h1 class="gate-title">Akses Kasir Santri</h1>
-          <p class="gate-desc">Scan QR kartu santri atau ketik NIS lalu masukkan PIN kartu untuk membuka panel transaksi.</p>
-        </div>
+      <div class="login-split-shell">
+        <!-- Panel Kiri: Vector & Visual Hijau -->
+        <div class="login-visual-pane">
+          <div class="visual-top-pill">
+            <i class="fa-solid fa-mosque"></i>
+            <span>PPS. NU Raden Keunyeup</span>
+          </div>
 
-        <div id="gateAlert" class="alert-box err hidden"></div>
+          <div class="visual-stage">
+            <div class="visual-glow"></div>
+            <img
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png"
+              alt="Sangu Pecil Money Celebration Sticker"
+              class="hero-vector-img"
+            />
+          </div>
 
-        <div class="field-group">
-          <label for="gateNisInput" class="field-label">NIS Santri / Kode QR</label>
-          <div class="input-row">
-            <input type="text" id="gateNisInput" class="input-control" placeholder="Contoh: 2026001" autocomplete="off" />
-            <button type="button" id="btnToggleQr" class="btn-icon" title="Scan QR Kartu">
-              <i class="fa-solid fa-camera"></i>
-            </button>
+          <div class="visual-caption-card">
+            <div class="visual-caption-title">
+              <i class="fa-solid fa-shield-halved" style="color:#16a34a;"></i>
+              <span>Sangu Pecil — Kasir ATM Santri</span>
+            </div>
+            <div class="visual-caption-sub">
+              Setor tunai, tarik tunai limit harian, dan bayar kas bulanan santri lebih cepat &amp; terstruktur.
+            </div>
           </div>
         </div>
 
-        <div id="qrReaderWrapper" class="hidden">
-          <div id="qr-reader"></div>
-          <button type="button" id="btnStopQr" class="btn-nota-mini" style="align-self:flex-end;">
-            <i class="fa-solid fa-xmark"></i> Tutup Kamera
+        <!-- Panel Kanan: Kartu Putih Login / Verifikasi -->
+        <div class="gate-card">
+          <div class="login-brand-header">
+            <span class="login-brand-dot"><i class="fa-solid fa-coins"></i></span>
+            <span class="login-brand-name">Sangu Pecil</span>
+          </div>
+
+          <div class="gate-heading-wrap">
+            <h1 class="gate-title">Verifikasi Santri</h1>
+            <p class="gate-desc">Masukkan NIS atau scan QR kartu lalu isi PIN untuk akses kasir.</p>
+          </div>
+
+          <div id="gateAlert" class="alert-box err hidden"></div>
+
+          <div class="pill-field-group">
+            <div class="pill-input-wrap">
+              <input
+                type="text"
+                id="gateNisInput"
+                class="pill-input"
+                placeholder="NIS Santri atau Kode QR (cth: 2026001)"
+                autocomplete="off"
+              />
+              <button type="button" id="btnToggleQr" class="pill-inside-btn" title="Scan QR Kartu">
+                <i class="fa-solid fa-camera"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="qrReaderWrapper" class="hidden">
+            <div id="qr-reader"></div>
+            <button type="button" id="btnStopQr" class="btn-nota-mini" style="align-self:flex-end;">
+              <i class="fa-solid fa-xmark"></i> Tutup Kamera
+            </button>
+          </div>
+
+          <div id="qrScannedNotice" class="qr-scanned-box hidden">
+            QR terbaca — NIS: <span id="qrScannedNisText">-</span>. Silakan masukkan PIN santri.
+          </div>
+
+          <div class="pill-field-group">
+            <div class="pill-input-wrap">
+              <input
+                type="password"
+                id="gatePinInput"
+                class="pill-input"
+                placeholder="PIN Kartu Santri"
+                inputmode="numeric"
+              />
+              <button type="button" id="btnToggleGatePin" class="pill-inside-btn" title="Tampilkan/Sembunyikan PIN">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="btnGateCek" class="btn-login-pill">
+            <span>Verifikasi</span>
+            <i class="fa-solid fa-arrow-right"></i>
           </button>
-        </div>
 
-        <div id="qrScannedNotice" class="qr-scanned-box hidden">
-          QR terbaca — NIS: <span id="qrScannedNisText">-</span>. Silakan masukkan PIN santri.
-        </div>
+          <div class="login-divider">atau akses cepat</div>
 
-        <div class="field-group">
-          <label for="gatePinInput" class="field-label">PIN Kartu Santri</label>
-          <div class="input-row">
-            <input type="password" id="gatePinInput" class="input-control" placeholder="Masukkan PIN" inputmode="numeric" />
-            <button type="button" id="btnToggleGatePin" class="btn-icon" title="Tampilkan/Sembunyikan PIN">
-              <i class="fa-solid fa-eye"></i>
+          <div class="quick-action-pills">
+            <button type="button" id="btnQuickScanPill" class="mini-square-btn">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>Scan QR</span>
+            </button>
+            <button type="button" id="btnQuickSyncPill" class="mini-square-btn">
+              <i class="fa-solid fa-rotate"></i>
+              <span>Sinkron Data</span>
             </button>
           </div>
-        </div>
 
-        <button type="button" id="btnGateCek" class="btn-primary">
-          <span>Verifikasi</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
+          <p class="login-footer-note">
+            Dengan melanjutkan, transaksi tercatat otomatis ke sistem<br />
+            <strong>Keuangan Santri</strong> &amp; <strong>Kas Bulanan</strong>.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -1348,9 +1682,9 @@
       </div>
     </main>
   </div>
-  <script>
+    <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
-    const NOTA_LOGO_URL = 'https://raw.githubusercontent.com/sohadstudio/Assets/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png';
+    const NOTA_LOGO_URL = 'https://raw.githubusercontent.com/sohadstudio/Assets/refs/heads/main/Sangu%20Pecil%20Money%20Celebration%20Sticker.png';
 
     const DEFAULT_KAS_TARIF = 30000;
     const DEFAULT_BULAN_KAS = [
@@ -1962,6 +2296,8 @@
       hideKasirAlert();
       stopQrScanner();
 
+      document.getElementById('appShell').classList.remove('login-mode');
+      document.getElementById('mainTopbar').classList.remove('hidden');
       document.getElementById('gateView').classList.add('hidden');
       document.getElementById('kasirDashboard').classList.remove('hidden');
       renderSantriBox(selectedSantri);
@@ -1982,6 +2318,8 @@
       document.getElementById('qrScannedNotice').classList.add('hidden');
       hideGateAlert();
       document.getElementById('kasirDashboard').classList.add('hidden');
+      document.getElementById('mainTopbar').classList.add('hidden');
+      document.getElementById('appShell').classList.add('login-mode');
       document.getElementById('gateView').classList.remove('hidden');
     }
 
@@ -2409,6 +2747,20 @@
     });
 
     document.getElementById('btnToggleQr').addEventListener('click', startQrScanner);
+    document.getElementById('btnQuickScanPill').addEventListener('click', startQrScanner);
+    document.getElementById('btnQuickSyncPill').addEventListener('click', async () => {
+      const btn = document.getElementById('btnQuickSyncPill');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyinkronkan...</span>';
+      const ok = await syncDatabaseFromSheets();
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+      showGateAlert(
+        ok ? 'Database santri berhasil diperbarui dari Google Sheets.' : 'Menggunakan data lokal (koneksi server belum merespons).',
+        ok ? 'ok' : 'warn'
+      );
+    });
     document.getElementById('btnStopQr').addEventListener('click', stopQrScanner);
     document.getElementById('btnGateCek').addEventListener('click', verifyAndOpenSantri);
 
