@@ -13,8 +13,7 @@
       --green-dark: #0f4c36;
       --green-mid: #166549;
       --green-main: #1b7a58;
-      --green-bright: #10b981;
-      --green-light: #eaf6f1;
+      --green-soft: #eaf6f1;
       --green-border: #bfe5d5;
       --ink: #111827;
       --muted: #6b7280;
@@ -36,7 +35,7 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 86px;
+      padding-bottom: 88px;
     }
 
     .hidden {
@@ -66,6 +65,7 @@
       font-size: 13.5px;
       color: var(--ink);
       outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
 
     .f-input:focus,
@@ -90,6 +90,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      transition: background 0.15s;
     }
 
     .btn-primary:hover {
@@ -116,18 +117,19 @@
     }
 
     .alert-box.ok {
-      background: var(--green-light);
+      background: var(--green-soft);
       color: var(--green-dark);
       border: 1px solid var(--green-border);
     }
 
     /* ================= DASHBOARD WALI SANTRI ================= */
     .wali-container {
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
       padding: 14px 16px 24px;
     }
 
+    /* Top Header (Assalamualaikum + Avatar + Refresh) */
     .top-header {
       display: flex;
       align-items: center;
@@ -137,7 +139,7 @@
       padding-top: 4px;
     }
 
-    .santri-profile {
+    .greet-wrap {
       display: flex;
       align-items: center;
       gap: 11px;
@@ -148,7 +150,7 @@
       width: 44px;
       height: 44px;
       border-radius: 999px;
-      background: var(--green-light);
+      background: var(--green-soft);
       border: 1.5px solid var(--green-border);
       color: var(--green-dark);
       display: grid;
@@ -171,7 +173,7 @@
       font-weight: 500;
     }
 
-    .santri-nama {
+    .greet-name {
       font-size: 15.5px;
       font-weight: 800;
       color: var(--ink);
@@ -180,85 +182,137 @@
       text-overflow: ellipsis;
     }
 
-    .hero-actions {
+    .top-actions {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .btn-ghost {
-      background: var(--card);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      border-radius: 999px;
+    .icon-btn {
       width: 38px;
       height: 38px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
       display: grid;
       place-items: center;
+      cursor: pointer;
+      font-size: 13px;
       box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
     }
 
-    .btn-ghost:hover {
+    .icon-btn:hover {
       border-color: var(--green-main);
       color: var(--green-dark);
     }
 
-    .hero-card {
+    /* Kartu Saldo Utama */
+    .saldo-hero {
       background: linear-gradient(135deg, #1b7a58 0%, #0d4531 100%);
       color: #ffffff;
       border-radius: 22px;
       padding: 18px 20px;
       box-shadow: 0 12px 26px rgba(15, 76, 54, 0.22);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .saldo-hero::after {
+      content: '';
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 110px;
+      height: 110px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+    }
+
+    .saldo-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .saldo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .kartu-status-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .saldo-amount {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+
+    .saldo-meta-line {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Section & Menu Cepat Grid */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.03);
       margin-bottom: 16px;
     }
 
-    .saldo-box {
-      background: rgba(0, 0, 0, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-
-    .saldo-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 700;
-    }
-
-    .saldo-val {
-      font-size: 27px;
-      font-weight: 800;
-      margin-top: 4px;
-      letter-spacing: -0.4px;
-    }
-
-    .limit-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 14px;
     }
 
-    .limit-item span {
-      display: block;
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    .limit-item strong {
-      font-size: 13px;
+    .section-title {
+      font-size: 14.5px;
       font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    /* ================= MENU CEPAT GRID ================= */
+    .section-link {
+      border: none;
+      background: transparent;
+      color: var(--green-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -285,6 +339,11 @@
       display: grid;
       place-items: center;
       font-size: 18px;
+      transition: transform 0.15s;
+    }
+
+    .menu-item:hover .menu-icon {
+      transform: translateY(-2px);
     }
 
     .ic-purple { background: #f3e8ff; color: #7e22ce; }
@@ -303,68 +362,22 @@
       line-height: 1.25;
     }
 
-    .santri-meta-bar {
-      font-size: 12px;
-      color: var(--muted);
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 12px;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.04);
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 12px;
+    /* Info Santri Ringkas */
+    .santri-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .section-link {
-      border: none;
-      background: transparent;
-      color: var(--green-main);
-      font-family: inherit;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
       font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chip:hover {
-      border-color: var(--green-main);
-      background: var(--green-light);
-      color: var(--green-dark);
+    .santri-strip strong {
+      color: var(--ink);
     }
 
     /* ================= LIST RIWAYAT & KAS ================= */
@@ -385,22 +398,22 @@
     .row-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .tx-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 13.5px;
+      font-size: 14px;
       flex-shrink: 0;
     }
 
     .tx-badge.in {
-      background: var(--green-light);
+      background: var(--green-soft);
       color: var(--green-dark);
     }
 
@@ -439,9 +452,9 @@
     .pill.err { background: #fee2e2; color: #991b1b; }
 
     .rekening-box {
-      background: var(--green-light);
+      background: var(--green-soft);
       border: 1px dashed var(--green-main);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 12px 14px;
       font-size: 12px;
       color: var(--green-dark);
@@ -449,8 +462,32 @@
       line-height: 1.5;
     }
 
-    /* ================= BOTTOM TAB BAR ================= */
-    .tab-bar {
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--green-main);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
@@ -461,44 +498,37 @@
       z-index: 30;
     }
 
-    .tab-bar-inner {
-      max-width: 540px;
+    .bottom-nav-inner {
+      max-width: 520px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
       padding: 6px 8px;
     }
 
-    .tab-btn {
-      padding: 7px 6px;
+    .nav-btn {
       border: none;
-      border-radius: 11px;
       background: transparent;
       font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
+      padding: 6px 4px;
+      border-radius: 12px;
       color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 3px;
     }
 
-    .tab-btn i {
-      font-size: 15px;
+    .nav-btn i {
+      font-size: 16px;
     }
 
-    .tab-btn.active {
-      background: var(--green-light);
+    .nav-btn.active {
       color: var(--green-dark);
-    }
-
-    @media (max-width: 480px) {
-      .limit-grid { grid-template-columns: 1fr 1fr; }
-      .saldo-val { font-size: 22px; }
+      background: var(--green-soft);
     }
   </style>
 </head>
@@ -506,21 +536,22 @@
 
   <!-- ================= DASHBOARD WALI SANTRI ================= -->
   <main id="dashboardView" class="wali-container">
-    <!-- HEADER PROFIL -->
+
+    <!-- HEADER SAPAAN & PROFIL -->
     <header class="top-header">
-      <div class="santri-profile">
+      <div class="greet-wrap">
         <div class="avatar">
           <img id="waliFoto" src="" alt="Foto Santri" class="hidden" />
           <span id="waliInisial">SN</span>
         </div>
         <div style="min-width:0;">
           <div class="greet-sub">Assalamualaikum, Wali Santri</div>
-          <div id="waliNamaSantri" class="santri-nama">-</div>
+          <div id="waliNamaSantri" class="greet-name">-</div>
         </div>
       </div>
 
-      <div class="hero-actions">
-        <button id="btnRefreshWali" class="btn-ghost" type="button" title="Perbarui Data">
+      <div class="top-actions">
+        <button id="btnRefreshWali" class="icon-btn" type="button" title="Perbarui Data">
           <i class="fa-solid fa-rotate-right"></i>
         </button>
       </div>
@@ -528,38 +559,37 @@
 
     <div id="statusAlert" class="alert-box err hidden" style="margin-top:0; margin-bottom:14px;"></div>
 
-    <!-- KARTU SALDO -->
-    <section class="hero-card">
-      <div class="saldo-box">
-        <div class="saldo-label">Saldo Aktif ATM Santri</div>
-        <div id="waliSaldo" class="saldo-val">Rp 0</div>
-
-        <div class="limit-grid">
-          <div class="limit-item">
-            <span>Limit Harian</span>
-            <strong id="waliLimitHarian">Rp 0</strong>
-          </div>
-          <div class="limit-item">
-            <span>Sisa Limit Hari Ini</span>
-            <strong id="waliSisaLimit">Rp 0</strong>
-          </div>
-          <div class="limit-item">
-            <span>Status Kartu</span>
-            <strong id="waliStatusKartu">AKTIF</strong>
-          </div>
-        </div>
+    <!-- KARTU SALDO UTAMA -->
+    <section class="saldo-hero">
+      <div class="saldo-top-row">
+        <span class="saldo-badge">
+          <i class="fa-solid fa-wallet"></i> Saldo SantriPay
+        </span>
+        <span id="waliStatusKartu" class="kartu-status-tag">AKTIF</span>
+      </div>
+      <div id="waliSaldo" class="saldo-amount">Rp 0</div>
+      <div class="saldo-meta-line">
+        <span>Limit Harian: <strong id="waliLimitHarian">Rp 0</strong></span>
+        <span>•</span>
+        <span>Sisa Limit: <strong id="waliSisaLimit">Rp 0</strong></span>
       </div>
     </section>
 
-    <!-- TAB BERANDA / MENU CEPAT -->
+    <!-- HALAMAN / TAB 1: BERANDA -->
     <section id="tabBeranda">
-      <div class="card">
-        <div class="card-title">
-          <span>Menu Cepat</span>
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-title">Menu Cepat</span>
           <button type="button" class="section-link" data-jump="topup">Top-Up Saldo</button>
         </div>
 
-        <div id="waliMetaSantri" class="santri-meta-bar">NIS: - • Kamar: -</div>
+        <div class="santri-strip">
+          <div>
+            <div style="font-size:10.5px; color:var(--muted);">Data Putra / Putri</div>
+            <strong id="waliMetaSantri">NIS: - • Kamar: -</strong>
+          </div>
+          <span class="pill ok" id="waliBadgeSantri">Terdaftar</span>
+        </div>
 
         <div class="menu-grid">
           <button type="button" class="menu-item" data-jump="mutasi">
@@ -577,7 +607,7 @@
             <span class="menu-label">Kas Bulanan</span>
           </button>
 
-          <button type="button" class="menu-item" id="btnInfoLimit">
+          <button type="button" class="menu-item" id="btnQuickLimit">
             <span class="menu-icon ic-blue"><i class="fa-solid fa-sliders"></i></span>
             <span class="menu-label">Batas Jajan</span>
           </button>
@@ -599,26 +629,26 @@
 
           <button type="button" class="menu-item" id="btnQuickRefresh">
             <span class="menu-icon ic-gray"><i class="fa-solid fa-sync"></i></span>
-            <span class="menu-label">Perbarui Data</span>
+            <span class="menu-label">Sinkron Data</span>
           </button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span><i class="fa-solid fa-receipt" style="color:var(--green-main); margin-right:6px;"></i>Aktivitas Terbaru</span>
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Aktivitas Terbaru</span>
           <button type="button" class="section-link" data-jump="mutasi">Lihat Semua</button>
         </div>
         <div id="listAktivitasTerbaru">
-          <p class="row-sub">Belum ada riwayat transaksi.</p>
+          <p class="row-sub">Memuat aktivitas transaksi...</p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 1: RIWAYAT MUTASI TRANSAKSI -->
-    <section id="tabMutasi" class="card hidden">
-      <div class="card-title">
-        <span><i class="fa-solid fa-receipt" style="color:var(--green-main); margin-right:6px;"></i>Riwayat Jajan &amp; Setor</span>
+    <!-- HALAMAN / TAB 2: MUTASI -->
+    <section id="tabMutasi" class="section-card hidden">
+      <div class="section-head">
+        <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Riwayat Jajan &amp; Setor</span>
         <span id="countMutasi" style="font-size:11.5px; color:var(--muted); font-weight:700;">0 Transaksi</span>
       </div>
       <div id="listMutasiWali">
@@ -626,11 +656,11 @@
       </div>
     </section>
 
-    <!-- TAB 2: PENGAJUAN TOP-UP SALDO -->
+    <!-- HALAMAN / TAB 3: TOP-UP -->
     <section id="tabTopup" class="hidden">
-      <div class="card">
-        <div class="card-title">
-          <span><i class="fa-solid fa-circle-plus" style="color:var(--green-main); margin-right:6px;"></i>Konfirmasi Transfer Top-Up</span>
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-title"><i class="fa-solid fa-circle-plus" style="color:var(--green-main);"></i> Konfirmasi Transfer Top-Up</span>
         </div>
 
         <div class="rekening-box">
@@ -672,9 +702,9 @@
         </form>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span><i class="fa-solid fa-hourglass-half" style="color:var(--warn); margin-right:6px;"></i>Status Pengajuan Top-Up</span>
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-title"><i class="fa-solid fa-hourglass-half" style="color:var(--warn);"></i> Status Pengajuan Top-Up</span>
         </div>
         <div id="listTopupWali">
           <p class="row-sub">Belum ada riwayat pengajuan top-up.</p>
@@ -682,10 +712,10 @@
       </div>
     </section>
 
-    <!-- TAB 3: TAGIHAN KAS BULANAN -->
-    <section id="tabKas" class="card hidden">
-      <div class="card-title">
-        <span><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-main); margin-right:6px;"></i>Status Kas Bulanan Santri</span>
+    <!-- HALAMAN / TAB 4: KAS BULANAN -->
+    <section id="tabKas" class="section-card hidden">
+      <div class="section-head">
+        <span class="section-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-main);"></i> Status Kas Bulanan Santri</span>
         <span id="summaryKasWali" style="font-size:11.5px; color:var(--green-mid); font-weight:800;">0 Lunas</span>
       </div>
       <div id="listKasWali">
@@ -693,20 +723,24 @@
       </div>
     </section>
 
-    <!-- NAVIGASI TAB -->
-    <nav class="tab-bar">
-      <div class="tab-bar-inner">
-        <button type="button" class="tab-btn active" data-tab="beranda">
-          <i class="fa-solid fa-house"></i> Beranda
+    <!-- NAVIGASI BAWAH -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama Wali">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-btn active" data-tab="beranda">
+          <i class="fa-solid fa-house"></i>
+          <span>Beranda</span>
         </button>
-        <button type="button" class="tab-btn" data-tab="mutasi">
-          <i class="fa-solid fa-clock-rotate-left"></i> Mutasi
+        <button type="button" class="nav-btn" data-tab="mutasi">
+          <i class="fa-solid fa-right-left"></i>
+          <span>Mutasi</span>
         </button>
-        <button type="button" class="tab-btn" data-tab="topup">
-          <i class="fa-solid fa-wallet"></i> Top-Up
+        <button type="button" class="nav-btn" data-tab="topup">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Top-Up</span>
         </button>
-        <button type="button" class="tab-btn" data-tab="kas">
-          <i class="fa-solid fa-calendar-check"></i> Kas Bulanan
+        <button type="button" class="nav-btn" data-tab="kas">
+          <i class="fa-solid fa-file-invoice"></i>
+          <span>Kas</span>
         </button>
       </div>
     </nav>
@@ -716,6 +750,7 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
 
+    // Ambil NIS & PIN dari parameter URL (?nis=...&pin=...), localStorage, atau ganti nilai default di bawah ini
     const urlParams = new URLSearchParams(window.location.search);
     const savedSession = (() => {
       try {
@@ -760,26 +795,26 @@
       document.getElementById(elId).classList.add('hidden');
     }
 
-    function setActiveTab(target) {
-      document.querySelectorAll('.tab-btn').forEach(b => {
+    function switchTab(target) {
+      document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === target);
       });
-
       document.getElementById('tabBeranda').classList.toggle('hidden', target !== 'beranda');
       document.getElementById('tabMutasi').classList.toggle('hidden', target !== 'mutasi');
       document.getElementById('tabTopup').classList.toggle('hidden', target !== 'topup');
       document.getElementById('tabKas').classList.toggle('hidden', target !== 'kas');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
     document.querySelectorAll('[data-jump]').forEach(el => {
-      el.addEventListener('click', () => setActiveTab(el.dataset.jump));
+      el.addEventListener('click', () => switchTab(el.dataset.jump));
     });
 
-    document.getElementById('btnInfoLimit').addEventListener('click', () => {
+    document.getElementById('btnQuickLimit').addEventListener('click', () => {
       const s = waliState.santri || {};
       alert(`Limit Harian: ${formatRp(s.limit_harian)}\nSisa Limit Hari Ini: ${formatRp(s.sisa_limit)}`);
     });
@@ -850,9 +885,10 @@
         return;
       }
 
-      const toRowHtml = (t) => {
+      const mapRow = (t) => {
         const j = String(t.jenis || '').toUpperCase();
         const isMasuk = j === 'SETOR' || j === 'TOPUP';
+        const judul = j === 'JAJAN' ? 'Belanja / Jajan' : j === 'TARIK' ? 'Tarik Tunai' : 'Setor / Top-Up Saldo';
         return `
           <div class="list-row">
             <div class="row-left">
@@ -860,7 +896,7 @@
                 <i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-cart-shopping'}"></i>
               </span>
               <div>
-                <div class="row-title">${j === 'JAJAN' ? 'Belanja / Jajan' : j === 'TARIK' ? 'Tarik Tunai' : 'Setor / Top-Up Saldo'}</div>
+                <div class="row-title">${judul}</div>
                 <div class="row-sub">${t.waktu || '-'} • ${t.petugas || 'Kasir Pondok'}</div>
               </div>
             </div>
@@ -874,8 +910,8 @@
         `;
       };
 
-      el.innerHTML = list.map(toRowHtml).join('');
-      recentEl.innerHTML = list.slice(0, 3).map(toRowHtml).join('');
+      el.innerHTML = list.map(mapRow).join('');
+      recentEl.innerHTML = list.slice(0, 3).map(mapRow).join('');
     }
 
     function renderTopupList() {
@@ -1016,11 +1052,12 @@
       }
     });
 
+    // Muat data otomatis saat halaman dibuka
     (async function initWaliDashboard() {
       try {
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
       } catch (err) {
-        showAlert('statusAlert', err.message || 'Gagal memuat data santri.', 'err');
+        showAlert('statusAlert', err.message || 'Gagal memuat data santri. Pastikan parameter ?nis=...&pin=... sesuai.', 'err');
       }
     })();
   </script>
