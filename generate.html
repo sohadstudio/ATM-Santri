@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>QR Generator Santri — PPS. NU Raden Keunyeup</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,6 @@
       --emerald-dark: #059669;
       --emerald-soft: #ecfdf5;
       --emerald-border: #a7f3d0;
-      --mint-bg: #eef7f3;
       --surface: #ffffff;
       --canvas: #f8fafc;
       --ink: #0f172a;
@@ -30,49 +29,60 @@
       padding: 0;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(135deg, #dff3ea 0%, #ebf7f2 50%, #d8efe5 100%);
-      color: var(--ink);
-      min-height: 100vh;
-      padding: 22px;
-    }
-
-    /* App Shell Layout mirip referensi */
-    .app-shell {
-      max-width: 1240px;
-      margin: 0 auto;
       background: var(--canvas);
-      border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      min-height: calc(100vh - 44px);
-      overflow: hidden;
+      color: var(--ink);
+      overflow-x: hidden;
     }
 
-    /* Sidebar Kiri */
+    /* Full Screen App Shell */
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--canvas);
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+    }
+
+    /* Sidebar Kiri Full Height */
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--line);
-      padding: 24px 16px;
+      padding: 22px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 8px 22px;
     }
 
     .brand-box {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 0 10px 24px;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--emerald-soft);
       border: 1.5px solid var(--emerald);
       color: var(--emerald-dark);
@@ -82,7 +92,7 @@
     }
 
     .brand-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       line-height: 1.2;
       color: var(--ink);
@@ -94,10 +104,26 @@
       color: var(--muted);
     }
 
+    .mobile-sync-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .nav-item {
@@ -115,6 +141,7 @@
       text-align: left;
       font-family: inherit;
       position: relative;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
@@ -145,7 +172,6 @@
       border: 1px solid var(--emerald-border);
       border-radius: 14px;
       padding: 14px;
-      margin-top: 20px;
     }
 
     .db-status-row {
@@ -164,6 +190,7 @@
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
     }
 
     .dot-pulse.err {
@@ -189,13 +216,14 @@
       background: var(--emerald-dark);
     }
 
-    /* Main Content Area */
+    /* Main Content Area Full */
     .main-area {
-      padding: 24px 28px;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 22px 28px;
       display: flex;
       flex-direction: column;
       gap: 18px;
-      overflow-y: auto;
     }
 
     /* Top Header Bar */
@@ -203,7 +231,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -211,11 +239,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .btn-back-sq {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -223,6 +252,11 @@
       place-items: center;
       color: var(--ink-soft);
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-back-sq:hover {
+      background: #f1f5f9;
     }
 
     .page-title {
@@ -230,20 +264,24 @@
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.02em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
     .btn-action {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 9px;
       font-family: inherit;
       font-size: 12.5px;
@@ -272,14 +310,14 @@
       background: var(--emerald-dark);
     }
 
-    /* Top Summary Card (Detail Santri + Total Transaksi + Mini QR) */
+    /* Top Summary Card */
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 20px 24px;
       display: grid;
-      grid-template-columns: 1.15fr 1.2fr auto;
+      grid-template-columns: minmax(220px, 1.1fr) minmax(260px, 1.3fr) auto;
       gap: 24px;
       align-items: center;
     }
@@ -297,7 +335,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--emerald-dark);
       margin-top: 6px;
@@ -341,11 +379,11 @@
       border: 1px solid var(--line);
     }
 
-    /* Info Grid 2x2 di Tengah */
+    /* Info Grid 2x2 */
     .info-grid-2x2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 20px;
     }
 
     .info-item {
@@ -377,9 +415,10 @@
       font-weight: 700;
       color: var(--emerald-dark);
       margin-top: 2px;
+      word-break: break-word;
     }
 
-    /* Mini QR di Kanan Atas */
+    /* Mini QR */
     .mini-qr-wrap {
       padding: 8px;
       background: var(--surface);
@@ -387,14 +426,15 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
+      justify-self: end;
     }
 
-    /* Bottom Main Card (Selector + Big QR Scanner Preview) */
+    /* Bottom Main Card */
     .scanner-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 20px 24px 34px;
+      padding: 20px 24px 32px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -404,16 +444,18 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .control-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      min-width: 280px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
     }
 
     .control-lbl {
@@ -432,11 +474,11 @@
     }
 
     .select-box select {
-      flex: 1;
+      width: 100%;
       border: none;
-      padding: 9px 12px;
+      padding: 10px 12px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       background: transparent;
@@ -445,42 +487,42 @@
     }
 
     .select-box-badge {
-      padding: 9px 11px;
+      padding: 10px 12px;
       background: var(--emerald-soft);
       color: var(--emerald-dark);
       border-left: 1px solid var(--line);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .toolbar-right {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .select-compact {
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 9px;
       border: 1px solid var(--line);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink-soft);
       background: var(--surface);
       outline: none;
-      min-width: 170px;
     }
 
-    /* Center Hero QR dengan Bingkai Sudut & Garis Scan */
+    /* Center Hero QR */
     .hero-qr-stage {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 0;
+      padding: 14px 0;
     }
 
     .qr-scanner-frame {
@@ -494,7 +536,12 @@
       place-items: center;
     }
 
-    /* 4 Sudut Siku Hijau seperti di Gambar */
+    .qr-scanner-frame canvas,
+    .qr-scanner-frame img {
+      max-width: 100%;
+      height: auto !important;
+    }
+
     .corner {
       position: absolute;
       width: 24px;
@@ -508,7 +555,6 @@
     .corner.bl { bottom: 12px; left: 12px; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; }
     .corner.br { bottom: 12px; right: 12px; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
 
-    /* Garis Laser Scan Hijau Transparan */
     .scan-beam {
       position: absolute;
       left: 16px;
@@ -532,6 +578,7 @@
       font-weight: 600;
       color: var(--muted);
       text-align: center;
+      padding: 0 12px;
     }
 
     .hero-caption strong {
@@ -539,13 +586,13 @@
       font-weight: 800;
     }
 
-    /* Drawer / Panel Edit Manual (muncul saat klik tombol Edit) */
+    /* Panel Edit Manual */
     .edit-panel {
       display: none;
       background: var(--surface);
       border: 1px solid var(--emerald-border);
       border-radius: 16px;
-      padding: 18px 22px;
+      padding: 18px 20px;
       box-shadow: 0 10px 28px rgba(16, 185, 129, 0.08);
     }
 
@@ -555,7 +602,7 @@
 
     .edit-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr) auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
       gap: 12px;
       align-items: end;
       margin-top: 12px;
@@ -567,7 +614,7 @@
       border-radius: 9px;
       border: 1px solid #cbd5e1;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -576,10 +623,10 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
     }
 
-    /* Mode Daftar Semua Santri (Tab Kedua) */
+    /* Bulk Grid Semua Santri */
     .bulk-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 14px;
     }
 
@@ -608,38 +655,153 @@
       margin-bottom: 8px;
     }
 
+    /* RESPONSIF TABLET & MOBILE */
     @media (max-width: 960px) {
       .app-shell {
         grid-template-columns: 1fr;
       }
+
       .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        height: auto;
         border-right: none;
         border-bottom: 1px solid var(--line);
-        padding: 16px;
+        padding: 12px 16px;
       }
+
+      .brand-row {
+        padding: 0 0 10px;
+      }
+
+      .mobile-sync-btn {
+        display: inline-flex;
+      }
+
+      .sidebar-footer-card {
+        display: none;
+      }
+
       .nav-list {
         flex-direction: row;
         overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
       }
+
+      .nav-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
       .nav-item.active::before {
         display: none;
       }
+
+      .main-area {
+        min-height: auto;
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .summary-card {
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .info-grid-2x2 {
+        grid-column: 1 / -1;
+        order: 3;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .mini-qr-wrap {
+        order: 2;
+      }
+
+      .edit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .edit-grid button {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-title {
+        font-size: 17px;
+      }
+
+      .topbar-actions {
+        width: 100%;
+      }
+
+      .topbar-actions .btn-action {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+
       .summary-card {
         grid-template-columns: 1fr;
       }
+
+      .mini-qr-wrap {
+        display: none;
+      }
+
+      .stat-pill-box {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .scanner-card {
+        padding: 16px 14px 24px;
+      }
+
+      .control-group {
+        min-width: 100%;
+        max-width: 100%;
+      }
+
+      .toolbar-right {
+        width: 100%;
+      }
+
+      .toolbar-right .btn-action,
+      .toolbar-right .select-compact {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .qr-scanner-frame {
+        padding: 18px;
+      }
+
       .edit-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
+      }
+
+      .bulk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
     }
 
     @media print {
       body {
         background: #ffffff;
-        padding: 0;
       }
       .app-shell {
-        box-shadow: none;
-        border: none;
         grid-template-columns: 1fr;
       }
       .sidebar,
@@ -648,6 +810,9 @@
       .edit-panel,
       .scan-beam {
         display: none !important;
+      }
+      .main-area {
+        padding: 0;
       }
       .summary-card,
       .scanner-card {
@@ -658,27 +823,34 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- SIDEBAR KIRI -->
+    <!-- SIDEBAR / TOP NAV -->
     <aside class="sidebar">
-      <div>
-        <div class="brand-box">
-          <div class="brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-              <path d="M14 14h3v3h-3zm4 0h3v7h-7v-3"/>
-            </svg>
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-box">
+            <div class="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <path d="M14 14h3v3h-3zm4 0h3v7h-7v-3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">QR Generator</div>
+              <div class="brand-sub">Sangu Pecil • PPS. NU</div>
+            </div>
           </div>
-          <div>
-            <div class="brand-title">QR Generator</div>
-            <div class="brand-sub">Sangu Pecil • PPS. NU</div>
-          </div>
+
+          <button class="mobile-sync-btn" type="button" onclick="fetchDatabaseSantri()">
+            <span id="mobileDbDot" class="dot-pulse"></span>
+            <span id="mobileSyncLbl">Sync</span>
+          </button>
         </div>
 
         <nav class="nav-list">
           <button class="nav-item active" type="button" data-tab="single" onclick="switchTab('single')">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
               <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h7v7h-7z"/>
             </svg>
@@ -686,7 +858,7 @@
           </button>
 
           <button class="nav-item" type="button" data-tab="bulk" onclick="switchTab('bulk')">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
               <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
@@ -694,19 +866,19 @@
           </button>
 
           <button class="nav-item" type="button" onclick="toggleEditPanel()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
             </svg>
-            Input / Edit Manual
+            Edit Manual
           </button>
 
           <button class="nav-item" type="button" onclick="window.print()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 6 2 18 2 18 9"/>
               <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
               <rect x="6" y="14" width="12" height="8"/>
             </svg>
-            Cetak Kartu QR
+            Cetak QR
           </button>
         </nav>
       </div>
@@ -722,7 +894,7 @@
       </div>
     </aside>
 
-    <!-- KONTEN UTAMA KANAN -->
+    <!-- KONTEN UTAMA -->
     <main class="main-area">
       <!-- TOP BAR -->
       <div class="topbar">
@@ -732,7 +904,7 @@
               <polyline points="15 18 9 12 15 6"/>
             </svg>
           </button>
-          <h1 id="topTitle" class="page-title">QR Santri 2026001</h1>
+          <h1 id="topTitle" class="page-title">QR Santri</h1>
         </div>
 
         <div class="topbar-actions">
@@ -762,7 +934,7 @@
         </div>
       </div>
 
-      <!-- PANEL EDIT MANUAL (Bisa dibuka/tutup lewat tombol Edit) -->
+      <!-- PANEL EDIT MANUAL -->
       <section id="editPanel" class="edit-panel">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:13.5px;">Edit / Input Manual Data QR Santri</strong>
@@ -785,11 +957,11 @@
             <label class="control-lbl" style="display:block; margin-bottom:4px;">Kelas Sekolah</label>
             <input id="inputKelas" class="input-field" type="text" placeholder="2 Mts" />
           </div>
-          <button class="btn-action btn-solid-green" type="submit" style="height:37px;">Terapkan QR</button>
+          <button class="btn-action btn-solid-green" type="submit" style="height:38px;">Terapkan QR</button>
         </form>
       </section>
 
-      <!-- TAB 1: TAMPILAN UTAMA SEPERTI GAMBAR REFERENSI -->
+      <!-- TAB 1: TAMPILAN UTAMA -->
       <div id="tabSingle" style="display:flex; flex-direction:column; gap:18px; flex:1;">
         <!-- KARTU RINGKASAN ATAS -->
         <section class="summary-card">
@@ -926,7 +1098,7 @@
         </section>
       </div>
 
-      <!-- TAB 2: SEMUA SANTRI (GRID KARTU QR) -->
+      <!-- TAB 2: SEMUA SANTRI -->
       <section id="tabBulk" class="scanner-card" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
           <div>
@@ -981,8 +1153,8 @@
       if (!cleanNis) return;
 
       const payload = buildQrPayload(cleanNis, nama, kamar, kelas, mode);
+      const heroSize = window.innerWidth <= 480 ? 185 : 220;
 
-      // Render Mini QR (Kanan Atas)
       const miniBox = document.getElementById('miniQrContainer');
       miniBox.innerHTML = '';
       new QRCode(miniBox, {
@@ -994,13 +1166,12 @@
         correctLevel: QRCode.CorrectLevel.M
       });
 
-      // Render Hero QR (Tengah Bawah)
       const heroBox = document.getElementById('heroQrContainer');
       heroBox.innerHTML = '';
       new QRCode(heroBox, {
         text: payload,
-        width: 215,
-        height: 215,
+        width: heroSize,
+        height: heroSize,
         colorDark: '#0f172a',
         colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.H
@@ -1083,8 +1254,8 @@
 
         new QRCode(qrDiv, {
           text: buildQrPayload(s.nis, s.nama, s.kamar, s.kelas_sekolah || s.kelas, mode),
-          width: 120,
-          height: 120,
+          width: 115,
+          height: 115,
           colorDark: '#0f172a',
           colorLight: '#ffffff',
           correctLevel: QRCode.CorrectLevel.M
@@ -1094,11 +1265,15 @@
 
     async function fetchDatabaseSantri() {
       const dot = document.getElementById('dbDot');
+      const mobileDot = document.getElementById('mobileDbDot');
       const statusTxt = document.getElementById('dbStatusText');
+      const mobileLbl = document.getElementById('mobileSyncLbl');
       const btn = document.getElementById('btnSyncSidebar');
 
       dot.className = 'dot-pulse';
+      mobileDot.className = 'dot-pulse';
       statusTxt.textContent = 'Menyinkronkan...';
+      mobileLbl.textContent = '...';
       btn.disabled = true;
 
       try {
@@ -1129,15 +1304,20 @@
           const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           document.getElementById('metaSyncTime').textContent = `Tersinkron hari ini (${nowStr} WIB)`;
           statusTxt.textContent = `${list.length} Santri Tersinkron`;
+          mobileLbl.textContent = `${list.length} Data`;
 
           selectSantriByIndex(Math.min(currentIndex, list.length - 1));
         } else {
           dot.className = 'dot-pulse err';
+          mobileDot.className = 'dot-pulse err';
           statusTxt.textContent = 'Data Santri Kosong';
+          mobileLbl.textContent = 'Kosong';
         }
       } catch (err) {
         dot.className = 'dot-pulse err';
+        mobileDot.className = 'dot-pulse err';
         statusTxt.textContent = 'Mode Offline / Manual';
+        mobileLbl.textContent = 'Offline';
       } finally {
         btn.disabled = false;
       }
@@ -1187,7 +1367,6 @@
       toggleEditPanel();
     });
 
-    // Jalankan sinkronisasi otomatis saat dibuka
     fetchDatabaseSantri();
   </script>
 </body>
