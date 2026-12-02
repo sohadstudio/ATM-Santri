@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --green-dark: #064e3b;
@@ -44,7 +45,7 @@
       display: none !important;
     }
 
-    /* ================= TAHAP 1: GATE / LOGIN VERIFIKASI GAYA SANGU PECIL ================= */
+    /* ================= TAHAP 1: GATE / LOGIN VERIFIKASI ================= */
     .gate-wrap {
       min-height: 100vh;
       display: flex;
@@ -287,9 +288,9 @@
       text-align: center;
     }
 
-    /* ================= TAHAP 2: DASHBOARD KASIR LENGKAP ================= */
+    /* ================= TAHAP 2: DASHBOARD KASIR ================= */
     .kasir-container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px 16px 36px;
     }
@@ -416,8 +417,7 @@
       margin-bottom: 6px;
     }
 
-    .input-control,
-    .select-control {
+    .input-control {
       width: 100%;
       padding: 11px 13px;
       border-radius: 12px;
@@ -429,8 +429,7 @@
       outline: none;
     }
 
-    .input-control:focus,
-    .select-control:focus {
+    .input-control:focus {
       background: #ffffff;
       border-color: var(--green-main);
       box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
@@ -473,6 +472,9 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-secondary:hover {
@@ -586,7 +588,7 @@
       color: var(--green-mid);
     }
 
-    /* ================= JENIS TRANSAKSI (2 PILIHAN SESUAI SHEET) ================= */
+    /* ================= JENIS TRANSAKSI & NOMINAL ================= */
     .type-switch {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -648,7 +650,6 @@
       color: var(--green-dark);
     }
 
-    /* ================= INFO BIAYA ADMIN SETOR TUNAI ================= */
     .admin-fee-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -682,10 +683,10 @@
       align-items: center;
     }
 
-    /* ================= LIST & BADGE ================= */
+    /* ================= LIST RIWAYAT & TOPUP ================= */
     .trx-item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 11px 0;
@@ -714,6 +715,29 @@
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .btn-nota-mini {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--green-border);
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-nota-mini:hover {
+      background: #d1fae5;
     }
 
     .btn-mini {
@@ -763,45 +787,233 @@
       border: 1px solid #fde68a;
     }
 
-    /* ================= STRUK PREVIEW ================= */
-    .struk-box {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 12.5px;
+    /* ================= TAMPILAN NOTA / STRUK ALA GAMBAR + TERMAL 58MM ================= */
+    .nota-frame-outer {
+      background: #10b981;
+      border-radius: 20px;
+      padding: 0 14px 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.22);
     }
 
-    .struk-row {
+    .nota-top-banner {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
-      gap: 10px;
-    }
-
-    .struk-total {
-      display: flex;
-      justify-content: space-between;
-      padding-top: 8px;
-      margin-top: 8px;
-      border-top: 1px dashed #94a3b8;
-      font-size: 14px;
+      color: #ffffff;
+      padding: 11px 4px;
       font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.4px;
     }
 
+    .nota-paper {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #111827;
+      padding: 14px 12px 16px;
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      font-family: 'Plus Jakarta Sans', 'Courier New', monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .nota-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .nota-logo-wrap img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    .nota-store-name {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .nota-store-addr {
+      text-align: center;
+      font-size: 10.5px;
+      color: #374151;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .nota-welcome {
+      text-align: center;
+      font-size: 10.5px;
+      color: #111827;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .nota-trx-code {
+      text-align: center;
+      font-size: 10px;
+      color: #4b5563;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .nota-dash {
+      border-top: 1px dashed #374151;
+      margin: 9px 0;
+    }
+
+    .nota-meta-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 10.5px;
+    }
+
+    .nota-meta-right {
+      text-align: right;
+    }
+
+    .nota-santri-line {
+      margin-top: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      color: #111827;
+    }
+
+    .nota-item-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .nota-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .nota-row-bold {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .nota-thanks {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #111827;
+      margin: 8px 0 10px;
+    }
+
+    .nota-qr-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    /* ================= KHUSUS CETAK PRINTER TERMAL 58MM ================= */
     @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
+      @page {
+        size: 58mm auto;
+        margin: 1.5mm;
       }
-      .top-bar,
-      .no-print {
+
+      html, body {
+        width: 58mm !important;
+        max-width: 58mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      body * {
+        visibility: hidden;
+      }
+
+      #strukCard,
+      #strukCard * {
+        visibility: visible;
+      }
+
+      #strukCard {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 55mm !important;
+        max-width: 55mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+
+      .no-print,
+      .nota-top-banner {
         display: none !important;
       }
-      .struk-print-only {
-        display: block !important;
+
+      .nota-frame-outer {
+        background: #ffffff !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
-        border: none !important;
+      }
+
+      .nota-paper {
+        width: 100% !important;
+        max-width: 55mm !important;
+        padding: 2mm 1mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        font-size: 9.5px !important;
+        line-height: 1.35 !important;
+      }
+
+      .nota-store-name {
+        font-size: 11px !important;
+      }
+
+      .nota-row,
+      .nota-meta-grid,
+      .nota-santri-line,
+      .nota-store-addr,
+      .nota-welcome,
+      .nota-trx-code,
+      .nota-thanks {
+        font-size: 9px !important;
+      }
+
+      .nota-row-bold {
+        font-size: 10.5px !important;
+      }
+
+      .nota-qr-box canvas,
+      .nota-qr-box img {
+        width: 78px !important;
+        height: 78px !important;
       }
     }
   </style>
@@ -887,9 +1099,9 @@
     </div>
   </section>
 
-  <!-- ================= TAHAP 2: HALAMAN KASIR LENGKAP ================= -->
+  <!-- ================= TAHAP 2: HALAMAN KASIR ================= -->
   <div id="kasirDashboard" class="kasir-container hidden">
-    <header class="top-bar">
+    <header class="top-bar no-print">
       <div class="brand-group">
         <div class="logo-box">
           <img id="logoPonpes" src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" alt="Logo Ponpes" />
@@ -985,7 +1197,6 @@
               </div>
             </div>
 
-            <!-- PEMBERITAHUAN BIAYA ADMIN KHUSUS SETOR TUNAI -->
             <div id="setorAdminNotice" class="admin-fee-box hidden">
               <div class="admin-fee-title">
                 <i class="fa-solid fa-circle-info"></i> Ketentuan Biaya Admin Setor Tunai
@@ -1021,16 +1232,24 @@
         </div>
       </section>
 
-      <!-- KOLOM KANAN: STRUK TERAKHIR, TOP-UP MASUK & RIWAYAT TRANSAKSI -->
+      <!-- KOLOM KANAN: NOTA TERMAL 58MM, TOP-UP & RIWAYAT TRANSAKSI -->
       <section>
-        <div id="strukCard" class="card struk-print-only hidden">
-          <div class="card-title">
-            <span><i class="fa-solid fa-receipt" style="color:var(--green-main); margin-right:6px;"></i>Struk Transaksi</span>
-            <button id="btnPrintStruk" class="btn-secondary no-print" style="padding:6px 11px; font-size:11.5px;" type="button">
-              <i class="fa-solid fa-print"></i> Cetak
-            </button>
+        <div id="strukCard" class="card hidden" style="padding:14px;">
+          <div class="nota-frame-outer">
+            <div class="nota-top-banner">
+              <span><i class="fa-solid fa-receipt"></i> STRUK</span>
+              <div style="display:flex; gap:6px;">
+                <button id="btnPrintStruk" class="btn-top" style="padding:5px 10px; font-size:11px; background:#ffffff; color:#064e3b; border:none;" type="button">
+                  <i class="fa-solid fa-print"></i> Cetak 58mm
+                </button>
+                <button id="btnCloseStruk" class="btn-top" style="padding:5px 9px; font-size:11px;" type="button" title="Tutup Nota">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="strukContent" class="nota-paper"></div>
           </div>
-          <div id="strukContent" class="struk-box"></div>
         </div>
 
         <div class="card no-print">
@@ -1046,6 +1265,7 @@
         <div class="card no-print">
           <div class="card-title">
             <span><i class="fa-solid fa-clock-rotate-left" style="color:var(--green-main); margin-right:6px;"></i>Riwayat Transaksi Terbaru</span>
+            <span style="font-size:11px; color:var(--muted); font-weight:600;">Klik Nota untuk lihat ulang</span>
           </div>
           <div id="listRiwayatKasir">
             <p class="trx-sub">Belum ada transaksi tercatat.</p>
@@ -1125,7 +1345,6 @@
 
     const formatRp = (n) => 'Rp ' + parseRupiahNumber(n).toLocaleString('id-ID');
 
-    // Hitung biaya admin Setor Tunai: Rp 2.500 per kelipatan Rp 50.000
     function hitungAdminSetor(nominal) {
       const nom = parseRupiahNumber(nominal);
       if (nom <= 0) return { nominalKotor: 0, biayaAdmin: 0, saldoBersih: 0 };
@@ -1428,39 +1647,119 @@
       return String(jenis || '').toUpperCase().includes('SETOR');
     }
 
+    function splitTanggalJam(waktuStr) {
+      const raw = String(waktuStr || '').trim();
+      if (!raw) {
+        const now = new Date();
+        return {
+          tgl: now.toISOString().slice(0, 10),
+          jam: now.toTimeString().slice(0, 8)
+        };
+      }
+      const parts = raw.split(/[T\s]+/);
+      return {
+        tgl: parts[0] || raw,
+        jam: (parts[1] || '').slice(0, 8)
+      };
+    }
+
     function renderStruk(trx) {
       const card = document.getElementById('strukCard');
       const content = document.getElementById('strukContent');
       card.classList.remove('hidden');
 
       const isSetor = isSetorType(trx.jenis);
-      const adminRowHtml = isSetor && trx.biaya_admin > 0
+      const { tgl, jam } = splitTanggalJam(trx.waktu);
+      const nominalEfektif = parseRupiahNumber(trx.nominal);
+      const saldoAkhir = parseRupiahNumber(trx.saldo_akhir);
+
+      // Deteksi biaya admin dari objek atau dari teks petugas misal "(Admin Rp5.000)"
+      let biayaAdmin = parseRupiahNumber(trx.biaya_admin || 0);
+      if (!biayaAdmin && isSetor) {
+        const matchAdmin = String(trx.petugas || '').match(/Admin\s*Rp\s*([0-9.]+)/i);
+        if (matchAdmin) biayaAdmin = parseRupiahNumber(matchAdmin[1]);
+      }
+      const uangDisetor = parseRupiahNumber(trx.nominal_kotor || (nominalEfektif + biayaAdmin));
+
+      const rincianSetorHtml = isSetor && biayaAdmin > 0
         ? `
-          <div class="struk-row"><span>Uang Disetor</span><span>${formatRp(trx.nominal_kotor || (trx.nominal + trx.biaya_admin))}</span></div>
-          <div class="struk-row"><span>Biaya Admin</span><span style="color:var(--danger);">- ${formatRp(trx.biaya_admin)}</span></div>
+          <div class="nota-row"><span>Uang Disetor</span><span>${formatRp(uangDisetor)}</span></div>
+          <div class="nota-row"><span>Biaya Admin</span><span>-${formatRp(biayaAdmin)}</span></div>
         `
         : '';
 
       content.innerHTML = `
-        <div style="text-align:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #cbd5e1;">
-          <div style="font-weight:800; font-size:14px;">PPS. NU RADEN KEUNYEUP</div>
-          <div style="font-size:11px; color:var(--muted);">Bukti Transaksi ATM Santri</div>
+        <div class="nota-logo-wrap">
+          <img src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png" alt="Logo Ponpes" />
         </div>
-        <div class="struk-row"><span>ID Transaksi</span><strong>${trx.id_trx || '-'}</strong></div>
-        <div class="struk-row"><span>Waktu</span><span>${trx.waktu || '-'}</span></div>
-        <div class="struk-row"><span>Santri</span><strong>${trx.nama || '-'} (${trx.nis || '-'})</strong></div>
-        <div class="struk-row"><span>Jenis</span><strong>${trx.jenis || '-'}</strong></div>
-        <div class="struk-row"><span>Petugas</span><span>${trx.petugas || '-'}</span></div>
-        ${adminRowHtml}
-        <div class="struk-total">
-          <span>${isSetor ? 'Saldo Masuk' : 'Nominal Tarik'}</span>
-          <span style="color:${isSetor ? 'var(--green-mid)' : 'var(--danger)'};">${isSetor ? '+' : '-'}${formatRp(trx.nominal)}</span>
+        <div class="nota-store-name">PPS. NU Raden Keunyeup</div>
+        <div class="nota-store-addr">
+          Layanan ATM &amp; Kas Santri<br/>
+          Desa Waliwis, Kec. Mekar Baru, Kab. Tangerang
         </div>
-        <div class="struk-row" style="margin-top:6px;">
+        <div class="nota-welcome">Bukti Transaksi Resmi Santri</div>
+        <div class="nota-trx-code">${trx.id_trx || '-'}</div>
+
+        <div class="nota-dash"></div>
+
+        <div class="nota-meta-grid">
+          <div>
+            <div>${tgl}</div>
+            <div>${jam || '-'}</div>
+          </div>
+          <div class="nota-meta-right">
+            <div>Kasir : <strong>${trx.petugas || 'Pengurus'}</strong></div>
+            <div>NIS : <strong>${trx.nis || '-'}</strong></div>
+          </div>
+        </div>
+        <div class="nota-santri-line">${trx.nama || '-'}</div>
+
+        <div class="nota-dash"></div>
+
+        <div class="nota-item-title">1. ${trx.jenis || 'TRANSAKSI'}</div>
+        ${rincianSetorHtml}
+        <div class="nota-row">
+          <span>${isSetor ? 'Saldo Masuk' : 'Penarikan'}</span>
+          <strong>${formatRp(nominalEfektif)}</strong>
+        </div>
+
+        <div class="nota-dash"></div>
+
+        <div class="nota-row">
+          <span>Jenis Layanan</span>
+          <span>${isSetor ? 'Setor Tunai' : 'Tarik Tunai'}</span>
+        </div>
+        <div class="nota-row-bold">
+          <span>Nominal</span>
+          <span>${isSetor ? '+' : '-'}${formatRp(nominalEfektif)}</span>
+        </div>
+        <div class="nota-row">
           <span>Saldo Akhir</span>
-          <strong>${formatRp(trx.saldo_akhir)}</strong>
+          <strong>${formatRp(saldoAkhir)}</strong>
+        </div>
+
+        <div class="nota-thanks">Terima kasih telah menggunakan layanan kas pondok</div>
+
+        <div class="nota-qr-box">
+          <div id="notaQrCanvas"></div>
         </div>
       `;
+
+      const qrTarget = document.getElementById('notaQrCanvas');
+      qrTarget.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        const qrPayload = `${trx.id_trx || ''}|${trx.nis || ''}|${trx.jenis || ''}|${nominalEfektif}|${saldoAkhir}`;
+        new QRCode(qrTarget, {
+          text: qrPayload,
+          width: 96,
+          height: 96,
+          colorDark: '#111827',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function renderRiwayat() {
@@ -1469,7 +1768,8 @@
         el.innerHTML = '<p class="trx-sub">Belum ada transaksi tercatat.</p>';
         return;
       }
-      el.innerHTML = riwayatData.slice(0, 15).map(t => {
+
+      el.innerHTML = riwayatData.slice(0, 20).map((t, idx) => {
         const isSetor = isSetorType(t.jenis);
         return `
           <div class="trx-item">
@@ -1477,13 +1777,25 @@
               <div class="trx-title">${t.nama || '-'} (${t.nis || '-'}) • <span style="color:${isSetor ? 'var(--green-mid)' : '#be123c'};">${t.jenis || 'TRANSAKSI'}</span></div>
               <div class="trx-sub">${t.waktu || ''} • Petugas: ${t.petugas || '-'} • ${t.id_trx || ''}</div>
             </div>
-            <div class="trx-right" style="color:${isSetor ? 'var(--green-mid)' : 'var(--ink)'};">
-              ${isSetor ? '+' : '-'}${formatRp(t.nominal)}
-              <div class="trx-sub">Saldo: ${formatRp(t.saldo_akhir)}</div>
+            <div class="trx-right">
+              <span style="color:${isSetor ? 'var(--green-mid)' : 'var(--ink)'};">
+                ${isSetor ? '+' : '-'}${formatRp(t.nominal)}
+              </span>
+              <span class="trx-sub">Saldo: ${formatRp(t.saldo_akhir)}</span>
+              <button type="button" class="btn-nota-mini" data-riwayat-idx="${idx}">
+                <i class="fa-solid fa-file-lines"></i> Lihat Nota
+              </button>
             </div>
           </div>
         `;
       }).join('');
+
+      el.querySelectorAll('[data-riwayat-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = riwayatData[Number(btn.dataset.riwayatIdx)];
+          if (item) renderStruk(item);
+        });
+      });
     }
 
     function renderTopupPending() {
@@ -1504,8 +1816,8 @@
             <div class="trx-sub">${item.metode || '-'} • ${item.waktu || ''}${item.catatan ? ' • ' + item.catatan : ''}</div>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-mini btn-approve" data-topup-id="${item.id_topup}" data-keputusan="DISETUJUI">Setujui</button>
-            <button type="button" class="btn-mini btn-reject" data-topup-id="${item.id_topup}" data-keputusan="DITOLAK">Tolak</button>
+            <button type="button" class="btn-mini btn-approve" data-topup-id="${item.id_topup}" data-keputusan="KONFIRMASI">Konfirmasi</button>
+            <button type="button" class="btn-mini btn-reject" data-topup-id="${item.id_topup}" data-keputusan="BATALKAN">Batalkan</button>
           </div>
         </div>
       `).join('');
@@ -1556,7 +1868,7 @@
       } catch (_) {}
 
       item.status = keputusan;
-      if (keputusan === 'DISETUJUI') {
+      if (keputusan === 'KONFIRMASI' || keputusan === 'DISETUJUI') {
         const s = santriList.find(x => String(x.nis) === String(item.nis));
         if (s) {
           s.saldo = parseRupiahNumber(s.saldo) + parseRupiahNumber(item.nominal);
@@ -1581,7 +1893,6 @@
       showKasirAlert(`Status pengajuan ${idTopup} ditandai ${keputusan}.`, 'ok');
     }
 
-    // Toggle Show/Hide PIN di Gate
     document.getElementById('btnToggleGatePin').addEventListener('click', () => {
       const inp = document.getElementById('gatePinInput');
       const icon = document.querySelector('#btnToggleGatePin i');
@@ -1590,7 +1901,6 @@
       icon.className = isPwd ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
     });
 
-    // Event Gate
     document.getElementById('btnToggleQr').addEventListener('click', startQrScanner);
     document.getElementById('btnStopQr').addEventListener('click', stopQrScanner);
     document.getElementById('btnGateCek').addEventListener('click', verifyAndOpenSantri);
@@ -1609,7 +1919,6 @@
       }
     });
 
-    // Event Dashboard Kasir
     document.getElementById('btnGantiSantri').addEventListener('click', backToGateView);
     document.getElementById('btnReloadAll').addEventListener('click', fetchKasirData);
 
@@ -1659,7 +1968,6 @@
         ? selectedSantri.sisa_limit
         : (limitHarian > 0 ? Math.min(saldoSaatIni, limitHarian) : saldoSaatIni);
 
-      // Hitung nominal efektif: Tarik Tunai utuh, Setor Tunai dipotong admin Rp 2.500 per Rp 50.000
       let nominalEfektif = nominalInput;
       let biayaAdmin = 0;
 
@@ -1775,6 +2083,10 @@
 
     document.getElementById('btnPrintStruk').addEventListener('click', () => {
       window.print();
+    });
+
+    document.getElementById('btnCloseStruk').addEventListener('click', () => {
+      document.getElementById('strukCard').classList.add('hidden');
     });
 
     window.addEventListener('DOMContentLoaded', () => {
