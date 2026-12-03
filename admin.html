@@ -2257,14 +2257,24 @@ function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
         `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
       );
 
-      // 2. Cari juga di dbState.transaksi (BAYAR KAS) sebagai pencocokan tambahan & ambil petugas/metode asli
+// 2. Cari juga di dbState.transaksi berdasarkan id_trx dulu, lalu fallback ke nis + bulan kas
       const trxList = Array.isArray(dbState?.transaksi) ? dbState.transaksi : [];
-      const trxMatch = trxList.find(t =>
-        String(t.nis || "").trim() === normNis &&
-        String(t.jenis || "").toUpperCase().includes("KAS") &&
-        Array.isArray(t.bulan_kas) &&
-        t.bulan_kas.some(b => String(b || "").trim().toLowerCase() === normPeriode)
-      );
+      const targetId = String(kasMatch?.id_trx || "").trim();
+
+      const trxMatch = trxList.find(t => {
+        const tId = String(t.id_trx || "").trim();
+        if (targetId && tId === targetId) return true;
+
+        const sameNis = String(t.nis || "").trim() === normNis;
+        const isKasTrx = String(t.jenis || "").toUpperCase().includes("KAS");
+        if (!sameNis || !isKasTrx) return false;
+
+        const bulanArr = Array.isArray(t.bulan_kas)
+          ? t.bulan_kas
+          : String(t.bulan_kas || "").split(",");
+
+        return bulanArr.some(b => String(b || "").trim().toLowerCase() === normPeriode);
+      });
 
       const finalIdTrx =
         String(kasMatch?.id_trx || "").trim() ||
