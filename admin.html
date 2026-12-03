@@ -491,14 +491,14 @@
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                   <i class="fa-solid fa-wallet text-nu-600"></i>
-                  <span>Pengajuan Top-Up</span>
+                  <span>Pengajuan Top-Up &amp; Kas</span>
                 </h3>
                 <button onclick="switchSection('topup')" class="text-xs font-bold text-nu-700 hover:underline cursor-pointer">
                   Kelola &rarr;
                 </button>
               </div>
               <div id="dashTopupList" class="divide-y divide-slate-100 text-xs">
-                <p class="py-6 text-center text-slate-400">Memuat pengajuan top-up...</p>
+                <p class="py-6 text-center text-slate-400">Memuat pengajuan...</p>
               </div>
             </div>
           </div>
@@ -554,14 +554,15 @@
 
         <!-- ==================== SECTION: TOP-UP ==================== -->
         <div id="section-topup" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-4">Daftar Pengajuan Top-Up (Sheet: TopUp)</h2>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-4">Daftar Pengajuan Top-Up &amp; Konfirmasi Kas (Sheet: TopUp)</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-nu-50 text-nu-900 border-b border-nu-100">
-                  <th class="py-3 px-3 font-bold">ID Top-Up</th>
+                  <th class="py-3 px-3 font-bold">ID Pengajuan</th>
                   <th class="py-3 px-3 font-bold">Waktu</th>
                   <th class="py-3 px-3 font-bold">Santri</th>
+                  <th class="py-3 px-3 font-bold">Jenis / Keterangan</th>
                   <th class="py-3 px-3 font-bold">Nominal</th>
                   <th class="py-3 px-3 font-bold">Metode</th>
                   <th class="py-3 px-3 font-bold">Status</th>
@@ -578,7 +579,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
-              <p class="text-[11px] text-slate-500 mt-0.5">Klik baris nama santri untuk membuka rincian tagihan &amp; status bulanan.</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Klik baris nama santri untuk membuka rincian tagihan &amp; klik tombol Lunas langsung.</p>
             </div>
             <button onclick="openKasModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
               + Catat Pembayaran Kas
@@ -612,11 +613,11 @@
       <i class="fa-solid fa-wallet text-base"></i>
     </div>
     <div class="min-w-0 flex-1">
-      <div id="alertToastTitle" class="text-xs font-extrabold text-nu-950">Pengajuan Top-Up Baru!</div>
+      <div id="alertToastTitle" class="text-xs font-extrabold text-nu-950">Pengajuan Baru!</div>
       <p id="alertToastBody" class="text-xs text-slate-600 mt-0.5 leading-relaxed"></p>
       <div class="mt-2.5 flex items-center gap-2">
         <button type="button" id="alertToastActionBtn" onclick="switchSection('topup'); hideAlertToast();" class="px-3 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white text-[11px] font-bold cursor-pointer">
-          Lihat Top-Up
+          Lihat Pengajuan
         </button>
         <button type="button" onclick="hideAlertToast()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">
           Tutup
@@ -877,11 +878,6 @@
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
     const SESSION_KEY = "rk_admin_session";
     const DEFAULT_AVATAR = "";
-
-    // =========================================================================
-    // GANTI LINK SUARA RINGTONE NOTIFIKASI DI SINI (contoh: .mp3 / .wav)
-    // Biarkan "" jika ingin memakai suara chime bawaan sistem.
-    // =========================================================================
     const CUSTOM_RINGTONE_URL = "";
 
     function renderAvatarHTML(url, iconSizeClass = "text-sm") {
@@ -1016,9 +1012,7 @@
             if (typeof onEndedCallback === "function") setTimeout(onEndedCallback, 650);
           });
           return;
-        } catch (e) {
-          // Lanjut ke fallback chime jika gagal
-        }
+        } catch (e) {}
       }
 
       playFallbackChime();
@@ -1083,7 +1077,6 @@
       return `${String(tp.nis || "").trim()}_${String(tp.metode || "").trim()}_${Number(tp.nominal || 0)}`;
     }
 
-    // HANYA mengecek pengajuan baru di bagian Top-Up (MENUNGGU / PROSES)
     function checkNewTopupOnlyAlerts(topupRows) {
       const pendingTopups = (topupRows || []).filter(tp =>
         ["MENUNGGU", "PROSES"].includes(String(tp.status || "").toUpperCase())
@@ -1100,17 +1093,19 @@
 
       if (newlyArrived.length > 0) {
         const first = newlyArrived[0];
+        const isKas = String(first.id_topup || "").toUpperCase().startsWith("KAS-");
+        const labelJenis = isKas ? "Pembayaran Kas" : "Top-up";
         const msg = newlyArrived.length === 1
-          ? `Top-up baru dari ${first.nama} (${first.nis}) sebesar ${formatRp(first.nominal)} (${first.metode || "-"}).`
-          : `Ada ${newlyArrived.length} pengajuan Top-Up baru! Terbaru: ${first.nama} (${formatRp(first.nominal)}).`;
+          ? `${labelJenis} baru dari ${first.nama} (${first.nis}) sebesar ${formatRp(first.nominal)} (${first.metode || "-"}).`
+          : `Ada ${newlyArrived.length} pengajuan baru! Terbaru: ${first.nama} (${formatRp(first.nominal)}).`;
 
         const voiceText = newlyArrived.length === 1
-          ? `Pengajuan top up baru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`
-          : `Ada ${newlyArrived.length} pengajuan top up baru. Terbaru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`;
+          ? `Pengajuan ${isKas ? "pembayaran kas" : "top up"} baru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`
+          : `Ada ${newlyArrived.length} pengajuan baru. Terbaru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`;
 
         playTopupRingtone(() => speakTopupAlert(voiceText));
-        showAlertToast("Pengajuan Top-Up Baru!", msg, "topup");
-        triggerPhoneNotification("Sangu Pecil • Top-Up Baru", msg);
+        showAlertToast(`Pengajuan ${labelJenis} Baru!`, msg, "topup");
+        triggerPhoneNotification(`Sangu Pecil • ${labelJenis} Baru`, msg);
       }
     }
 
@@ -1130,6 +1125,9 @@
       const j = String(jenis || "").toLowerCase().trim();
       if (j.includes("tarik")) {
         return "bg-red-50 text-red-700 border border-red-200";
+      }
+      if (j.includes("kas")) {
+        return "bg-sky-50 text-sky-700 border border-sky-200";
       }
       return "bg-nu-50 text-nu-800 border border-nu-200";
     }
@@ -1203,6 +1201,7 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
+
     window.addEventListener("DOMContentLoaded", () => {
       const now = new Date();
       const lbl = document.getElementById("periodeTunggakanLabel");
@@ -1243,7 +1242,7 @@
       text.textContent = msg;
     }
 
-async function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       unlockAudioContext();
 
@@ -1564,7 +1563,6 @@ async function handleLogin(e) {
           dbState.kas_bulanan = data.kas_bulanan || [];
           dbState.users = data.users || [];
 
-          // HANYA mengecek pengajuan Top-Up baru (bagian Transaksi tidak dipicu notif)
           checkNewTopupOnlyAlerts(dbState.topup);
 
           updateHeaderProfileUI();
@@ -1619,7 +1617,7 @@ async function handleLogin(e) {
       );
 
       const topupAllSearch = dbState.topup.filter(tp =>
-        !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q)
+        !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q) || String(tp.catatan || "").toLowerCase().includes(q)
       );
       const topupFiltered = topupAllSearch.filter(tp =>
         !hasDropdownFilter || allowedNisSet.has(String(tp.nis).trim())
@@ -1647,7 +1645,7 @@ async function handleLogin(e) {
       document.getElementById("kpiCountTrx").innerHTML = `<i class="fa-solid fa-receipt"></i><span>${trxAllSearch.length} transaksi tercatat</span>`;
 
       document.getElementById("kpiTotalTunggakan").textContent = formatRp(totalTunggakan);
-      document.getElementById("kpiPendingInfo").innerHTML = `<i class="fa-solid fa-hourglass-half"></i><span>${pendingTopup.length} top-up menunggu</span>`;
+      document.getElementById("kpiPendingInfo").innerHTML = `<i class="fa-solid fa-hourglass-half"></i><span>${pendingTopup.length} pengajuan menunggu</span>`;
       document.getElementById("badgeTopupCount").textContent = `${pendingTopup.length} Menunggu`;
 
       const badgeNav = document.getElementById("badgePendingTopup");
@@ -1698,11 +1696,15 @@ async function handleLogin(e) {
         const st = String(tp.status || "").toUpperCase();
         const isPending = st === "MENUNGGU" || st === "PROSES";
         const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
+        const isKas = String(tp.id_topup || "").toUpperCase().startsWith("KAS-");
         return `
           <div class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="font-bold text-slate-800 truncate">${tp.nama}</div>
-              <div class="text-[11px] text-slate-400">${tp.metode} • ${formatRp(tp.nominal)}</div>
+              <div class="font-bold text-slate-800 truncate">
+                ${tp.nama}
+                ${isKas ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[9px] font-bold">Bayar Kas</span>` : ""}
+              </div>
+              <div class="text-[11px] text-slate-400 truncate">${tp.metode} • ${formatRp(tp.nominal)}${tp.catatan ? " • " + tp.catatan : ""}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${isPending ? `
@@ -1712,7 +1714,7 @@ async function handleLogin(e) {
             </div>
           </div>
         `;
-      }).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada pengajuan top-up.</p>`;
+      }).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada pengajuan.</p>`;
 
       // 1. TABLE DATA SANTRI
       document.getElementById("tableSantriBody").innerHTML = santriFiltered.map(s => {
@@ -1747,17 +1749,26 @@ async function handleLogin(e) {
         `;
       }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada riwayat transaksi yang cocok dengan filter.</td></tr>`;
 
-      // 3. TABLE TOP-UP
+      // 3. TABLE TOP-UP & KONFIRMASI KAS
       document.getElementById("tableTopupBody").innerHTML = topupFiltered.map(tp => {
         const st = String(tp.status || "").toUpperCase();
         const isPending = st === "MENUNGGU" || st === "PROSES";
         const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
+        const isKas = String(tp.id_topup || "").toUpperCase().startsWith("KAS-");
         return `
           <tr class="hover:bg-nu-50/40">
             <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
             <td class="py-2.5 px-3">${tp.waktu}</td>
             <td class="py-2.5 px-3 font-bold">${tp.nama} (${tp.nis})</td>
-            <td class="py-2.5 px-3 font-extrabold text-nu-700">${formatRp(tp.nominal)}</td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isKas ? "bg-sky-50 text-sky-700 border border-sky-200" : "bg-nu-50 text-nu-800 border border-nu-200"}">
+                  ${isKas ? "Bayar Syahriah" : "Top-Up Saldo"}
+                </span>
+                ${tp.catatan ? `<span class="text-[11px] text-slate-500 truncate max-w-[180px]" title="${tp.catatan}">${tp.catatan}</span>` : ""}
+              </div>
+            </td>
+            <td class="py-2.5 px-3 font-extrabold ${isKas ? "text-sky-700" : "text-nu-700"}">${formatRp(tp.nominal)}</td>
             <td class="py-2.5 px-3">${tp.metode}</td>
             <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOk ? "bg-emerald-50 text-emerald-700" : isPending ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}">${tp.status}</span></td>
             <td class="py-2.5 px-3 text-right">
@@ -1768,7 +1779,7 @@ async function handleLogin(e) {
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada pengajuan top-up yang cocok dengan filter.</td></tr>`;
+      }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada pengajuan yang cocok dengan filter.</td></tr>`;
 
       // 4. TABLE KAS BULANAN
       document.getElementById("tableKasBody").innerHTML = santriFiltered.map(s => {
@@ -1808,6 +1819,7 @@ async function handleLogin(e) {
                     <th class="py-2 px-3 font-bold">Status</th>
                     <th class="py-2 px-3 font-bold">Tanggal Bayar</th>
                     <th class="py-2 px-3 font-bold">Bukti</th>
+                    <th class="py-2 px-3 font-bold text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -1815,6 +1827,7 @@ async function handleLogin(e) {
                     const isLunas = String(k.status || "").toLowerCase() === "lunas";
                     const safeUrl = String(k.bukti_url || "").replace(/'/g, "\\'");
                     const safeNama = String(s.nama || "").replace(/'/g, "\\'");
+                    const safeBulan = String(k.bulan || "").replace(/'/g, "\\'");
                     const periode = `${k.bulan} ${k.tahun}`;
                     return `
                       <tr class="hover:bg-slate-50">
@@ -1834,6 +1847,14 @@ async function handleLogin(e) {
                               <span>Lihat</span>
                             </button>
                           ` : "-"}
+                        </td>
+                        <td class="py-2 px-3 text-right">
+                          ${!isLunas ? `
+                            <button type="button" onclick="event.stopPropagation(); tandaiKasLunasCepat(this, '${nisStr}', ${Number(k.tahun)}, '${safeBulan}', '${safeNama}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[11px] transition cursor-pointer shadow-2xs">
+                              <i class="fa-solid fa-check text-[10px]"></i>
+                              <span>Lunas</span>
+                            </button>
+                          ` : `<span class="text-[11px] font-semibold text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i>Terbayar</span>`}
                         </td>
                       </tr>
                     `;
@@ -1953,7 +1974,6 @@ async function handleLogin(e) {
 
     // --- AKSI POST KE GOOGLE APPS SCRIPT ---
     async function aksiTopup(id_topup, status) {
-      // Tandai agar tidak memicu notif/suara ulang saat refreshAllData()
       seenTopupAlertIds.add(String(id_topup || "").trim());
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
@@ -1966,10 +1986,42 @@ async function handleLogin(e) {
           })
         });
         const data = await res.json();
-        alert(data.message || "Status top-up diperbarui.");
+        alert(data.message || "Status pengajuan diperbarui.");
         refreshAllData();
       } catch (e) {
-        alert("Gagal memproses top-up.");
+        alert("Gagal memproses pengajuan.");
+      }
+    }
+
+    async function tandaiKasLunasCepat(btnEl, nis, tahun, bulan, nama) {
+      if (!confirm(`Tandai kas bulan ${bulan} ${tahun} untuk ${nama} sebagai LUNAS?`)) return;
+      const originalHtml = btnEl.innerHTML;
+      btnEl.disabled = true;
+      btnEl.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-[10px]"></i><span>Proses...</span>`;
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "updateKasBulanan",
+            nis: String(nis).trim(),
+            tahun: Number(tahun),
+            bulan: String(bulan).trim(),
+            status: "LUNAS"
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          refreshAllData();
+        } else {
+          alert(data.message || "Gagal memperbarui status kas.");
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+      } catch (err) {
+        alert("Gagal terhubung ke server.");
+        btnEl.disabled = false;
+        btnEl.innerHTML = originalHtml;
       }
     }
 
