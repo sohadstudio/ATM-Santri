@@ -100,7 +100,7 @@
         Sangu Pecil
       </h1>
       <p class="text-xs sm:text-sm text-nu-100/90 mt-2.5 leading-relaxed">
-        Pantau saldo, transaksi, dan kas bulanan santri dengan cepat dan transparan.
+        Pantau saldo, transaksi, dan syahriah santri dengan cepat dan transparan.
       </p>
     </div>
 
@@ -207,7 +207,7 @@
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
           <span class="font-extrabold text-xl tracking-tight text-white leading-tight">Sangu Pecil</span>
-          <span class="text-[11px] text-nu-100 font-semibold mt-0.5 leading-tight">ATM dan Uang Kas Santri</span>
+          <span class="text-[11px] text-nu-100 font-semibold mt-0.5 leading-tight">ATM dan Syahriah Santri</span>
           <span class="text-[10px] text-nu-300 font-medium mt-1 leading-tight">PPS. NU Raden Keunyep</span>
           <span class="text-[10px] text-nu-300 font-medium leading-tight">Tahun 2026-2027</span>
         </div>
@@ -233,7 +233,7 @@
           </button>
           <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-calendar-check w-4 text-center"></i>
-            <span>Uang Syahriah</span>
+            <span>Syahriah</span>
           </button>
         </nav>
       </div>
@@ -261,10 +261,10 @@
             </button>
             <div class="min-w-0">
               <h1 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
-                ATM &amp; Kas Santri Dashboard
+                ATM &amp; Syahriah Santri Dashboard
               </h1>
               <p id="pageSubtitle" class="text-xs text-slate-500 mt-0.5 truncate">
-                Pantau saldo santri, transaksi harian, pengajuan top-up, dan kas bulanan secara real-time.
+                Pantau saldo santri, transaksi harian, pengajuan setor tunai, dan syahriah secara real-time.
               </p>
             </div>
           </div>
@@ -280,7 +280,7 @@
               />
             </div>
 
-            <button id="btnNotifStatus" onclick="requestNotifPermissionManual()" class="p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0" title="Klik untuk Aktifkan Ringtone & Notif HP (Khusus Top-Up)">
+            <button id="btnNotifStatus" onclick="requestNotifPermissionManual()" class="p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0" title="Klik untuk Aktifkan Ringtone & Notif HP (Khusus Setor Tunai)">
               <i id="notifStatusIcon" class="fa-solid fa-bell-slash text-sm"></i>
             </button>
 
@@ -389,7 +389,7 @@
               </div>
             </div>
 
-            <!-- KPI 3: Total Tunggakan -->
+            <!-- KPI 3: Total Tagihan -->
             <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
@@ -399,25 +399,25 @@
                   0 Menunggu
                 </span>
               </div>
-              <div class="text-xs text-slate-500 font-medium">Total Tunggakan <span id="periodeTunggakanLabel" class="text-[11px] text-slate-400"></span></div>
+              <div class="text-xs text-slate-500 font-medium">Total Tagihan <span id="periodeTunggakanLabel" class="text-[11px] text-slate-400"></span></div>
               <div id="kpiTotalTunggakan" class="text-2xl font-extrabold text-slate-900 tracking-tight mt-1">Rp0</div>
               <div id="kpiPendingInfo" class="text-xs text-amber-600 font-semibold mt-3 flex items-center gap-1.5">
                 <i class="fa-solid fa-hourglass-half"></i>
-                <span>0 top-up menunggu</span>
+                <span>0 setor tunai menunggu</span>
               </div>
             </div>
 
-            <!-- KPI 4: Kas Bulanan Terkumpul -->
+            <!-- KPI 4: Syahriah Terkumpul -->
             <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700">
                   <i class="fa-solid fa-sack-dollar text-base"></i>
                 </div>
                 <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
-                  Kas Bulanan
+                  Syahriah
                 </span>
               </div>
-              <div class="text-xs text-slate-500 font-medium">Kas Lunas Terkumpul</div>
+              <div class="text-xs text-slate-500 font-medium">Syahriah Lunas Terkumpul</div>
               <div id="kpiKasLunas" class="text-2xl font-extrabold text-slate-900 tracking-tight mt-1">Rp0</div>
               <div id="kpiKasProgress" class="text-xs text-emerald-700 font-semibold mt-3 flex items-center gap-1.5">
                 <i class="fa-solid fa-check-circle"></i>
@@ -447,11 +447,11 @@
             <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Status Kas Bulanan</h2>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Status Syahriah</h2>
                   <p class="text-xs text-slate-500">Perbandingan Lunas vs Belum (s.d. bulan ini)</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-nu-50 text-nu-700">
-                  KasBulanan
+                  Syahriah
                 </span>
               </div>
               <div class="h-44 flex items-center justify-center">
@@ -497,7 +497,7 @@
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                   <i class="fa-solid fa-wallet text-nu-600"></i>
-                  <span>Pengajuan Top-Up &amp; Kas</span>
+                  <span>Pengajuan Setor Tunai &amp; Syahriah</span>
                 </h3>
                 <button onclick="switchSection('topup')" class="text-xs font-bold text-nu-700 hover:underline cursor-pointer">
                   Kelola &rarr;
@@ -513,7 +513,7 @@
         <!-- ==================== SECTION: DATA SANTRI ==================== -->
         <div id="section-santri" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Database Santri (Sheet: Santri)</h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Database Santri (Sheet: Data Santri)</h2>
             <button onclick="openSantriModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
               + Tambah Santri
             </button>
@@ -528,7 +528,7 @@
                   <th class="py-3 px-3 font-bold">Kelas Sekolah</th>
                   <th class="py-3 px-3 font-bold">Limit Harian</th>
                   <th class="py-3 px-3 font-bold">Saldo</th>
-                  <th class="py-3 px-3 font-bold">Tunggakan (s.d. Bulan Ini)</th>
+                  <th class="py-3 px-3 font-bold">Tagihan (s.d. Bulan Ini)</th>
                   <th class="py-3 px-3 font-bold">Status</th>
                 </tr>
               </thead>
@@ -559,9 +559,9 @@
           </div>
         </div>
 
-        <!-- ==================== SECTION: TOP-UP ==================== -->
+        <!-- ==================== SECTION: SETOR TUNAI ==================== -->
         <div id="section-topup" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-4">Daftar Pengajuan Top-Up &amp; Konfirmasi Kas (Sheet: TopUp)</h2>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 mb-4">Daftar Pengajuan Setor Tunai &amp; Konfirmasi Syahriah (Sheet: Setor Tunai)</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
@@ -581,15 +581,15 @@
           </div>
         </div>
 
-        <!-- ==================== SECTION: KAS BULANAN (ACCORDION PER SANTRI) ==================== -->
+        <!-- ==================== SECTION: SYAHRIAH (ACCORDION PER SANTRI) ==================== -->
         <div id="section-kas" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Kas Bulanan Santri (Sheet: KasBulanan)</h2>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Syahriah Santri (Sheet: Syahriah)</h2>
               <p class="text-[11px] text-slate-500 mt-0.5">Klik baris nama santri untuk membuka rincian tagihan &amp; klik tombol Lunas langsung.</p>
             </div>
             <button onclick="openKasModal()" class="px-3.5 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-xs font-bold cursor-pointer">
-              + Catat Pembayaran Kas
+              + Catat Pembayaran Syahriah
             </button>
           </div>
           <div class="overflow-x-auto">
@@ -601,7 +601,7 @@
                   <th class="py-3 px-3 font-bold">Kamar</th>
                   <th class="py-3 px-3 font-bold">Kelas Sekolah</th>
                   <th class="py-3 px-3 font-bold">Tagihan Lunas</th>
-                  <th class="py-3 px-3 font-bold">Tunggakan (s.d. Bulan Ini)</th>
+                  <th class="py-3 px-3 font-bold">Tagihan (s.d. Bulan Ini)</th>
                   <th class="py-3 px-3 font-bold text-right">Rincian Bulan</th>
                 </tr>
               </thead>
@@ -614,7 +614,7 @@
     </div>
   </div>
 
-  <!-- Toast Notifikasi Khusus Pengajuan Top-Up Baru -->
+  <!-- Toast Notifikasi Khusus Pengajuan Setor Tunai Baru -->
   <div id="alertToast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm w-full bg-white border-2 border-nu-600 rounded-2xl shadow-2xl p-4 flex items-start gap-3">
     <div class="w-10 h-10 rounded-xl bg-nu-100 text-nu-800 flex items-center justify-center shrink-0">
       <i class="fa-solid fa-wallet text-base"></i>
@@ -633,7 +633,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL PRATINJAU BUKTI PEMBAYARAN KAS ==================== -->
+  <!-- ==================== MODAL PRATINJAU BUKTI PEMBAYARAN SYAHRIAH ==================== -->
   <div id="modalBukti" onclick="if(event.target===this) closeBuktiModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -642,7 +642,7 @@
             <i class="fa-solid fa-image"></i>
           </div>
           <div class="truncate">
-            <h3 class="text-sm font-extrabold text-slate-900 truncate" id="buktiModalTitle">Bukti Pembayaran Kas</h3>
+            <h3 class="text-sm font-extrabold text-slate-900 truncate" id="buktiModalTitle">Bukti Pembayaran Syahriah</h3>
             <p class="text-[11px] text-slate-400 truncate" id="buktiModalSub">Pratinjau gambar lampiran</p>
           </div>
         </div>
@@ -655,7 +655,7 @@
         <img 
           id="buktiPreviewImg" 
           src="" 
-          alt="Bukti Transfer Kas" 
+          alt="Bukti Transfer Syahriah" 
           class="max-w-full max-h-[58vh] rounded-2xl object-contain shadow-md border border-slate-200 bg-white"
           onerror="handleBuktiImageError()"
         />
@@ -680,7 +680,7 @@
     </div>
   </div>
 
-<!-- ==================== MODAL STRUK BUKTI TRANSAKSI / KAS ==================== -->
+<!-- ==================== MODAL STRUK BUKTI TRANSAKSI / SYAHRIAH ==================== -->
   <div id="modalStrukAdmin" onclick="if(event.target===this) closeStrukAdminModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
@@ -705,7 +705,7 @@
         <div class="bg-white rounded-2xl p-4 text-xs text-slate-800 shadow-lg space-y-3">
           <div class="text-center border-b border-dashed border-slate-300 pb-3">
             <div class="font-cutepunch text-[26px] text-slate-950 leading-tight">Sangu Pecil</div>
-            <div class="text-[10.5px] text-slate-500 mt-0.5">Layanan Keuangan &amp; Pembayaran Kas Santri</div>
+            <div class="text-[10.5px] text-slate-500 mt-0.5">Layanan Keuangan &amp; Pembayaran Syahriah Santri</div>
             <div class="font-extrabold text-[11px] text-slate-900 mt-0.5">PPS. NU Raden Keunyeup</div>
           </div>
 
@@ -908,11 +908,11 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL CATAT KAS BULANAN ==================== -->
+  <!-- ==================== MODAL CATAT SYAHRIAH ==================== -->
   <div id="modalKas" onclick="if(event.target===this) closeKasModal()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-extrabold text-slate-900">Catat Kas Bulanan</h3>
+        <h3 class="text-base font-extrabold text-slate-900">Catat Pembayaran Syahriah</h3>
         <button onclick="closeKasModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="submitUpdateKas(event)" class="space-y-3 text-xs">
@@ -947,7 +947,7 @@
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeKasModal()" class="px-4 py-2 rounded-xl border border-slate-200 font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" id="btnSaveKas" class="px-4 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-bold cursor-pointer">Update Kas</button>
+          <button type="submit" id="btnSaveKas" class="px-4 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-bold cursor-pointer">Update Syahriah</button>
         </div>
       </form>
     </div>
@@ -994,7 +994,7 @@
     let trxChartInstance = null;
     let kasDonutInstance = null;
 
-    // --- NOTIFIKASI, RINGTONE & SUARA TTS KHUSUS PENGAJUAN TOP-UP ---
+    // --- NOTIFIKASI, RINGTONE & SUARA TTS KHUSUS PENGAJUAN SETOR TUNAI ---
     let seenTopupAlertIds = new Set();
     let isFirstTopupAlertSync = true;
     let audioCtx = null;
@@ -1010,11 +1010,11 @@
       if (isGranted) {
         btn.className = "p-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer shrink-0";
         icon.className = "fa-solid fa-bell text-sm";
-        btn.title = "Ringtone & Notif HP Aktif (Khusus Top-Up)";
+        btn.title = "Ringtone & Notif HP Aktif (Khusus Setor Tunai)";
       } else {
         btn.className = "p-2.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer shrink-0";
         icon.className = "fa-solid fa-bell-slash text-sm";
-        btn.title = "Klik untuk Aktifkan Ringtone & Notif HP (Khusus Top-Up)";
+        btn.title = "Klik untuk Aktifkan Ringtone & Notif HP (Khusus Setor Tunai)";
       }
     }
 
@@ -1174,13 +1174,13 @@
       if (newlyArrived.length > 0) {
         const first = newlyArrived[0];
         const isKas = String(first.id_topup || "").toUpperCase().startsWith("KAS-");
-        const labelJenis = isKas ? "Pembayaran Kas" : "Top-up";
+        const labelJenis = isKas ? "Pembayaran Syahriah" : "Setor Tunai";
         const msg = newlyArrived.length === 1
           ? `${labelJenis} baru dari ${first.nama} (${first.nis}) sebesar ${formatRp(first.nominal)} (${first.metode || "-"}).`
           : `Ada ${newlyArrived.length} pengajuan baru! Terbaru: ${first.nama} (${formatRp(first.nominal)}).`;
 
         const voiceText = newlyArrived.length === 1
-          ? `Pengajuan ${isKas ? "pembayaran kas" : "top up"} baru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`
+          ? `Pengajuan ${isKas ? "pembayaran syahriah" : "setor tunai"} baru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`
           : `Ada ${newlyArrived.length} pengajuan baru. Terbaru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`;
 
         playTopupRingtone(() => speakTopupAlert(voiceText));
@@ -1206,7 +1206,7 @@
       if (j.includes("tarik")) {
         return "bg-red-50 text-red-700 border border-red-200";
       }
-      if (j.includes("kas")) {
+      if (j.includes("kas") || j.includes("syahriah")) {
         return "bg-sky-50 text-sky-700 border border-sky-200";
       }
       return "bg-nu-50 text-nu-800 border border-nu-200";
@@ -1427,7 +1427,7 @@
       location.reload();
     }
 
-    // --- POP-UP PRATINJAU BUKTI PEMBAYARAN KAS ---
+    // --- POP-UP PRATINJAU BUKTI PEMBAYARAN SYAHRIAH ---
     function convertDriveUrlToDirectImage(url) {
       const cleanUrl = String(url || "").trim();
       const fileIdMatch = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1442,7 +1442,7 @@
       const fallback = document.getElementById("buktiFallbackBox");
       const origLink = document.getElementById("buktiOriginalLink");
 
-      document.getElementById("buktiModalTitle").textContent = `Bukti Kas - ${nama}`;
+      document.getElementById("buktiModalTitle").textContent = `Bukti Syahriah - ${nama}`;
       document.getElementById("buktiModalSub").textContent = `Periode ${periode}`;
       origLink.href = url;
 
@@ -1741,7 +1741,7 @@ function renderAllViews() {
       document.getElementById("kpiCountTrx").innerHTML = `<i class="fa-solid fa-receipt"></i><span>${trxAllSearch.length} transaksi tercatat</span>`;
 
       document.getElementById("kpiTotalTunggakan").textContent = formatRp(totalTunggakan);
-      document.getElementById("kpiPendingInfo").innerHTML = `<i class="fa-solid fa-hourglass-half"></i><span>${pendingTopup.length} pengajuan menunggu</span>`;
+      document.getElementById("kpiPendingInfo").innerHTML = `<i class="fa-solid fa-hourglass-half"></i><span>${pendingTopup.length} setor tunai menunggu</span>`;
       document.getElementById("badgeTopupCount").textContent = `${pendingTopup.length} Menunggu`;
 
       const badgeNav = document.getElementById("badgePendingTopup");
@@ -1798,7 +1798,7 @@ function renderAllViews() {
             <div class="min-w-0">
               <div class="font-bold text-slate-800 truncate">
                 ${tp.nama}
-                ${isKas ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[9px] font-bold">Bayar Kas</span>` : ""}
+                ${isKas ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[9px] font-bold">Bayar Syahriah</span>` : ""}
               </div>
               <div class="text-[11px] text-slate-400 truncate">${tp.metode} • ${formatRp(tp.nominal)}${tp.catatan ? " • " + tp.catatan : ""}</div>
             </div>
@@ -1855,7 +1855,7 @@ function renderAllViews() {
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada riwayat transaksi yang cocok dengan filter.</td></tr>`;
 
-      // 3. TABLE TOP-UP & KONFIRMASI KAS
+      // 3. TABLE SETOR TUNAI & KONFIRMASI SYAHRIAH
       document.getElementById("tableTopupBody").innerHTML = topupFiltered.map(tp => {
         const st = String(tp.status || "").toUpperCase();
         const isPending = st === "MENUNGGU" || st === "PROSES";
@@ -1869,7 +1869,7 @@ function renderAllViews() {
             <td class="py-2.5 px-3">
               <div class="flex items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isKas ? "bg-sky-50 text-sky-700 border border-sky-200" : "bg-nu-50 text-nu-800 border border-nu-200"}">
-                  ${isKas ? "Bayar Syahriah" : "Top-Up Saldo"}
+                  ${isKas ? "Bayar Syahriah" : "Setor Tunai Saldo"}
                 </span>
                 ${tp.catatan ? `<span class="text-[11px] text-slate-500 truncate max-w-[180px]" title="${tp.catatan}">${tp.catatan}</span>` : ""}
               </div>
@@ -1887,7 +1887,7 @@ function renderAllViews() {
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada pengajuan yang cocok dengan filter.</td></tr>`;
 
-      // 4. TABLE KAS BULANAN
+      // 4. TABLE SYAHRIAH
       document.getElementById("tableKasBody").innerHTML = santriFiltered.map(s => {
         const nisStr = String(s.nis || "").trim();
         const isOpen = expandedKasNis.has(nisStr);
@@ -1909,10 +1909,10 @@ function renderAllViews() {
           <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-3 sm:p-4 my-1">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <span class="text-[11px] font-extrabold text-nu-900">
-                <i class="fa-solid fa-calendar-days mr-1 text-nu-600"></i> Rincian Kas Bulanan — ${s.nama} (${nisStr})
+                <i class="fa-solid fa-calendar-days mr-1 text-nu-600"></i> Rincian Syahriah — ${s.nama} (${nisStr})
               </span>
               <button type="button" onclick="event.stopPropagation(); openKasModalWithData('${nisStr}')" class="px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[11px] cursor-pointer">
-                + Update Kas Santri Ini
+                + Update Syahriah Santri Ini
               </button>
             </div>
             <div class="overflow-x-auto bg-white rounded-xl border border-slate-200/70">
@@ -1974,7 +1974,7 @@ function renderAllViews() {
               </table>
             </div>
           </div>
-        ` : `<div class="p-4 text-center text-slate-400 bg-slate-50 rounded-xl my-1">Belum ada catatan tagihan bulanan untuk santri ini.</div>`;
+        ` : `<div class="p-4 text-center text-slate-400 bg-slate-50 rounded-xl my-1">Belum ada catatan tagihan syahriah untuk santri ini.</div>`;
 
         return `
           <tr onclick="toggleKasRow('${nisStr}')" class="hover:bg-nu-50/60 transition cursor-pointer ${isOpen ? "bg-nu-50/40" : ""}">
@@ -2105,7 +2105,7 @@ function renderAllViews() {
     }
 
     async function tandaiKasLunasCepat(btnEl, nis, tahun, bulan, nama) {
-      if (!confirm(`Tandai kas bulan ${bulan} ${tahun} untuk ${nama} sebagai LUNAS?`)) return;
+      if (!confirm(`Tandai syahriah bulan ${bulan} ${tahun} untuk ${nama} sebagai LUNAS?`)) return;
       const originalHtml = btnEl.innerHTML;
       btnEl.disabled = true;
       btnEl.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-[10px]"></i><span>Proses...</span>`;
@@ -2125,7 +2125,7 @@ function renderAllViews() {
         if (data.ok) {
           refreshAllData();
         } else {
-          alert(data.message || "Gagal memperbarui status kas.");
+          alert(data.message || "Gagal memperbarui status syahriah.");
           btnEl.disabled = false;
           btnEl.innerHTML = originalHtml;
         }
@@ -2179,7 +2179,7 @@ function pisahTanggalDanJam(waktuStr) {
     function formatNominalStruk(jenis, nominal) {
       const n = Number(nominal || 0);
       const j = String(jenis || "").toUpperCase();
-      const isKeluar = j.includes("TARIK") || j.includes("BAYAR KAS") || j.includes("POTONG");
+      const isKeluar = j.includes("TARIK") || j.includes("BAYAR KAS") || j.includes("SYAHRIAH") || j.includes("POTONG");
       return (isKeluar && n > 0 ? "- " : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
     }
 function formatBulanKasStruk(val) {
@@ -2231,14 +2231,14 @@ function formatBulanKasStruk(val) {
       if (!t) return;
       const dt = pisahTanggalDanJam(t.waktu);
       const jenisUpper = String(t.jenis || "TRANSAKSI").toUpperCase();
-      const isKas = jenisUpper.includes("KAS");
+      const isKas = jenisUpper.includes("KAS") || jenisUpper.includes("SYAHRIAH");
       const rawBulan = Array.isArray(t.bulan_kas) ? t.bulan_kas : (t.bulan_kas || t.bulan || "-");
       const bulanLabel = formatBulanKasStruk(rawBulan);
       const detailRows = isKas
         ? [
-            { label: "Bulan Kas", val: bulanLabel },
+            { label: "Bulan Syahriah", val: bulanLabel },
             { label: "Metode", val: t.metode_bayar || "Potong Saldo" },
-            { label: "Bayar Kas", val: "Rp " + Number(t.nominal || 0).toLocaleString("id-ID") }
+            { label: "Bayar Syahriah", val: "Rp " + Number(t.nominal || 0).toLocaleString("id-ID") }
           ]
         : [
             { label: "Keterangan", val: t.catatan || t.keterangan || jenisUpper }
@@ -2251,7 +2251,7 @@ function formatBulanKasStruk(val) {
         nis: t.nis || "-",
         nama: t.nama || "-",
         petugas: t.petugas || "Admin",
-        subjudul: isKas ? "BAYAR KAS" : "RINCIAN TRANSAKSI",
+        subjudul: isKas ? "BAYAR SYAHRIAH" : "RINCIAN TRANSAKSI",
         detailRows,
         jenis: jenisUpper,
         nominal: formatNominalStruk(jenisUpper, t.nominal),
@@ -2273,7 +2273,7 @@ function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
         `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
       );
 
-// 2. Cari juga di dbState.transaksi berdasarkan id_trx dulu, lalu fallback ke nis + bulan kas
+// 2. Cari juga di dbState.transaksi berdasarkan id_trx dulu, lalu fallback ke nis + bulan syahriah
       const trxList = Array.isArray(dbState?.transaksi) ? dbState.transaksi : [];
       const targetId = String(kasMatch?.id_trx || "").trim();
 
@@ -2282,7 +2282,7 @@ function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
         if (targetId && tId === targetId) return true;
 
         const sameNis = String(t.nis || "").trim() === normNis;
-        const isKasTrx = String(t.jenis || "").toUpperCase().includes("KAS");
+        const isKasTrx = String(t.jenis || "").toUpperCase().includes("KAS") || String(t.jenis || "").toUpperCase().includes("SYAHRIAH");
         if (!sameNis || !isKasTrx) return false;
 
         const bulanArr = Array.isArray(t.bulan_kas)
@@ -2309,14 +2309,14 @@ function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
         nis: normNis || "-",
         nama: nama || "-",
         petugas: finalPetugas,
-        subjudul: "BAYAR KAS",
+        subjudul: "BAYAR SYAHRIAH",
         detailRows: [
-          { label: "Bulan Kas", val: periode || "-" },
+          { label: "Bulan Syahriah", val: periode || "-" },
           { label: "Status", val: "LUNAS" },
-          { label: "Bayar Kas", val: "Rp " + Number(nominal || 0).toLocaleString("id-ID") }
+          { label: "Bayar Syahriah", val: "Rp " + Number(nominal || 0).toLocaleString("id-ID") }
         ],
-        jenis: "Bayar Kas",
-        nominal: formatNominalStruk("BAYAR KAS", nominal),
+        jenis: "Bayar Syahriah",
+        nominal: formatNominalStruk("BAYAR SYAHRIAH", nominal),
         saldoAkhir: null
       });
     }
@@ -2559,7 +2559,7 @@ function cetakStrukAdmin() {
           refreshAllData();
         }
       } catch (err) {
-        alert("Gagal memperbarui kas bulanan.");
+        alert("Gagal memperbarui syahriah.");
       } finally {
         btn.disabled = false;
       }
