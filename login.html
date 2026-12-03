@@ -4,12 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#059669" />
-  <title>Portal Wali Santri</title>
+  <title>Portal Wali Santri - Sangu Pecil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
+    @font-face {
+      font-family: 'CutePunch';
+      src: url('https://raw.githubusercontent.com/sohadstudio/Assets/main/cutepunch.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --green-dark: #064e3b;
       --green-mid: #065f46;
@@ -34,28 +42,45 @@
     html,
     body {
       width: 100%;
-      min-height: 100dvh;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      height: 100dvh;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
       background: #065f46;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     button,
     input,
     select,
     textarea {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .hidden {
-      display: none !important;
+    /* ================= SLIDER WRAPPER ================= */
+    .viewport-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .slides-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slides-track.show-login {
+      transform: translateX(-50%);
     }
 
     /* ================= FULLSCREEN STEP 1: WELCOME ================= */
     .welcome-full {
-      width: 100%;
-      min-height: 100dvh;
+      width: 50%;
+      height: 100dvh;
+      overflow-y: auto;
       padding: calc(36px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));
       color: #ffffff;
       display: flex;
@@ -64,12 +89,10 @@
       align-items: center;
       text-align: center;
       position: relative;
-      overflow: hidden;
       background:
-        radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.38) 0%, transparent 48%),
         radial-gradient(circle at 82% 84%, rgba(6, 78, 59, 0.78) 0%, transparent 56%),
-        linear-gradient(155deg, #059669 0%, #065f46 58%, #064e3b 100%);
-      animation: fadeFull 0.25s ease;
+        linear-gradient(160deg, #059669 0%, #047857 58%, #065f46 100%);
     }
 
     .welcome-top {
@@ -81,35 +104,40 @@
     .welcome-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
+      justify-content: center;
+      padding: 6px 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
     }
 
     .welcome-heading {
-      font-size: clamp(28px, 6.5vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-family: 'CutePunch', 'Geist', sans-serif;
+      font-size: clamp(34px, 7.5vw, 46px);
+      font-weight: 400;
+      letter-spacing: 0.01em;
       line-height: 1.15;
       margin-bottom: 10px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     }
 
     .welcome-sub {
       font-size: clamp(13.5px, 2vw, 15px);
       line-height: 1.55;
       color: rgba(255, 255, 255, 0.92);
-      font-weight: 500;
+      font-weight: 400;
+      max-width: 340px;
+      margin: 0 auto;
     }
 
     .welcome-art {
       z-index: 2;
       width: 100%;
-      max-width: 320px;
-      margin: 18px auto;
+      max-width: 310px;
+      margin: 16px auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -117,15 +145,15 @@
 
     .welcome-art img {
       width: 100%;
-      max-height: 320px;
+      max-height: 310px;
       object-fit: contain;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.26));
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
     }
 
     .welcome-bottom {
       z-index: 2;
       width: 100%;
-      max-width: 380px;
+      max-width: 360px;
     }
 
     .btn-continue-white {
@@ -135,16 +163,15 @@
       border-radius: 16px;
       background: #ffffff;
       color: var(--green-dark);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15.5px;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
-      transition: transform 0.12s ease, background 0.16s ease;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+      transition: transform 0.14s ease, background 0.16s ease;
     }
 
     .btn-continue-white:hover {
@@ -152,26 +179,37 @@
     }
 
     .btn-continue-white:active {
-      transform: scale(0.99);
+      transform: scale(0.985);
     }
 
-    .welcome-foot {
-      margin-top: 14px;
+    .powered-brand {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.88);
       font-weight: 400;
+    }
+
+    .powered-brand img {
+      height: 16px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     /* ================= FULLSCREEN STEP 2: LOGIN WALI SANTRI ================= */
     .login-full {
-      width: 100%;
-      min-height: 100dvh;
+      width: 50%;
+      height: 100dvh;
+      overflow-y: auto;
       background: #ffffff;
       padding: calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      animation: fadeFull 0.25s ease;
     }
 
     .login-container {
@@ -183,23 +221,24 @@
     .login-topbar {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     .btn-back-pill {
       border: 1px solid var(--line);
       background: #f8fafc;
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
     .btn-back-pill:hover {
@@ -208,16 +247,26 @@
       border-color: transparent;
     }
 
+    .topbar-pesantren-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     .login-hero-mini {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .pesantren-logo-main {
       width: 82px;
       height: 82px;
       object-fit: contain;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .login-title {
@@ -225,23 +274,25 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .login-desc {
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.55;
+      max-width: 330px;
+      margin: 0 auto;
     }
 
     .field-group {
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .field-label {
       display: block;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--ink);
       margin-bottom: 6px;
     }
@@ -274,7 +325,6 @@
       border: none;
       background: transparent;
       padding: 13.5px 10px 13.5px 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14.5px;
       font-weight: 500;
       color: var(--ink);
@@ -301,15 +351,14 @@
     .forgot-row {
       display: flex;
       justify-content: flex-end;
-      margin: 4px 0 20px;
+      margin: 4px 0 22px;
     }
 
     .btn-forgot {
       border: none;
       background: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--green-main);
       cursor: pointer;
     }
@@ -325,7 +374,6 @@
       border-radius: 14px;
       background: linear-gradient(135deg, var(--green-main), var(--green-bright));
       color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
@@ -334,11 +382,11 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 12px 24px rgba(5, 150, 105, 0.25);
-      transition: transform 0.12s ease, filter 0.16s ease;
+      transition: transform 0.14s ease, filter 0.16s ease;
     }
 
     .btn-login-green:active {
-      transform: scale(0.99);
+      transform: scale(0.985);
     }
 
     .btn-login-green:disabled {
@@ -351,7 +399,7 @@
       padding: 12px 14px;
       border-radius: 14px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.45;
     }
 
@@ -378,157 +426,173 @@
       background: #16a34a;
       color: #ffffff;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
     }
 
     .page-footer {
       text-align: center;
-      font-size: 12px;
-      color: var(--muted);
       padding-top: 20px;
     }
 
-    @keyframes fadeFull {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+    .powered-brand.dark {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .powered-brand.dark img {
+      filter: brightness(0) saturate(100%) invert(24%) sepia(13%) saturate(750%) hue-rotate(176deg) brightness(94%) contrast(89%);
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <!-- LAYAR 1 FULLSCREEN: PEMBUKA HIJAU + STIKER SANGU PECIL -->
-  <section id="stepWelcome" class="welcome-full">
-    <div class="welcome-top">
-      <div class="welcome-badge">
-        <i class="fa-solid fa-mosque"></i> PPS. NU Raden Keunyeup
-      </div>
-      <h1 class="welcome-heading">Sangu Pecil</h1>
-      <p class="welcome-sub">Pantau saldo, transaksi, dan kas bulanan santri dengan cepat dan transparan.</p>
-    </div>
+  <div class="viewport-wrapper">
+    <div id="slidesTrack" class="slides-track">
+      <!-- LAYAR 1 FULLSCREEN: PEMBUKA HIJAU + ILUSTRASI SANTRI -->
+      <section id="stepWelcome" class="welcome-full">
+        <div class="welcome-top">
+          <div class="welcome-badge">PPS. NU Raden Keunyeup</div>
+          <h1 class="welcome-heading">Sangu Pecil</h1>
+          <p class="welcome-sub">Pantau saldo, transaksi, dan kas bulanan santri dengan cepat dan transparan.</p>
+        </div>
 
-    <div class="welcome-art">
-      <img
-        src="https://raw.githubusercontent.com/sohadstudio/sangupecil/main/sangupecil.png"
-        alt="Sangu Pecil"
-        onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png';"
-      />
-    </div>
+        <div class="welcome-art">
+          <img
+            src="https://raw.githubusercontent.com/sohadstudio/Assets/main/loginpertama.png"
+            alt="Sangu Pecil"
+            onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png';"
+          />
+        </div>
 
-    <div class="welcome-bottom">
-      <button id="btnLanjutkan" type="button" class="btn-continue-white">
-        Lanjutkan <i class="fa-solid fa-arrow-right"></i>
-      </button>
-      <div class="welcome-foot">Powered by Sohad Studio</div>
-    </div>
-  </section>
-
-  <!-- LAYAR 2 FULLSCREEN: FORM LOGIN WALI SANTRI -->
-  <section id="stepLogin" class="login-full hidden">
-    <div class="login-container">
-      <div class="login-topbar">
-        <button id="btnKembaliWelcome" type="button" class="btn-back-pill">
-          <i class="fa-solid fa-arrow-left"></i> Kembali
-        </button>
-      </div>
-
-      <div class="login-hero-mini">
-        <img
-          class="pesantren-logo-main"
-          src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png"
-          alt="Logo Pesantren Raden Keunyeup"
-        />
-        <h2 class="login-title">Selamat Datang</h2>
-        <p class="login-desc">Masuk menggunakan NIS dan PIN santri untuk mengakses layanan Sangu Pecil.</p>
-      </div>
-
-      <form id="formWaliLogin" autocomplete="on">
-        <div class="field-group">
-          <label class="field-label" for="waliNis">NIS Santri</label>
-          <div class="input-pill">
-            <span class="input-ico"><i class="fa-solid fa-id-card"></i></span>
-            <input
-              id="waliNis"
-              class="input-control"
-              type="text"
-              inputmode="numeric"
-              placeholder="Contoh: 2026001"
-              required
+        <div class="welcome-bottom">
+          <button id="btnLanjutkan" type="button" class="btn-continue-white">
+            Lanjutkan <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="powered-brand">
+            <span>Powered by</span>
+            <img
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sub%20Logo%20Sohad%20Studio%201%20(Putih).png"
+              alt="Sohad Studio"
             />
           </div>
         </div>
+      </section>
 
-        <div class="field-group">
-          <label class="field-label" for="waliPin">PIN Kartu Santri</label>
-          <div class="input-pill">
-            <span class="input-ico"><i class="fa-solid fa-lock"></i></span>
-            <input
-              id="waliPin"
-              class="input-control"
-              type="password"
-              inputmode="numeric"
-              maxlength="6"
-              placeholder="Masukkan PIN kartu santri"
-              required
-            />
-            <button id="toggleWaliPin" class="eye-toggle" type="button" aria-label="Tampilkan atau sembunyikan PIN">
-              <i class="fa-solid fa-eye"></i>
+      <!-- LAYAR 2 FULLSCREEN: FORM LOGIN WALI SANTRI -->
+      <section id="stepLogin" class="login-full">
+        <div class="login-container">
+          <div class="login-topbar">
+            <button id="btnKembaliWelcome" type="button" class="btn-back-pill">
+              <i class="fa-solid fa-arrow-left"></i> Kembali
             </button>
+            <div class="topbar-pesantren-badge">PPS. NU Raden Keunyeup</div>
+          </div>
+
+          <div class="login-hero-mini">
+            <img
+              class="pesantren-logo-main"
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png"
+              alt="Logo Pesantren Raden Keunyeup"
+            />
+            <h2 class="login-title">Assalamu'alaikum...</h2>
+            <p class="login-desc">Silahkan masuk dengan menggunakan NIS dan PIN Santri untuk mengakses layanan Sangu Pecil</p>
+          </div>
+
+          <form id="formWaliLogin" autocomplete="on">
+            <div class="field-group">
+              <label class="field-label" for="waliNis">NIS Santri</label>
+              <div class="input-pill">
+                <span class="input-ico"><i class="fa-solid fa-id-card"></i></span>
+                <input
+                  id="waliNis"
+                  class="input-control"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="Contoh: 2026001"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="waliPin">PIN Kartu Santri</label>
+              <div class="input-pill">
+                <span class="input-ico"><i class="fa-solid fa-lock"></i></span>
+                <input
+                  id="waliPin"
+                  class="input-control"
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="Masukkan PIN kartu santri"
+                  required
+                />
+                <button id="toggleWaliPin" class="eye-toggle" type="button" aria-label="Tampilkan atau sembunyikan PIN">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="forgot-row">
+              <button type="button" class="btn-forgot" onclick="openForgotPin()">Lupa PIN</button>
+            </div>
+
+            <button id="btnLoginWali" class="btn-login-green" type="submit">
+              <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Portal Wali
+            </button>
+          </form>
+
+          <div id="loginAlert" class="alert-box hidden">
+            <div id="loginAlertText"></div>
+            <a
+              id="waResetLink"
+              class="wa-reset-btn hidden"
+              href="https://wa.me/6285111311421?text=Assalamu%27alaikum%20Admin%2C%20saya%20wali%20santri%20ingin%20reset%20PIN%20ATM%20Santri."
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fa-brands fa-whatsapp"></i> Chat Admin WhatsApp
+            </a>
           </div>
         </div>
 
-        <div class="forgot-row">
-          <button type="button" class="btn-forgot" onclick="openForgotPin()">Lupa PIN</button>
-        </div>
-
-        <button id="btnLoginWali" class="btn-login-green" type="submit">
-          <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Portal Wali
-        </button>
-      </form>
-
-      <div id="loginAlert" class="alert-box hidden">
-        <div id="loginAlertText"></div>
-        <a
-          id="waResetLink"
-          class="wa-reset-btn hidden"
-          href="https://wa.me/6285111311421?text=Assalamu%27alaikum%20Admin%2C%20saya%20wali%20santri%20ingin%20reset%20PIN%20ATM%20Santri."
-          target="_blank"
-          rel="noopener"
-        >
-          <i class="fa-brands fa-whatsapp"></i> Chat Admin WhatsApp
-        </a>
-      </div>
+        <footer class="page-footer">
+          <div class="powered-brand dark">
+            <span>Powered by</span>
+            <img
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sub%20Logo%20Sohad%20Studio%201%20(Putih).png"
+              alt="Sohad Studio"
+            />
+          </div>
+        </footer>
+      </section>
     </div>
-
-    <footer class="page-footer">
-      Powered by Sohad Studio
-    </footer>
-  </section>
+  </div>
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
     const ADMIN_WA_NUMBER = '6285111311421';
 
-    const stepWelcome = document.getElementById('stepWelcome');
-    const stepLogin = document.getElementById('stepLogin');
+    const slidesTrack = document.getElementById('slidesTrack');
     const formWali = document.getElementById('formWaliLogin');
     const alertEl = document.getElementById('loginAlert');
     const alertTextEl = document.getElementById('loginAlertText');
     const waLinkEl = document.getElementById('waResetLink');
 
     document.getElementById('btnLanjutkan').addEventListener('click', () => {
-      stepWelcome.classList.add('hidden');
-      stepLogin.classList.remove('hidden');
-      setTimeout(() => document.getElementById('waliNis').focus(), 60);
+      slidesTrack.classList.add('show-login');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+      setTimeout(() => document.getElementById('waliNis').focus(), 460);
     });
 
     document.getElementById('btnKembaliWelcome').addEventListener('click', () => {
-      stepLogin.classList.add('hidden');
-      stepWelcome.classList.remove('hidden');
+      slidesTrack.classList.remove('show-login');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#059669');
     });
 
     function updateWaLinkWithNis() {
@@ -608,4 +672,4 @@
     });
   </script>
 </body>
-</html>
+</html
