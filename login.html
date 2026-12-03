@@ -98,7 +98,7 @@
     .welcome-top {
       z-index: 2;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
     }
 
     .welcome-badge {
@@ -125,11 +125,10 @@
     }
 
     .welcome-sub {
-      font-size: clamp(13.5px, 2vw, 15px);
+      font-size: clamp(13px, 2vw, 15px);
       line-height: 1.55;
       color: rgba(255, 255, 255, 0.92);
       font-weight: 400;
-      max-width: 340px;
       margin: 0 auto;
     }
 
@@ -281,7 +280,6 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.55;
-      max-width: 330px;
       margin: 0 auto;
     }
 
@@ -395,12 +393,38 @@
     }
 
     .alert-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
       font-size: 12.5px;
       font-weight: 500;
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+
+    .alert-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-close-alert {
+      border: none;
+      background: rgba(0, 0, 0, 0.06);
+      color: inherit;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-close-alert:hover {
+      background: rgba(0, 0, 0, 0.12);
     }
 
     .alert-box.err {
@@ -416,18 +440,28 @@
     }
 
     .wa-reset-btn {
-      margin-top: 10px;
-      display: inline-flex;
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 14px;
-      border-radius: 11px;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
       background: #16a34a;
       color: #ffffff;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .wa-reset-btn:hover {
+      background: #15803d;
+    }
+
+    .wa-reset-btn:active {
+      transform: scale(0.99);
     }
 
     .page-footer {
@@ -457,7 +491,7 @@
         <div class="welcome-top">
           <div class="welcome-badge">PPS. NU Raden Keunyeup</div>
           <h1 class="welcome-heading">Sangu Pecil</h1>
-          <p class="welcome-sub">Pantau saldo, transaksi, dan kas bulanan santri dengan cepat dan transparan.</p>
+          <p class="welcome-sub">Pantau saldo, transaksi, dan syahriah bulanan santri<br>dengan cepat dan transparan.</p>
         </div>
 
         <div class="welcome-art">
@@ -499,7 +533,7 @@
               alt="Logo Pesantren Raden Keunyeup"
             />
             <h2 class="login-title">Assalamu'alaikum...</h2>
-            <p class="login-desc">Silahkan masuk dengan menggunakan NIS dan PIN Santri untuk mengakses layanan Sangu Pecil</p>
+            <p class="login-desc">Silahkan masuk dengan menggunakan NIS dan PIN Santri<br>untuk mengakses layanan Sangu Pecil</p>
           </div>
 
           <form id="formWaliLogin" autocomplete="on">
@@ -547,7 +581,12 @@
           </form>
 
           <div id="loginAlert" class="alert-box hidden">
-            <div id="loginAlertText"></div>
+            <div class="alert-header">
+              <div id="loginAlertText"></div>
+              <button type="button" class="btn-close-alert" onclick="hideAlert()" aria-label="Tutup pemberitahuan">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
             <a
               id="waResetLink"
               class="wa-reset-btn hidden"
@@ -613,10 +652,10 @@
       alertEl.classList.remove('hidden');
     }
 
-    function hideAlert() {
+    window.hideAlert = function () {
       alertEl.classList.add('hidden');
       waLinkEl.classList.add('hidden');
-    }
+    };
 
     window.openForgotPin = function () {
       showAlert('Lupa PIN? Silakan hubungi pengurus pondok atau admin untuk bantuan reset PIN.', 'info', true);
@@ -672,4 +711,4 @@
     });
   </script>
 </body>
-</html
+</html>
