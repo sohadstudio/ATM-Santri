@@ -2134,47 +2134,30 @@
     }
 let lastRenderedTrxList = [];
 
-    function pisahTanggalDanJam(waktuStr) {
+function pisahTanggalDanJam(waktuStr) {
       const raw = String(waktuStr || "").trim();
-      const match = raw.match(/^(.*?)\s*(\([^)]+\))$/);
-      if (match) {
-        return { tanggal: match[1].trim(), jam: match[2].trim() };
-      }
-      return { tanggal: raw || "-", jam: "-" };
-    }
+      const match = raw.match(/^(.*?)\s*\(([^)]+)\)$/);
+      const rawTanggal = match ? match[1].trim() : raw;
+      const jam = match ? match[2].trim() : "-";
 
-    function formatNominalStruk(jenis, nominal) {
-      const n = Number(nominal || 0);
-      const j = String(jenis || "").toUpperCase();
-      const isKeluar = j.includes("TARIK") || j.includes("BAYAR KAS") || j.includes("POTONG");
-      return (isKeluar && n > 0 ? "-" : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
-    }
-function formatBulanKasStruk(val) {
-      if (Array.isArray(val)) {
-        return val.map(v => formatBulanKasStruk(v)).join(", ");
-      }
-      const raw = String(val || "").trim();
-      if (!raw || raw === "-") return "-";
+      const bulanAngka = {
+        januari: 1, februari: 2, maret: 3, april: 4, mei: 5, juni: 6,
+        juli: 7, agustus: 8, september: 9, oktober: 10, november: 11, desember: 12
+      };
 
-      const bulanIndo = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-      ];
-
-      const parsed = new Date(raw);
-      if (!isNaN(parsed.getTime()) && (/[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}/.test(raw) || raw.includes("GMT"))) {
-        return `${bulanIndo[parsed.getMonth()]} ${parsed.getFullYear()}`;
-      }
-
-      const ymd = raw.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?$/);
-      if (ymd) {
-        const idxBulan = Number(ymd[2]) - 1;
-        if (idxBulan >= 0 && idxBulan < 12) {
-          return `${bulanIndo[idxBulan]} ${ymd[1]}`;
+      const mTgl = rawTanggal.match(/^(?:([A-Za-z]+),\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+      let tanggal = rawTanggal || "-";
+      if (mTgl) {
+        const hari = mTgl[1] ? `${mTgl[1]}, ` : "";
+        const tgl = Number(mTgl[2]);
+        const bln = bulanAngka[mTgl[3].toLowerCase()];
+        const thn = mTgl[4];
+        if (bln) {
+          tanggal = `${hari}${tgl}/${bln}/${thn}`;
         }
       }
 
-      return raw;
+      return { tanggal, jam };
     }
     function bukaStrukTransaksiByIndex(idx) {
       const t = lastRenderedTrxList[idx];
