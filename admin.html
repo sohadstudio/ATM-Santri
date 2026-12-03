@@ -2133,24 +2133,38 @@
       }
     }
 let lastRenderedTrxList = [];
-
 function pisahTanggalDanJam(waktuStr) {
       const raw = String(waktuStr || "").trim();
-      const match = raw.match(/^(.*?)\s*\(([^)]+)\)$/);
-      const rawTanggal = match ? match[1].trim() : raw;
-      const jam = match ? match[2].trim() : "-";
+      if (!raw) return { tanggal: "-", jam: "-" };
 
-      const bulanAngka = {
+      // Pisahkan bagian waktu dalam tanda kurung di akhir, misal "(00.17 WIB)"
+      let rawTanggal = raw;
+      let jam = "-";
+      const parenMatch = raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+      if (parenMatch) {
+        rawTanggal = parenMatch[1].trim();
+        jam = parenMatch[2].trim() || "-";
+      } else {
+        // Cadangan bila formatnya "4 Desember 2026 00.17 WIB" tanpa tanda kurung
+        const jamMatch = raw.match(/\b(\d{1,2}[:.]\d{2}(?:\s*(?:WIB|WITA|WIT))?)\b/i);
+        if (jamMatch) {
+          jam = jamMatch[1].trim();
+          rawTanggal = raw.replace(jamMatch[0], "").replace(/[,\s-]+$/, "").trim();
+        }
+      }
+
+      const bulanMap = {
         januari: 1, februari: 2, maret: 3, april: 4, mei: 5, juni: 6,
         juli: 7, agustus: 8, september: 9, oktober: 10, november: 11, desember: 12
       };
 
-      const mTgl = rawTanggal.match(/^(?:([A-Za-z]+),\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+      // Cocokkan "Jumat, 4 Desember 2026" atau "4 Desember 2026"
+      const mTgl = rawTanggal.match(/^(?:([A-Za-z]+)\s*,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
       let tanggal = rawTanggal || "-";
       if (mTgl) {
-        const hari = mTgl[1] ? `${mTgl[1]}, ` : "";
+        const hari = mTgl[1] ? `${mTgl[1].trim()}, ` : "";
         const tgl = Number(mTgl[2]);
-        const bln = bulanAngka[mTgl[3].toLowerCase()];
+        const bln = bulanMap[String(mTgl[3] || "").toLowerCase()];
         const thn = mTgl[4];
         if (bln) {
           tanggal = `${hari}${tgl}/${bln}/${thn}`;
@@ -2159,6 +2173,7 @@ function pisahTanggalDanJam(waktuStr) {
 
       return { tanggal, jam };
     }
+
     function bukaStrukTransaksiByIndex(idx) {
       const t = lastRenderedTrxList[idx];
       if (!t) return;
@@ -2256,7 +2271,7 @@ function pisahTanggalDanJam(waktuStr) {
       m.classList.remove("flex");
     }
 
-function cetakStrukAdmin() {
+    function cetakStrukAdmin() {
       const content = document.getElementById("strukAdminPrintArea")?.innerHTML || "";
       const win = window.open("", "_blank", "width=360,height=640");
       if (!win) {
