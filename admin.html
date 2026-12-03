@@ -2273,9 +2273,9 @@ function formatBulanKasStruk(val) {
       m.classList.remove("flex");
     }
 
-    function cetakStrukAdmin() {
+   function cetakStrukAdmin() {
       const content = document.getElementById("strukAdminPrintArea")?.innerHTML || "";
-      const win = window.open("", "_blank", "width=340,height=640");
+      const win = window.open("", "_blank", "width=360,height=640");
       if (!win) {
         window.print();
         return;
@@ -2287,30 +2287,87 @@ function formatBulanKasStruk(val) {
           <meta charset="UTF-8" />
           <title>Cetak Struk Sangu Pecil</title>
           <style>
-          @font-face {
+            @font-face {
               font-family: 'CutePunch';
               src: url('https://raw.githubusercontent.com/sohadstudio/Assets/main/cutepunch.woff2') format('woff2');
               font-weight: normal;
               font-style: normal;
               font-display: swap;
             }
+            @page {
+              size: 58mm auto;
+              margin: 2mm;
+            }
+            * {
+              box-sizing: border-box;
+            }
+            body {
+              width: 54mm;
+              margin: 0 auto;
+              padding: 4px;
+              font-family: Arial, sans-serif;
+              color: #0f172a;
+              font-size: 10px;
+              line-height: 1.35;
+              background: #ffffff;
+            }
             .font-cutepunch {
               font-family: 'CutePunch', Arial, sans-serif;
+              font-size: 16px;
+              font-weight: 700;
+              letter-spacing: 0.3px;
             }
-            @page { size: 58mm auto; margin: 2mm; }
-            body { width: 54mm; margin: 0 auto; font-family: Arial, sans-serif; color: #0f172a; font-size: 10px; }
-            .flex { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 6px; margin-bottom: 6px; }
-            .col-span-2 { grid-column: span 2; }
             .text-center { text-align: center; }
             .text-right { text-align: right; }
             .font-bold, .font-extrabold { font-weight: 700; }
-            .hidden { display: none; }
-            img { display: none; }
+            .hidden { display: none !important; }
+            .flex {
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              gap: 6px;
+              margin-bottom: 3px;
+            }
+            .grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 3px 6px;
+              margin-bottom: 6px;
+            }
+            .col-span-2 {
+              grid-column: span 2;
+            }
+            .space-y-3 > * + *, .space-y-1 > * + * {
+              margin-top: 4px;
+            }
+            .border-b {
+              border-bottom: 1px dashed #94a3b8;
+              padding-bottom: 6px;
+              margin-bottom: 6px;
+            }
+            .border-t {
+              border-top: 1px dashed #94a3b8;
+              padding-top: 6px;
+              margin-top: 6px;
+            }
+            img {
+              display: none;
+            }
           </style>
         </head>
-        <body onload="window.print(); window.close();">
+        <body>
           ${content}
+          <script>
+            (async function () {
+              if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+              }
+              setTimeout(function () {
+                window.print();
+                window.close();
+              }, 150);
+            })();
+          <\/script>
         </body>
         </html>
       `);
