@@ -716,7 +716,7 @@
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] border-b border-dashed border-slate-300 pb-2.5">
             <div><span class="text-slate-400">Tanggal :</span> <strong id="strukAdminTanggal" class="text-slate-800">-</strong></div>
-            <div class="text-right"><span class="text-slate-400">Kasir :</span> <strong id="strukAdminPetugas" class="text-slate-800">-</strong></div>
+            <div class="text-right"><span id="strukAdminKasirLabel" class="text-slate-400">Kasir :</span> <strong id="strukAdminPetugas" class="text-slate-800">-</strong></div>
             <div><span class="text-slate-400">Waktu :</span> <strong id="strukAdminWaktu" class="text-slate-800">-</strong></div>
             <div class="text-right"><span class="text-slate-400">NIS :</span> <strong id="strukAdminNis" class="text-slate-800">-</strong></div>
             <div class="col-span-2 text-center mt-1.5">
@@ -2326,13 +2326,33 @@ function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
   });
 }
 
+function formatSumberStruk(petugasRaw) {
+      const raw = String(petugasRaw || "").trim();
+      const lower = raw.toLowerCase();
+      if (lower.includes("wali") || lower.includes("aplikasi") || lower.includes("app")) {
+        return {
+          label: "Sumber :",
+          value: "Aplikasi"
+        };
+      }
+      return {
+        label: "Kasir :",
+        value: raw || "Admin"
+      };
+    }
+
     function openStrukAdminModal(data) {
       document.getElementById("strukAdminId").textContent = data.id;
       document.getElementById("strukAdminTanggal").textContent = data.tanggal;
       document.getElementById("strukAdminWaktu").textContent = data.jam;
       document.getElementById("strukAdminNis").textContent = data.nis;
       document.getElementById("strukAdminNama").textContent = data.nama;
-      document.getElementById("strukAdminPetugas").textContent = data.petugas;
+
+      const sumberInfo = formatSumberStruk(data.petugas);
+      const labelKasirEl = document.getElementById("strukAdminKasirLabel");
+      if (labelKasirEl) labelKasirEl.textContent = sumberInfo.label;
+      document.getElementById("strukAdminPetugas").textContent = sumberInfo.value;
+
       document.getElementById("strukAdminSubjudul").textContent = data.subjudul || "RINCIAN TRANSAKSI";
       document.getElementById("strukAdminJenis").textContent = data.jenis;
       document.getElementById("strukAdminNominal").textContent = data.nominal;
