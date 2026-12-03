@@ -1096,7 +1096,7 @@
             <label class="f-label" for="topupMetode">Metode Pembayaran *</label>
             <select id="topupMetode" class="f-select" required>
               <option value="">Pilih Metode Pembayaran *</option>
-              <option value="Transfer Bank BSI">Transfer Bank BSI</option>
+              <option value="Transfer SeaBank">Transfer SeaBank</option>
               <option value="DANA / E-Wallet">DANA / E-Wallet</option>
               <option value="QRIS">QRIS</option>
             </select>
@@ -1312,7 +1312,7 @@
           <label class="f-label" for="kasMetodeBayar">Metode Pembayaran *</label>
           <select id="kasMetodeBayar" class="f-select" required>
             <option value="Potong Saldo Sangu Pecil">Potong Saldo Sangu Pecil</option>
-            <option value="Transfer Bank BSI">Transfer Bank BSI</option>
+            <option value="Transfer SeaBank">Transfer SeaBank</option>
             <option value="DANA / E-Wallet">DANA / E-Wallet</option>
             <option value="QRIS">QRIS</option>
           </select>
@@ -1710,9 +1710,9 @@
         return;
       }
 
-      var NO_REK_BSI = '7315607552';
-      var NAMA_BSI   = 'Shofwatul Hady';
-      var LOGO_BSI   = 'https://upload.wikimedia.org/wikipedia/commons/a/a0/Bank_Syariah_Indonesia.svg';
+      var NO_REK_SEABANK = '901887653310';
+      var NAMA_SEABANK   = 'Abdul Hadi';
+      var LOGO_SEABANK   = 'https://upload.wikimedia.org/wikipedia/commons/a/ac/SeaBank.svg';
 
       var NO_DANA    = '083188447687';
       var NAMA_DANA  = 'Abdul Hadi';
@@ -1728,21 +1728,21 @@
 
       infoBox.classList.remove('hidden');
 
-      if (method === 'Transfer Bank BSI') {
+     if (method === 'Transfer SeaBank') {
         infoBox.innerHTML =
-          '<h4>Transfer Bank BSI</h4>' +
+          '<h4>Transfer SeaBank</h4>' +
           '<div style="margin:8px 0; padding:10px 12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px;">' +
             '<div style="display:flex; align-items:center; gap:10px; min-width:0;">' +
               '<div style="width:52px; height:36px; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; display:flex; align-items:center; justify-content:center; padding:4px; flex-shrink:0;">' +
-                '<img src="' + LOGO_BSI + '" alt="BSI" style="max-width:100%; max-height:100%; object-fit:contain; margin:0; display:block;"/>' +
+                '<img src="' + LOGO_SEABANK + '" alt="SeaBank" style="max-width:100%; max-height:100%; object-fit:contain; margin:0; display:block;"/>' +
               '</div>' +
               '<div style="min-width:0;">' +
-                '<div style="font-size:11px; color:#64748b;">Nomor Rekening BSI</div>' +
-                '<div style="font-size:13.5px; font-weight:800; color:#0f172a; letter-spacing:0.3px;">' + NO_REK_BSI + '</div>' +
-                '<div style="font-size:11px; color:#334155;">a.n. <strong>' + NAMA_BSI + '</strong></div>' +
+                '<div style="font-size:11px; color:#64748b;">Nomor Rekening SeaBank</div>' +
+                '<div style="font-size:13.5px; font-weight:800; color:#0f172a; letter-spacing:0.3px;">' + NO_REK_SEABANK + '</div>' +
+                '<div style="font-size:11px; color:#334155;">a.n. <strong>' + NAMA_SEABANK + '</strong></div>' +
               '</div>' +
             '</div>' +
-            '<button type="button" class="btn-salin-bayar" data-copy="' + NO_REK_BSI + '" style="background:#111111; color:#ffffff; border:none; padding:7px 12px; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">Salin</button>' +
+            '<button type="button" class="btn-salin-bayar" data-copy="' + NO_REK_SEABANK + '" style="background:#111111; color:#ffffff; border:none; padding:7px 12px; border-radius:7px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0;">Salin</button>' +
           '</div>' +
           rincianAdminHtml +
           '<p>Nominal pembayaran: <strong>' + formatRp(totalBayar) + '</strong>. Konfirmasi bukti transfer ke pengurus setelah mengirim pengajuan.</p>';
@@ -2084,7 +2084,7 @@
       const nominalVal = Number(document.getElementById('topupNominal').value || 0);
       const biayaAdminVal = hitungBiayaAdminTopup(nominalVal);
       const totalBayarVal = nominalVal + biayaAdminVal;
-      const metodeVal = document.getElementById('topupMetode').value || 'Transfer Bank BSI';
+      const metodeVal = document.getElementById('topupMetode').value || 'Transfer SeaBank';
       const catatanVal = document.getElementById('topupCatatan').value.trim();
 
       const nominalText = nominalVal > 0 ? formatRp(nominalVal) : '(belum diisi)';
