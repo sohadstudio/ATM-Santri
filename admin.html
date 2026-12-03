@@ -2262,64 +2262,69 @@ function formatBulanKasStruk(val) {
     }
 
 function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
-      const dt = pisahTanggalDanJam(tanggalBayar);
-      const normNis = String(nis || "").trim();
-      const normPeriode = String(periode || "").trim().toLowerCase();
+  const dt = pisahTanggalDanJam(tanggalBayar);
+  const normNis = String(nis || "").trim();
+  const normPeriode = String(periode || "").trim().toLowerCase();
 
-      // 1. Cari id_trx dari dbState.kas_bulanan
-      const kasList = Array.isArray(dbState?.kas_bulanan) ? dbState.kas_bulanan : [];
-      const kasMatch = kasList.find(k =>
-        String(k.nis || "").trim() === normNis &&
-        `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
-      );
+  const kasList = Array.isArray(dbState?.kas_bulanan) ? dbState.kas_bulanan : [];
+  const kasMatch = kasList.find(k =>
+    String(k.nis || "").trim() === normNis &&
+    `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
+  );
 
-// 2. Cari juga di dbState.transaksi berdasarkan id_trx dulu, lalu fallback ke nis + bulan syahriah
-      const trxList = Array.isArray(dbState?.transaksi) ? dbState.transaksi : [];
-      const targetId = String(kasMatch?.id_trx || "").trim();
+  const trxList = Array.isArray(dbState?.transaksi) ? dbState.transaksi : [];
+  const targetId = String(kasMatch?.id_trx || "").trim();
 
-      const trxMatch = trxList.find(t => {
-        const tId = String(t.id_trx || "").trim();
-        if (targetId && tId === targetId) return true;
+  const trxMatch = trxList.find(t => {
+    const tId = String(t.id_trx || "").trim();
+    if (targetId && tId === targetId) return true;
 
-        const sameNis = String(t.nis || "").trim() === normNis;
-        const isKasTrx = String(t.jenis || "").toUpperCase().includes("KAS") || String(t.jenis || "").toUpperCase().includes("SYAHRIAH");
-        if (!sameNis || !isKasTrx) return false;
+    const sameNis = String(t.nis || "").trim() === normNis;
+    const isKasTrx =
+      String(t.jenis || "").toUpperCase().includes("KAS") ||
+      String(t.jenis || "").toUpperCase().includes("SYAHRIAH");
+    if (!sameNis || !isKasTrx) return false;
 
-        const bulanArr = Array.isArray(t.bulan_kas)
-          ? t.bulan_kas
-          : String(t.bulan_kas || "").split(",");
+    const rawBulan = Array.isArray(t.bulan_kas)
+      ? t.bulan_kas.join(",")
+      : String(t.bulan_kas || t.bulan || t.catatan || "");
+    const formattedBulan = formatBulanKasStruk(rawBulan).toLowerCase();
 
-        return bulanArr.some(b => String(b || "").trim().toLowerCase() === normPeriode);
-      });
+    return (
+      formattedBulan.includes(normPeriode) ||
+      rawBulan.toLowerCase().includes(normPeriode)
+    );
+  });
 
-      const finalIdTrx =
-        String(kasMatch?.id_trx || "").trim() ||
-        String(trxMatch?.id_trx || "").trim() ||
-        `KAS-${normNis}-${String(periode || "").replace(/\s+/g, "").toUpperCase()}`;
+  // Prioritaskan ID Trx asli (dari kasMatch atau trxMatch)
+  const finalIdTrx =
+    String(kasMatch?.id_trx || "").trim() ||
+    String(trxMatch?.id_trx || "").trim() ||
+    "-";
 
-      const finalPetugas =
-        String(trxMatch?.petugas || "").trim() ||
-        currentUser?.nama_lengkap ||
-        "Pengurus";
+  const finalPetugas =
+    String(trxMatch?.petugas || "").trim() ||
+    currentUser?.nama_lengkap ||
+    "Pengurus";
 
-      openStrukAdminModal({
-        id: finalIdTrx,
-        tanggal: dt.tanggal,
-        jam: dt.jam,
-        nis: normNis || "-",
-        nama: nama || "-",
-        petugas: finalPetugas,
-        subjudul: "BAYAR SYAHRIAH",
-        detailRows: [
-          { label: "Bulan Syahriah", val: periode || "-" },
-          { label: "Status", val: "LUNAS" },
-          { label: "Bayar Syahriah", val: "Rp " + Number(nominal || 0).toLocaleString("id-ID") }
-        ],
-        jenis: "Bayar Syahriah",
-        nominal: formatNominalStruk("BAYAR SYAHRIAH", nominal),
-        saldoAkhir: null
-      });
-    }
+  openStrukAdminModal({
+    id: finalIdTrx,
+    tanggal: dt.tanggal,
+    jam: dt.jam,
+    nis: normNis || "-",
+    nama: nama || "-",
+    petugas: finalPetugas,
+    subjudul: "BAYAR SYAHRIAH",
+    detailRows: [
+      { label: "Bulan Syahriah", val: periode || "-" },
+      { label: "Status", val: "LUNAS" },
+      { label: "Bayar Syahriah", val: "Rp " + Number(nominal || 0).toLocaleString("id-ID") }
+    ],
+    jenis: "Bayar Syahriah",
+    nominal: formatNominalStruk("BAYAR SYAHRIAH", nominal),
+    saldoAkhir: null
+  });
+}
 
     function openStrukAdminModal(data) {
       document.getElementById("strukAdminId").textContent = data.id;
