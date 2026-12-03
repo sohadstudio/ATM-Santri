@@ -53,6 +53,17 @@
 </script>
 
 <style>
+  @font-face {
+  font-family: 'CutePunch';
+  src: url('https://raw.githubusercontent.com/sohadstudio/Assets/main/cutepunch.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-cutepunch {
+  font-family: 'CutePunch', 'Geist', sans-serif;
+}
   body {
     font-family: 'Geist', sans-serif;
     background-color: #f4f7f5;
@@ -701,12 +712,12 @@
           <div class="text-center border-b border-dashed border-slate-300 pb-3">
             <img
               id="strukAdminLogo"
-              src="https://raw.githubusercontent.com/sohadstudio/sangupecil/main/sangupecil.png"
+              src="https://raw.githubusercontent.com/sohadstudio/Assets/main/sangupecil.png"
               alt="Logo Sangu Pecil"
               class="w-12 h-12 mx-auto object-contain mb-1.5"
               onerror="this.style.display='none'"
             />
-            <div class="font-extrabold text-base text-slate-950 leading-tight">Sangu Pecil</div>
+            <div class="font-cutepunch text-lg text-slate-950 leading-tight">Sangu Pecil</div>
             <div class="text-[10.5px] text-slate-500 mt-0.5">Layanan Keuangan &amp; Pembayaran Kas Santri</div>
             <div class="font-extrabold text-[11px] text-slate-900 mt-0.5">PPS. NU Raden Keunyeup</div>
           </div>
@@ -2276,6 +2287,16 @@ function formatBulanKasStruk(val) {
           <meta charset="UTF-8" />
           <title>Cetak Struk Sangu Pecil</title>
           <style>
+          @font-face {
+              font-family: 'CutePunch';
+              src: url('https://raw.githubusercontent.com/sohadstudio/Assets/main/cutepunch.woff2') format('woff2');
+              font-weight: normal;
+              font-style: normal;
+              font-display: swap;
+            }
+            .font-cutepunch {
+              font-family: 'CutePunch', Arial, sans-serif;
+            }
             @page { size: 58mm auto; margin: 2mm; }
             body { width: 54mm; margin: 0 auto; font-family: Arial, sans-serif; color: #0f172a; font-size: 10px; }
             .flex { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
