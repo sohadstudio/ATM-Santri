@@ -1675,7 +1675,7 @@
       });
     }
 
-    function renderAllViews() {
+function renderAllViews() {
       const q = (document.getElementById("globalSearch")?.value || "").toLowerCase().trim();
       const fKamar = document.getElementById("filterKamar")?.value || "ALL";
       const fKelas = document.getElementById("filterKelas")?.value || "ALL";
@@ -1690,21 +1690,37 @@
       const santriAllSearch = getFilteredSantri(true);
 
       const trxAllSearch = dbState.transaksi.filter(t =>
-        !q || String(t.nis).includes(q) || String(t.nama).toLowerCase().includes(q) || String(t.jenis).toLowerCase().includes(q)
+        !q ||
+        String(t.id_trx || "").toLowerCase().includes(q) ||
+        String(t.nis).includes(q) ||
+        String(t.nama).toLowerCase().includes(q) ||
+        String(t.jenis).toLowerCase().includes(q) ||
+        String(t.petugas || "").toLowerCase().includes(q)
       );
       const trxFiltered = trxAllSearch.filter(t =>
         !hasDropdownFilter || allowedNisSet.has(String(t.nis).trim())
       );
 
       const topupAllSearch = dbState.topup.filter(tp =>
-        !q || String(tp.nis).includes(q) || String(tp.nama).toLowerCase().includes(q) || String(tp.status).toLowerCase().includes(q) || String(tp.catatan || "").toLowerCase().includes(q)
+        !q ||
+        String(tp.id_topup || "").toLowerCase().includes(q) ||
+        String(tp.nis).includes(q) ||
+        String(tp.nama).toLowerCase().includes(q) ||
+        String(tp.status).toLowerCase().includes(q) ||
+        String(tp.catatan || "").toLowerCase().includes(q) ||
+        String(tp.petugas || "").toLowerCase().includes(q)
       );
       const topupFiltered = topupAllSearch.filter(tp =>
         !hasDropdownFilter || allowedNisSet.has(String(tp.nis).trim())
       );
 
       const kasAllSearch = dbState.kas_bulanan.filter(k =>
-        !q || String(k.nis).includes(q) || String(k.nama).toLowerCase().includes(q) || String(k.bulan).toLowerCase().includes(q)
+        !q ||
+        String(k.id_trx || "").toLowerCase().includes(q) ||
+        String(k.nis).includes(q) ||
+        String(k.nama).toLowerCase().includes(q) ||
+        String(k.bulan).toLowerCase().includes(q) ||
+        String(k.tahun || "").toLowerCase().includes(q)
       );
 
       const kasJatuhTempoAll = kasAllSearch.filter(k => isTagihanJatuhTempo(k));
