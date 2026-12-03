@@ -1397,13 +1397,13 @@
       return kelipatan * 2000;
     }
 
-    /* =====================================================================
+/* =====================================================================
        KONFIGURASI & GENERATOR QRIS DINAMIS + INFO REKENING (BSI / DANA / QRIS)
     ===================================================================== */
-    var QRIS_STATIS_SOHAD =
-      "00020101021126610016ID.CO.SHOPEE.WWW01189360091800242119780208242119780303UMI" +
-      "51440014ID.CO.QRIS.WWW0215ID10266420735340303UMI5204733853033605802ID" +
-      "5912Sohad Studio6009TANGERANG61051552062070703A016304A4F4";
+    var QRIS_STATIS_SANGU =
+      "00020101021126570011ID.DANA.WWW011893600915303746748402090374674840303UMI" +
+      "51440014ID.CO.QRIS.WWW0215ID10266507252490303UMI5204481453033605802ID" +
+      "5925Sangu Pecil (PPS. NU RK),6006Serang6105421956304D867";
 
     function hitungCRC16(str) {
       var crc = 0xFFFF;
@@ -1422,7 +1422,7 @@
     }
 
     function buatStringQRISDinamis(nominal) {
-      var qris = QRIS_STATIS_SOHAD.slice(0, -4);
+      var qris = QRIS_STATIS_SANGU.slice(0, -4);
       qris = qris.replace("010211", "010212");
 
       var nominalStr = Math.round(nominal).toString();
@@ -1434,7 +1434,7 @@
 
       return qrisBaru + hitungCRC16(qrisBaru);
     }
-
+    
     /* FUNGSI SALIN NOMOR REKENING / E-WALLET (ANTI GAGAL) */
     function salinKeClipboard(teks, onSukses) {
       var bersih = String(teks || '').replace(/[^0-9]/g, '');
@@ -1548,8 +1548,8 @@
           '<div id="' + cardWrapId + '">' +
             '<div style="position:relative; width:100%; max-width:300px; aspect-ratio: 715 / 1000; margin:0 auto; background-color:#ffffff; background-image:url(\'https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/background%20qris.png\'); background-size:100% 100%; background-position:center; background-repeat:no-repeat; border:1px solid #dcdcdc; border-radius:10px; box-sizing:border-box; overflow:hidden; text-align:center;">' +
               '<div style="position:absolute; top:14.5%; left:0; width:100%; line-height:1.25;">' +
-                '<div style="font-weight:800; font-size:16px; color:#000000; letter-spacing:0.3px;">SOHAD STUDIO</div>' +
-                '<div style="font-size:10px; color:#555555; margin-top:2px;">NMID: ID1026642073534</div>' +
+                '<div style="font-weight:800; font-size:16px; color:#000000; letter-spacing:0.3px;">SANGU PECIL (PPS. NU RK)/div>' +
+                '<div style="font-size:10px; color:#555555; margin-top:2px;">NMID: ID1026650725249</div>' +
                 '<div style="font-size:12.5px; color:#141414; margin-top:8px;">Nominal Tagihan: <b style="font-weight:800; font-size:14px; color:#000000;">Rp ' + angkaTotal.toLocaleString('id-ID') + '</b></div>' +
               '</div>' +
               '<div style="position:absolute; top:32.5%; left:50%; transform:translateX(-50%); width:66%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;">' +
@@ -1642,11 +1642,11 @@
             ctx.fillStyle = '#000000';
             ctx.textAlign = 'center';
             ctx.font = '800 38px ' + webFont;
-            ctx.fillText('SOHAD STUDIO', 357.5, 178);
+            ctx.fillText('SANGU PECIL (PPS. NU RK)', 357.5, 178);
 
             ctx.fillStyle = '#555555';
             ctx.font = '400 23px ' + webFont;
-            ctx.fillText('NMID: ID1026642073534', 357.5, 212);
+            ctx.fillText('NMID: ID1026650725249', 357.5, 212);
 
             var teksLabel = 'Nominal Tagihan: ';
             var teksNominal = 'Rp ' + angkaTotal.toLocaleString('id-ID');
@@ -1675,16 +1675,16 @@
             }
 
             var link = document.createElement('a');
-            link.download = 'QRIS-Sohad-Studio-Rp' + angkaTotal + '.png';
+            link.download = 'QRIS-SanguPecil-PPSRK-Rp' + angkaTotal + '.png';
             link.href = canvas.toDataURL('image/png');
             link.click();
 
-            btn.innerHTML = '⬇ Unduh QRIS';
+            btn.innerHTML = 'Unduh QRIS';
           };
 
           bgImg.onerror = function () {
             alert('Gagal memuat template gambar QRIS.');
-            btn.innerHTML = '⬇ Unduh QRIS';
+            btn.innerHTML = 'Unduh QRIS';
           };
         });
       }
@@ -1714,8 +1714,8 @@
       var NAMA_BSI   = 'Shofwatul Hady';
       var LOGO_BSI   = 'https://upload.wikimedia.org/wikipedia/commons/a/a0/Bank_Syariah_Indonesia.svg';
 
-      var NO_DANA    = '08158881421';
-      var NAMA_DANA  = 'Shofwatul Hady';
+      var NO_DANA    = '083188447687';
+      var NAMA_DANA  = 'Abdul Hadi';
       var LOGO_DANA  = 'https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/dana.png';
 
       var rincianAdminHtml = isTopup
