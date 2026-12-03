@@ -2138,15 +2138,41 @@ let lastRenderedTrxList = [];
       const isKeluar = j.includes("TARIK") || j.includes("BAYAR KAS") || j.includes("POTONG");
       return (isKeluar && n > 0 ? "-" : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
     }
+function formatBulanKasStruk(val) {
+      if (Array.isArray(val)) {
+        return val.map(v => formatBulanKasStruk(v)).join(", ");
+      }
+      const raw = String(val || "").trim();
+      if (!raw || raw === "-") return "-";
 
+      const bulanIndo = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+
+      const parsed = new Date(raw);
+      if (!isNaN(parsed.getTime()) && (/[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}/.test(raw) || raw.includes("GMT"))) {
+        return `${bulanIndo[parsed.getMonth()]} ${parsed.getFullYear()}`;
+      }
+
+      const ymd = raw.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?$/);
+      if (ymd) {
+        const idxBulan = Number(ymd[2]) - 1;
+        if (idxBulan >= 0 && idxBulan < 12) {
+          return `${bulanIndo[idxBulan]} ${ymd[1]}`;
+        }
+      }
+
+      return raw;
+    }
     function bukaStrukTransaksiByIndex(idx) {
       const t = lastRenderedTrxList[idx];
       if (!t) return;
       const dt = pisahTanggalDanJam(t.waktu);
       const jenisUpper = String(t.jenis || "TRANSAKSI").toUpperCase();
       const isKas = jenisUpper.includes("KAS");
-      const bulanLabel = Array.isArray(t.bulan_kas) ? t.bulan_kas.join(", ") : (t.bulan_kas || t.bulan || "-");
-
+      const rawBulan = Array.isArray(t.bulan_kas) ? t.bulan_kas : (t.bulan_kas || t.bulan || "-");
+      const bulanLabel = formatBulanKasStruk(rawBulan);
       const detailRows = isKas
         ? [
             { label: "Bulan Kas", val: bulanLabel },
