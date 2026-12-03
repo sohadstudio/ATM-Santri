@@ -2173,7 +2173,34 @@ function pisahTanggalDanJam(waktuStr) {
 
       return { tanggal, jam };
     }
+function formatBulanKasStruk(val) {
+      if (Array.isArray(val)) {
+        return val.map(v => formatBulanKasStruk(v)).filter(Boolean).join(", ") || "-";
+      }
+      const raw = String(val ?? "").trim();
+      if (!raw || raw === "-") return "-";
 
+      const bulanIndo = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+
+      const mIndo = raw.match(/^(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+(\d{4})$/i);
+      if (mIndo) {
+        const bln = mIndo[1].charAt(0).toUpperCase() + mIndo[1].slice(1).toLowerCase();
+        return `${bln} ${mIndo[2]}`;
+      }
+
+      const ymd = raw.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?$/);
+      if (ymd) {
+        const idxBulan = Number(ymd[2]) - 1;
+        if (idxBulan >= 0 && idxBulan < 12) {
+          return `${bulanIndo[idxBulan]} ${ymd[1]}`;
+        }
+      }
+
+      return raw;
+    }
     function bukaStrukTransaksiByIndex(idx) {
       const t = lastRenderedTrxList[idx];
       if (!t) return;
