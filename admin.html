@@ -2250,15 +2250,15 @@ function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
       const normNis = String(nis || "").trim();
       const normPeriode = String(periode || "").trim().toLowerCase();
 
-      // 1. Cari id_trx dari data Kas Bulanan yang sudah dimuat
-      const kasList = Array.isArray(window.allKasBulanan) ? window.allKasBulanan : (typeof allKasBulanan !== "undefined" ? allKasBulanan : []);
+      // 1. Cari id_trx dari dbState.kas_bulanan
+      const kasList = Array.isArray(dbState?.kas_bulanan) ? dbState.kas_bulanan : [];
       const kasMatch = kasList.find(k =>
         String(k.nis || "").trim() === normNis &&
         `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
       );
 
-      // 2. Cari juga di riwayat Transaksi (BAYAR KAS) sebagai pencocokan tambahan & ambil nama petugas asli
-      const trxList = Array.isArray(window.allTransaksi) ? window.allTransaksi : (typeof allTransaksi !== "undefined" ? allTransaksi : []);
+      // 2. Cari juga di dbState.transaksi (BAYAR KAS) sebagai pencocokan tambahan & ambil petugas/metode asli
+      const trxList = Array.isArray(dbState?.transaksi) ? dbState.transaksi : [];
       const trxMatch = trxList.find(t =>
         String(t.nis || "").trim() === normNis &&
         String(t.jenis || "").toUpperCase().includes("KAS") &&
