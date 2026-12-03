@@ -2173,6 +2173,12 @@ function pisahTanggalDanJam(waktuStr) {
 
       return { tanggal, jam };
     }
+    function formatNominalStruk(jenis, nominal) {
+      const n = Number(nominal || 0);
+      const j = String(jenis || "").toUpperCase();
+      const isKeluar = j.includes("TARIK") || j.includes("BAYAR KAS") || j.includes("POTONG");
+      return (isKeluar && n > 0 ? "- " : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
+    }
 function formatBulanKasStruk(val) {
       if (Array.isArray(val)) {
         return val.map(v => formatBulanKasStruk(v)).filter(Boolean).join(", ") || "-";
