@@ -2245,15 +2245,44 @@ function formatBulanKasStruk(val) {
       });
     }
 
-    function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
+function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
       const dt = pisahTanggalDanJam(tanggalBayar);
+      const normNis = String(nis || "").trim();
+      const normPeriode = String(periode || "").trim().toLowerCase();
+
+      // 1. Cari id_trx dari data Kas Bulanan yang sudah dimuat
+      const kasList = Array.isArray(window.allKasBulanan) ? window.allKasBulanan : (typeof allKasBulanan !== "undefined" ? allKasBulanan : []);
+      const kasMatch = kasList.find(k =>
+        String(k.nis || "").trim() === normNis &&
+        `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
+      );
+
+      // 2. Cari juga di riwayat Transaksi (BAYAR KAS) sebagai pencocokan tambahan & ambil nama petugas asli
+      const trxList = Array.isArray(window.allTransaksi) ? window.allTransaksi : (typeof allTransaksi !== "undefined" ? allTransaksi : []);
+      const trxMatch = trxList.find(t =>
+        String(t.nis || "").trim() === normNis &&
+        String(t.jenis || "").toUpperCase().includes("KAS") &&
+        Array.isArray(t.bulan_kas) &&
+        t.bulan_kas.some(b => String(b || "").trim().toLowerCase() === normPeriode)
+      );
+
+      const finalIdTrx =
+        String(kasMatch?.id_trx || "").trim() ||
+        String(trxMatch?.id_trx || "").trim() ||
+        `KAS-${normNis}-${String(periode || "").replace(/\s+/g, "").toUpperCase()}`;
+
+      const finalPetugas =
+        String(trxMatch?.petugas || "").trim() ||
+        currentUser?.nama_lengkap ||
+        "Pengurus";
+
       openStrukAdminModal({
-        id: `KAS-${nis}-${periode.replace(/\s+/g, "").toUpperCase()}`,
+        id: finalIdTrx,
         tanggal: dt.tanggal,
         jam: dt.jam,
-        nis: nis || "-",
+        nis: normNis || "-",
         nama: nama || "-",
-        petugas: currentUser?.nama_lengkap || "Pengurus",
+        petugas: finalPetugas,
         subjudul: "BAYAR KAS",
         detailRows: [
           { label: "Bulan Kas", val: periode || "-" },
