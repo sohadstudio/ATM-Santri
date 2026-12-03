@@ -1547,11 +1547,11 @@
           '</div>' +
           '<div id="' + cardWrapId + '">' +
             '<div style="position:relative; width:100%; max-width:300px; aspect-ratio: 715 / 1000; margin:0 auto; background-color:#ffffff; background-image:url(\'https://raw.githubusercontent.com/sohadstudio/assets/refs/heads/main/background%20qris.png\'); background-size:100% 100%; background-position:center; background-repeat:no-repeat; border:1px solid #dcdcdc; border-radius:10px; box-sizing:border-box; overflow:hidden; text-align:center;">' +
-              '<div style="position:absolute; top:14.5%; left:0; width:100%; line-height:1.25;">' +
-                '<div style="font-weight:800; font-size:16px; color:#000000; letter-spacing:0.3px;">SANGU PECIL (PPS. NU RK)/div>' +
-                '<div style="font-size:10px; color:#555555; margin-top:2px;">NMID: ID1026650725249</div>' +
-                '<div style="font-size:12.5px; color:#141414; margin-top:8px;">Nominal Tagihan: <b style="font-weight:800; font-size:14px; color:#000000;">Rp ' + angkaTotal.toLocaleString('id-ID') + '</b></div>' +
-              '</div>' +
+'<div style="position:absolute; top:14.5%; left:0; width:100%; line-height:1.25;">' +
+  '<div style="font-weight:800; font-size:15px; color:#000000; letter-spacing:0.2px;">SANGU PECIL (PPS. NU RK)</div>' +
+  '<div style="font-size:10px; color:#555555; margin-top:2px;">NMID: ID1026650725249</div>' +
+  '<div style="font-size:12.5px; color:#141414; margin-top:8px;">Nominal Tagihan: <b style="font-weight:800; font-size:14px; color:#000000;">Rp ' + angkaTotal.toLocaleString('id-ID') + '</b></div>' +
+'</div>' +
               '<div style="position:absolute; top:32.5%; left:50%; transform:translateX(-50%); width:66%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;">' +
                 '<div id="' + canvasId + '" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>' +
               '</div>' +
@@ -1639,14 +1639,14 @@
           bgImg.onload = function () {
             ctx.drawImage(bgImg, 0, 0, 715, 1000);
 
-            ctx.fillStyle = '#000000';
-            ctx.textAlign = 'center';
-            ctx.font = '800 38px ' + webFont;
-            ctx.fillText('SANGU PECIL (PPS. NU RK)', 357.5, 178);
+           ctx.fillStyle = '#000000';
+           ctx.textAlign = 'center';
+           ctx.font = '800 34px ' + webFont;
+           ctx.fillText('SANGU PECIL (PPS. NU RK)', 357.5, 178);
 
-            ctx.fillStyle = '#555555';
-            ctx.font = '400 23px ' + webFont;
-            ctx.fillText('NMID: ID1026650725249', 357.5, 212);
+           ctx.fillStyle = '#555555';
+           ctx.font = '400 23px ' + webFont;
+           ctx.fillText('NMID: ID1026650725249', 357.5, 212);
 
             var teksLabel = 'Nominal Tagihan: ';
             var teksNominal = 'Rp ' + angkaTotal.toLocaleString('id-ID');
