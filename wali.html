@@ -1330,7 +1330,7 @@
           <div id="kasQrisContainer" style="margin-top:10px;"></div>
         </div>
 
-        <div class="f-group">
+        <div id="kasCatatanGroup" class="f-group">
           <label class="f-label" for="kasCatatanBayar">Catatan / Link Bukti Transfer (Opsional)</label>
           <input id="kasCatatanBayar" class="f-input" type="text" placeholder="Contoh: Bayar syahriah bulan ini / link bukti" />
         </div>
@@ -1338,7 +1338,7 @@
         <button id="btnProsesBayarKas" type="submit" class="btn-primary">
           <i class="fa-solid fa-check-circle"></i> Bayar Syahriah Sekarang
         </button>
-        <p style="font-size: 11.5px; color: #475569; text-align: center; line-height: 1.45; margin-top: 12px; margin-bottom: 2px;">
+        <p id="kasWaHint" style="font-size: 11.5px; color: #475569; text-align: center; line-height: 1.45; margin-top: 12px; margin-bottom: 2px;">
             Silahkan konfirmasi transfer Anda ke pengurus dengan kirim bukti screenshot transfer Anda ke pengurus dengan klik <strong>Konfirmasi Pengurus</strong> di bawah.
           </p>
         <button id="btnWaKasPengurus" type="button" class="btn-wa-secondary">
@@ -1812,19 +1812,34 @@
       });
     }
 
-    function updateKasPaymentUI() {
-      renderPaymentMethodDetail({
-        selectId: 'kasMetodeBayar',
-        infoBoxId: 'kasPaymentInfo',
-        qrisContainerId: 'kasQrisContainer',
-        prefix: 'kas',
-        ctaLabel: 'Bayar Syahriah Sekarang',
-        withAdminFee: false,
-        getNominal: function () {
-          return Number((selectedKasItem && selectedKasItem.nominal) || 0);
-        }
-      });
+function updateKasPaymentUI() {
+  var metode = document.getElementById('kasMetodeBayar').value;
+  var isPotongSaldo = (metode === 'Potong Saldo Sangu Pecil');
+
+  var catatanGroup = document.getElementById('kasCatatanGroup');
+  var waHint = document.getElementById('kasWaHint');
+  var waBtn = document.getElementById('btnWaKasPengurus');
+
+  if (catatanGroup) catatanGroup.classList.toggle('hidden', isPotongSaldo);
+  if (waHint) waHint.classList.toggle('hidden', isPotongSaldo);
+  if (waBtn) waBtn.classList.toggle('hidden', isPotongSaldo);
+
+  if (isPotongSaldo) {
+    document.getElementById('kasCatatanBayar').value = '';
+  }
+
+  renderPaymentMethodDetail({
+    selectId: 'kasMetodeBayar',
+    infoBoxId: 'kasPaymentInfo',
+    qrisContainerId: 'kasQrisContainer',
+    prefix: 'kas',
+    ctaLabel: 'Bayar Syahriah Sekarang',
+    withAdminFee: false,
+    getNominal: function () {
+      return Number((selectedKasItem && selectedKasItem.nominal) || 0);
     }
+  });
+}
 
     document.getElementById('topupMetode').addEventListener('change', updateTopupPaymentUI);
     document.getElementById('topupNominal').addEventListener('input', function () {
