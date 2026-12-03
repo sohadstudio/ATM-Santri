@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Wali Santri</title>
+  <meta name="theme-color" content="#146c49" />
+  <title>Portal Wali Santri - Sangu Pecil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <!-- Library QRCode untuk generate QRIS Dinamis -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -26,6 +27,7 @@
   </script>
   <style>
     :root {
+      --green-header: #18724f;
       --green-dark: #0b4630;
       --green-card: #116244;
       --green-box: #0a462f;
@@ -46,6 +48,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body,
@@ -53,7 +56,7 @@
     input,
     select,
     textarea {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
@@ -235,20 +238,23 @@
       object-fit: contain;
     }
 
-    /* ================= CONTAINER UTAMA ================= */
-    .wali-container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 18px 16px 24px;
+    /* ================= STICKY TOP HEADER ================= */
+    .sticky-header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, #1b7854 0%, #146646 100%);
+      box-shadow: 0 4px 14px rgba(11, 70, 48, 0.16);
     }
 
-    /* ================= TOP HEADER ================= */
     .top-header {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
     }
 
     .greet-text-wrap {
@@ -256,16 +262,16 @@
     }
 
     .greet-sub {
-      font-size: 13.5px;
-      color: #8b95a5;
-      font-weight: 500;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 400;
       margin-bottom: 2px;
     }
 
     .greet-name {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      color: #14181f;
+      color: #ffffff;
       letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
@@ -273,22 +279,33 @@
     }
 
     .header-status-pill {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: #336d57;
-      border: 1.5px solid #165940;
-      color: #ffffff;
-      font-size: 10.5px;
+      background: #ffffff;
+      border: none;
+      color: #166549;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       flex-shrink: 0;
-      margin-top: 4px;
       cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.12s ease;
+    }
+
+    .header-status-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= CONTAINER UTAMA ================= */
+    .wali-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
     }
 
     /* ================= KARTU UTAMA SANTRI & SALDO ================= */
@@ -296,13 +313,13 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 12% 18%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(6, 78, 59, 0.75) 0%, transparent 55%),
-        linear-gradient(135deg, #167550 0%, #0d5036 55%, #073322 100%);
+        radial-gradient(circle at 12% 18%, rgba(52, 211, 153, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(6, 78, 59, 0.72) 0%, transparent 55%),
+        linear-gradient(135deg, #167550 0%, #0d5036 58%, #083b27 100%);
       color: #ffffff;
       border-radius: 16px;
       padding: 18px 16px 16px;
-      box-shadow: 0 12px 26px rgba(17, 98, 68, 0.22);
+      box-shadow: 0 12px 26px rgba(17, 98, 68, 0.2);
       margin-bottom: 16px;
     }
 
@@ -340,96 +357,74 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 16px;
     }
 
-    .hero-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+    .hero-left-info {
       flex: 1;
-    }
-
-    .hero-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 999px;
-      background: rgba(6, 46, 31, 0.85);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      color: #a7f3d0;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 20px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .hero-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       min-width: 0;
     }
 
-    .hero-info-row {
+    .hero-name-label {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.94);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 3px;
+    }
+
+    .hero-santri-name {
+      font-size: clamp(20px, 5vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .hero-info-row i {
-      width: 13px;
-      text-align: center;
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.85);
-      flex-shrink: 0;
-    }
-
-    .hero-divider {
-      width: 1px;
-      align-self: stretch;
-      background: rgba(255, 255, 255, 0.16);
-      margin: 4px 2px;
-      flex-shrink: 0;
-    }
-
-    .hero-right {
-      flex: 1;
-      min-width: 0;
-      padding-left: 4px;
     }
 
     .hero-saldo-label {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 3px;
     }
 
     .hero-saldo-amount {
-      font-size: clamp(20px, 5vw, 25px);
+      font-size: clamp(22px, 5.5vw, 27px);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
       line-height: 1.15;
+    }
+
+    .hero-avatar-square {
+      width: 92px;
+      height: 92px;
+      border-radius: 12px;
+      background: rgba(6, 48, 32, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #a7f3d0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar-square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .hero-stats-grid {
@@ -439,7 +434,7 @@
     }
 
     .hero-stat-box {
-      background: rgba(6, 48, 32, 0.72);
+      background: rgba(6, 48, 32, 0.76);
       backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
@@ -456,7 +451,7 @@
     }
 
     .hero-stat-box:hover {
-      background: rgba(4, 37, 25, 0.88);
+      background: rgba(4, 37, 25, 0.9);
       transform: translateY(-1px);
     }
 
@@ -476,10 +471,11 @@
 
     .stat-sub {
       font-size: 8.5px;
-      font-weight: 500;
+      font-weight: 400;
       color: rgba(255, 255, 255, 0.78);
       line-height: 1.2;
     }
+
     /* ================= SECTION CARD & MENU CEPAT ================= */
     .section-card {
       background: var(--card);
@@ -520,7 +516,7 @@
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px 8px;
+      gap: 16px 8px;
     }
 
     .menu-item {
@@ -552,6 +548,7 @@
 
     .ic-purple { background: #f3e8ff; color: #7e22ce; }
     .ic-green  { background: #dcfce7; color: #15803d; }
+    .ic-slate  { background: #f1f5f9; color: #1e293b; }
     .ic-amber  { background: #fef3c7; color: #b45309; }
     .ic-blue   { background: #e0f2fe; color: #0369a1; }
     .ic-rose   { background: #ffe4e6; color: #be123c; }
@@ -560,12 +557,12 @@
 
     .menu-label {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: #374151;
       line-height: 1.25;
     }
 
-    /* ================= LIST RIWAYAT, TOPUP & KAS ================= */
+    /* ================= LIST RIWAYAT, TOPUP & SYAHRIAH ================= */
     .filter-pills {
       display: flex;
       gap: 6px;
@@ -634,7 +631,7 @@
 
     .row-title {
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -665,7 +662,7 @@
       color: #ffffff;
       font-family: inherit;
       font-size: 10.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -800,7 +797,7 @@
       word-break: break-word;
     }
 
-    /* ================= MODAL PENGATURAN & BAYAR KAS ================= */
+    /* ================= MODAL PENGATURAN & BAYAR SYAHRIAH ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -928,13 +925,11 @@
 </head>
 <body>
 
-  <!-- ================= DASHBOARD WALI SANTRI ================= -->
-  <main id="dashboardView" class="wali-container">
-
-    <!-- TOP HEADER -->
+  <!-- ================= STICKY TOP HEADER ================= -->
+  <div class="sticky-header-wrap">
     <header class="top-header">
       <div class="greet-text-wrap">
-        <div class="greet-sub">Assalamualaikum, Wali Santri</div>
+        <div class="greet-sub">Assalamu'alaikum, Wali Santri</div>
         <div id="waliNamaSantri" class="greet-name">-</div>
       </div>
 
@@ -942,68 +937,59 @@
         AKTIF
       </button>
     </header>
+  </div>
+
+  <!-- ================= DASHBOARD WALI SANTRI ================= -->
+  <main id="dashboardView" class="wali-container">
 
     <div id="statusAlert" class="alert-box err hidden" style="margin-top:0; margin-bottom:14px;"></div>
 
-    <!-- KARTU UTAMA HIJAU GELAP ABSTRAK -->
-    <section class="hero-card">
-      <div class="hero-top">
-        <div class="hero-left">
-          <div class="hero-avatar">
+    <!-- TAB 1: BERANDA (KARTU UTAMA + MENU CEPAT + AKTIVITAS) -->
+    <section id="tabBeranda">
+      <!-- KARTU UTAMA HIJAU GELAP ABSTRAK -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="hero-left-info">
+            <div class="hero-name-label">
+              <i class="fa-solid fa-user"></i> Nama:
+            </div>
+            <div id="waliCardNamaSantri" class="hero-santri-name">-</div>
+
+            <div class="hero-saldo-label">
+              <i class="fa-solid fa-wallet"></i> Saldo Sangu Pecil
+            </div>
+            <div id="waliSaldo" class="hero-saldo-amount">Rp 0</div>
+          </div>
+
+          <div class="hero-avatar-square">
             <img id="waliFoto" src="" alt="Foto Santri" class="hidden" />
             <span id="waliInisial">SN</span>
           </div>
-
-          <div class="hero-info-list">
-            <div class="hero-info-row">
-              <i class="fa-solid fa-id-card"></i>
-              <span id="waliInfoNis">NIS: -</span>
-            </div>
-            <div class="hero-info-row">
-              <i class="fa-solid fa-bed"></i>
-              <span id="waliInfoKamar">Kamar: -</span>
-            </div>
-            <div class="hero-info-row">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <span id="waliInfoKelas">Kelas: -</span>
-            </div>
-          </div>
         </div>
 
-        <div class="hero-divider" aria-hidden="true"></div>
+        <!-- 3 KOTAK METRIK BAWAH -->
+        <div class="hero-stats-grid">
+          <button type="button" class="hero-stat-box" id="btnStatLimit">
+            <span class="stat-title">Limit Harian:</span>
+            <span id="waliLimitHarian" class="stat-val">Rp 0</span>
+            <span class="stat-sub">Ubah limit harian anak</span>
+          </button>
 
-        <div class="hero-right">
-          <div class="hero-saldo-label">
-            <i class="fa-solid fa-wallet"></i> Saldo Sangu Pecil
-          </div>
-          <div id="waliSaldo" class="hero-saldo-amount">Rp 0</div>
+          <button type="button" class="hero-stat-box" data-jump="riwayat" data-filter="TARIK">
+            <span class="stat-title">Sisa Limit:</span>
+            <span id="waliSisaLimit" class="stat-val">Rp 0</span>
+            <span class="stat-sub">Cek Pengeluaran anak</span>
+          </button>
+
+          <button type="button" class="hero-stat-box" id="btnStatTunggakan">
+            <span class="stat-title">Tagihan Syahriah:</span>
+            <span id="waliTunggakan" class="stat-val">Rp 0</span>
+            <span class="stat-sub">Cek tagihan syahriah</span>
+          </button>
         </div>
       </div>
 
-      <!-- 3 KOTAK METRIK BAWAH -->
-      <div class="hero-stats-grid">
-        <button type="button" class="hero-stat-box" id="btnStatLimit">
-          <span class="stat-title">Limit Harian:</span>
-          <span id="waliLimitHarian" class="stat-val">Rp 0</span>
-          <span class="stat-sub">Ubah limit harian anak</span>
-        </button>
-
-        <button type="button" class="hero-stat-box" data-jump="riwayat" data-filter="TARIK">
-          <span class="stat-title">Sisa Limit:</span>
-          <span id="waliSisaLimit" class="stat-val">Rp 0</span>
-          <span class="stat-sub">Cek Pengeluaran anak</span>
-        </button>
-
-        <button type="button" class="hero-stat-box" id="btnStatTunggakan">
-          <span class="stat-title">Tunggakan:</span>
-          <span id="waliTunggakan" class="stat-val">Rp 0</span>
-          <span class="stat-sub">Cek tunggakan anak</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- TAB 1: BERANDA -->
-    <section id="tabBeranda">
+      <!-- MENU CEPAT -->
       <div class="section-card">
         <div class="section-head">
           <span class="section-title">Menu Cepat</span>
@@ -1017,12 +1003,17 @@
 
           <button type="button" class="menu-item" data-jump="topup">
             <span class="menu-icon ic-green"><i class="fa-solid fa-circle-plus"></i></span>
-            <span class="menu-label">TopUp / Setor</span>
+            <span class="menu-label">Top-Up / Setor Tunai</span>
+          </button>
+
+          <button type="button" class="menu-item" data-jump="statusTopup">
+            <span class="menu-icon ic-slate"><i class="fa-solid fa-hourglass-half"></i></span>
+            <span class="menu-label">Status Top-Up</span>
           </button>
 
           <button type="button" class="menu-item" id="btnOpenKasModal">
             <span class="menu-icon ic-amber"><i class="fa-solid fa-calendar-check"></i></span>
-            <span class="menu-label">Kas Bulanan</span>
+            <span class="menu-label">Syahriah Bulanan</span>
           </button>
 
           <button type="button" class="menu-item" id="btnQuickLimit">
@@ -1037,7 +1028,7 @@
 
           <button type="button" class="menu-item" id="btnQuickBantuan">
             <span class="menu-icon ic-teal"><i class="fa-brands fa-whatsapp"></i></span>
-            <span class="menu-label">Bantuan / Admin</span>
+            <span class="menu-label">Bantuan Pengurus</span>
           </button>
 
           <button type="button" class="menu-item" data-jump="profile">
@@ -1047,6 +1038,7 @@
         </div>
       </div>
 
+      <!-- AKTIVITAS TERBARU -->
       <div class="section-card">
         <div class="section-head">
           <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Aktivitas Terbaru</span>
@@ -1057,7 +1049,8 @@
         </div>
       </div>
     </section>
-    <!-- TAB 2: RIWAYAT -->
+
+    <!-- TAB 2: RIWAYAT (FULL HALAMAN) -->
     <section id="tabRiwayat" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-receipt" style="color:var(--green-main);"></i> Riwayat Tarik &amp; Setor Tunai</span>
@@ -1075,7 +1068,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: TOPUP -->
+    <!-- TAB 3: TOPUP (FULL HALAMAN, TANPA TITIP TUNAI & TANPA STATUS PENGAJUAN TOP-UP) -->
     <section id="tabTopup" class="hidden">
       <div class="section-card">
         <div class="section-head">
@@ -1084,7 +1077,7 @@
 
         <div class="rekening-box">
           <strong>Info Pembayaran Bendahara Pondok:</strong><br />
-          Pilih nominal dan metode pembayaran di bawah ini. Biaya admin <strong>Rp 2.500 per Rp 50.000</strong> (berlaku kelipatan) otomatis ditambahkan ke total tagihan TopUp.
+          Pilih nominal dan metode pembayaran di bawah ini. Biaya admin <strong>Rp 2.000 per Rp 50.000</strong> (berlaku kelipatan) otomatis ditambahkan ke total tagihan TopUp.
         </div>
 
         <form id="formTopupWali">
@@ -1106,7 +1099,6 @@
               <option value="Transfer Bank BSI">Transfer Bank BSI</option>
               <option value="DANA / E-Wallet">DANA / E-Wallet</option>
               <option value="QRIS">QRIS</option>
-              <option value="Titip Tunai ke Pengurus">Titip Tunai ke Pengurus</option>
             </select>
 
             <!-- Kartu Info Rekening / E-Wallet / QRIS Dinamis -->
@@ -1130,18 +1122,20 @@
           <div id="topupAlert" class="alert-box hidden"></div>
         </form>
       </div>
+    </section>
 
-      <div class="section-card">
-        <div class="section-head">
-          <span class="section-title"><i class="fa-solid fa-hourglass-half" style="color:var(--warn);"></i> Status Pengajuan Top-Up</span>
-        </div>
-        <div id="listTopupWali">
-          <p class="row-sub">Belum ada riwayat pengajuan top-up.</p>
-        </div>
+    <!-- HALAMAN STATUS TOP-UP (FULL HALAMAN) -->
+    <section id="tabStatusTopup" class="section-card hidden">
+      <div class="section-head">
+        <span class="section-title"><i class="fa-solid fa-hourglass-half" style="color:var(--warn);"></i> Status Pengajuan Top-Up</span>
+        <button type="button" class="section-link" data-jump="topup">+ Ajukan Baru</button>
+      </div>
+      <div id="listTopupWali">
+        <p class="row-sub">Belum ada riwayat pengajuan top-up.</p>
       </div>
     </section>
 
-    <!-- TAB 4: PROFILE SANTRI -->
+    <!-- TAB 4: PROFILE SANTRI (FULL HALAMAN) -->
     <section id="tabProfile" class="section-card hidden">
       <div class="section-head">
         <span class="section-title"><i class="fa-solid fa-user-graduate" style="color:var(--green-main);"></i> Profile Santri</span>
@@ -1197,14 +1191,14 @@
       </button>
     </section>
 
-    <!-- HALAMAN KAS BULANAN -->
+    <!-- HALAMAN SYAHRIAH BULANAN (FULL HALAMAN) -->
     <section id="tabKas" class="section-card hidden">
       <div class="section-head">
-        <span class="section-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-main);"></i> Status Kas Bulanan Santri</span>
+        <span class="section-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-main);"></i> Status Syahriah Bulanan Santri</span>
         <span id="summaryKasWali" style="font-size:11.5px; color:var(--green-mid); font-weight:800;">0 Lunas</span>
       </div>
       <div id="listKasWali">
-        <p class="row-sub">Belum ada data tagihan kas bulanan.</p>
+        <p class="row-sub">Belum ada data tagihan syahriah bulanan.</p>
       </div>
     </section>
 
@@ -1300,17 +1294,17 @@
     </div>
   </div>
 
-  <!-- ================= MODAL BAYAR KAS BULANAN ================= -->
+  <!-- ================= MODAL BAYAR SYAHRIAH BULANAN ================= -->
   <div id="modalBayarKas" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
-        <span class="modal-title"><i class="fa-solid fa-calendar-check" style="color:var(--green-main);"></i> Bayar Kas Bulanan</span>
+        <span class="modal-title"><i class="fa-solid fa-calendar-check" style="color:var(--green-main);"></i> Bayar Syahriah Bulanan</span>
         <button type="button" class="modal-close" data-close-modal="modalBayarKas"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="modal-info-pill">
-        Tagihan: <strong id="kasModalPeriode">-</strong><br />
-        Nominal Kas: <strong id="kasModalNominal">Rp 0</strong>
+        Tagihan Syahriah: <strong id="kasModalPeriode">-</strong><br />
+        Nominal Syahriah: <strong id="kasModalNominal">Rp 0</strong>
       </div>
 
       <form id="formBayarKas">
@@ -1323,18 +1317,18 @@
             <option value="QRIS">QRIS</option>
           </select>
 
-          <!-- Kartu Info Rekening / E-Wallet / QRIS Dinamis untuk Kas -->
+          <!-- Kartu Info Rekening / E-Wallet / QRIS Dinamis untuk Syahriah -->
           <div id="kasPaymentInfo" class="payment-info-card hidden"></div>
           <div id="kasQrisContainer" style="margin-top:10px;"></div>
         </div>
 
         <div class="f-group">
           <label class="f-label" for="kasCatatanBayar">Catatan / Link Bukti Transfer (Opsional)</label>
-          <input id="kasCatatanBayar" class="f-input" type="text" placeholder="Contoh: Bayar kas bulan ini / link bukti" />
+          <input id="kasCatatanBayar" class="f-input" type="text" placeholder="Contoh: Bayar syahriah bulan ini / link bukti" />
         </div>
 
         <button id="btnProsesBayarKas" type="submit" class="btn-primary">
-          <i class="fa-solid fa-check-circle"></i> Bayar Kas Sekarang
+          <i class="fa-solid fa-check-circle"></i> Bayar Syahriah Sekarang
         </button>
 
         <button id="btnWaKasPengurus" type="button" class="btn-wa-secondary">
@@ -1395,12 +1389,12 @@
 
     const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
-    /* HITUNG BIAYA ADMIN TOPUP / SETOR TUNAI: RP 2.500 PER RP 50.000 BERLAKU KELIPATAN */
+    /* HITUNG BIAYA ADMIN TOPUP / SETOR TUNAI: RP 2.000 PER RP 50.000 BERLAKU KELIPATAN */
     function hitungBiayaAdminTopup(nominal) {
       const nom = Number(nominal || 0);
       if (nom <= 0) return 0;
       const kelipatan = Math.ceil(nom / 50000);
-      return kelipatan * 2500;
+      return kelipatan * 2000;
     }
 
     /* =====================================================================
@@ -1504,7 +1498,7 @@
       });
     });
 
-    /* RENDER QRIS DINAMIS MODULAR (BISA DIPAKAI DI TOPUP & MODAL KAS) */
+    /* RENDER QRIS DINAMIS MODULAR (BISA DIPAKAI DI TOPUP & MODAL SYAHRIAH) */
     var qrisTimers = {};
 
     function renderQRISWidget(options) {
@@ -1636,7 +1630,7 @@
           canvas.width = 715;
           canvas.height = 1000;
           var ctx = canvas.getContext('2d');
-          var webFont = window.getComputedStyle(document.body).fontFamily || "'Plus Jakarta Sans', sans-serif";
+          var webFont = window.getComputedStyle(document.body).fontFamily || "'Geist', sans-serif";
 
           var bgImg = new Image();
           bgImg.crossOrigin = 'anonymous';
@@ -1696,7 +1690,7 @@
       }
     }
 
-    /* RENDER DETAIL METODE PEMBAYARAN (BSI / DANA / QRIS / LAINNYA) */
+    /* RENDER DETAIL METODE PEMBAYARAN (BSI / DANA / QRIS / POTONG SALDO) */
     function renderPaymentMethodDetail(config) {
       var selectEl = document.getElementById(config.selectId);
       var infoBox = document.getElementById(config.infoBoxId);
@@ -1727,7 +1721,7 @@
       var rincianAdminHtml = isTopup
         ? '<div style="margin:8px 0; padding:8px 10px; background:#f1f5f9; border-radius:9px; font-size:11.5px; color:#334155;">' +
             '<div style="display:flex; justify-content:space-between;"><span>Nominal TopUp / Setor:</span><strong>' + formatRp(nominalPokok) + '</strong></div>' +
-            '<div style="display:flex; justify-content:space-between; margin-top:3px;"><span>Biaya Admin (Rp 2.500 / Rp 50rb):</span><strong>' + formatRp(biayaAdmin) + '</strong></div>' +
+            '<div style="display:flex; justify-content:space-between; margin-top:3px;"><span>Biaya Admin (Rp 2.000 / Rp 50rb):</span><strong>' + formatRp(biayaAdmin) + '</strong></div>' +
             '<div style="display:flex; justify-content:space-between; margin-top:5px; padding-top:5px; border-top:1px dashed #cbd5e1; font-size:12px; color:#0f172a;"><span>Total Pembayaran:</span><strong>' + formatRp(totalBayar) + '</strong></div>' +
           '</div>'
         : '';
@@ -1782,12 +1776,7 @@
         var saldoSekarang = Number((waliState.santri && waliState.santri.saldo) || 0);
         infoBox.innerHTML =
           '<h4>Potong Saldo Sangu Pecil</h4>' +
-          '<p>Saldo saat ini: <strong>' + formatRp(saldoSekarang) + '</strong> • Tagihan kas: <strong>' + formatRp(nominalPokok) + '</strong>. Saldo santri akan otomatis terpotong setelah dikonfirmasi.</p>';
-      } else {
-        infoBox.innerHTML =
-          '<h4>Titip Tunai ke Pengurus</h4>' +
-          rincianAdminHtml +
-          '<p>Total setoran: <strong>' + formatRp(totalBayar) + '</strong>. Serahkan uang tunai langsung kepada pengurus/bendahara pondok.</p>';
+          '<p>Saldo saat ini: <strong>' + formatRp(saldoSekarang) + '</strong> • Tagihan syahriah: <strong>' + formatRp(nominalPokok) + '</strong>. Saldo santri akan otomatis terpotong setelah dikonfirmasi.</p>';
       }
 
       renderQRISWidget({
@@ -1819,7 +1808,7 @@
         infoBoxId: 'kasPaymentInfo',
         qrisContainerId: 'kasQrisContainer',
         prefix: 'kas',
-        ctaLabel: 'Bayar Kas Sekarang',
+        ctaLabel: 'Bayar Syahriah Sekarang',
         withAdminFee: false,
         getNominal: function () {
           return Number((selectedKasItem && selectedKasItem.nominal) || 0);
@@ -1884,6 +1873,7 @@
       document.getElementById('tabBeranda').classList.toggle('hidden', target !== 'beranda');
       document.getElementById('tabRiwayat').classList.toggle('hidden', target !== 'riwayat');
       document.getElementById('tabTopup').classList.toggle('hidden', target !== 'topup');
+      document.getElementById('tabStatusTopup').classList.toggle('hidden', target !== 'statusTopup');
       document.getElementById('tabProfile').classList.toggle('hidden', target !== 'profile');
       document.getElementById('tabKas').classList.toggle('hidden', target !== 'kas');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2046,7 +2036,7 @@
       }
     });
 
-    // ================= BANTUAN / ADMIN (WHATSAPP) =================
+    // ================= BANTUAN PENGURUS (WHATSAPP) =================
     document.getElementById('btnQuickBantuan').addEventListener('click', () => {
       const s = waliState.santri || currentSession || {};
       const msg = [
@@ -2195,10 +2185,8 @@
       const tunggakanTerhitung = hitungTunggakanSampaiBulanIni(waliState.kas_bulanan, s.tunggakan);
 
       document.getElementById('waliNamaSantri').textContent = s.nama || '-';
+      document.getElementById('waliCardNamaSantri').textContent = s.nama || '-';
       document.getElementById('waliStatusKartu').textContent = s.status || 'AKTIF';
-      document.getElementById('waliInfoNis').textContent = `NIS: ${s.nis || '-'}`;
-      document.getElementById('waliInfoKamar').textContent = `Kamar: ${s.kamar || '-'}`;
-      document.getElementById('waliInfoKelas').textContent = `Kelas: ${s.kelas_sekolah || s.kelas || '-'}`;
       document.getElementById('waliSaldo').textContent = formatRp(s.saldo);
       document.getElementById('waliLimitHarian').textContent = formatRp(s.limit_harian);
       document.getElementById('waliSisaLimit').textContent = formatRp(s.sisa_limit);
@@ -2239,13 +2227,13 @@
         const j = String(t.jenis || '').toUpperCase();
         const isSetor = j.includes('SETOR') || j.includes('TOPUP');
         const isTarik = j.includes('TARIK');
-        const isKas = j.includes('KAS');
+        const isKas = j.includes('KAS') || j.includes('SYAHRIAH');
         const judul = isSetor
           ? 'Setor Tunai / Top-Up'
           : isTarik
             ? 'Tarik Tunai'
             : isKas
-              ? 'Pembayaran Kas Bulanan'
+              ? 'Pembayaran Syahriah Bulanan'
               : (t.jenis || 'Transaksi');
 
         return `
@@ -2305,7 +2293,7 @@
       }).join('');
     }
 
-    // ================= KAS BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS (TANPA BIAYA ADMIN) =================
+    // ================= SYAHRIAH BULANAN DENGAN MODAL BAYAR + QRIS DINAMIS (TANPA BIAYA ADMIN) =================
     function renderKasList() {
       const el = document.getElementById('listKasWali');
       const list = waliState.kas_bulanan || [];
@@ -2313,7 +2301,7 @@
       document.getElementById('summaryKasWali').textContent = `${lunasCount} / ${list.length} Lunas`;
 
       if (!list.length) {
-        el.innerHTML = '<p class="row-sub">Belum ada data tagihan kas bulanan.</p>';
+        el.innerHTML = '<p class="row-sub">Belum ada data tagihan syahriah bulanan.</p>';
         return;
       }
 
@@ -2365,7 +2353,7 @@
       const saldoSaatIni = Number((waliState.santri && waliState.santri.saldo) || 0);
 
       if (metode === 'Potong Saldo Sangu Pecil' && saldoSaatIni < nominalKas) {
-        showAlert('kasBayarAlert', `Saldo Sangu Pecil (${formatRp(saldoSaatIni)}) tidak mencukupi untuk membayar kas sebesar ${formatRp(nominalKas)}.`, 'err');
+        showAlert('kasBayarAlert', `Saldo Sangu Pecil (${formatRp(saldoSaatIni)}) tidak mencukupi untuk membayar syahriah sebesar ${formatRp(nominalKas)}.`, 'err');
         return;
       }
 
@@ -2390,17 +2378,17 @@
         });
         const json = await res.json();
         if (!json || !json.ok) {
-          throw new Error((json && json.message) || 'Gagal memproses pembayaran kas bulanan.');
+          throw new Error((json && json.message) || 'Gagal memproses pembayaran syahriah bulanan.');
         }
 
-        showAlert('kasBayarAlert', json.message || 'Pembayaran kas bulanan berhasil dikirim!', 'ok');
+        showAlert('kasBayarAlert', json.message || 'Pembayaran syahriah bulanan berhasil dikirim!', 'ok');
         await fetchWaliAccount(currentSession.nis, currentSession.pin);
         setTimeout(() => closeModal('modalBayarKas'), 1000);
       } catch (err) {
         showAlert('kasBayarAlert', err.message, 'err');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Bayar Kas Sekarang';
+        btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Bayar Syahriah Sekarang';
       }
     });
 
@@ -2412,7 +2400,7 @@
 
       const lines = [
         `Assalamu'alaikum Pengurus Pondok,`,
-        `Saya wali santri ingin konfirmasi pembayaran Kas Bulanan:`,
+        `Saya wali santri ingin konfirmasi pembayaran Syahriah Bulanan:`,
         `• Nama Santri: ${s.nama || '-'}`,
         `• NIS: ${s.nis || '-'}`,
         `• Bulan / Tahun: ${item.bulan || '-'} ${item.tahun || '2026'}`,
