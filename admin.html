@@ -1768,7 +1768,7 @@
       const volumeTrx = trxAllSearch.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
       const pendingTopup = topupAllSearch.filter(tp => ["MENUNGGU", "PROSES"].includes(String(tp.status).toUpperCase()));
       const pendingSetorTunai = pendingTopup.filter(tp => !isKonfirmasiSyahriahItem(tp));
-      const pendingKasKonfirmasi = pendingTopup.filter(tp => isKonfirmasiSyahriahItem(tp));
+      const pendingKasKpi = pendingTopup.filter(tp => isKonfirmasiSyahriahItem(tp));
       const kasLunasRows = kasJatuhTempoAll.filter(k => String(k.status).toLowerCase() === "lunas");
       const totalKasLunas = kasLunasRows.reduce((acc, k) => acc + Number(k.nominal || 0), 0);
 
@@ -1792,8 +1792,8 @@
 
       const badgeKasNav = document.getElementById("badgePendingKas");
       if (badgeKasNav) {
-        if (pendingKasKonfirmasi.length > 0) {
-          badgeKasNav.textContent = pendingKasKonfirmasi.length;
+        if (pendingKasKpi.length > 0) {
+          badgeKasNav.textContent = pendingKasKpi.length;
           badgeKasNav.classList.remove("hidden");
         } else {
           badgeKasNav.classList.add("hidden");
@@ -1802,7 +1802,6 @@
 
       document.getElementById("kpiKasLunas").textContent = formatRp(totalKasLunas);
       document.getElementById("kpiKasProgress").innerHTML = `<i class="fa-solid fa-check-circle"></i><span>${kasLunasRows.length} tagihan lunas</span>`;
-
       // Dashboard 3-Column Lists
       document.getElementById("dashSantriList").innerHTML = santriAllSearch.slice(0, 5).map(s => {
         const infoLokasi = [getSantriKamar(s), getSantriKelas(s)].filter(Boolean).join(" • ") || "-";
