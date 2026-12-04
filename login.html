@@ -60,23 +60,48 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
+      align-items: center;
+      justify-content: center;
       position: relative;
       background: #ffffff;
     }
 
-    /* ================= TOP HERO AREA FULL WIDTH ================= */
+    .mobile-frame {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 20px 55px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    @media (min-width: 480px) {
+      .auth-page {
+        padding: 16px;
+        background: linear-gradient(155deg, #dff6ea 0%, #bcebd2 55%, #e8f8ef 100%);
+      }
+
+      .mobile-frame {
+        min-height: min(860px, calc(100dvh - 32px));
+        border-radius: 32px;
+      }
+    }
+
+    /* ================= TOP HERO AREA ================= */
     .hero-banner {
       width: 100%;
-      min-height: 365px;
-      padding: calc(22px + env(safe-area-inset-top)) 20px 30px;
+      min-height: 330px;
+      padding: calc(18px + env(safe-area-inset-top)) 20px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       position: relative;
-      overflow: hidden;
+      flex-shrink: 0;
       background-color: #dcf6e7;
       background-image: url('https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/uiloginatas.png');
       background-size: cover;
@@ -85,7 +110,7 @@
     }
 
     .brand-logo-wrap {
-      min-height: 76px;
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -95,59 +120,54 @@
     }
 
     .brand-logo-img {
-      max-height: 84px;
+      max-height: 76px;
       width: auto;
-      max-width: 240px;
+      max-width: 210px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 6px 14px rgba(6, 78, 59, 0.14));
     }
 
     .hero-subtitle {
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.45;
       color: #0f291e;
       font-weight: 500;
-      max-width: 340px;
+      max-width: 310px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
 
-    /* ================= BOTTOM WHITE CARD FULL WIDTH ================= */
+    /* ================= BOTTOM WHITE CARD ================= */
     .login-sheet {
       width: 100%;
       flex: 1;
       background: #ffffff;
       border-radius: 28px 28px 0 0;
-      padding: 24px 20px calc(72px + env(safe-area-inset-bottom));
+      padding: 20px 20px calc(64px + env(safe-area-inset-bottom));
       margin-top: -16px;
       position: relative;
       z-index: 3;
-      overflow: hidden;
-      box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.06);
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      align-items: center;
     }
 
     .sheet-content {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 440px;
     }
 
     .sheet-footer {
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: center;
       font-size: 12.5px;
       color: #475569;
       position: relative;
       z-index: 2;
-      width: 100%;
-      max-width: 440px;
     }
 
     .bottom-wave-accent {
@@ -156,24 +176,9 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 68px;
+      height: 58px;
       pointer-events: none;
       z-index: 1;
-    }
-
-    @media (min-width: 768px) {
-      .hero-banner {
-        min-height: 330px;
-        padding: 24px 24px 34px;
-      }
-
-      .login-sheet {
-        padding: 26px 24px 76px;
-      }
-
-      .bottom-wave-accent {
-        height: 76px;
-      }
     }
 
     @media (min-width: 520px) {
@@ -486,212 +491,214 @@
   </style>
 </head>
 <body>
-  <main class="auth-page">
-    <!-- BAGIAN ATAS: BACKGROUND uiloginatas.png + LOGO SANGU PECIL + TEKS -->
-    <header class="hero-banner">
-      <div class="brand-logo-wrap">
-        <img
-          id="logoSanguPecil"
-          class="brand-logo-img"
-          src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/sangupecilhijau.png"
-          alt="Logo Sangu Pecil"
-        />
-      </div>
-
-      <p class="hero-subtitle">
-        Solusi Pengelolaan Uang Saku dan Syahriah Santri yang Tertib, Mudah, dan Transparan.
-      </p>
-    </header>
-
-    <!-- KARTU PUTIH BAWAH: 2 MENU (KIRI: WALI SANTRI, KANAN: PENGURUS) + FORM -->
-    <section class="login-sheet">
-      <div class="sheet-content">
-        <!-- 2 MENU TAB DI BAGIAN ATAS FORM -->
-        <div class="role-switch" role="tablist" aria-label="Pilih Jenis Akun">
-          <button
-            type="button"
-            id="tabWali"
-            class="role-tab active"
-            role="tab"
-            aria-selected="true"
-            onclick="switchRole('wali')"
-          >
-            <i class="fa-solid fa-user-graduate"></i>
-            <span>Wali Santri</span>
-          </button>
-          <button
-            type="button"
-            id="tabPengurus"
-            class="role-tab"
-            role="tab"
-            aria-selected="false"
-            onclick="switchRole('pengurus')"
-          >
-            <i class="fa-solid fa-user-shield"></i>
-            <span>Pengurus</span>
-          </button>
+<main class="auth-page">
+    <div class="mobile-frame">
+      <!-- BAGIAN ATAS: BACKGROUND uiloginatas.png + LOGO SANGU PECIL + TEKS -->
+      <header class="hero-banner">
+        <div class="brand-logo-wrap">
+          <img
+            id="logoSanguPecil"
+            class="brand-logo-img"
+            src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/sangupecilhijau.png"
+            alt="Logo Sangu Pecil"
+          />
         </div>
 
-        <div class="sheet-heading-wrap">
-          <h1 id="formTitle" class="sheet-title">Selamat Datang <span>&#128075;</span></h1>
-          <p id="formDesc" class="sheet-desc">Silakan login menggunakan NIS dan PIN santri</p>
-        </div>
+        <p class="hero-subtitle">
+          Solusi Pengelolaan Uang Saku dan Syahriah Santri yang Tertib, Mudah, dan Transparan.
+        </p>
+      </header>
 
-        <!-- FORM LOGIN WALI SANTRI (NIS + PIN) -->
-        <form id="formWaliLogin" autocomplete="on">
-          <div class="field-group">
-            <div class="input-pill">
-              <span class="input-ico"><i class="fa-solid fa-id-card"></i></span>
-              <input
-                id="waliNis"
-                name="nis"
-                class="input-control"
-                type="text"
-                inputmode="numeric"
-                placeholder="NIS Santri"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="field-group">
-            <div class="input-pill">
-              <span class="input-ico"><i class="fa-solid fa-lock"></i></span>
-              <input
-                id="waliPin"
-                name="pin"
-                class="input-control"
-                type="password"
-                inputmode="numeric"
-                maxlength="6"
-                placeholder="PIN Santri"
-                required
-              />
-              <button
-                id="toggleWaliPin"
-                class="eye-toggle"
-                type="button"
-                aria-label="Tampilkan atau sembunyikan PIN"
-                onclick="toggleSecret('waliPin', 'eyeWaliPin')"
-              >
-                <i id="eyeWaliPin" class="fa-solid fa-eye-slash"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="meta-row">
-            <label class="remember-label">
-              <input type="checkbox" id="rememberWali" class="remember-checkbox" checked />
-              <span>Ingat saya</span>
-            </label>
-            <button type="button" class="btn-forgot" onclick="openForgotInfo('wali')">Lupa PIN?</button>
-          </div>
-
-          <button id="btnLoginWali" class="btn-submit-green" type="submit">
-            <span>Login</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </form>
-
-        <!-- FORM LOGIN PENGURUS (USERNAME + PASSWORD) -->
-        <form id="formPengurusLogin" class="hidden" autocomplete="on">
-          <div class="field-group">
-            <div class="input-pill">
-              <span class="input-ico"><i class="fa-solid fa-user"></i></span>
-              <input
-                id="pengurusUsername"
-                name="username"
-                class="input-control"
-                type="text"
-                autocomplete="username"
-                placeholder="Username"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="field-group">
-            <div class="input-pill">
-              <span class="input-ico"><i class="fa-solid fa-lock"></i></span>
-              <input
-                id="pengurusPassword"
-                name="password"
-                class="input-control"
-                type="password"
-                autocomplete="current-password"
-                placeholder="Password"
-                required
-              />
-              <button
-                id="togglePengurusPassword"
-                class="eye-toggle"
-                type="button"
-                aria-label="Tampilkan atau sembunyikan password"
-                onclick="toggleSecret('pengurusPassword', 'eyePengurusPassword')"
-              >
-                <i id="eyePengurusPassword" class="fa-solid fa-eye-slash"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="meta-row">
-            <label class="remember-label">
-              <input type="checkbox" id="rememberPengurus" class="remember-checkbox" checked />
-              <span>Ingat saya</span>
-            </label>
-            <button type="button" class="btn-forgot" onclick="openForgotInfo('pengurus')">Lupa Password?</button>
-          </div>
-
-          <button id="btnLoginPengurus" class="btn-submit-green" type="submit">
-            <span>Login</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </form>
-
-        <!-- KOTAK NOTIFIKASI / ERROR -->
-        <div id="loginAlert" class="alert-box hidden">
-          <div class="alert-header">
-            <div id="loginAlertText"></div>
-            <button type="button" class="btn-close-alert" onclick="hideAlert()" aria-label="Tutup pemberitahuan">
-              <i class="fa-solid fa-xmark"></i>
+      <!-- KARTU PUTIH BAWAH: 2 MENU (KIRI: WALI SANTRI, KANAN: PENGURUS) + FORM -->
+      <section class="login-sheet">
+        <div class="sheet-content">
+          <!-- 2 MENU TAB DI BAGIAN ATAS FORM -->
+          <div class="role-switch" role="tablist" aria-label="Pilih Jenis Akun">
+            <button
+              type="button"
+              id="tabWali"
+              class="role-tab active"
+              role="tab"
+              aria-selected="true"
+              onclick="switchRole('wali')"
+            >
+              <i class="fa-solid fa-user-graduate"></i>
+              <span>Wali Santri</span>
+            </button>
+            <button
+              type="button"
+              id="tabPengurus"
+              class="role-tab"
+              role="tab"
+              aria-selected="false"
+              onclick="switchRole('pengurus')"
+            >
+              <i class="fa-solid fa-user-shield"></i>
+              <span>Pengurus</span>
             </button>
           </div>
-          <a
-            id="waResetLink"
-            class="wa-reset-btn hidden"
-            href="https://wa.me/6285111311421?text=Assalamu%27alaikum%20Admin%2C%20saya%20butuh%20bantuan%20akses%20Sangu%20Pecil."
-            target="_blank"
-            rel="noopener"
-          >
-            <i class="fa-brands fa-whatsapp"></i> Hubungi pengurus pesantren
-          </a>
+
+          <div class="sheet-heading-wrap">
+            <h1 id="formTitle" class="sheet-title">Selamat Datang <span>&#128075;</span></h1>
+            <p id="formDesc" class="sheet-desc">Silakan login menggunakan NIS dan PIN santri</p>
+          </div>
+
+          <!-- FORM LOGIN WALI SANTRI (NIS + PIN) -->
+          <form id="formWaliLogin" autocomplete="on">
+            <div class="field-group">
+              <div class="input-pill">
+                <span class="input-ico"><i class="fa-solid fa-id-card"></i></span>
+                <input
+                  id="waliNis"
+                  name="nis"
+                  class="input-control"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="NIS Santri"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="input-pill">
+                <span class="input-ico"><i class="fa-solid fa-lock"></i></span>
+                <input
+                  id="waliPin"
+                  name="pin"
+                  class="input-control"
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="PIN Santri"
+                  required
+                />
+                <button
+                  id="toggleWaliPin"
+                  class="eye-toggle"
+                  type="button"
+                  aria-label="Tampilkan atau sembunyikan PIN"
+                  onclick="toggleSecret('waliPin', 'eyeWaliPin')"
+                >
+                  <i id="eyeWaliPin" class="fa-solid fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberWali" class="remember-checkbox" checked />
+                <span>Ingat saya</span>
+              </label>
+              <button type="button" class="btn-forgot" onclick="openForgotInfo('wali')">Lupa PIN?</button>
+            </div>
+
+            <button id="btnLoginWali" class="btn-submit-green" type="submit">
+              <span>Login</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <!-- FORM LOGIN PENGURUS (USERNAME + PASSWORD) -->
+          <form id="formPengurusLogin" class="hidden" autocomplete="on">
+            <div class="field-group">
+              <div class="input-pill">
+                <span class="input-ico"><i class="fa-solid fa-user"></i></span>
+                <input
+                  id="pengurusUsername"
+                  name="username"
+                  class="input-control"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Username"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="input-pill">
+                <span class="input-ico"><i class="fa-solid fa-lock"></i></span>
+                <input
+                  id="pengurusPassword"
+                  name="password"
+                  class="input-control"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Password"
+                  required
+                />
+                <button
+                  id="togglePengurusPassword"
+                  class="eye-toggle"
+                  type="button"
+                  aria-label="Tampilkan atau sembunyikan password"
+                  onclick="toggleSecret('pengurusPassword', 'eyePengurusPassword')"
+                >
+                  <i id="eyePengurusPassword" class="fa-solid fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberPengurus" class="remember-checkbox" checked />
+                <span>Ingat saya</span>
+              </label>
+              <button type="button" class="btn-forgot" onclick="openForgotInfo('pengurus')">Lupa Password?</button>
+            </div>
+
+            <button id="btnLoginPengurus" class="btn-submit-green" type="submit">
+              <span>Login</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <!-- KOTAK NOTIFIKASI / ERROR -->
+          <div id="loginAlert" class="alert-box hidden">
+            <div class="alert-header">
+              <div id="loginAlertText"></div>
+              <button type="button" class="btn-close-alert" onclick="hideAlert()" aria-label="Tutup pemberitahuan">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <a
+              id="waResetLink"
+              class="wa-reset-btn hidden"
+              href="https://wa.me/6285111311421?text=Assalamu%27alaikum%20Admin%2C%20saya%20butuh%20bantuan%20akses%20Sangu%20Pecil."
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fa-brands fa-whatsapp"></i> Hubungi pengurus pesantren
+            </a>
+          </div>
         </div>
-      </div>
 
-      <footer class="sheet-footer">
-        Belum punya akun?
-        <button type="button" onclick="openForgotInfo()">Hubungi pengurus pesantren</button>
-      </footer>
+        <footer class="sheet-footer">
+          Belum punya akun?
+          <button type="button" onclick="openForgotInfo()">Hubungi pengurus pesantren</button>
+        </footer>
 
-      <!-- GELOMBANG BAWAH SENADA DENGAN WARNA ATAS -->
-      <svg class="bottom-wave-accent" viewBox="0 0 480 86" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="waveLeftGrad" x1="0%" y1="35%" x2="72%" y2="100%">
-            <stop offset="0%" stop-color="#22c55e" />
-            <stop offset="55%" stop-color="#16a34a" />
-            <stop offset="100%" stop-color="#059669" />
-          </linearGradient>
-          <linearGradient id="waveRightFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#16a34a" />
-            <stop offset="100%" stop-color="#059669" />
-          </linearGradient>
-        </defs>
+        <!-- GELOMBANG BAWAH SENADA DENGAN WARNA ATAS -->
+        <svg class="bottom-wave-accent" viewBox="0 0 480 86" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveLeftGrad" x1="0%" y1="35%" x2="72%" y2="100%">
+              <stop offset="0%" stop-color="#22c55e" />
+              <stop offset="55%" stop-color="#16a34a" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+            <linearGradient id="waveRightFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#16a34a" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+          </defs>
 
-        <path d="M210,86 C295,72 395,24 480,14 L480,86 Z" fill="#a7f3d0" />
-        <path d="M342,86 C392,62 435,44 480,42 L480,86 Z" fill="url(#waveRightFrontGrad)" />
-        <path d="M0,44 C78,30 175,68 272,86 L0,86 Z" fill="url(#waveLeftGrad)" />
-      </svg>
-    </section>
+          <path d="M210,86 C295,72 395,24 480,14 L480,86 Z" fill="#a7f3d0" />
+          <path d="M342,86 C392,62 435,44 480,42 L480,86 Z" fill="url(#waveRightFrontGrad)" />
+          <path d="M0,44 C78,30 175,68 272,86 L0,86 Z" fill="url(#waveLeftGrad)" />
+        </svg>
+      </section>
+    </div>
   </main>
 
   <script>
