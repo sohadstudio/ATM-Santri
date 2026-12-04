@@ -53,10 +53,14 @@
 </script>
 
 <style>
-.admin-welcome-full {
+/* ================= ADMIN WELCOME (PERSIS LOGIN.HTML) ================= */
+    #loginScreen.admin-welcome-full {
       width: 100% !important;
       height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
       overflow-y: auto !important;
+      margin: 0 !important;
       padding: calc(36px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom)) !important;
       color: #ffffff !important;
       font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -66,13 +70,22 @@
       align-items: center !important;
       text-align: center !important;
       position: relative !important;
+      box-sizing: border-box !important;
       background:
         radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.38) 0%, transparent 48%),
         radial-gradient(circle at 82% 84%, rgba(6, 78, 59, 0.78) 0%, transparent 56%),
         linear-gradient(160deg, #059669 0%, #047857 58%, #065f46 100%) !important;
     }
 
-    .admin-welcome-badge {
+    #loginScreen .admin-welcome-top {
+      z-index: 2 !important;
+      width: 100% !important;
+      max-width: 480px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #loginScreen .admin-welcome-badge {
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
@@ -81,55 +94,64 @@
       background: rgba(255, 255, 255, 0.16) !important;
       font-size: 12px !important;
       font-weight: 600 !important;
+      line-height: 1.2 !important;
       letter-spacing: 0.01em !important;
-      margin-bottom: 16px !important;
+      margin: 0 0 16px 0 !important;
     }
 
-    .admin-welcome-heading {
+    #loginScreen .admin-welcome-heading {
       font-family: 'CutePunch', 'Geist', sans-serif !important;
       font-size: clamp(34px, 7.5vw, 46px) !important;
       font-weight: 400 !important;
       letter-spacing: 0.01em !important;
       line-height: 1.15 !important;
-      margin-bottom: 10px !important;
+      margin: 0 0 10px 0 !important;
+      padding: 0 !important;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
     }
 
-    .admin-welcome-sub {
+    #loginScreen .admin-welcome-sub {
       font-size: clamp(13px, 2vw, 15px) !important;
       line-height: 1.55 !important;
       color: rgba(255, 255, 255, 0.92) !important;
       font-weight: 400 !important;
       margin: 0 auto !important;
+      padding: 0 !important;
     }
 
-    .admin-welcome-art {
+    #loginScreen .admin-welcome-art {
       z-index: 2 !important;
       width: 100% !important;
       max-width: 310px !important;
       margin: 16px auto !important;
+      padding: 0 !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
     }
 
-    .admin-welcome-art img {
+    #loginScreen .admin-welcome-art img {
       width: 100% !important;
       max-height: 310px !important;
       height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
       object-fit: contain !important;
       filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22)) !important;
     }
 
-    .admin-welcome-bottom {
+    #loginScreen .admin-welcome-bottom {
       z-index: 2 !important;
       width: 100% !important;
       max-width: 360px !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
-    .admin-btn-continue-white {
+    #loginScreen .admin-btn-continue-white {
       width: 100% !important;
       padding: 15px 22px !important;
+      margin: 0 !important;
       border: none !important;
       border-radius: 16px !important;
       background: #ffffff !important;
@@ -137,31 +159,45 @@
       font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
       font-size: 15px !important;
       font-weight: 700 !important;
+      line-height: 1.2 !important;
       cursor: pointer !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
       gap: 9px !important;
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18) !important;
+      transition: transform 0.14s ease, background 0.16s ease !important;
     }
 
-    .admin-powered-brand {
-      margin-top: 18px !important;
+    #loginScreen .admin-btn-continue-white:hover {
+      background: #f8fafc !important;
+    }
+
+    #loginScreen .admin-btn-continue-white:active {
+      transform: scale(0.985) !important;
+    }
+
+    #loginScreen .admin-powered-brand {
+      margin: 18px auto 0 auto !important;
+      padding: 0 !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
       gap: 7px !important;
       font-size: 12px !important;
+      line-height: 1 !important;
       color: rgba(255, 255, 255, 0.88) !important;
       font-weight: 400 !important;
     }
 
-    .admin-powered-brand img {
+    #loginScreen .admin-powered-brand img {
       height: 14px !important;
       width: auto !important;
       max-height: 14px !important;
+      margin: 0 !important;
+      padding: 0 !important;
       object-fit: contain !important;
-      display: inline-block !important;
+      display: block !important;
     }
   @font-face {
   font-family: 'CutePunch';
@@ -195,7 +231,6 @@
   </style>
 </head>
 <body class="min-h-screen">
-
 <!-- ==================== LOGIN SCREEN ==================== -->
   <section id="loginScreen" class="admin-welcome-full">
     <div class="admin-welcome-top">
