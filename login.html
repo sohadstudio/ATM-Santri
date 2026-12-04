@@ -40,12 +40,12 @@
 
     html,
     body {
-      height: 100dvh;
+      min-height: 100dvh;
       width: 100%;
       font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
       background: #e6f8ee;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     button,
@@ -56,21 +56,21 @@
     }
 
     .auth-page {
-      height: 100dvh;
+      min-height: 100dvh;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: stretch;
+      justify-content: center;
       position: relative;
       background: linear-gradient(155deg, #dff6ea 0%, #bcebd2 55%, #e8f8ef 100%);
-      overflow: hidden;
+      padding: 0;
     }
 
     .mobile-frame {
       width: 100%;
       max-width: 420px;
-      height: 100dvh;
+      min-height: 100dvh;
       border-radius: 0;
       display: flex;
       flex-direction: column;
@@ -80,11 +80,23 @@
       overflow: hidden;
     }
 
+    @media (min-width: 640px) {
+      .auth-page {
+        padding: 20px 16px;
+      }
+
+      .mobile-frame {
+        min-height: auto;
+        max-height: 92dvh;
+        border-radius: 26px;
+      }
+    }
+
     /* ================= TOP HERO AREA ================= */
     .hero-banner {
       width: 100%;
-      min-height: 340px;
-      padding: calc(20px + env(safe-area-inset-top)) 20px 26px;
+      min-height: 250px;
+      padding: calc(16px + env(safe-area-inset-top)) 20px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -100,8 +112,16 @@
       background-repeat: no-repeat;
     }
 
+    @media (min-width: 640px) {
+      .hero-banner {
+        min-height: 220px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+      }
+    }
+
     .brand-logo-wrap {
-      min-height: 76px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -111,7 +131,7 @@
     }
 
     .brand-logo-img {
-      max-height: 82px;
+      max-height: 76px;
       width: auto;
       max-width: 220px;
       object-fit: contain;
