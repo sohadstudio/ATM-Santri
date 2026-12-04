@@ -53,6 +53,127 @@
 </script>
 
 <style>
+.admin-welcome-full {
+      min-height: 100dvh;
+      width: 100%;
+      padding: calc(36px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 82% 84%, rgba(6, 78, 59, 0.78) 0%, transparent 56%),
+        linear-gradient(160deg, #059669 0%, #047857 58%, #065f46 100%);
+    }
+
+    .admin-welcome-top {
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .admin-welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    .admin-welcome-heading {
+      font-family: 'CutePunch', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(34px, 7.5vw, 46px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .admin-welcome-sub {
+      font-size: clamp(13px, 2vw, 15px);
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 400;
+      margin: 0 auto;
+    }
+
+    .admin-welcome-art {
+      z-index: 2;
+      width: 100%;
+      max-width: 310px;
+      margin: 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-welcome-art img {
+      width: 100%;
+      max-height: 310px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
+    }
+
+    .admin-welcome-bottom {
+      z-index: 2;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .admin-btn-continue-white {
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #064e3b;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+
+    .admin-btn-continue-white:hover {
+      background: #f8fafc;
+    }
+
+    .admin-btn-continue-white:active {
+      transform: scale(0.985);
+    }
+
+    .admin-powered-brand {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 400;
+    }
+
+    .admin-powered-brand img {
+      height: 14px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+  
   @font-face {
   font-family: 'CutePunch';
   src: url('https://raw.githubusercontent.com/sohadstudio/Assets/main/cutepunch.woff2') format('woff2');
@@ -86,48 +207,36 @@
 </head>
 <body class="min-h-screen">
 
- <!-- ==================== 1. LAYAR LOGIN (WELCOME + MODAL) ==================== -->
-  <div id="loginScreen" class="min-h-screen w-full hero-kpi-green text-white flex flex-col items-center justify-between px-6 py-10 sm:py-12 relative overflow-hidden">
-    
-    <!-- Bagian Atas: Badge Pondok, Judul & Subjudul -->
-    <div class="relative z-10 flex flex-col items-center text-center max-w-md mt-2 sm:mt-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-white text-xs font-semibold mb-4">
-        <i class="fa-solid fa-mosque text-[11px] text-nu-200"></i>
-        <span>PPS. NU Raden Keunyeup</span>
-      </div>
-
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-        Sangu Pecil
-      </h1>
-      <p class="text-xs sm:text-sm text-nu-100/90 mt-2.5 leading-relaxed">
-        Pantau saldo, transaksi, dan syahriah santri dengan cepat dan transparan.
-      </p>
+<!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="loginScreen" class="admin-welcome-full">
+    <div class="admin-welcome-top">
+      <div class="admin-welcome-badge">PPS. NU Raden Keunyeup</div>
+      <h1 class="admin-welcome-heading">Sangu Pecil</h1>
+      <p class="admin-welcome-sub">Pantau saldo, transaksi, dan syahriah bulanan santri<br>dengan cepat dan transparan.</p>
     </div>
 
-    <!-- Bagian Tengah: Ilustrasi Maskot -->
-    <div class="relative z-10 my-6 flex items-center justify-center">
-      <img 
-        src="https://raw.githubusercontent.com/sohadstudio/sangupecil/main/sangupecil.png" 
-        alt="Sangu Pecil" 
-        class="w-56 sm:w-64 md:w-72 h-auto object-contain drop-shadow-2xl transition-transform duration-300 hover:scale-105"
+    <div class="admin-welcome-art">
+      <img
+        src="https://raw.githubusercontent.com/sohadstudio/Assets/main/loginpertama.png"
+        alt="Sangu Pecil"
+        onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/sohadstudio/Assets/main/Logo%20NU%20Raden%20Keunyeup%20Transparan.png';"
       />
     </div>
 
-    <!-- Bagian Bawah: Tombol Lanjutkan & Footer -->
-    <div class="relative z-10 w-full max-w-xs sm:max-w-sm flex flex-col items-center text-center mb-1">
-      <button 
-        type="button" 
-        onclick="openLoginModal()"
-        class="w-full py-3.5 px-6 bg-white hover:bg-nu-50 active:scale-[0.98] text-nu-950 font-extrabold text-sm rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
-      >
-        <span>Lanjutkan</span>
+    <div class="admin-welcome-bottom">
+      <button id="btnLanjutkan" type="button" onclick="openLoginModal()" class="admin-btn-continue-white">
+        Lanjutkan <i class="fa-solid fa-arrow-right"></i>
       </button>
-
-      <span class="text-[11px] text-nu-200/80 font-medium mt-4">
-        Powered by Sohad Studio
-      </span>
+      <div class="admin-powered-brand">
+        <span>Powered by</span>
+        <img
+          src="https://raw.githubusercontent.com/sohadstudio/Assets/main/Sub%20Logo%20Sohad%20Studio%201%20(Putih).png"
+          alt="Sohad Studio"
+        />
+      </div>
     </div>
-
+  </section>
+  
     <!-- POP-UP / BOTTOM SHEET FORM LOGIN -->
     <div id="loginModal" onclick="if(event.target===this) closeLoginModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="bg-white text-slate-900 w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-in">
