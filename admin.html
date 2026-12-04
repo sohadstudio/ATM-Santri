@@ -233,7 +233,7 @@
           </button>
           <button onclick="switchSection('kas')" data-nav="kas" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-nu-100/80 hover:bg-nu-800/70 hover:text-white font-medium transition cursor-pointer">
             <i class="fa-solid fa-calendar-check w-4 text-center"></i>
-            <span>Syahriah</span>
+            <span>Bayar Syahriah</span>
           </button>
         </nav>
       </div>
@@ -1869,7 +1869,7 @@ function renderAllViews() {
             <td class="py-2.5 px-3">
               <div class="flex items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isKas ? "bg-sky-50 text-sky-700 border border-sky-200" : "bg-nu-50 text-nu-800 border border-nu-200"}">
-                  ${isKas ? "Bayar Syahriah" : "Setor Tunai Saldo"}
+                  ${isKas ? "Bayar Syahriah" : "Setor Tunai"}
                 </span>
                 ${tp.catatan ? `<span class="text-[11px] text-slate-500 truncate max-w-[180px]" title="${tp.catatan}">${tp.catatan}</span>` : ""}
               </div>
