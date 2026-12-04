@@ -1024,7 +1024,7 @@
     let trxChartInstance = null;
     let kasDonutInstance = null;
 
-    // --- NOTIFIKASI, RINGTONE & SUARA TTS KHUSUS PENGAJUAN SETOR TUNAI ---
+// --- NOTIFIKASI, RINGTONE & SUARA TTS KHUSUS PENGAJUAN SETOR TUNAI ---
     let seenTopupAlertIds = new Set();
     let isFirstTopupAlertSync = true;
     let audioCtx = null;
@@ -1035,6 +1035,16 @@
       const idUpper = String(tp?.id_topup || "").toUpperCase().trim();
       const catatanStr = String(tp?.catatan || "").trim();
       return idUpper.startsWith("KAS-") || /\[(BAYAR KAS|SYAHRIAH)\s+/i.test(catatanStr);
+    }
+
+    function formatCatatanSyahriah(catatan) {
+      const raw = String(catatan || "").trim();
+      if (!raw) return "";
+
+      return raw.replace(
+        /\[(BAYAR\s*KAS|SYAHRIAH)\s+([^\]]+)\]/gi,
+        (_, _prefix, isi) => `[${String(isi || "").trim()}]`
+      ).trim();
     }
 
     function updateNotifStatusIcon() {
@@ -1939,7 +1949,7 @@
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada pengajuan setor tunai yang cocok dengan filter.</td></tr>`;
 
-      // 3B. ANTREAN KONFIRMASI SYAHRIAH DARI WALI (DI TAB BAYAR SYAHRIAH)
+ // 3B. ANTREAN KONFIRMASI SYAHRIAH DARI WALI (DI TAB BAYAR SYAHRIAH)
       const kasKonfirmasiFiltered = topupFiltered.filter(tp => isKonfirmasiSyahriahItem(tp));
       const pendingKasKonfirmasi = kasKonfirmasiFiltered.filter(tp =>
         ["MENUNGGU", "PROSES"].includes(String(tp.status || "").toUpperCase())
@@ -1956,6 +1966,8 @@
           const st = String(tp.status || "").toUpperCase();
           const isPending = st === "MENUNGGU" || st === "PROSES";
           const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
+          const catatanTampil = formatCatatanSyahriah(tp.catatan);
+          const safeTitle = catatanTampil.replace(/"/g, "&quot;");
           return `
             <tr class="hover:bg-sky-50/40">
               <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
@@ -1966,7 +1978,7 @@
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">
                     Bayar Syahriah
                   </span>
-                  ${tp.catatan ? `<span class="text-[11px] text-slate-500 truncate max-w-[180px]" title="${tp.catatan}">${tp.catatan}</span>` : ""}
+                  ${catatanTampil ? `<span class="text-[11px] text-slate-500 truncate max-w-[180px]" title="${safeTitle}">${catatanTampil}</span>` : ""}
                 </div>
               </td>
               <td class="py-2.5 px-3 font-extrabold text-sky-700">${formatRp(tp.nominal)}</td>
