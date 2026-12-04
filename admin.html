@@ -54,8 +54,8 @@
 
 <style>
 .admin-welcome-full {
-      min-height: 100dvh;
       width: 100%;
+      height: 100dvh;
       overflow-y: auto;
       padding: calc(36px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));
       color: #ffffff;
@@ -70,43 +70,6 @@
         radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.38) 0%, transparent 48%),
         radial-gradient(circle at 82% 84%, rgba(6, 78, 59, 0.78) 0%, transparent 56%),
         linear-gradient(160deg, #059669 0%, #047857 58%, #065f46 100%);
-    }
-
-    .admin-welcome-top {
-      z-index: 2;
-      width: 100%;
-      max-width: 480px;
-    }
-
-    .admin-welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      margin-bottom: 16px;
-    }
-
-    .admin-welcome-heading {
-      font-family: 'CutePunch', 'Geist', sans-serif;
-      font-size: clamp(34px, 7.5vw, 46px);
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      line-height: 1.15;
-      margin-bottom: 10px;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-    }
-
-    .admin-welcome-sub {
-      font-size: clamp(13px, 2vw, 15px);
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.92);
-      font-weight: 400;
-      margin: 0 auto;
     }
 
     .admin-welcome-art {
@@ -130,52 +93,7 @@
       z-index: 2;
       width: 100%;
       max-width: 360px;
-    }
-
-    .admin-btn-continue-white {
-      width: 100%;
-      padding: 15px 22px;
-      border: none;
-      border-radius: 16px;
-      background: #ffffff;
-      color: #064e3b;
-      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
-      transition: transform 0.14s ease, background 0.16s ease;
-    }
-
-    .admin-btn-continue-white:hover {
-      background: #f8fafc;
-    }
-
-    .admin-btn-continue-white:active {
-      transform: scale(0.985);
-    }
-
-    .admin-powered-brand {
-      margin-top: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.88);
-      font-weight: 400;
-    }
-
-    .admin-powered-brand img {
-      height: 14px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }  
+    } 
   @font-face {
   font-family: 'CutePunch';
   src: url('https://raw.githubusercontent.com/sohadstudio/Assets/main/cutepunch.woff2') format('woff2');
