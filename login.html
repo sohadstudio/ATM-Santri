@@ -62,10 +62,10 @@
       flex-direction: column;
       align-items: center;
       position: relative;
-      background: linear-gradient(180deg, #e7f9ef 0%, #c8f0da 360px, #ffffff 360px, #ffffff 100%);
+      background: linear-gradient(180deg, #e7f9ef 0%, #c8f0da 370px, #ffffff 370px, #ffffff 100%);
     }
 
-    /* ================= TOP HERO AREA + AKSEN LENGKUNGAN ================= */
+    /* ================= TOP HERO AREA (MASJID + BUKIT + SANTRI) ================= */
     .hero-banner {
       width: 100%;
       max-width: 480px;
@@ -77,29 +77,18 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 88% 12%, rgba(74, 222, 128, 0.28) 0%, transparent 38%),
-        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.20) 0%, transparent 40%),
-        linear-gradient(180deg, #ebf9f1 0%, #d4f3e2 62%, #9ee2bd 100%);
+        radial-gradient(circle at 86% 14%, rgba(134, 239, 172, 0.35) 0%, transparent 38%),
+        radial-gradient(circle at 14% 20%, rgba(52, 211, 153, 0.18) 0%, transparent 42%),
+        linear-gradient(180deg, #ebf9f1 0%, #d2f2e0 58%, #9be0ba 100%);
     }
 
-    .hero-wave-top {
+    .hero-bg-scene {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
-      height: 92px;
+      height: 100%;
       pointer-events: none;
       z-index: 0;
-    }
-
-    .hero-hill-back {
-      position: absolute;
-      left: -8%;
-      right: -8%;
-      bottom: 8px;
-      height: 68px;
-      pointer-events: none;
-      z-index: 1;
     }
 
     .brand-logo-wrap {
@@ -137,8 +126,8 @@
 
     .hero-art-box {
       width: 100%;
-      max-width: 340px;
-      height: 186px;
+      max-width: 345px;
+      height: 190px;
       margin-top: 6px;
       display: flex;
       align-items: flex-end;
@@ -149,13 +138,13 @@
 
     .hero-art-box img {
       width: 100%;
-      max-height: 186px;
+      max-height: 190px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 10px 16px rgba(6, 78, 59, 0.14));
+      filter: drop-shadow(0 10px 16px rgba(6, 78, 59, 0.16));
     }
 
-/* ================= BOTTOM WHITE CARD + AKSEN GELOMBANG BAWAH ================= */
+    /* ================= BOTTOM WHITE CARD + AKSEN GELOMBANG BAWAH ================= */
     .login-sheet {
       width: 100%;
       max-width: 480px;
@@ -500,12 +489,49 @@
 </head>
 <body>
   <main class="auth-page">
-    <!-- BAGIAN ATAS: LOGO (KOSONGKAN SRC UNTUK DIISI SENDIRI) + TEKS + ILUSTRASI SANTRI -->
+    <!-- BAGIAN ATAS: DEKORASI LENGKUNGAN + MASJID + BUKIT + LOGO KOSONG + SANTRI -->
     <header class="hero-banner">
-      <svg class="hero-wave-top" viewBox="0 0 480 92" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 L480,0 L480,54 C395,78 305,22 205,46 C125,65 55,44 0,24 Z" fill="#b7ebd0" fill-opacity="0.55" />
+      <svg class="hero-bg-scene" viewBox="0 0 480 310" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="topCornerWave" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.12" />
+          </linearGradient>
+          <linearGradient id="frontHillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22c55e" />
+            <stop offset="55%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+        </defs>
+
+        <!-- Lengkungan Pojok Kiri Atas -->
+        <path d="M0,0 L145,0 C115,62 58,108 0,126 Z" fill="url(#topCornerWave)" />
+
+        <!-- Awan Lembut -->
+        <path d="M18,142 C24,132 38,131 45,139 C53,136 62,141 62,149 L14,149 C12,146 14,143 18,142 Z" fill="#ffffff" fill-opacity="0.65" />
+        <path d="M405,112 C412,102 426,102 433,110 C441,107 450,112 450,120 L402,120 C400,117 402,114 405,112 Z" fill="#ffffff" fill-opacity="0.65" />
+
+        <!-- Siluet Masjid Pastel di Kanan -->
+        <g fill="#7dd3a7" fill-opacity="0.62">
+          <rect x="330" y="196" width="145" height="62" rx="4" />
+          <path d="M352,196 C352,166 416,166 416,196 Z" />
+          <path d="M381,170 C381,162 387,162 387,170 Z" />
+          <circle cx="384" cy="159" r="3" />
+          <path d="M336,222 C336,208 352,208 352,222 L352,246 L336,246 Z" fill="#a7f3d0" fill-opacity="0.75" />
+          <path d="M362,222 C362,208 378,208 378,222 L378,246 L362,246 Z" fill="#a7f3d0" fill-opacity="0.75" />
+          <path d="M388,222 C388,208 404,208 404,222 L404,246 L388,246 Z" fill="#a7f3d0" fill-opacity="0.75" />
+          <path d="M414,222 C414,208 430,208 430,222 L430,246 L414,246 Z" fill="#a7f3d0" fill-opacity="0.75" />
+          <path d="M440,222 C440,208 456,208 456,222 L456,246 L440,246 Z" fill="#a7f3d0" fill-opacity="0.75" />
+        </g>
+
+        <!-- Bukit Latar Belakang -->
+        <path d="M0,235 C115,205 225,248 350,220 C415,205 455,212 480,222 L480,310 L0,310 Z" fill="#34d399" fill-opacity="0.42" />
+
+        <!-- Bukit Utama Depan -->
+        <path d="M0,256 C120,236 235,274 375,242 C425,230 460,234 480,240 L480,310 L0,310 Z" fill="url(#frontHillGrad)" />
       </svg>
 
+      <!-- KOSONGKAN SRC LOGO SANGU PECIL UNTUK DIISI SENDIRI -->
       <div class="brand-logo-wrap">
         <img
           id="logoSanguPecil"
@@ -519,11 +545,6 @@
         Pantau saldo, transaksi, dan syahriah<br />
         bulanan santri dengan cepat dan transparan.
       </p>
-
-      <svg class="hero-hill-back" viewBox="0 0 520 68" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,44 C115,12 215,58 340,26 C420,6 475,20 520,34 L520,68 L0,68 Z" fill="#15803d" fill-opacity="0.28" />
-        <path d="M0,54 C140,32 250,64 395,38 C450,28 490,34 520,42 L520,68 L0,68 Z" fill="#0f7638" fill-opacity="0.42" />
-      </svg>
 
       <div class="hero-art-box">
         <img
@@ -703,36 +724,23 @@
         <button type="button" onclick="openForgotInfo()">Hubungi pengurus pesantren</button>
       </footer>
 
-<svg class="bottom-wave-accent" viewBox="0 0 480 86" preserveAspectRatio="none" aria-hidden="true">
+      <!-- GELOMBANG BAWAH SENADA DENGAN WARNA ATAS -->
+      <svg class="bottom-wave-accent" viewBox="0 0 480 86" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="waveLeftGrad" x1="0%" y1="35%" x2="72%" y2="100%">
             <stop offset="0%" stop-color="#22c55e" />
-            <stop offset="52%" stop-color="#059669" />
-            <stop offset="100%" stop-color="#046c4e" />
+            <stop offset="55%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#059669" />
           </linearGradient>
           <linearGradient id="waveRightFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#22c55e" />
-            <stop offset="100%" stop-color="#16a34a" />
+            <stop offset="0%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#059669" />
           </linearGradient>
         </defs>
 
-        <!-- Lapisan 1 (Kanan Belakang - Hijau Mint Lembut) -->
-        <path
-          d="M210,86 C295,72 395,24 480,14 L480,86 Z"
-          fill="#86efac"
-        />
-
-        <!-- Lapisan 2 (Kanan Depan - Hijau Cerah) -->
-        <path
-          d="M342,86 C392,62 435,44 480,42 L480,86 Z"
-          fill="url(#waveRightFrontGrad)"
-        />
-
-        <!-- Lapisan 3 (Kiri Utama - Gradasi Hijau Zamrud ke Gelap) -->
-        <path
-          d="M0,44 C78,30 175,68 272,86 L0,86 Z"
-          fill="url(#waveLeftGrad)"
-        />
+        <path d="M210,86 C295,72 395,24 480,14 L480,86 Z" fill="#a7f3d0" />
+        <path d="M342,86 C392,62 435,44 480,42 L480,86 Z" fill="url(#waveRightFrontGrad)" />
+        <path d="M0,44 C78,30 175,68 272,86 L0,86 Z" fill="url(#waveLeftGrad)" />
       </svg>
     </section>
   </main>
