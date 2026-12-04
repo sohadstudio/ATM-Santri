@@ -87,14 +87,16 @@
       position: relative;
       border-radius: 0;
       overflow: hidden;
-      background: #dcf6e7;
+      background: linear-gradient(180deg, #eafaf1 0%, #c8f0da 100%);
     }
 
     .hero-bg-img {
       width: 100%;
+      max-height: 300px;
       height: auto;
       display: block;
       object-fit: cover;
+      object-position: center bottom;
     }
 
     /* ================= BOTTOM WHITE CARD MENYESUAIKAN DI BAWAHNYA ================= */
@@ -103,14 +105,14 @@
       flex: 1;
       background: #ffffff;
       border-radius: 0;
-      padding: 16px 20px calc(56px + env(safe-area-inset-bottom));
+      padding: 16px 20px calc(52px + env(safe-area-inset-bottom));
       margin-top: 0;
       position: relative;
       z-index: 3;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .sheet-content {
@@ -125,7 +127,7 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 54px;
+      height: 48px;
       pointer-events: none;
       z-index: 1;
     }
@@ -145,7 +147,7 @@
     .role-tab {
       border: none;
       background: transparent;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
@@ -218,7 +220,7 @@
       flex: 1;
       border: none;
       background: transparent;
-      padding: 13.5px 10px 13.5px 0;
+      padding: 13px 10px 13px 0;
       font-size: 14.5px;
       font-weight: 500;
       color: var(--ink);
@@ -248,7 +250,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 8px 0 16px;
+      margin: 8px 0 15px;
       font-size: 12.5px;
     }
 
@@ -303,7 +305,7 @@
 
     .btn-submit-green {
       width: 100%;
-      padding: 14.5px 22px;
+      padding: 14px 22px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(180deg, #22a052 0%, #137a3c 100%);
@@ -332,7 +334,7 @@
       cursor: not-allowed;
     }
 
-    /* ================= ALERT & FOOTER ================= */
+    /* ================= ALERT ================= */
     .alert-box {
       margin-top: 12px;
       padding: 12px 14px;
@@ -391,28 +393,6 @@
       text-decoration: none;
     }
 
-    .sheet-footer {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 12.5px;
-      color: #475569;
-      position: relative;
-      z-index: 2;
-    }
-
-    .sheet-footer button {
-      border: none;
-      background: none;
-      color: #15803d;
-      font-weight: 600;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-
-    .sheet-footer button:hover {
-      text-decoration: underline;
-    }
-
     .hidden {
       display: none !important;
     }
@@ -427,6 +407,7 @@
           class="hero-bg-img"
           src="https://raw.githubusercontent.com/sohadstudio/asetsangupecil/main/uilogin.png"
           alt="Ilustrasi Sangu Pecil"
+          onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/sohadstudio/Assets/main/loginpertama.png';"
         />
       </header>
 
@@ -594,11 +575,6 @@
             </a>
           </div>
         </div>
-
-        <footer class="sheet-footer">
-          Belum punya akun?
-          <button type="button" onclick="openForgotInfo()">Hubungi pengurus pesantren</button>
-        </footer>
 
         <!-- GELOMBANG BAWAH SENADA DENGAN WARNA ATAS -->
         <svg class="bottom-wave-accent" viewBox="0 0 480 86" preserveAspectRatio="none" aria-hidden="true">
