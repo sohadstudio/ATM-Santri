@@ -581,7 +581,7 @@
           </div>
         </div>
 
-        <!-- ==================== SECTION: SYAHRIAH (ACCORDION PER SANTRI) ==================== -->
+ <!-- ==================== SECTION: SYAHRIAH (ACCORDION PER SANTRI) ==================== -->
         <div id="section-kas" class="hidden bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
@@ -592,6 +592,35 @@
               + Catat Pembayaran Syahriah
             </button>
           </div>
+
+          <!-- Antrean Konfirmasi Pembayaran Syahriah dari Wali -->
+          <div id="kasKonfirmasiBox" class="mb-5 border border-sky-200/90 bg-sky-50/40 rounded-xl p-3.5 sm:p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Konfirmasi Pembayaran Syahriah dari Wali</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pengajuan syahriah (transfer / e-wallet) yang menunggu persetujuan admin.</p>
+              </div>
+              <span id="kasKonfirmasiCount" class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">0 Menunggu</span>
+            </div>
+            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200/70">
+              <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
+                <thead>
+                  <tr class="bg-sky-50/80 text-sky-950 border-b border-sky-100">
+                    <th class="py-2.5 px-3 font-bold">ID Pengajuan</th>
+                    <th class="py-2.5 px-3 font-bold">Waktu</th>
+                    <th class="py-2.5 px-3 font-bold">Santri</th>
+                    <th class="py-2.5 px-3 font-bold">Periode / Catatan</th>
+                    <th class="py-2.5 px-3 font-bold">Nominal</th>
+                    <th class="py-2.5 px-3 font-bold">Metode</th>
+                    <th class="py-2.5 px-3 font-bold">Status</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tableKasKonfirmasiBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
@@ -953,7 +982,7 @@
     </div>
   </div>
 
-  <!-- ==================== SCRIPT UTAMA ==================== -->
+<!-- ==================== SCRIPT UTAMA ==================== -->
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
     const SESSION_KEY = "rk_admin_session";
@@ -1000,6 +1029,12 @@
     let audioCtx = null;
     let customAudioPlayer = null;
     let autoSyncTimer = null;
+
+    function isKonfirmasiSyahriahItem(tp) {
+      const idUpper = String(tp?.id_topup || "").toUpperCase().trim();
+      const catatanStr = String(tp?.catatan || "").trim();
+      return idUpper.startsWith("KAS-") || /\[(BAYAR KAS|SYAHRIAH)\s+/i.test(catatanStr);
+    }
 
     function updateNotifStatusIcon() {
       const btn = document.getElementById("btnNotifStatus");
@@ -1173,8 +1208,9 @@
 
       if (newlyArrived.length > 0) {
         const first = newlyArrived[0];
-        const isKas = String(first.id_topup || "").toUpperCase().startsWith("KAS-");
+        const isKas = isKonfirmasiSyahriahItem(first);
         const labelJenis = isKas ? "Pembayaran Syahriah" : "Setor Tunai";
+        const targetSec = isKas ? "kas" : "topup";
         const msg = newlyArrived.length === 1
           ? `${labelJenis} baru dari ${first.nama} (${first.nis}) sebesar ${formatRp(first.nominal)} (${first.metode || "-"}).`
           : `Ada ${newlyArrived.length} pengajuan baru! Terbaru: ${first.nama} (${formatRp(first.nominal)}).`;
@@ -1184,7 +1220,7 @@
           : `Ada ${newlyArrived.length} pengajuan baru. Terbaru dari ${first.nama} sebesar ${Number(first.nominal || 0).toLocaleString("id-ID")} rupiah.`;
 
         playTopupRingtone(() => speakTopupAlert(voiceText));
-        showAlertToast(`Pengajuan ${labelJenis} Baru!`, msg, "topup");
+        showAlertToast(`Pengajuan ${labelJenis} Baru!`, msg, targetSec);
         triggerPhoneNotification(`Sangu Pecil • ${labelJenis} Baru`, msg);
       }
     }
@@ -1675,7 +1711,7 @@
       });
     }
 
-function renderAllViews() {
+    function renderAllViews() {
       const q = (document.getElementById("globalSearch")?.value || "").toLowerCase().trim();
       const fKamar = document.getElementById("filterKamar")?.value || "ALL";
       const fKelas = document.getElementById("filterKelas")?.value || "ALL";
@@ -1775,10 +1811,13 @@ function renderAllViews() {
       document.getElementById("dashTrxList").innerHTML = trxAllSearch.slice(0, 5).map(t => {
         const isTarik = String(t.jenis || "").toLowerCase().includes("tarik");
         const isSetor = ["setor", "topup"].some(k => String(t.jenis || "").toLowerCase().includes(k));
+        const labelJenisDash = String(t.jenis || "").toLowerCase().includes("syahriah")
+          ? "Bayar Syahriah"
+          : t.jenis;
         return `
           <div class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="font-bold text-slate-800 truncate">${t.nama} <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ml-1 ${getJenisBadgeClass(t.jenis)}">${t.jenis}</span></div>
+              <div class="font-bold text-slate-800 truncate">${t.nama} <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ml-1 ${getJenisBadgeClass(t.jenis)}">${labelJenisDash}</span></div>
               <div class="text-[11px] text-slate-400">${t.waktu}</div>
             </div>
             <div class="font-extrabold shrink-0 ${isTarik ? "text-red-600" : (isSetor ? "text-emerald-600" : "text-slate-800")}">
@@ -1792,7 +1831,7 @@ function renderAllViews() {
         const st = String(tp.status || "").toUpperCase();
         const isPending = st === "MENUNGGU" || st === "PROSES";
         const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
-        const isKas = String(tp.id_topup || "").toUpperCase().startsWith("KAS-");
+        const isKas = isKonfirmasiSyahriahItem(tp);
         return `
           <div class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -1804,7 +1843,7 @@ function renderAllViews() {
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${isPending ? `
-                <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
+                <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Terima</button>
                 <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
               ` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isOk ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}">${tp.status}</span>`}
             </div>
@@ -1829,7 +1868,7 @@ function renderAllViews() {
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada data santri yang cocok dengan filter.</td></tr>`;
 
-// 2. TABLE TRANSAKSI
+      // 2. TABLE TRANSAKSI
       lastRenderedTrxList = trxFiltered;
       document.getElementById("tableTrxBody").innerHTML = trxFiltered.map((t, idx) => {
         const isTarik = String(t.jenis || "").toLowerCase().includes("tarik");
@@ -1857,13 +1896,13 @@ function renderAllViews() {
           </tr>
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada riwayat transaksi yang cocok dengan filter.</td></tr>`;
-  
-      // 3. TABLE SETOR TUNAI & KONFIRMASI SYAHRIAH
-      document.getElementById("tableTopupBody").innerHTML = topupFiltered.map(tp => {
+
+      // 3. TABLE SETOR TUNAI (KHUSUS SETOR TUNAI, BUKAN KONFIRMASI SYAHRIAH)
+      const topupOnlySetor = topupFiltered.filter(tp => !isKonfirmasiSyahriahItem(tp));
+      document.getElementById("tableTopupBody").innerHTML = topupOnlySetor.map(tp => {
         const st = String(tp.status || "").toUpperCase();
         const isPending = st === "MENUNGGU" || st === "PROSES";
         const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
-        const isKas = String(tp.id_topup || "").toUpperCase().startsWith("KAS-");
         return `
           <tr class="hover:bg-nu-50/40">
             <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
@@ -1871,24 +1910,72 @@ function renderAllViews() {
             <td class="py-2.5 px-3 font-bold">${tp.nama} (${tp.nis})</td>
             <td class="py-2.5 px-3">
               <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isKas ? "bg-sky-50 text-sky-700 border border-sky-200" : "bg-nu-50 text-nu-800 border border-nu-200"}">
-                  ${isKas ? "Bayar Syahriah" : "Setor Tunai"}
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-nu-50 text-nu-800 border border-nu-200">
+                  Setor Tunai
                 </span>
                 ${tp.catatan ? `<span class="text-[11px] text-slate-500 truncate max-w-[180px]" title="${tp.catatan}">${tp.catatan}</span>` : ""}
               </div>
             </td>
-            <td class="py-2.5 px-3 font-extrabold ${isKas ? "text-sky-700" : "text-nu-700"}">${formatRp(tp.nominal)}</td>
+            <td class="py-2.5 px-3 font-extrabold text-nu-700">${formatRp(tp.nominal)}</td>
             <td class="py-2.5 px-3">${tp.metode}</td>
             <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOk ? "bg-emerald-50 text-emerald-700" : isPending ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}">${tp.status}</span></td>
             <td class="py-2.5 px-3 text-right">
               ${isPending ? `
-                <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Setujui</button>
+                <button onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Terima</button>
                 <button onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
               ` : "-"}
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada pengajuan yang cocok dengan filter.</td></tr>`;
+      }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada pengajuan setor tunai yang cocok dengan filter.</td></tr>`;
+
+      // 3B. ANTREAN KONFIRMASI SYAHRIAH DARI WALI (DI TAB BAYAR SYAHRIAH)
+      const kasKonfirmasiFiltered = topupFiltered.filter(tp => isKonfirmasiSyahriahItem(tp));
+      const pendingKasKonfirmasi = kasKonfirmasiFiltered.filter(tp =>
+        ["MENUNGGU", "PROSES"].includes(String(tp.status || "").toUpperCase())
+      );
+
+      const kasCountEl = document.getElementById("kasKonfirmasiCount");
+      if (kasCountEl) {
+        kasCountEl.textContent = `${pendingKasKonfirmasi.length} Menunggu`;
+      }
+
+      const kasKonfBodyEl = document.getElementById("tableKasKonfirmasiBody");
+      if (kasKonfBodyEl) {
+        kasKonfBodyEl.innerHTML = kasKonfirmasiFiltered.map(tp => {
+          const st = String(tp.status || "").toUpperCase();
+          const isPending = st === "MENUNGGU" || st === "PROSES";
+          const isOk = st === "DISETUJUI" || st === "KONFIRMASI";
+          return `
+            <tr class="hover:bg-sky-50/40">
+              <td class="py-2.5 px-3 font-mono text-[11px]">${tp.id_topup}</td>
+              <td class="py-2.5 px-3">${tp.waktu}</td>
+              <td class="py-2.5 px-3 font-bold">${tp.nama} (${tp.nis})</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                    Bayar Syahriah
+                  </span>
+                  ${tp.catatan ? `<span class="text-[11px] text-slate-500 truncate max-w-[180px]" title="${tp.catatan}">${tp.catatan}</span>` : ""}
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-extrabold text-sky-700">${formatRp(tp.nominal)}</td>
+              <td class="py-2.5 px-3">${tp.metode}</td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOk ? "bg-emerald-50 text-emerald-700" : isPending ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-600"}">
+                  ${tp.status}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-right">
+                ${isPending ? `
+                  <button type="button" onclick="aksiTopup('${tp.id_topup}', 'DISETUJUI')" class="px-2.5 py-1 rounded-lg bg-nu-700 hover:bg-nu-800 text-white font-bold text-[10px] cursor-pointer">Terima</button>
+                  <button type="button" onclick="aksiTopup('${tp.id_topup}', 'DITOLAK')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[10px] cursor-pointer">Tolak</button>
+                ` : "-"}
+              </td>
+            </tr>
+          `;
+        }).join("") || `<tr><td colspan="8" class="py-6 text-center text-slate-400">Belum ada konfirmasi pembayaran syahriah dari wali.</td></tr>`;
+      }
 
       // 4. TABLE SYAHRIAH
       document.getElementById("tableKasBody").innerHTML = santriFiltered.map(s => {
@@ -2138,12 +2225,13 @@ function renderAllViews() {
         btnEl.innerHTML = originalHtml;
       }
     }
-let lastRenderedTrxList = [];
-function pisahTanggalDanJam(waktuStr) {
+
+    let lastRenderedTrxList = [];
+
+    function pisahTanggalDanJam(waktuStr) {
       const raw = String(waktuStr || "").trim();
       if (!raw) return { tanggal: "-", jam: "-" };
 
-      // Pisahkan bagian waktu dalam tanda kurung di akhir, misal "(00.17 WIB)"
       let rawTanggal = raw;
       let jam = "-";
       const parenMatch = raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
@@ -2151,7 +2239,6 @@ function pisahTanggalDanJam(waktuStr) {
         rawTanggal = parenMatch[1].trim();
         jam = parenMatch[2].trim() || "-";
       } else {
-        // Cadangan bila formatnya "4 Desember 2026 00.17 WIB" tanpa tanda kurung
         const jamMatch = raw.match(/\b(\d{1,2}[:.]\d{2}(?:\s*(?:WIB|WITA|WIT))?)\b/i);
         if (jamMatch) {
           jam = jamMatch[1].trim();
@@ -2164,7 +2251,6 @@ function pisahTanggalDanJam(waktuStr) {
         juli: 7, agustus: 8, september: 9, oktober: 10, november: 11, desember: 12
       };
 
-      // Cocokkan "Jumat, 4 Desember 2026" atau "4 Desember 2026"
       const mTgl = rawTanggal.match(/^(?:([A-Za-z]+)\s*,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
       let tanggal = rawTanggal || "-";
       if (mTgl) {
@@ -2179,13 +2265,15 @@ function pisahTanggalDanJam(waktuStr) {
 
       return { tanggal, jam };
     }
+
     function formatNominalStruk(jenis, nominal) {
       const n = Number(nominal || 0);
       const j = String(jenis || "").toUpperCase();
       const isKeluar = j.includes("TARIK") || j.includes("BAYAR KAS") || j.includes("SYAHRIAH") || j.includes("POTONG");
       return (isKeluar && n > 0 ? "- " : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
     }
-function formatBulanKasStruk(val) {
+
+    function formatBulanKasStruk(val) {
       if (Array.isArray(val)) {
         return val.map(v => formatBulanKasStruk(v)).filter(Boolean).join(", ") || "-";
       }
@@ -2205,14 +2293,12 @@ function formatBulanKasStruk(val) {
         "Juli", "Agustus", "September", "Oktober", "November", "Desember"
       ];
 
-      // 1. Jika sudah format "Mei 2027" atau "Desember 2026"
       const mIndo = raw.match(/^(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+(\d{4})$/i);
       if (mIndo) {
         const bln = mIndo[1].charAt(0).toUpperCase() + mIndo[1].slice(1).toLowerCase();
         return `${bln} ${mIndo[2]}`;
       }
 
-      // 2. Jika format YYYY-MM atau YYYY-MM-DD (termasuk ISO timestamp)
       const ymd = raw.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?/);
       if (ymd) {
         const idxBulan = Number(ymd[2]) - 1;
@@ -2221,7 +2307,6 @@ function formatBulanKasStruk(val) {
         }
       }
 
-      // 3. Jika format Date string panjang dari Sheets: "Tue Jun 01 2027 00:00:00 GMT+0700..."
       const parsed = new Date(raw);
       if (!isNaN(parsed.getTime())) {
         return `${bulanIndo[parsed.getMonth()]} ${parsed.getFullYear()}`;
@@ -2229,6 +2314,7 @@ function formatBulanKasStruk(val) {
 
       return raw;
     }
+
     function bukaStrukTransaksiByIndex(idx) {
       const t = lastRenderedTrxList[idx];
       if (!t) return;
@@ -2264,72 +2350,71 @@ function formatBulanKasStruk(val) {
       });
     }
 
-function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
-  const dt = pisahTanggalDanJam(tanggalBayar);
-  const normNis = String(nis || "").trim();
-  const normPeriode = String(periode || "").trim().toLowerCase();
+    function bukaStrukKas(nis, nama, periode, nominal, tanggalBayar) {
+      const dt = pisahTanggalDanJam(tanggalBayar);
+      const normNis = String(nis || "").trim();
+      const normPeriode = String(periode || "").trim().toLowerCase();
 
-  const kasList = Array.isArray(dbState?.kas_bulanan) ? dbState.kas_bulanan : [];
-  const kasMatch = kasList.find(k =>
-    String(k.nis || "").trim() === normNis &&
-    `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
-  );
+      const kasList = Array.isArray(dbState?.kas_bulanan) ? dbState.kas_bulanan : [];
+      const kasMatch = kasList.find(k =>
+        String(k.nis || "").trim() === normNis &&
+        `${String(k.bulan || "").trim()} ${String(k.tahun || "").trim()}`.toLowerCase() === normPeriode
+      );
 
-  const trxList = Array.isArray(dbState?.transaksi) ? dbState.transaksi : [];
-  const targetId = String(kasMatch?.id_trx || "").trim();
+      const trxList = Array.isArray(dbState?.transaksi) ? dbState.transaksi : [];
+      const targetId = String(kasMatch?.id_trx || "").trim();
 
-  const trxMatch = trxList.find(t => {
-    const tId = String(t.id_trx || "").trim();
-    if (targetId && tId === targetId) return true;
+      const trxMatch = trxList.find(t => {
+        const tId = String(t.id_trx || "").trim();
+        if (targetId && tId === targetId) return true;
 
-    const sameNis = String(t.nis || "").trim() === normNis;
-    const isKasTrx =
-      String(t.jenis || "").toUpperCase().includes("KAS") ||
-      String(t.jenis || "").toUpperCase().includes("SYAHRIAH");
-    if (!sameNis || !isKasTrx) return false;
+        const sameNis = String(t.nis || "").trim() === normNis;
+        const isKasTrx =
+          String(t.jenis || "").toUpperCase().includes("KAS") ||
+          String(t.jenis || "").toUpperCase().includes("SYAHRIAH");
+        if (!sameNis || !isKasTrx) return false;
 
-    const rawBulan = Array.isArray(t.bulan_kas)
-      ? t.bulan_kas.join(",")
-      : String(t.bulan_kas || t.bulan || t.catatan || "");
-    const formattedBulan = formatBulanKasStruk(rawBulan).toLowerCase();
+        const rawBulan = Array.isArray(t.bulan_kas)
+          ? t.bulan_kas.join(",")
+          : String(t.bulan_kas || t.bulan || t.catatan || "");
+        const formattedBulan = formatBulanKasStruk(rawBulan).toLowerCase();
 
-    return (
-      formattedBulan.includes(normPeriode) ||
-      rawBulan.toLowerCase().includes(normPeriode)
-    );
-  });
+        return (
+          formattedBulan.includes(normPeriode) ||
+          rawBulan.toLowerCase().includes(normPeriode)
+        );
+      });
 
-  // Prioritaskan ID Trx asli (dari kasMatch atau trxMatch)
-  const finalIdTrx =
-    String(kasMatch?.id_trx || "").trim() ||
-    String(trxMatch?.id_trx || "").trim() ||
-    "-";
+      const finalIdTrx =
+        String(kasMatch?.id_trx || "").trim() ||
+        String(trxMatch?.id_trx || "").trim() ||
+        "-";
 
-  const finalPetugas =
-    String(trxMatch?.petugas || "").trim() ||
-    currentUser?.nama_lengkap ||
-    "Pengurus";
+      const finalPetugas =
+        String(trxMatch?.petugas || "").trim() ||
+        currentUser?.nama_lengkap ||
+        "Pengurus";
 
-  openStrukAdminModal({
-    id: finalIdTrx,
-    tanggal: dt.tanggal,
-    jam: dt.jam,
-    nis: normNis || "-",
-    nama: nama || "-",
-    petugas: finalPetugas,
-    subjudul: "BAYAR SYAHRIAH",
-    detailRows: [
-      { label: "Bulan Syahriah", val: periode || "-" },
-      { label: "Status", val: "LUNAS" },
-      { label: "Bayar Syahriah", val: "Rp " + Number(nominal || 0).toLocaleString("id-ID") }
-    ],
-    jenis: "Bayar Syahriah",
-    nominal: formatNominalStruk("BAYAR SYAHRIAH", nominal),
-    saldoAkhir: null
-  });
-}
+      openStrukAdminModal({
+        id: finalIdTrx,
+        tanggal: dt.tanggal,
+        jam: dt.jam,
+        nis: normNis || "-",
+        nama: nama || "-",
+        petugas: finalPetugas,
+        subjudul: "BAYAR SYAHRIAH",
+        detailRows: [
+          { label: "Bulan Syahriah", val: periode || "-" },
+          { label: "Status", val: "LUNAS" },
+          { label: "Bayar Syahriah", val: "Rp " + Number(nominal || 0).toLocaleString("id-ID") }
+        ],
+        jenis: "Bayar Syahriah",
+        nominal: formatNominalStruk("BAYAR SYAHRIAH", nominal),
+        saldoAkhir: null
+      });
+    }
 
-function formatSumberStruk(petugasRaw) {
+    function formatSumberStruk(petugasRaw) {
       const raw = String(petugasRaw || "").trim();
       const lower = raw.toLowerCase();
       if (lower.includes("wali") || lower.includes("aplikasi") || lower.includes("app")) {
@@ -2390,7 +2475,7 @@ function formatSumberStruk(petugasRaw) {
       m.classList.remove("flex");
     }
 
-function cetakStrukAdmin() {
+    function cetakStrukAdmin() {
       const content = document.getElementById("strukAdminPrintArea")?.innerHTML || "";
       const win = window.open("", "_blank", "width=360,height=640");
       if (!win) {
@@ -2484,6 +2569,23 @@ function cetakStrukAdmin() {
               display: none;
             }
           </style>
+        </head>
+        <body>
+          ${content}
+          <script>
+            window.onload = function () {
+              setTimeout(function () {
+                window.print();
+                window.close();
+              }, 200);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+  </script>
         </head>
         <body>
           ${content}
