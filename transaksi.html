@@ -762,7 +762,6 @@
       border: 1px solid #fecaca;
     }
 
-    /* Popup Modal Struk / Nota */
     .struk-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1073,7 +1072,6 @@
       </div>
     </header>
 
-    <!-- State jika diakses tanpa NIS santri -->
     <section id="emptySantriState" class="empty-state-card hidden">
       <div class="empty-state-icon">
         <i class="fa-solid fa-user-slash"></i>
@@ -1087,10 +1085,8 @@
       </a>
     </section>
 
-    <!-- Dashboard Kasir Full-Screen -->
     <main id="kasirDashboard" class="dashboard-grid">
       <div class="col-stack">
-        <!-- 1. Data Santri -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title"><i class="fa-solid fa-user-check"></i> 1. Data Santri</h2>
@@ -1131,7 +1127,6 @@
           </div>
         </section>
 
-        <!-- 2. Input Transaksi -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title"><i class="fa-solid fa-cash-register"></i> 2. Input Transaksi</h2>
@@ -1216,7 +1211,6 @@
       </div>
 
       <div class="col-stack">
-        <!-- Pengajuan Top-Up Masuk -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title"><i class="fa-solid fa-inbox"></i> Pengajuan Top-Up Masuk</h2>
@@ -1225,7 +1219,6 @@
           <div id="listTopupKasir" class="list-scroll" style="max-height:220px;"></div>
         </section>
 
-        <!-- Riwayat Transaksi Terbaru -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi Terbaru</h2>
@@ -1237,7 +1230,6 @@
     </main>
   </div>
 
-  <!-- Popup Modal Struk / Nota -->
   <div id="strukModal" class="struk-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="strukModalTitle">
     <div class="struk-modal-box">
       <div class="struk-top-bar">
@@ -1260,7 +1252,6 @@
     const SANTRI_SESSION_KEY = 'sangu_pecil_transaksi_santri_v1';
 
     const DEFAULT_KAS_TARIF = 25000;
-    const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const BULAN_ID = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
@@ -1313,6 +1304,19 @@
       const str = String(rawVal).trim();
       if (!str) return null;
 
+      const slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      if (slashMatch) {
+        const d = new Date(
+          Number(slashMatch[3]),
+          Number(slashMatch[2]) - 1,
+          Number(slashMatch[1]),
+          slashMatch[4] !== undefined ? Number(slashMatch[4]) : 0,
+          slashMatch[5] !== undefined ? Number(slashMatch[5]) : 0,
+          0
+        );
+        if (!isNaN(d.getTime())) return d;
+      }
+
       const indoMatch = str.match(/^(?:[A-Za-z]+,\s*)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+\(?(\d{1,2})[:.](\d{2}))?/i);
       if (indoMatch) {
         const day = Number(indoMatch[1]);
@@ -1344,16 +1348,12 @@
 
     function formatTanggalSimpel(rawVal) {
       const str = String(rawVal || '').trim();
-      const prefixMatch = str.match(/^([A-Za-z]+,\s*\d{1,2}\s+[A-Za-z]+\s+\d{4})/);
-      if (prefixMatch) {
-        return prefixMatch[1];
+      const slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (slashMatch) {
+        return `${Number(slashMatch[1])}/${Number(slashMatch[2])}/${slashMatch[3]}`;
       }
       const d = parseFlexibleDate(str) || new Date();
-      const hari = HARI_ID[d.getDay()];
-      const tgl = d.getDate();
-      const bulan = BULAN_ID[d.getMonth()];
-      const tahun = d.getFullYear();
-      return `${hari}, ${tgl} ${bulan} ${tahun}`;
+      return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
     }
 
     function formatJamSimpel(rawVal) {
@@ -1362,18 +1362,18 @@
       if (wibMatch) {
         const hh = String(wibMatch[1]).padStart(2, '0');
         const mm = String(wibMatch[2]).padStart(2, '0');
-        return `(${hh}.${mm} WIB)`;
+        return `${hh}.${mm} WIB`;
       }
 
       const d = parseFlexibleDate(str);
       if (d) {
         const hh = String(d.getHours()).padStart(2, '0');
         const mm = String(d.getMinutes()).padStart(2, '0');
-        return `(${hh}.${mm} WIB)`;
+        return `${hh}.${mm} WIB`;
       }
 
       const now = new Date();
-      return `(${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WIB)`;
+      return `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WIB`;
     }
 
     function formatTanggalJamDatabase() {
@@ -1386,7 +1386,7 @@
     }
 
     function formatKasLabel(bulan, tahun) {
-      const bln = String(bulan || '').trim();
+      const bln = bersihkanItemBulanKas(bulan).replace(/\s+\d{4}$/, '').trim() || String(bulan || '').trim();
       const thn = String(tahun || '').trim();
       if (!bln) return thn;
       if (!thn) return bln;
@@ -1908,16 +1908,45 @@
       return u.includes('KAS') || u.includes('SYAHRIAH');
     }
 
+    function bersihkanItemBulanKas(rawItem) {
+      let clean = String(rawItem || '').trim();
+      if (!clean) return '';
+
+      clean = clean
+        .replace(/\(?\s*(?:Waktu\s+Indonesia\s+(?:Barat|Tengah|Timur)|WIB|WITA|WIT|GMT[+-]\d{4}|UTC[+-]\d{4})\s*\)?/gi, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      const jsDateMatch = clean.match(/^(?:[A-Za-z]{3}\s+)?([A-Za-z]{3,12})\s+\d{1,2}\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/i);
+      if (jsDateMatch) {
+        const monIdx = BULAN_EN_MAP[jsDateMatch[1].toLowerCase()];
+        const year = jsDateMatch[2];
+        if (monIdx !== undefined) {
+          return `${BULAN_ID[monIdx]} ${year}`;
+        }
+        return `${jsDateMatch[1]} ${year}`;
+      }
+
+      const isoDateMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
+      if (isoDateMatch) {
+        const year = isoDateMatch[1];
+        const monIdx = Number(isoDateMatch[2]) - 1;
+        if (monIdx >= 0 && monIdx < 12) {
+          return `${BULAN_ID[monIdx]} ${year}`;
+        }
+      }
+
+      const currentYear = String(new Date().getFullYear());
+      if (/\b\d{4}\b/.test(clean)) return clean;
+      return `${clean} ${currentYear}`;
+    }
+
     function formatBulanKasDisplay(rawBulanKas) {
       const arr = parseBulanArray(rawBulanKas);
       if (!arr.length) return '-';
-      const currentYear = String(new Date().getFullYear());
       return arr
-        .map(item => {
-          const clean = String(item || '').trim();
-          if (/\b\d{4}\b/.test(clean)) return clean;
-          return `${clean} ${currentYear}`;
-        })
+        .map(bersihkanItemBulanKas)
+        .filter(Boolean)
         .join(', ');
     }
 
