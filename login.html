@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#dff6e8" />
+  <meta name="theme-color" content="#dff6ea" />
   <title>Masuk - Sangu Pecil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,8 +24,6 @@
       --green-main: #059669;
       --green-bright: #16a34a;
       --green-soft: rgba(5, 150, 105, 0.14);
-      --surface-top: #e6f8ee;
-      --surface-mid: #c6efd9;
       --ink: #0f172a;
       --muted: #64748b;
       --line: #e2e8f0;
@@ -46,7 +44,7 @@
       width: 100%;
       font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
-      background: linear-gradient(180deg, var(--surface-top) 0%, var(--surface-mid) 46%, #ffffff 46%, #ffffff 100%);
+      background: #e6f8ee;
       overflow-x: hidden;
     }
 
@@ -63,31 +61,59 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: linear-gradient(180deg, #e9f9f0 0%, #c8f0da 390px, #ffffff 390px, #ffffff 100%);
+      position: relative;
+      background: linear-gradient(180deg, #e7f9ef 0%, #c8f0da 360px, #ffffff 360px, #ffffff 100%);
     }
 
-    /* ================= TOP HERO AREA ================= */
+    /* ================= TOP HERO AREA + AKSEN LENGKUNGAN ================= */
     .hero-banner {
       width: 100%;
       max-width: 480px;
-      padding: calc(20px + env(safe-area-inset-top)) 20px 0;
+      padding: calc(18px + env(safe-area-inset-top)) 20px 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(74, 222, 128, 0.28) 0%, transparent 38%),
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.20) 0%, transparent 40%),
+        linear-gradient(180deg, #ebf9f1 0%, #d4f3e2 62%, #9ee2bd 100%);
+    }
+
+    .hero-wave-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 92px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-hill-back {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: 8px;
+      height: 68px;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .brand-logo-wrap {
-      min-height: 58px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 2;
     }
 
     .brand-logo-img {
-      max-height: 64px;
+      max-height: 66px;
       width: auto;
       object-fit: contain;
       display: block;
@@ -103,15 +129,17 @@
       line-height: 1.45;
       color: #1e293b;
       font-weight: 500;
-      max-width: 310px;
+      max-width: 315px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-art-box {
       width: 100%;
       max-width: 340px;
-      height: 196px;
-      margin-top: 8px;
+      height: 186px;
+      margin-top: 6px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -121,27 +149,44 @@
 
     .hero-art-box img {
       width: 100%;
-      max-height: 196px;
+      max-height: 186px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 10px 18px rgba(6, 78, 59, 0.14));
+      filter: drop-shadow(0 10px 16px rgba(6, 78, 59, 0.14));
     }
 
-    /* ================= BOTTOM WHITE CARD ================= */
+    /* ================= BOTTOM WHITE CARD + AKSEN GELOMBANG BAWAH ================= */
     .login-sheet {
       width: 100%;
       max-width: 480px;
       flex: 1;
       background: #ffffff;
       border-radius: 28px 28px 0 0;
-      padding: 22px 22px calc(24px + env(safe-area-inset-bottom));
-      margin-top: -12px;
+      padding: 20px 22px calc(54px + env(safe-area-inset-bottom));
+      margin-top: -10px;
       position: relative;
       z-index: 3;
-      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .sheet-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bottom-wave-accent {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 44px;
+      pointer-events: none;
+      z-index: 1;
     }
 
     @media (min-width: 520px) {
@@ -152,7 +197,6 @@
       }
 
       .hero-banner {
-        background: linear-gradient(180deg, #eafaf1 0%, #c7f0d9 100%);
         border-radius: 28px 28px 0 0;
         box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
       }
@@ -162,7 +206,7 @@
         border-radius: 0 0 28px 28px;
         margin-top: 0;
         box-shadow: 0 24px 50px rgba(15, 23, 42, 0.1);
-        padding: 22px 26px 26px;
+        padding: 20px 26px 52px;
       }
     }
 
@@ -174,7 +218,7 @@
       padding: 5px;
       background: #f1f5f9;
       border-radius: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border: 1px solid #e2e8f0;
     }
 
@@ -202,7 +246,7 @@
     }
 
     .sheet-heading-wrap {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .sheet-title {
@@ -428,10 +472,12 @@
     }
 
     .sheet-footer {
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: center;
       font-size: 12.5px;
       color: #475569;
+      position: relative;
+      z-index: 2;
     }
 
     .sheet-footer button {
@@ -456,6 +502,10 @@
   <main class="auth-page">
     <!-- BAGIAN ATAS: LOGO (KOSONGKAN SRC UNTUK DIISI SENDIRI) + TEKS + ILUSTRASI SANTRI -->
     <header class="hero-banner">
+      <svg class="hero-wave-top" viewBox="0 0 480 92" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L480,0 L480,54 C395,78 305,22 205,46 C125,65 55,44 0,24 Z" fill="#b7ebd0" fill-opacity="0.55" />
+      </svg>
+
       <div class="brand-logo-wrap">
         <img
           id="logoSanguPecil"
@@ -470,6 +520,11 @@
         bulanan santri dengan cepat dan transparan.
       </p>
 
+      <svg class="hero-hill-back" viewBox="0 0 520 68" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,44 C115,12 215,58 340,26 C420,6 475,20 520,34 L520,68 L0,68 Z" fill="#15803d" fill-opacity="0.28" />
+        <path d="M0,54 C140,32 250,64 395,38 C450,28 490,34 520,42 L520,68 L0,68 Z" fill="#0f7638" fill-opacity="0.42" />
+      </svg>
+
       <div class="hero-art-box">
         <img
           src="https://raw.githubusercontent.com/sohadstudio/Assets/main/loginpertama.png"
@@ -480,7 +535,7 @@
 
     <!-- KARTU PUTIH BAWAH: 2 MENU (KIRI: WALI SANTRI, KANAN: PENGURUS) + FORM -->
     <section class="login-sheet">
-      <div>
+      <div class="sheet-content">
         <!-- 2 MENU TAB DI BAGIAN ATAS FORM -->
         <div class="role-switch" role="tablist" aria-label="Pilih Jenis Akun">
           <button
@@ -647,6 +702,11 @@
         Belum punya akun?
         <button type="button" onclick="openForgotInfo()">Hubungi pengurus pesantren</button>
       </footer>
+
+      <svg class="bottom-wave-accent" viewBox="0 0 480 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C115,34 225,4 350,22 C415,31 455,20 480,14 L480,44 L0,44 Z" fill="#16a34a" fill-opacity="0.22" />
+        <path d="M0,28 C130,12 255,38 385,20 C435,13 465,18 480,22 L480,44 L0,44 Z" fill="#15803d" fill-opacity="0.34" />
+      </svg>
     </section>
   </main>
 
