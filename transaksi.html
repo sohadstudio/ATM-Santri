@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kasir Sangu Pecil</title>
+  <title>Transaksi Kasir Sangu Pecil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <script src="https://unpkg.com/html5-qrcode" defer></script>
   <style>
     :root {
       --green-dark: #064e3b;
@@ -61,16 +60,6 @@
       flex-direction: column;
       gap: 16px;
     }
-
-.app-shell.login-mode {
-  padding: 24px 16px;
-  background:
-    radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.42) 0%, transparent 48%),
-    radial-gradient(circle at 82% 84%, rgba(6, 78, 59, 0.78) 0%, transparent 56%),
-    linear-gradient(155deg, #059669 0%, #065f46 58%, #064e3b 100%);
-  justify-content: center;
-  align-items: center;
-}
 
     .topbar {
       width: 100%;
@@ -137,6 +126,7 @@
       gap: 8px;
       transition: all 0.18s ease;
       font-family: inherit;
+      text-decoration: none;
     }
 
     .btn-top:hover {
@@ -154,228 +144,30 @@
       background: var(--green-soft);
     }
 
-    .gate-wrapper {
-      width: 100%;
-      max-width: 440px;
-      margin: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .gate-panel {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      color: #ffffff;
+    .empty-state-card {
+      max-width: 460px;
+      margin: 40px auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
       text-align: center;
-    }
-
-    .gate-pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .gate-hero-title {
-      font-size: clamp(1.65rem, 3.2vw, 2.15rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      color: #ffffff;
-      margin-top: 2px;
-    }
-
-    .gate-hero-sub {
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 340px;
-      line-height: 1.45;
-    }
-
-    .gate-sticker-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 4px 0;
-    }
-
-    .gate-sticker-img {
-      width: min(215px, 62vw);
-      max-height: 215px;
-      object-fit: contain;
-      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.24));
-    }
-
-    .gate-form-stack {
-      width: 100%;
-      max-width: 340px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .gate-input-box {
-      position: relative;
-      display: flex;
       align-items: center;
-      width: 100%;
+      gap: 12px;
     }
 
-    .gate-input {
-      width: 100%;
-      height: 44px;
-      padding: 0 42px 0 16px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 0.9rem;
-      font-weight: 600;
-      font-family: inherit;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-      transition: all 0.16s ease;
-    }
-
-    .gate-input::placeholder {
-      color: #64748b;
-      font-weight: 500;
-    }
-
-    .gate-input:focus {
-      outline: none;
-      border-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
-    }
-
-    .gate-eye-btn {
-      position: absolute;
-      right: 6px;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: #475569;
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--warn-soft);
+      color: var(--warn);
       display: grid;
       place-items: center;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-
-    .gate-eye-btn:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-
-    .btn-verifikasi-white {
-      width: 100%;
-      height: 44px;
-      border-radius: 12px;
-      border: none;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 0.9rem;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-      transition: transform 0.12s ease, background 0.16s ease;
-    }
-
-    .btn-verifikasi-white:hover {
-      background: #f8fafc;
-    }
-
-    .btn-verifikasi-white:active {
-      transform: scale(0.99);
-    }
-
-    .btn-verifikasi-white:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .akses-cepat-label {
-      margin-top: 4px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.9);
-      text-transform: uppercase;
-    }
-
-    .btn-barcode-scan {
-      height: 40px;
-      padding: 0 18px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.42);
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      align-self: center;
-      transition: all 0.16s ease;
-    }
-
-    .btn-barcode-scan:hover {
-      background: rgba(255, 255, 255, 0.26);
-      border-color: #ffffff;
-    }
-
-    .gate-powered-by {
-      margin-top: 6px;
-      font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    #qrReaderWrapper {
-      width: 100%;
-      border: 1.5px dashed rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    #qr-reader {
-      width: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .qr-scanned-box {
-      width: 100%;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #064e3b;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 24px;
     }
 
     .field-group {
@@ -431,6 +223,7 @@
       justify-content: center;
       gap: 8px;
       transition: transform 0.12s ease, opacity 0.18s ease;
+      text-decoration: none;
     }
 
     .btn-primary:hover {
@@ -969,15 +762,44 @@
       border: 1px solid #fecaca;
     }
 
-    .struk-overlay {
+    /* Popup Modal Struk / Nota */
+    .struk-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .struk-modal-box {
+      width: 100%;
+      max-width: 390px;
       background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
       border-radius: var(--radius-xl);
-      padding: 18px;
+      padding: 16px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.45);
+      animation: popupScaleIn 0.16s ease-out;
+      margin: auto;
+    }
+
+    @keyframes popupScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     .struk-top-bar {
@@ -1017,6 +839,10 @@
       font-family: inherit;
     }
 
+    .btn-cetak-58:hover {
+      background: var(--green-soft);
+    }
+
     .btn-close-struk {
       width: 34px;
       height: 34px;
@@ -1030,6 +856,10 @@
       font-size: 0.9rem;
     }
 
+    .btn-close-struk:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
     .nota-paper {
       width: 100%;
       max-width: 340px;
@@ -1041,21 +871,9 @@
       font-size: 0.82rem;
     }
 
-    .nota-logo-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 6px;
-    }
-
-    .nota-logo-wrap img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-    }
-
     .nota-brand-title {
       text-align: center;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
     }
 
@@ -1169,8 +987,7 @@
     }
 
     @media (max-width: 600px) {
-      .app-shell,
-      .app-shell.login-mode {
+      .app-shell {
         padding: 12px;
         gap: 12px;
       }
@@ -1180,7 +997,7 @@
         border-radius: 16px;
       }
 
-      .card, .struk-overlay {
+      .card {
         padding: 15px;
         border-radius: 16px;
       }
@@ -1209,15 +1026,19 @@
       body {
         background: #ffffff !important;
       }
-      .topbar, #gateView, .col-stack, .struk-top-bar {
+      .topbar, #kasirDashboard, #emptySantriState, .struk-top-bar {
         display: none !important;
       }
-      .app-shell, .dashboard-grid, #strukCard {
+      .app-shell,
+      .struk-modal-backdrop,
+      .struk-modal-box {
+        position: static !important;
         padding: 0 !important;
         margin: 0 !important;
         background: #ffffff !important;
         box-shadow: none !important;
         display: block !important;
+        max-width: none !important;
       }
       .nota-paper {
         max-width: 58mm !important;
@@ -1228,9 +1049,9 @@
     }
   </style>
 </head>
-  <body>
-  <div id="appShell" class="app-shell login-mode">
-    <header id="mainTopbar" class="topbar hidden">
+<body>
+  <div id="appShell" class="app-shell">
+    <header id="mainTopbar" class="topbar">
       <div class="brand-left">
         <div class="brand-icon">
           <i class="fa-solid fa-mosque"></i>
@@ -1241,10 +1062,10 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" id="btnGantiSantri" class="btn-top">
-          <i class="fa-solid fa-qrcode"></i>
-          <span>Ganti Santri / Scan QR</span>
-        </button>
+        <a href="kasir.html" id="btnGantiSantri" class="btn-top">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Ganti Santri</span>
+        </a>
         <button type="button" id="btnReloadAll" class="btn-top primary-light">
           <i class="fa-solid fa-rotate-right"></i>
           <span>Muat Ulang Data</span>
@@ -1252,96 +1073,38 @@
       </div>
     </header>
 
-    <!-- Gate Verifikasi Santri -->
-    <section id="gateView" class="gate-wrapper">
-      <div class="gate-panel">
-        <div class="gate-pill-badge">
-          <i class="fa-solid fa-mosque"></i>
-          <span>PPS. NU Raden Keunyeup</span>
-        </div>
-
-        <h1 class="gate-hero-title">Sangu Pecil</h1>
-        <p class="gate-hero-sub">Verifikasi kartu santri untuk tarik tunai, setor tunai, dan bayar kas bulanan dengan cepat.</p>
-
-        <div class="gate-sticker-wrap">
-          <img
-            src="https://raw.githubusercontent.com/sohadstudio/sangupecil/main/sangupecil.png"
-            alt="Sangu Pecil"
-            class="gate-sticker-img"
-          />
-        </div>
-
-        <div id="gateAlert" class="alert-box err hidden" style="max-width:340px;"></div>
-
-        <div class="gate-form-stack">
-          <div class="gate-input-box">
-            <input
-              type="text"
-              id="gateNisInput"
-              class="gate-input"
-              placeholder="NIS Santri / Scan Kode QR"
-              autocomplete="off"
-            />
-          </div>
-
-          <div class="gate-input-box">
-            <input
-              type="password"
-              id="gatePinInput"
-              class="gate-input"
-              placeholder="PIN Kartu Santri"
-              inputmode="numeric"
-            />
-            <button type="button" id="btnToggleGatePin" class="gate-eye-btn" title="Tampilkan/Sembunyikan PIN">
-              <i class="fa-solid fa-eye"></i>
-            </button>
-          </div>
-
-          <button type="button" id="btnGateCek" class="btn-verifikasi-white">
-            <span>Verifikasi</span>
-          </button>
-
-          <div id="qrReaderWrapper" class="hidden">
-            <div id="qr-reader"></div>
-            <button type="button" id="btnStopQr" class="btn-nota-mini" style="align-self:flex-end;">
-              <i class="fa-solid fa-xmark"></i> Tutup Kamera
-            </button>
-          </div>
-
-          <div id="qrScannedNotice" class="qr-scanned-box hidden">
-            QR terbaca — NIS: <span id="qrScannedNisText">-</span>. Silakan masukkan PIN santri.
-          </div>
-
-          <div class="akses-cepat-label">Akses Cepat</div>
-
-          <button type="button" id="btnToggleQr" class="btn-barcode-scan" title="Scan QR Code">
-            <i class="fa-solid fa-qrcode"></i>
-            <span>Scan QR Code</span>
-          </button>
-        </div>
-
-        <div class="gate-powered-by">Powered by Sohad Studio</div>
+    <!-- State jika diakses tanpa NIS santri -->
+    <section id="emptySantriState" class="empty-state-card hidden">
+      <div class="empty-state-icon">
+        <i class="fa-solid fa-user-slash"></i>
       </div>
+      <h2 style="font-size:1.1rem; font-weight:800;">Data Santri Belum Dipilih</h2>
+      <p id="emptySantriMessage" class="trx-sub" style="font-size:0.84rem;">
+        Silakan pilih atau scan kartu santri terlebih dahulu melalui halaman Cek Santri.
+      </p>
+      <a href="kasir.html" class="btn-primary" style="margin-top:6px;">
+        <i class="fa-solid fa-qrcode"></i> Kembali ke Cek Santri
+      </a>
     </section>
 
     <!-- Dashboard Kasir Full-Screen -->
-    <main id="kasirDashboard" class="dashboard-grid hidden">
+    <main id="kasirDashboard" class="dashboard-grid">
       <div class="col-stack">
         <!-- 1. Data Santri -->
         <section class="card">
           <div class="card-header">
             <h2 class="card-title"><i class="fa-solid fa-user-check"></i> 1. Data Santri</h2>
-            <span class="pill-verified"><i class="fa-solid fa-circle-check"></i> PIN Terverifikasi</span>
+            <span id="santriSyncBadge" class="pill-verified"><i class="fa-solid fa-circle-check"></i> Santri Aktif</span>
           </div>
 
           <div class="santri-profile">
             <div class="avatar-box">
               <img id="santriFoto" class="hidden" alt="Foto Santri" />
-              <span id="santriInisial">AH</span>
+              <span id="santriInisial">S</span>
             </div>
             <div class="santri-info">
               <div class="santri-name-row">
-                <span id="santriNama" class="santri-name">-</span>
+                <span id="santriNama" class="santri-name">Memuat data santri...</span>
                 <span id="santriStatusBadge" class="status-badge">AKTIF</span>
               </div>
               <div class="santri-meta">
@@ -1395,7 +1158,7 @@
             <div id="bayarKasPanel" class="kas-panel hidden">
               <div class="kas-panel-head">
                 <span class="field-label"><i class="fa-solid fa-list-check"></i> Pilih Bulan Kas Santri</span>
-                <span id="kasTarifBadge" class="kas-tarif-badge">Tarif: Rp 30.000 / bln</span>
+                <span id="kasTarifBadge" class="kas-tarif-badge">Tarif: Rp 25.000 / bln</span>
               </div>
 
               <div id="kasBulanList" class="kas-bulan-grid"></div>
@@ -1453,22 +1216,6 @@
       </div>
 
       <div class="col-stack">
-        <!-- Struk / Nota -->
-        <section id="strukCard" class="struk-overlay hidden">
-          <div class="struk-top-bar">
-            <span class="struk-top-title"><i class="fa-solid fa-receipt"></i> STRUK</span>
-            <div class="struk-top-actions">
-              <button type="button" id="btnPrintStruk" class="btn-cetak-58">
-                <i class="fa-solid fa-print"></i> Cetak 58mm
-              </button>
-              <button type="button" id="btnCloseStruk" class="btn-close-struk" title="Tutup Struk">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-          </div>
-          <div id="strukContent" class="nota-paper"></div>
-        </section>
-
         <!-- Pengajuan Top-Up Masuk -->
         <section class="card">
           <div class="card-header">
@@ -1489,11 +1236,30 @@
       </div>
     </main>
   </div>
-    <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
-    const NOTA_LOGO_URL = 'https://raw.githubusercontent.com/sohadstudio/sangupecil/main/sangupecil.png';
 
-    const DEFAULT_KAS_TARIF = 30000;
+  <!-- Popup Modal Struk / Nota -->
+  <div id="strukModal" class="struk-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="strukModalTitle">
+    <div class="struk-modal-box">
+      <div class="struk-top-bar">
+        <span id="strukModalTitle" class="struk-top-title"><i class="fa-solid fa-receipt"></i> STRUK NOTA</span>
+        <div class="struk-top-actions">
+          <button type="button" id="btnPrintStruk" class="btn-cetak-58">
+            <i class="fa-solid fa-print"></i> Cetak 58mm
+          </button>
+          <button type="button" id="btnCloseStruk" class="btn-close-struk" title="Tutup Struk">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="strukContent" class="nota-paper"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
+    const SANTRI_SESSION_KEY = 'sangu_pecil_transaksi_santri_v1';
+
+    const DEFAULT_KAS_TARIF = 25000;
     const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const BULAN_ID = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -1514,38 +1280,14 @@
       dec: 11, december: 11, desember: 11
     };
 
-    const FALLBACK_SANTRI = [
-      {
-        nis: '2026001',
-        nama: 'Abdul Hadi',
-        kamar: 'Aspontren',
-        kelas_sekolah: 'Tahassus',
-        pin: '1234',
-        limit_harian: 150000,
-        sisa_limit: 150000,
-        saldo: 207500,
-        status: 'AKTIF',
-        foto_url: 'https://i.pinimg.com/736x/17/5a/2e/175a2e0da2485ac79f4ba1c8d93afc3a.jpg',
-        tarif_kas: 30000,
-        kas_tagihan: [
-          { key: '2026|desember', bulan: 'Desember', tahun: '2026', nominal: 30000, status: 'LUNAS', label: 'Desember 2026' },
-          { key: '2027|januari', bulan: 'Januari', tahun: '2027', nominal: 30000, status: 'BELUM', label: 'Januari 2027' },
-          { key: '2027|februari', bulan: 'Februari', tahun: '2027', nominal: 30000, status: 'BELUM', label: 'Februari 2027' }
-        ]
-      }
-    ];
-
-    let santriList = [...FALLBACK_SANTRI];
+    let santriList = [];
     let allKasBulananRows = [];
     let selectedSantri = null;
-    let verifiedPinSession = '';
     let selectedJenis = 'TARIK TUNAI';
     let selectedMetodeKas = 'POTONG SALDO';
     let selectedKasKeys = [];
     let riwayatData = [];
     let topupData = [];
-    let html5QrScanner = null;
-    let isHandlingQrScan = false;
 
     function parseRupiahNumber(val) {
       if (typeof val === 'number') return isFinite(val) ? val : 0;
@@ -1964,7 +1706,6 @@
         nama: String(raw.nama || '').trim(),
         kamar: String(raw.kamar || '').trim(),
         kelas_sekolah: String(raw.kelas_sekolah || raw.kelas || '').trim(),
-        pin: String(raw.pin || '').trim(),
         limit_harian: limitHarian,
         sisa_limit: sisaLimit,
         saldo: saldo,
@@ -1981,15 +1722,49 @@
       };
     }
 
-    function showGateAlert(msg, type = 'err') {
-      const el = document.getElementById('gateAlert');
-      el.textContent = msg;
-      el.className = `alert-box ${type}`;
-      el.classList.remove('hidden');
+    function saveSantriSession(santriObj) {
+      if (!santriObj) return;
+      try {
+        const serialized = JSON.stringify(santriObj);
+        sessionStorage.setItem(SANTRI_SESSION_KEY, serialized);
+        localStorage.setItem(SANTRI_SESSION_KEY, serialized);
+      } catch (_) {}
     }
 
-    function hideGateAlert() {
-      document.getElementById('gateAlert').classList.add('hidden');
+    function readSantriFromSessionOrUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const nisUrl = String(params.get('nis') || '').trim();
+
+      let storedSantri = null;
+      try {
+        const rawSession = sessionStorage.getItem(SANTRI_SESSION_KEY) || localStorage.getItem(SANTRI_SESSION_KEY);
+        if (rawSession) {
+          const parsed = JSON.parse(rawSession);
+          if (parsed && parsed.nis) {
+            storedSantri = normalizeSantriRow(parsed);
+          }
+        }
+      } catch (_) {}
+
+      if (nisUrl) {
+        if (storedSantri && storedSantri.nis === nisUrl) {
+          return { nis: nisUrl, cachedSantri: storedSantri };
+        }
+        return { nis: nisUrl, cachedSantri: null };
+      }
+
+      if (storedSantri && storedSantri.nis) {
+        return { nis: storedSantri.nis, cachedSantri: storedSantri };
+      }
+
+      return { nis: '', cachedSantri: null };
+    }
+
+    function showEmptySantriState(msg) {
+      document.getElementById('kasirDashboard').classList.add('hidden');
+      document.getElementById('emptySantriMessage').textContent =
+        msg || 'Silakan pilih atau scan kartu santri terlebih dahulu melalui halaman Cek Santri.';
+      document.getElementById('emptySantriState').classList.remove('hidden');
     }
 
     function showKasirAlert(msg, type = 'ok') {
@@ -1997,10 +1772,6 @@
       el.textContent = msg;
       el.className = `alert-box ${type}`;
       el.classList.remove('hidden');
-    }
-
-    function hideKasirAlert() {
-      document.getElementById('kasirAlert').classList.add('hidden');
     }
 
     function normalizePhotoUrl(rawUrl) {
@@ -2015,6 +1786,9 @@
 
     function renderSantriBox(s) {
       if (!s) return;
+
+      document.getElementById('emptySantriState').classList.add('hidden');
+      document.getElementById('kasirDashboard').classList.remove('hidden');
 
       const initials = (s.nama || 'S')
         .split(' ')
@@ -2049,9 +1823,13 @@
       document.querySelector('#santriMetaKelas span').textContent = `Kelas: ${s.kelas_sekolah || '-'}`;
 
       const badge = document.getElementById('santriStatusBadge');
+      const syncPill = document.getElementById('santriSyncBadge');
       const st = String(s.status || 'AKTIF').toUpperCase();
       badge.textContent = st;
       badge.classList.toggle('blokir', st !== 'AKTIF');
+      syncPill.innerHTML = st === 'AKTIF'
+        ? '<i class="fa-solid fa-circle-check"></i> Santri Terverifikasi'
+        : `<i class="fa-solid fa-circle-exclamation"></i> Status ${st}`;
 
       const saldo = parseRupiahNumber(s.saldo);
       const limitHarian = parseRupiahNumber(s.limit_harian);
@@ -2065,52 +1843,20 @@
 
       renderQuickAmounts();
       renderBayarKasPanel();
-    }
-
-    function enterKasirDashboard(santriObj, pinUsed) {
-      selectedSantri = normalizeSantriRow(santriObj);
-      verifiedPinSession = String(pinUsed || '').trim();
-      selectedKasKeys = [];
-      hideGateAlert();
-      hideKasirAlert();
-      stopQrScanner();
-
-      document.getElementById('appShell').classList.remove('login-mode');
-      document.getElementById('mainTopbar').classList.remove('hidden');
-      document.getElementById('gateView').classList.add('hidden');
-      document.getElementById('kasirDashboard').classList.remove('hidden');
-      renderSantriBox(selectedSantri);
-      renderRiwayat();
-      renderTopupPending();
       updateSetorAdminPreview();
       updateMetodeKasNote();
     }
 
-    function backToGateView() {
-      stopQrScanner();
-      selectedSantri = null;
-      verifiedPinSession = '';
-      selectedKasKeys = [];
-      document.getElementById('gateNisInput').value = '';
-      document.getElementById('gatePinInput').value = '';
-      document.getElementById('inputNominal').value = '';
-      document.getElementById('qrScannedNotice').classList.add('hidden');
-      hideGateAlert();
-      document.getElementById('kasirDashboard').classList.add('hidden');
-      document.getElementById('mainTopbar').classList.add('hidden');
-      document.getElementById('appShell').classList.add('login-mode');
-      document.getElementById('gateView').classList.remove('hidden');
-    }
-
-    function extractNisFromQrText(rawText) {
-      const cleaned = String(rawText || '').trim();
-      if (!cleaned) return '';
+    async function fetchSingleSantriByNis(nisTarget) {
+      if (!nisTarget) return null;
       try {
-        const parsed = JSON.parse(cleaned);
-        if (parsed && parsed.nis) return String(parsed.nis).trim();
+        const res = await fetch(`${SCRIPT_URL}?action=cekSantri&nis=${encodeURIComponent(nisTarget)}&_t=${Date.now()}`);
+        const json = await res.json();
+        if (json && json.ok && json.santri) {
+          return normalizeSantriRow(json.santri);
+        }
       } catch (_) {}
-      const nisMatch = cleaned.match(/\b\d{5,}\b/);
-      return nisMatch ? nisMatch[0] : cleaned;
+      return null;
     }
 
     async function syncDatabaseFromSheets() {
@@ -2153,134 +1899,13 @@
       return false;
     }
 
-    async function verifyAndOpenSantri() {
-      const nis = extractNisFromQrText(document.getElementById('gateNisInput').value);
-      const pinInput = document.getElementById('gatePinInput').value.trim();
-
-      if (!nis) {
-        showGateAlert('Masukkan NIS santri atau scan kode QR terlebih dahulu.', 'warn');
-        document.getElementById('gateNisInput').focus();
-        return;
-      }
-
-      if (!pinInput) {
-        showGateAlert('Santri wajib mengisi PIN kartu terlebih dahulu sebelum klik Verifikasi.', 'warn');
-        document.getElementById('gatePinInput').focus();
-        return;
-      }
-
-      const btnCek = document.getElementById('btnGateCek');
-      btnCek.disabled = true;
-      btnCek.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memverifikasi...</span>';
-
-      try {
-        await syncDatabaseFromSheets();
-
-        const found = santriList.find(s => String(s.nis || '').trim() === nis);
-        if (!found) {
-          showGateAlert(`Data santri dengan NIS "${nis}" tidak ditemukan di database.`, 'err');
-          return;
-        }
-
-        const expectedPin = String(found.pin || '').trim();
-        if (expectedPin && expectedPin !== pinInput) {
-          showGateAlert('PIN santri salah! Silakan periksa kembali PIN kartu santri.', 'err');
-          document.getElementById('gatePinInput').value = '';
-          document.getElementById('gatePinInput').focus();
-          return;
-        }
-
-        if (String(found.status || 'AKTIF').toUpperCase() !== 'AKTIF') {
-          showGateAlert(`Kartu santri berstatus ${found.status}. Hubungi pengurus/admin.`, 'err');
-          return;
-        }
-
-        enterKasirDashboard(found, pinInput);
-      } finally {
-        btnCek.disabled = false;
-        btnCek.innerHTML = '<span>Verifikasi</span> <i class="fa-solid fa-arrow-right"></i>';
-      }
-    }
-
-    async function startQrScanner() {
-      const wrapper = document.getElementById('qrReaderWrapper');
-      wrapper.classList.remove('hidden');
-      document.getElementById('qrScannedNotice').classList.add('hidden');
-      hideGateAlert();
-      isHandlingQrScan = false;
-
-      if (typeof Html5Qrcode === 'undefined') {
-        showGateAlert('Kamera QR tidak tersedia di browser ini. Silakan ketik NIS santri secara manual.', 'warn');
-        return;
-      }
-
-      try {
-        if (!html5QrScanner) {
-          html5QrScanner = new Html5Qrcode('qr-reader');
-        }
-        await html5QrScanner.start(
-          { facingMode: 'environment' },
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          async (decodedText) => {
-            if (isHandlingQrScan) return;
-            isHandlingQrScan = true;
-
-            const nisFromQr = extractNisFromQrText(decodedText);
-            stopQrScanner();
-
-            if (!nisFromQr) {
-              showGateAlert('Scan QR gagal! Kode QR tidak berisi NIS santri yang valid.', 'err');
-              return;
-            }
-
-            showGateAlert(`Memeriksa NIS ${nisFromQr} di database...`, 'warn');
-            await syncDatabaseFromSheets();
-
-            const found = santriList.find(s => String(s.nis || '').trim() === nisFromQr);
-            if (!found) {
-              document.getElementById('gateNisInput').value = '';
-              document.getElementById('qrScannedNotice').classList.add('hidden');
-              showGateAlert(`Scan QR gagal! NIS "${nisFromQr}" tidak ditemukan di database.`, 'err');
-              return;
-            }
-
-            const statusKartu = String(found.status || 'AKTIF').toUpperCase();
-            if (statusKartu !== 'AKTIF') {
-              document.getElementById('gateNisInput').value = '';
-              document.getElementById('qrScannedNotice').classList.add('hidden');
-              showGateAlert(`Scan QR gagal! Kartu santri ${found.nama} (${nisFromQr}) berstatus ${statusKartu}.`, 'err');
-              return;
-            }
-
-            hideGateAlert();
-            document.getElementById('gateNisInput').value = nisFromQr;
-            document.getElementById('qrScannedNisText').textContent = `${nisFromQr} (${found.nama})`;
-            document.getElementById('qrScannedNotice').classList.remove('hidden');
-            document.getElementById('gatePinInput').value = '';
-            document.getElementById('gatePinInput').focus();
-          },
-          () => {}
-        );
-      } catch (_) {
-        wrapper.classList.add('hidden');
-        showGateAlert('Izin kamera ditolak atau kamera tidak ditemukan. Silakan input NIS santri.', 'warn');
-      }
-    }
-
-    function stopQrScanner() {
-      const wrapper = document.getElementById('qrReaderWrapper');
-      wrapper.classList.add('hidden');
-      if (html5QrScanner) {
-        html5QrScanner.stop().catch(() => {});
-      }
-    }
-
     function isSetorType(jenis) {
       return String(jenis || '').toUpperCase().includes('SETOR');
     }
 
     function isKasType(jenis) {
-      return String(jenis || '').toUpperCase().includes('KAS');
+      const u = String(jenis || '').toUpperCase();
+      return u.includes('KAS') || u.includes('SYAHRIAH');
     }
 
     function formatBulanKasDisplay(rawBulanKas) {
@@ -2296,10 +1921,9 @@
         .join(', ');
     }
 
-    function renderStruk(trx) {
-      const card = document.getElementById('strukCard');
+    function openStrukModal(trx) {
+      const modal = document.getElementById('strukModal');
       const content = document.getElementById('strukContent');
-      card.classList.remove('hidden');
 
       const isSetor = isSetorType(trx.jenis);
       const isKas = isKasType(trx.jenis);
@@ -2338,13 +1962,7 @@
         ? '+'
         : (isKas && !potongSaldoKas ? '' : '-');
 
-      const logoUrl = normalizePhotoUrl(NOTA_LOGO_URL);
-      const logoHtml = logoUrl && !logoUrl.includes('GANTI_LINK_LOGO_ANDA_DI_SINI')
-        ? `<div class="nota-logo-wrap"><img src="${logoUrl}" alt="Logo Sangu Pecil" /></div>`
-        : '';
-
       content.innerHTML = `
-        ${logoHtml}
         <div class="nota-brand-title">Sangu Pecil</div>
         <div class="nota-brand-sub">Layanan Keuangan &amp; Pembayaran Kas Santri</div>
         <div class="nota-ponpes-name">PPS. NU Raden Keunyeup</div>
@@ -2402,7 +2020,11 @@
         </div>
       `;
 
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      modal.classList.remove('hidden');
+    }
+
+    function closeStrukModal() {
+      document.getElementById('strukModal').classList.add('hidden');
     }
 
     function renderRiwayat() {
@@ -2446,7 +2068,7 @@
       el.querySelectorAll('[data-riwayat-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = riwayatData[Number(btn.dataset.riwayatIdx)];
-          if (item) renderStruk(item);
+          if (item) openStrukModal(item);
         });
       });
     }
@@ -2481,17 +2103,31 @@
     }
 
     async function fetchKasirData() {
-      const ok = await syncDatabaseFromSheets();
-      if (ok) {
-        if (selectedSantri) {
-          const updated = santriList.find(s => String(s.nis) === String(selectedSantri.nis));
-          if (updated) {
-            selectedSantri = { ...updated };
-            renderSantriBox(selectedSantri);
+      const btnReload = document.getElementById('btnReloadAll');
+      if (btnReload) {
+        btnReload.disabled = true;
+        btnReload.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memuat...</span>';
+      }
+
+      try {
+        const ok = await syncDatabaseFromSheets();
+        if (ok) {
+          if (selectedSantri) {
+            const updated = santriList.find(s => String(s.nis) === String(selectedSantri.nis));
+            if (updated) {
+              selectedSantri = { ...updated };
+              saveSantriSession(selectedSantri);
+              renderSantriBox(selectedSantri);
+            }
           }
+          renderRiwayat();
+          renderTopupPending();
         }
-        renderRiwayat();
-        renderTopupPending();
+      } finally {
+        if (btnReload) {
+          btnReload.disabled = false;
+          btnReload.innerHTML = '<i class="fa-solid fa-rotate-right"></i> <span>Muat Ulang Data</span>';
+        }
       }
     }
 
@@ -2537,6 +2173,7 @@
           });
           if (selectedSantri && String(selectedSantri.nis) === String(s.nis)) {
             selectedSantri = { ...s };
+            saveSantriSession(selectedSantri);
             renderSantriBox(selectedSantri);
           }
         }
@@ -2546,33 +2183,6 @@
       showKasirAlert(`Status pengajuan ${idTopup} ditandai ${keputusan}.`, 'ok');
     }
 
-    document.getElementById('btnToggleGatePin').addEventListener('click', () => {
-      const inp = document.getElementById('gatePinInput');
-      const icon = document.querySelector('#btnToggleGatePin i');
-      const isPwd = inp.type === 'password';
-      inp.type = isPwd ? 'text' : 'password';
-      icon.className = isPwd ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
-    });
-
-    document.getElementById('btnToggleQr').addEventListener('click', startQrScanner);
-    document.getElementById('btnStopQr').addEventListener('click', stopQrScanner);
-    document.getElementById('btnGateCek').addEventListener('click', verifyAndOpenSantri);
-
-    document.getElementById('gateNisInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        document.getElementById('gatePinInput').focus();
-      }
-    });
-
-    document.getElementById('gatePinInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        verifyAndOpenSantri();
-      }
-    });
-
-    document.getElementById('btnGantiSantri').addEventListener('click', backToGateView);
     document.getElementById('btnReloadAll').addEventListener('click', fetchKasirData);
 
     document.querySelectorAll('.type-btn').forEach(btn => {
@@ -2676,7 +2286,6 @@
         action: 'prosesTransaksiKasir',
         nis: selectedSantri.nis,
         nama: selectedSantri.nama,
-        pin: verifiedPinSession,
         jenis: selectedJenis,
         nominal: nominalEfektif,
         nominal_kotor: nominalInput,
@@ -2717,11 +2326,11 @@
             saldo_akhir: serverTrx.saldo_akhir ?? saldoBaruServer,
             petugas: serverTrx.petugas || petugas
           };
-          renderStruk(trxObj);
+          openStrukModal(trxObj);
           const pesanSukses = !isTarik && !isKas && biayaAdmin > 0
             ? `Setor Tunai berhasil! Saldo masuk ${formatRp(nominalEfektif)} (biaya admin ${formatRp(biayaAdmin)}).`
             : (isKas
-                ? `Bayar Kas (${bulanLabels.join(', ')}) via ${selectedMetodeKas} berhasil! Status di KasBulanan otomatis LUNAS.`
+                ? `Bayar Kas (${bulanLabels.join(', ')}) via ${selectedMetodeKas} berhasil! Status di Syahriah otomatis LUNAS.`
                 : (json.message || 'Transaksi berhasil diproses & tersimpan ke Google Sheets.'));
           showKasirAlert(pesanSukses, 'ok');
           document.getElementById('inputNominal').value = '';
@@ -2767,6 +2376,7 @@
         }
       }
 
+      saveSantriSession(selectedSantri);
       const idx = santriList.findIndex(s => String(s.nis) === String(selectedSantri.nis));
       if (idx !== -1) santriList[idx] = { ...selectedSantri };
 
@@ -2790,7 +2400,7 @@
 
       renderSantriBox(selectedSantri);
       renderRiwayat();
-      renderStruk(trxBaru);
+      openStrukModal(trxBaru);
       document.getElementById('inputNominal').value = '';
       renderBayarKasPanel();
       updateSetorAdminPreview();
@@ -2809,15 +2419,45 @@
       window.print();
     });
 
-    document.getElementById('btnCloseStruk').addEventListener('click', () => {
-      document.getElementById('strukCard').classList.add('hidden');
+    document.getElementById('btnCloseStruk').addEventListener('click', closeStrukModal);
+
+    document.getElementById('strukModal').addEventListener('click', (e) => {
+      if (e.target.id === 'strukModal') {
+        closeStrukModal();
+      }
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderQuickAmounts();
-      renderBayarKasPanel();
-      updateMetodeKasNote();
-      syncDatabaseFromSheets();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('strukModal').classList.contains('hidden')) {
+        closeStrukModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const { nis, cachedSantri } = readSantriFromSessionOrUrl();
+
+      if (!nis) {
+        showEmptySantriState('NIS santri tidak ditemukan di sesi maupun URL. Silakan pilih santri dari halaman Cek Santri.');
+        return;
+      }
+
+      if (cachedSantri) {
+        selectedSantri = cachedSantri;
+        renderSantriBox(selectedSantri);
+      } else {
+        const fetchedQuick = await fetchSingleSantriByNis(nis);
+        if (fetchedQuick) {
+          selectedSantri = fetchedQuick;
+          saveSantriSession(selectedSantri);
+          renderSantriBox(selectedSantri);
+        }
+      }
+
+      await fetchKasirData();
+
+      if (!selectedSantri) {
+        showEmptySantriState(`Data santri dengan NIS "${nis}" tidak ditemukan di database.`);
+      }
     });
   </script>
 </body>
