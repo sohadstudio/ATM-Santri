@@ -54,46 +54,115 @@
 
 <style>
 .admin-welcome-full {
-      width: 100%;
-      height: 100dvh;
-      overflow-y: auto;
-      padding: calc(36px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));
-      color: #ffffff;
-      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      position: relative;
+      width: 100% !important;
+      height: 100dvh !important;
+      overflow-y: auto !important;
+      padding: calc(36px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom)) !important;
+      color: #ffffff !important;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      text-align: center !important;
+      position: relative !important;
       background:
         radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.38) 0%, transparent 48%),
         radial-gradient(circle at 82% 84%, rgba(6, 78, 59, 0.78) 0%, transparent 56%),
-        linear-gradient(160deg, #059669 0%, #047857 58%, #065f46 100%);
+        linear-gradient(160deg, #059669 0%, #047857 58%, #065f46 100%) !important;
+    }
+
+    .admin-welcome-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 6px 16px !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.16) !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      margin-bottom: 16px !important;
+    }
+
+    .admin-welcome-heading {
+      font-family: 'CutePunch', 'Geist', sans-serif !important;
+      font-size: clamp(34px, 7.5vw, 46px) !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.01em !important;
+      line-height: 1.15 !important;
+      margin-bottom: 10px !important;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .admin-welcome-sub {
+      font-size: clamp(13px, 2vw, 15px) !important;
+      line-height: 1.55 !important;
+      color: rgba(255, 255, 255, 0.92) !important;
+      font-weight: 400 !important;
+      margin: 0 auto !important;
     }
 
     .admin-welcome-art {
-      z-index: 2;
-      width: 100%;
-      max-width: 310px;
-      margin: 16px auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      z-index: 2 !important;
+      width: 100% !important;
+      max-width: 310px !important;
+      margin: 16px auto !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
 
     .admin-welcome-art img {
-      width: 100%;
-      max-height: 310px;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
+      width: 100% !important;
+      max-height: 310px !important;
+      height: auto !important;
+      object-fit: contain !important;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22)) !important;
     }
 
     .admin-welcome-bottom {
-      z-index: 2;
-      width: 100%;
-      max-width: 360px;
-    } 
+      z-index: 2 !important;
+      width: 100% !important;
+      max-width: 360px !important;
+    }
+
+    .admin-btn-continue-white {
+      width: 100% !important;
+      padding: 15px 22px !important;
+      border: none !important;
+      border-radius: 16px !important;
+      background: #ffffff !important;
+      color: #064e3b !important;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 9px !important;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18) !important;
+    }
+
+    .admin-powered-brand {
+      margin-top: 18px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 7px !important;
+      font-size: 12px !important;
+      color: rgba(255, 255, 255, 0.88) !important;
+      font-weight: 400 !important;
+    }
+
+    .admin-powered-brand img {
+      height: 14px !important;
+      width: auto !important;
+      max-height: 14px !important;
+      object-fit: contain !important;
+      display: inline-block !important;
+    }
   @font-face {
   font-family: 'CutePunch';
   src: url('https://raw.githubusercontent.com/sohadstudio/Assets/main/cutepunch.woff2') format('woff2');
