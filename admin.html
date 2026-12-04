@@ -238,12 +238,11 @@
       </div>
     </div>
   </section>
-    <!-- POP-UP / BOTTOM SHEET FORM LOGIN -->
-    <div id="loginModal" onclick="if(event.target===this) closeLoginModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white text-slate-900 w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-in">
+<!-- POP-UP FORM LOGIN (TENGAH LAYAR MOBILE & DESKTOP) -->
+    <div id="loginModal" onclick="if(event.target===this) closeLoginModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white text-slate-900 w-full max-w-sm rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-in my-auto">
         
-        <!-- Handle Bar Mobile & Tombol Tutup -->
-        <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4 sm:hidden"></div>
+        <!-- Header & Tombol Tutup -->
         <div class="flex items-center justify-between mb-5">
           <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-nu-100 text-nu-800 flex items-center justify-center text-xs">
@@ -300,8 +299,6 @@
         </form>
       </div>
     </div>
-
-  </div>
   <!-- ==================== 2. DASHBOARD UTAMA ==================== -->
   <div id="mainDashboard" class="hidden min-h-screen lg:h-screen lg:overflow-hidden flex bg-[#f4f7f5]">
 
