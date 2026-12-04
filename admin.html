@@ -2614,7 +2614,7 @@
         return;
       }
       win.document.write(`
-        <!DOCTYPE html>
+<!DOCTYPE html>
         <html>
         <head>
           <meta charset="UTF-8" />
@@ -2704,23 +2704,6 @@
         <body>
           ${content}
           <script>
-            window.onload = function () {
-              setTimeout(function () {
-                window.print();
-                window.close();
-              }, 200);
-            };
-          <\/script>
-        </body>
-        </html>
-      `);
-      win.document.close();
-    }
-  </script>
-        </head>
-        <body>
-          ${content}
-          <script>
             (async function () {
               if (document.fonts && document.fonts.ready) {
                 await document.fonts.ready;
@@ -2736,6 +2719,7 @@
       `);
       win.document.close();
     }
+
     function openSantriModal() {
       const m = document.getElementById("modalSantri");
       m.classList.remove("hidden"); m.classList.add("flex");
