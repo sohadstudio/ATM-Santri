@@ -80,7 +80,7 @@
       overflow: hidden;
     }
 
-    /* ================= TOP HERO AREA DENGAN GAMBAR BACKGROUND ATAS ================= */
+    /* ================= TOP HERO AREA ================= */
     .hero-banner {
       width: 100%;
       min-height: 340px;
@@ -130,7 +130,7 @@
       z-index: 2;
     }
 
-    /* ================= BOTTOM WHITE CARD + AKSEN GELOMBANG BAWAH ================= */
+    /* ================= BOTTOM WHITE CARD + WAVE ================= */
     .login-sheet {
       width: 100%;
       flex: 1;
@@ -162,7 +162,7 @@
       z-index: 1;
     }
 
-    /* ================= 2-MENU ROLE SWITCHER (KIRI: WALI SANTRI, KANAN: PENGURUS) ================= */
+    /* ================= ROLE SWITCHER ================= */
     .role-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -364,17 +364,34 @@
       cursor: not-allowed;
     }
 
-    /* ================= ALERT & FOOTER ================= */
+    .no-account-row {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .btn-no-account {
+      border: none;
+      background: none;
+      color: #15803d;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .btn-no-account:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= ALERT BOX (HANYA UNTUK ERROR LOGIN) ================= */
     .alert-box {
       margin-top: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 14px;
       font-size: 12.5px;
       font-weight: 500;
       line-height: 1.45;
-    }
-
-    .alert-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -401,48 +418,117 @@
       border: 1px solid #fecaca;
     }
 
-    .alert-box.info {
-      background: #ecfdf5;
-      color: var(--green-dark);
-      border: 1px solid #a7f3d0;
+    /* ================= POP-UP TENGAH LAYAR ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
     }
 
-    .wa-reset-btn {
-      margin-top: 10px;
+    .modal-card {
       width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      border: 1px solid #e2e8f0;
+      animation: modalPopIn 0.16s ease-out;
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #ecfdf5;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .btn-modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .modal-body-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-modal-wa {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+    }
+
+    .btn-modal-ok {
+      width: 100%;
       padding: 10px 14px;
       border-radius: 12px;
-      background: #16a34a;
-      color: #ffffff;
-      font-size: 12.5px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
       font-weight: 600;
-      text-decoration: none;
-    }
-
-    .sheet-footer {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 12.5px;
-      color: #475569;
-      position: relative;
-      z-index: 2;
-    }
-
-    .sheet-footer button {
-      border: none;
-      background: none;
-      color: #15803d;
-      font-weight: 600;
-      font-size: 12.5px;
       cursor: pointer;
-    }
-
-    .sheet-footer button:hover {
-      text-decoration: underline;
     }
 
     .hidden {
@@ -453,7 +539,7 @@
 <body>
   <main class="auth-page">
     <div class="mobile-frame">
-      <!-- BAGIAN ATAS: BACKGROUND uiloginpolos.png + LOGO SANGU PECIL + TEKS -->
+      <!-- BAGIAN ATAS -->
       <header class="hero-banner">
         <div class="brand-logo-wrap">
           <img
@@ -469,10 +555,9 @@
         </p>
       </header>
 
-      <!-- KARTU PUTIH BAWAH: 2 MENU (KIRI: WALI SANTRI, KANAN: PENGURUS) + FORM -->
+      <!-- KARTU PUTIH BAWAH -->
       <section class="login-sheet">
         <div class="sheet-content">
-          <!-- 2 MENU TAB DI BAGIAN ATAS FORM -->
           <div class="role-switch" role="tablist" aria-label="Pilih Jenis Akun">
             <button
               type="button"
@@ -503,7 +588,7 @@
             <p id="formDesc" class="sheet-desc">Silakan login menggunakan NIS dan PIN santri</p>
           </div>
 
-          <!-- FORM LOGIN WALI SANTRI (NIS + PIN) -->
+          <!-- FORM WALI SANTRI -->
           <form id="formWaliLogin" autocomplete="on">
             <div class="field-group">
               <div class="input-pill">
@@ -550,7 +635,7 @@
                 <input type="checkbox" id="rememberWali" class="remember-checkbox" checked />
                 <span>Ingat saya</span>
               </label>
-              <button type="button" class="btn-forgot" onclick="openForgotInfo('wali')">Lupa PIN?</button>
+              <button type="button" class="btn-forgot" onclick="openHelpPopup('pin')">Lupa PIN?</button>
             </div>
 
             <button id="btnLoginWali" class="btn-submit-green" type="submit">
@@ -559,7 +644,7 @@
             </button>
           </form>
 
-          <!-- FORM LOGIN PENGURUS (USERNAME + PASSWORD) -->
+          <!-- FORM PENGURUS -->
           <form id="formPengurusLogin" class="hidden" autocomplete="on">
             <div class="field-group">
               <div class="input-pill">
@@ -605,7 +690,7 @@
                 <input type="checkbox" id="rememberPengurus" class="remember-checkbox" checked />
                 <span>Ingat saya</span>
               </label>
-              <button type="button" class="btn-forgot" onclick="openForgotInfo('pengurus')">Lupa Password?</button>
+              <button type="button" class="btn-forgot" onclick="openHelpPopup('password')">Lupa Password?</button>
             </div>
 
             <button id="btnLoginPengurus" class="btn-submit-green" type="submit">
@@ -614,32 +699,22 @@
             </button>
           </form>
 
-          <!-- KOTAK NOTIFIKASI / ERROR -->
-          <div id="loginAlert" class="alert-box hidden">
-            <div class="alert-header">
-              <div id="loginAlertText"></div>
-              <button type="button" class="btn-close-alert" onclick="hideAlert()" aria-label="Tutup pemberitahuan">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-            <a
-              id="waResetLink"
-              class="wa-reset-btn hidden"
-              href="https://wa.me/6285111311421?text=Assalamu%27alaikum%20Admin%2C%20saya%20butuh%20bantuan%20akses%20Sangu%20Pecil."
-              target="_blank"
-              rel="noopener"
-            >
-              <i class="fa-brands fa-whatsapp"></i> Hubungi pengurus pesantren
-            </a>
+          <!-- BELUM PUNYA AKUN -->
+          <div class="no-account-row">
+            Belum punya akun?
+            <button type="button" class="btn-no-account" onclick="openHelpPopup('akun')">Hubungi pengurus pesantren</button>
+          </div>
+
+          <!-- PESAN ERROR LOGIN -->
+          <div id="loginAlert" class="alert-box err hidden">
+            <div id="loginAlertText"></div>
+            <button type="button" class="btn-close-alert" onclick="hideAlert()" aria-label="Tutup pemberitahuan">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
         </div>
 
-        <footer class="sheet-footer">
-          Belum punya akun?
-          <button type="button" onclick="openForgotInfo()">Hubungi pengurus pesantren</button>
-        </footer>
-
-        <!-- GELOMBANG BAWAH SENADA DENGAN WARNA ATAS -->
+        <!-- GELOMBANG BAWAH -->
         <svg class="bottom-wave-accent" viewBox="0 0 480 86" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="waveLeftGrad" x1="0%" y1="35%" x2="72%" y2="100%">
@@ -661,6 +736,33 @@
     </div>
   </main>
 
+  <!-- POP-UP TENGAH LAYAR -->
+  <div id="helpPopup" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpPopupTitle">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <span id="helpPopupTitle" class="modal-badge">
+          <i class="fa-solid fa-circle-info"></i> Bantuan Akun
+        </span>
+        <button type="button" class="btn-modal-close" onclick="closeHelpPopup()" aria-label="Tutup pop-up">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="helpPopupDesc" class="modal-body-text"></p>
+      <div class="modal-actions">
+        <a
+          id="popupWaLink"
+          class="btn-modal-wa"
+          href="https://wa.me/6285111311421"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="fa-brands fa-whatsapp"></i> Hubungi pengurus pesantren
+        </a>
+        <button type="button" class="btn-modal-ok" onclick="closeHelpPopup()">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec';
     const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
@@ -677,7 +779,11 @@
     const formDesc = document.getElementById('formDesc');
     const alertEl = document.getElementById('loginAlert');
     const alertTextEl = document.getElementById('loginAlertText');
-    const waLinkEl = document.getElementById('waResetLink');
+
+    const helpPopup = document.getElementById('helpPopup');
+    const helpPopupTitle = document.getElementById('helpPopupTitle');
+    const helpPopupDesc = document.getElementById('helpPopupDesc');
+    const popupWaLink = document.getElementById('popupWaLink');
 
     function switchRole(role) {
       activeRole = role === 'pengurus' ? 'pengurus' : 'wali';
@@ -710,41 +816,56 @@
       icon.className = isPwd ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
     }
 
-    function updateWaLink() {
-      const nisVal = document.getElementById('waliNis').value.trim();
-      const userVal = document.getElementById('pengurusUsername').value.trim();
-
-      let pesan = "Assalamu'alaikum Pengurus, saya butuh bantuan akses akun Sangu Pecil.";
-      if (activeRole === 'wali' && nisVal) {
-        pesan = `Assalamu'alaikum Pengurus, wali santri (NIS: ${nisVal}) ingin bantuan reset PIN Sangu Pecil.`;
-      } else if (activeRole === 'pengurus' && userVal) {
-        pesan = `Assalamu'alaikum Pengurus, akun (${userVal}) butuh bantuan login Sangu Pecil.`;
-      }
-      waLinkEl.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
-    }
-
-    document.getElementById('waliNis').addEventListener('input', updateWaLink);
-    document.getElementById('pengurusUsername').addEventListener('input', updateWaLink);
-
-    function showAlert(msg, type = 'err', showWa = false) {
+    function showAlert(msg) {
       alertTextEl.textContent = msg;
-      alertEl.className = `alert-box ${type}`;
-      updateWaLink();
-      waLinkEl.classList.toggle('hidden', !showWa);
+      alertEl.className = 'alert-box err';
       alertEl.classList.remove('hidden');
     }
 
     window.hideAlert = function () {
       alertEl.classList.add('hidden');
-      waLinkEl.classList.add('hidden');
     };
 
-    window.openForgotInfo = function (mode = activeRole) {
-      const text = mode === 'pengurus'
-        ? 'Lupa password pengurus? Silakan hubungi koordinator atau pengurus pesantren.'
-        : 'Lupa PIN santri? Silakan hubungi pengurus pesantren untuk bantuan reset PIN.';
-      showAlert(text, 'info', true);
+    window.openHelpPopup = function (type) {
+      const nisVal = document.getElementById('waliNis').value.trim();
+      const userVal = document.getElementById('pengurusUsername').value.trim();
+
+      let pesan = "Assalamu'alaikum Pengurus, saya butuh bantuan akses akun Sangu Pecil.";
+
+      if (type === 'pin') {
+        helpPopupTitle.innerHTML = '<i class="fa-solid fa-lock"></i> Lupa PIN Santri';
+        helpPopupDesc.textContent = 'Lupa PIN kartu santri? Silakan hubungi pengurus pesantren untuk bantuan reset PIN.';
+        pesan = nisVal
+          ? `Assalamu'alaikum Pengurus, wali santri (NIS: ${nisVal}) lupa PIN dan butuh bantuan reset PIN Sangu Pecil.`
+          : "Assalamu'alaikum Pengurus, wali santri lupa PIN dan butuh bantuan reset PIN Sangu Pecil.";
+      } else if (type === 'password') {
+        helpPopupTitle.innerHTML = '<i class="fa-solid fa-key"></i> Lupa Password Pengurus';
+        helpPopupDesc.textContent = 'Lupa password akun pengurus? Silakan hubungi koordinator atau pengurus pesantren untuk pengaturan ulang password.';
+        pesan = userVal
+          ? `Assalamu'alaikum Pengurus, akun (${userVal}) lupa password dan butuh bantuan reset password Sangu Pecil.`
+          : "Assalamu'alaikum Pengurus, akun pengurus lupa password dan butuh bantuan reset password Sangu Pecil.";
+      } else {
+        helpPopupTitle.innerHTML = '<i class="fa-solid fa-user-plus"></i> Belum Punya Akun';
+        helpPopupDesc.textContent = 'Belum memiliki akses akun Sangu Pecil? Silakan hubungi pengurus pesantren untuk pendaftaran atau aktivasi akun.';
+        pesan = activeRole === 'pengurus'
+          ? "Assalamu'alaikum Pengurus, saya ingin mengajukan pembuatan akun pengurus Sangu Pecil."
+          : "Assalamu'alaikum Pengurus, wali santri ingin mengajukan akses akun Sangu Pecil.";
+      }
+
+      popupWaLink.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+      helpPopup.classList.remove('hidden');
     };
+
+    window.closeHelpPopup = function () {
+      helpPopup.classList.add('hidden');
+    };
+
+    helpPopup.addEventListener('click', closeHelpPopup);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !helpPopup.classList.contains('hidden')) {
+        closeHelpPopup();
+      }
+    });
 
     // LOGIN WALI SANTRI -> walisantri.html
     formWali.addEventListener('submit', async (e) => {
@@ -789,7 +910,7 @@
 
         window.location.href = 'walisantri.html';
       } catch (err) {
-        showAlert(err.message || 'Gagal login wali santri.', 'err');
+        showAlert(err.message || 'Gagal login wali santri.');
         btn.disabled = false;
         btn.innerHTML = '<span>Login</span> <i class="fa-solid fa-arrow-right"></i>';
       }
@@ -842,7 +963,7 @@
 
         window.location.href = 'admin.html';
       } catch (err) {
-        showAlert(err.message || 'Gagal login pengurus.', 'err');
+        showAlert(err.message || 'Gagal login pengurus.');
         btn.disabled = false;
         btn.innerHTML = '<span>Login</span> <i class="fa-solid fa-arrow-right"></i>';
       }
