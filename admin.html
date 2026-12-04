@@ -1834,12 +1834,15 @@ function renderAllViews() {
       document.getElementById("tableTrxBody").innerHTML = trxFiltered.map((t, idx) => {
         const isTarik = String(t.jenis || "").toLowerCase().includes("tarik");
         const isSukses = String(t.status || "SUKSES").toUpperCase() !== "GAGAL" && String(t.status || "").toUpperCase() !== "DITOLAK";
+        const labelJenisTrx = String(t.jenis || "").toLowerCase().includes("syahriah")
+          ? "Bayar Syahriah"
+          : t.jenis;
         return `
           <tr class="hover:bg-nu-50/40">
             <td class="py-2.5 px-3 font-mono text-[11px]">${t.id_trx}</td>
             <td class="py-2.5 px-3">${t.waktu}</td>
             <td class="py-2.5 px-3 font-bold">${t.nama} (${t.nis})</td>
-            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-md font-bold text-[10px] ${getJenisBadgeClass(t.jenis)}">${t.jenis}</span></td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-md font-bold text-[10px] ${getJenisBadgeClass(t.jenis)}">${labelJenisTrx}</span></td>
             <td class="py-2.5 px-3 font-bold ${isTarik ? "text-red-600" : "text-slate-900"}">${formatRp(t.nominal)}</td>
             <td class="py-2.5 px-3 font-semibold">${formatRp(t.saldo_akhir)}</td>
             <td class="py-2.5 px-3 text-slate-500">${t.petugas}</td>
@@ -1854,7 +1857,7 @@ function renderAllViews() {
           </tr>
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada riwayat transaksi yang cocok dengan filter.</td></tr>`;
-
+  
       // 3. TABLE SETOR TUNAI & KONFIRMASI SYAHRIAH
       document.getElementById("tableTopupBody").innerHTML = topupFiltered.map(tp => {
         const st = String(tp.status || "").toUpperCase();
