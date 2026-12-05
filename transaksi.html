@@ -1153,38 +1153,26 @@
     }
   </style>
 <script>
-    (function enforceKasirEntryGate() {
-      const ADMIN_SESSION_KEY = 'sangu_pecil_admin_session_v1';
+    (function enforceSantriEntryGate() {
       const SANTRI_SESSION_KEY = 'sangu_pecil_transaksi_santri_v1';
-
-      // 1. Wajib login sebagai ADMIN atau KASIR
-      try {
-        const rawStaff = localStorage.getItem(ADMIN_SESSION_KEY) || sessionStorage.getItem(ADMIN_SESSION_KEY);
-        const staffSess = JSON.parse(rawStaff || 'null');
-        const role = String((staffSess && staffSess.user && staffSess.user.role) || '').toUpperCase();
-        if (!staffSess || !staffSess.username || !['ADMIN', 'KASIR'].includes(role)) {
-          window.location.replace('login.html');
-          return;
-        }
-        window.__ACTIVE_STAFF__ = staffSess.user || { nama_lengkap: staffSess.username, role };
-      } catch (_) {
-        window.location.replace('login.html');
-        return;
-      }
-
-      // 2. Wajib memilih santri lewat kasir.html atau membawa parameter ?nis=
       const params = new URLSearchParams(window.location.search);
       const nisUrl = String(params.get('nis') || '').trim();
-      let hasStoredSession = false;
+
+      let hasStoredSantri = false;
       try {
         const rawSantri = sessionStorage.getItem(SANTRI_SESSION_KEY) || localStorage.getItem(SANTRI_SESSION_KEY);
         if (rawSantri) {
           const parsed = JSON.parse(rawSantri);
-          if (parsed && parsed.nis) hasStoredSession = true;
+          const candidate = (parsed && parsed.santri && typeof parsed.santri === 'object')
+            ? { ...parsed.santri, nis: parsed.santri.nis || parsed.nis }
+            : parsed;
+          if (candidate && String(candidate.nis || '').trim()) {
+            hasStoredSantri = true;
+          }
         }
       } catch (_) {}
 
-      if (!nisUrl && !hasStoredSession) {
+      if (!nisUrl && !hasStoredSantri) {
         window.location.replace('kasir.html');
       }
     })();
@@ -2679,16 +2667,7 @@ async function fetchKasirData() {
       }
     });
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      // Isi otomatis nama petugas dari sesi login pengurus
-      if (window.__ACTIVE_STAFF__) {
-        const staffName = bersihkanNamaKasir(
-          window.__ACTIVE_STAFF__.nama_lengkap || window.__ACTIVE_STAFF__.username || 'Pengurus'
-        );
-        const inputPetugas = document.getElementById('inputPetugas');
-        if (inputPetugas) inputPetugas.value = staffName;
-      }
-
+ window.addEventListener('DOMContentLoaded', async () => {
       const { nis, cachedSantri } = readSantriFromSessionOrUrl();
 
       if (!nis) {
