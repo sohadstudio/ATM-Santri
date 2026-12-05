@@ -11,18 +11,29 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <!-- Library Scan QR Code -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <script>
+ <script>
     (function enforceStaffGate() {
-      const ADMIN_SESSION_KEY = 'sangu_pecil_admin_session_v1';
+      const SESSION_KEYS = ['sangu_pecil_admin_session_v1', 'rk_admin_session'];
       try {
-        const raw = localStorage.getItem(ADMIN_SESSION_KEY) || sessionStorage.getItem(ADMIN_SESSION_KEY);
+        let raw = null;
+        for (const k of SESSION_KEYS) {
+          raw = localStorage.getItem(k) || sessionStorage.getItem(k);
+          if (raw) break;
+        }
         const sess = JSON.parse(raw || 'null');
-        const role = String((sess && sess.user && sess.user.role) || '').toUpperCase();
-        if (!sess || !sess.username || !['ADMIN', 'KASIR'].includes(role)) {
+        const userObj = (sess && sess.user && typeof sess.user === 'object') ? sess.user : sess;
+        const username = String((userObj && (userObj.username || userObj.nama_lengkap || userObj.nama)) || '').trim();
+        const role = String((userObj && userObj.role) || (sess && sess.role) || 'KASIR').toUpperCase().trim();
+
+        if (!sess || !username) {
           window.location.replace('login.html');
           return;
         }
-        window.__ACTIVE_STAFF__ = sess.user || { nama_lengkap: sess.username, role };
+        window.__ACTIVE_STAFF__ = {
+          username,
+          nama_lengkap: (userObj && userObj.nama_lengkap) || username,
+          role
+        };
       } catch (_) {
         window.location.replace('login.html');
       }
