@@ -11,13 +11,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <!-- Library QRCode untuk generate QRIS Dinamis -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script>
+<script>
     // Proteksi langsung: wajib melewati login.html jika belum ada sesi
     (function () {
       try {
-        const raw = localStorage.getItem('atm_santri_wali_session_v1');
+        const raw = localStorage.getItem('atm_santri_wali_session_v1') || sessionStorage.getItem('atm_santri_wali_session_v1');
         const sess = JSON.parse(raw || 'null');
-        if (!sess || !sess.nis || !sess.pin) {
+        if (!sess || !sess.nis || (!sess.token && !sess.pin)) {
           window.location.replace('login.html');
         }
       } catch (e) {
@@ -1369,25 +1369,45 @@
       desember: 12, des: 12
     };
 
-    // Wajib masuk lewat login.html: jika tidak ada sesi valid, kembalikan ke login.html
-    let currentSession = (() => {
+function readWaliSession() {
       try {
-        const raw = localStorage.getItem(WALI_SESSION_KEY);
+        const rawLocal = localStorage.getItem(WALI_SESSION_KEY);
+        const rawSess = sessionStorage.getItem(WALI_SESSION_KEY);
+        const raw = rawLocal || rawSess;
         const parsed = JSON.parse(raw || 'null');
-        if (!parsed || !parsed.nis || !parsed.pin) {
+        if (!parsed || !parsed.nis || (!parsed.token && !parsed.pin)) {
           window.location.replace('login.html');
           return null;
         }
         return {
           nis: String(parsed.nis).trim(),
-          pin: String(parsed.pin).trim()
+          token: String(parsed.token || '').trim(),
+          pin: String(parsed.pin || '').trim(),
+          remember: rawLocal !== null
         };
       } catch (_) {
         window.location.replace('login.html');
         return null;
       }
-    })();
+    }
 
+    let currentSession = readWaliSession();
+
+    function saveWaliSession(updatedData) {
+      if (!currentSession) return;
+      const payload = JSON.stringify({
+        nis: currentSession.nis,
+        token: currentSession.token,
+        remember: currentSession.remember,
+        cachedData: updatedData || waliState
+      });
+      if (currentSession.remember) {
+        localStorage.setItem(WALI_SESSION_KEY, payload);
+      } else {
+        sessionStorage.setItem(WALI_SESSION_KEY, payload);
+      }
+    }
+    
     let riwayatFilter = 'ALL';
     let selectedKasItem = null;
     let waliState = {
@@ -1934,7 +1954,7 @@ function updateKasPaymentUI() {
     document.getElementById('btnOpenKasModal').addEventListener('click', () => switchTab('kas'));
     document.getElementById('btnStatTunggakan').addEventListener('click', () => switchTab('kas'));
 
-    // ================= UBAH LIMIT HARIAN ANAK =================
+// ================= UBAH LIMIT HARIAN ANAK =================
     function openUbahLimitModal() {
       const s = waliState.santri || {};
       hideAlert('limitAlert');
@@ -1974,6 +1994,7 @@ function updateKasPaymentUI() {
           body: JSON.stringify({
             action: 'updateLimitHarian',
             nis: currentSession.nis,
+            token: currentSession.token,
             pin: currentSession.pin,
             limit_harian: limitBaru
           })
@@ -1984,7 +2005,7 @@ function updateKasPaymentUI() {
         }
 
         showAlert('limitAlert', json.message || 'Limit harian anak berhasil diperbarui!', 'ok');
-        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+        await fetchWaliAccount();
         setTimeout(() => closeModal('modalLimit'), 900);
       } catch (err) {
         showAlert('limitAlert', err.message, 'err');
@@ -1993,8 +2014,8 @@ function updateKasPaymentUI() {
         btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Limit';
       }
     });
-
-    // ================= UBAH PIN ANAK =================
+    
+// ================= UBAH PIN ANAK =================
     document.getElementById('btnQuickPin').addEventListener('click', () => {
       hideAlert('pinAlert');
       document.getElementById('formUbahPin').reset();
@@ -2010,8 +2031,8 @@ function updateKasPaymentUI() {
       const pinBaru = document.getElementById('inputPinBaru').value.trim();
       const pinKonf = document.getElementById('inputPinKonfirmasi').value.trim();
 
-      if (pinLama !== currentSession.pin) {
-        showAlert('pinAlert', 'PIN lama tidak sesuai.', 'err');
+      if (!pinLama) {
+        showAlert('pinAlert', 'PIN lama wajib diisi.', 'err');
         return;
       }
       if (!/^\d{4,6}$/.test(pinBaru)) {
@@ -2043,15 +2064,16 @@ function updateKasPaymentUI() {
           throw new Error((json && json.message) || 'Gagal memperbarui PIN di database.');
         }
 
-        currentSession.pin = pinBaru;
-        localStorage.setItem(WALI_SESSION_KEY, JSON.stringify({
-          nis: currentSession.nis,
-          pin: pinBaru,
-          cachedData: waliState
-        }));
+        if (json.session_token) {
+          currentSession.token = json.session_token;
+          delete currentSession.pin;
+        } else {
+          currentSession.pin = pinBaru;
+        }
+        saveWaliSession(waliState);
 
         showAlert('pinAlert', json.message || 'PIN santri berhasil diubah!', 'ok');
-        await fetchWaliAccount(currentSession.nis, pinBaru);
+        await fetchWaliAccount();
         setTimeout(() => closeModal('modalPin'), 900);
       } catch (err) {
         showAlert('pinAlert', err.message, 'err');
@@ -2060,7 +2082,6 @@ function updateKasPaymentUI() {
         btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Simpan PIN Baru';
       }
     });
-
     // ================= BANTUAN PENGURUS (WHATSAPP) =================
     document.getElementById('btnQuickBantuan').addEventListener('click', () => {
       const s = waliState.santri || currentSession || {};
@@ -2083,7 +2104,7 @@ function updateKasPaymentUI() {
       const prevText = statusBtn.textContent;
       statusBtn.textContent = 'MEMUAT...';
       try {
-        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+        await fetchWaliAccount();
       } catch (err) {
         showAlert('statusAlert', err.message || 'Gagal memperbarui data santri.', 'err');
       } finally {
@@ -2393,6 +2414,7 @@ function updateKasPaymentUI() {
           body: JSON.stringify({
             action: 'bayarKasBulanan',
             nis: currentSession.nis,
+            token: currentSession.token,
             pin: currentSession.pin,
             bulan: selectedKasItem.bulan,
             tahun: selectedKasItem.tahun || '2026',
@@ -2407,7 +2429,7 @@ function updateKasPaymentUI() {
         }
 
         showAlert('kasBayarAlert', json.message || 'Pembayaran syahriah bulanan berhasil dikirim!', 'ok');
-        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+        await fetchWaliAccount();
         setTimeout(() => closeModal('modalBayarKas'), 1000);
       } catch (err) {
         showAlert('kasBayarAlert', err.message, 'err');
@@ -2438,32 +2460,37 @@ function updateKasPaymentUI() {
       window.open(`https://wa.me/${PENGURUS_WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
 
-    async function fetchWaliAccount(nis, pin) {
-      hideAlert('statusAlert');
-      const res = await fetch(`${SCRIPT_URL}?action=getWaliData&nis=${encodeURIComponent(nis)}&pin=${encodeURIComponent(pin)}`);
-      const json = await res.json();
+async function fetchWaliAccount() {
+  if (!currentSession) return;
+  hideAlert('statusAlert');
+  const authParam = currentSession.token
+    ? `token=${encodeURIComponent(currentSession.token)}`
+    : `pin=${encodeURIComponent(currentSession.pin)}`;
+  const res = await fetch(`${SCRIPT_URL}?action=getWaliData&nis=${encodeURIComponent(currentSession.nis)}&${authParam}&_t=${Date.now()}`);
+  const json = await res.json();
 
-      if (!json || !json.ok) {
-        localStorage.removeItem(WALI_SESSION_KEY);
-        window.location.replace('login.html');
-        return;
-      }
+  if (!json || !json.ok) {
+    localStorage.removeItem(WALI_SESSION_KEY);
+    sessionStorage.removeItem(WALI_SESSION_KEY);
+    window.location.replace('login.html');
+    return;
+  }
 
-      waliState = {
-        santri: json.santri,
-        riwayat: Array.isArray(json.riwayat) ? json.riwayat : [],
-        topup: Array.isArray(json.topup) ? json.topup : [],
-        kas_bulanan: Array.isArray(json.kas_bulanan) ? json.kas_bulanan : []
-      };
+  if (json.session_token) {
+    currentSession.token = json.session_token;
+    delete currentSession.pin;
+  }
 
-      localStorage.setItem(WALI_SESSION_KEY, JSON.stringify({
-        nis,
-        pin,
-        cachedData: waliState
-      }));
+  waliState = {
+    santri: json.santri,
+    riwayat: Array.isArray(json.riwayat) ? json.riwayat : [],
+    topup: Array.isArray(json.topup) ? json.topup : [],
+    kas_bulanan: Array.isArray(json.kas_bulanan) ? json.kas_bulanan : []
+  };
 
-      renderWaliDashboard();
-    }
+  saveWaliSession(waliState);
+  renderWaliDashboard();
+}
 
     document.getElementById('formTopupWali').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2499,6 +2526,8 @@ function updateKasPaymentUI() {
           body: JSON.stringify({
             action: 'ajukanTopup',
             nis: currentSession.nis,
+            token: currentSession.token,
+            pin: currentSession.pin,
             nominal,
             biaya_admin: biayaAdmin,
             total_bayar: totalTagihan,
@@ -2514,7 +2543,7 @@ function updateKasPaymentUI() {
         showAlert('topupAlert', json.message || 'Pengajuan TopUp berhasil dikirim!', 'ok');
         document.getElementById('formTopupWali').reset();
         updateTopupPaymentUI();
-        await fetchWaliAccount(currentSession.nis, currentSession.pin);
+        await fetchWaliAccount();
       } catch (err) {
         showAlert('topupAlert', err.message, 'err');
       } finally {
@@ -2523,30 +2552,32 @@ function updateKasPaymentUI() {
       }
     });
 
-    (async function initWaliDashboard() {
-      if (!currentSession) return;
+(async function initWaliDashboard() {
+  if (!currentSession) return;
 
-      try {
-        const raw = JSON.parse(localStorage.getItem(WALI_SESSION_KEY) || 'null');
-        if (raw && raw.cachedData && raw.cachedData.santri) {
-          waliState = {
-            santri: raw.cachedData.santri,
-            riwayat: Array.isArray(raw.cachedData.riwayat) ? raw.cachedData.riwayat : [],
-            topup: Array.isArray(raw.cachedData.topup) ? raw.cachedData.topup : [],
-            kas_bulanan: Array.isArray(raw.cachedData.kas_bulanan) ? raw.cachedData.kas_bulanan : []
-          };
-          renderWaliDashboard();
-        }
-      } catch (_) {}
+  try {
+    const rawLocal = localStorage.getItem(WALI_SESSION_KEY);
+    const rawSess = sessionStorage.getItem(WALI_SESSION_KEY);
+    const raw = JSON.parse((rawLocal || rawSess) || 'null');
+    if (raw && raw.cachedData && raw.cachedData.santri) {
+      waliState = {
+        santri: raw.cachedData.santri,
+        riwayat: Array.isArray(raw.cachedData.riwayat) ? raw.cachedData.riwayat : [],
+        topup: Array.isArray(raw.cachedData.topup) ? raw.cachedData.topup : [],
+        kas_bulanan: Array.isArray(raw.cachedData.kas_bulanan) ? raw.cachedData.kas_bulanan : []
+      };
+      renderWaliDashboard();
+    }
+  } catch (_) {}
 
-      try {
-        await fetchWaliAccount(currentSession.nis, currentSession.pin);
-      } catch (err) {
-        if (!waliState.santri) {
-          showAlert('statusAlert', err.message || 'Gagal memuat data santri.', 'err');
-        }
-      }
-    })();
+  try {
+    await fetchWaliAccount();
+  } catch (err) {
+    if (!waliState.santri) {
+      showAlert('statusAlert', err.message || 'Gagal memuat data santri.', 'err');
+    }
+  }
+})();
   </script>
 </body>
 </html>
