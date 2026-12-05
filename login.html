@@ -780,6 +780,32 @@ const WALI_SESSION_KEY = 'atm_santri_wali_session_v1';
 const ADMIN_SESSION_KEY = 'sangu_pecil_admin_session_v1';
 const ADMIN_WA_NUMBER = '6285111311421';
 
+// 1. AUTO-REDIRECT JIKA SUDAH PERNAH LOGIN (PERSISTEN SAAT KELUAR KE LAYAR UTAMA HP)
+(function checkExistingSessions() {
+  try {
+    const waliRaw = localStorage.getItem(WALI_SESSION_KEY);
+    if (waliRaw) {
+      const w = JSON.parse(waliRaw);
+      if (w && w.nis && (w.token || w.pin)) {
+        window.location.replace('walisantri.html');
+        return;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const admRaw = localStorage.getItem(ADMIN_SESSION_KEY);
+    if (admRaw) {
+      const a = JSON.parse(admRaw);
+      const role = String((a && a.user && a.user.role) || '').toUpperCase();
+      if (a && a.username && role) {
+        window.location.replace(role === 'KASIR' ? 'kasir.html' : 'admin.html');
+        return;
+      }
+    }
+  } catch (_) {}
+})();
+
 let activeRole = 'wali';
 
 const tabWali = document.getElementById('tabWali');
@@ -790,7 +816,6 @@ const formTitle = document.getElementById('formTitle');
 const formDesc = document.getElementById('formDesc');
 const alertEl = document.getElementById('loginAlert');
 const alertTextEl = document.getElementById('loginAlertText');
-
 const helpPopup = document.getElementById('helpPopup');
 const helpPopupTitle = document.getElementById('helpPopupTitle');
 const helpPopupDesc = document.getElementById('helpPopupDesc');
@@ -803,7 +828,6 @@ function switchRole(role) {
   const isWali = activeRole === 'wali';
   tabWali.classList.toggle('active', isWali);
   tabWali.setAttribute('aria-selected', String(isWali));
-
   tabPengurus.classList.toggle('active', !isWali);
   tabPengurus.setAttribute('aria-selected', String(!isWali));
 
@@ -815,7 +839,7 @@ function switchRole(role) {
     formDesc.textContent = 'Silakan login untuk melanjutkan';
   } else {
     formTitle.innerHTML = 'Login Pengurus <span>&#128075;</span>';
-    formDesc.textContent = 'Silakan login menggunakan Username dan Password';
+    formDesc.textContent = 'Masuk menggunakan Username dan Password petugas';
   }
 }
 
@@ -840,7 +864,6 @@ window.hideAlert = function () {
 window.openHelpPopup = function (type) {
   const nisVal = document.getElementById('waliNis').value.trim();
   const userVal = document.getElementById('pengurusUsername').value.trim();
-
   let pesan = "Assalamu'alaikum Pengurus, saya butuh bantuan akses akun Sangu Pecil.";
 
   if (type === 'pin') {
@@ -851,13 +874,13 @@ window.openHelpPopup = function (type) {
       : "Assalamu'alaikum Pengurus, wali santri lupa PIN dan butuh bantuan reset PIN Sangu Pecil.";
   } else if (type === 'password') {
     helpPopupTitle.innerHTML = '<i class="fa-solid fa-key"></i> Lupa Password Pengurus';
-    helpPopupDesc.textContent = 'Lupa password akun pengurus? Silakan hubungi koordinator atau pengurus pesantren untuk pengaturan ulang password.';
+    helpPopupDesc.textContent = 'Lupa password akun pengurus? Silakan hubungi koordinator pesantren untuk pengaturan ulang password.';
     pesan = userVal
       ? `Assalamu'alaikum Pengurus, akun (${userVal}) lupa password dan butuh bantuan reset password Sangu Pecil.`
       : "Assalamu'alaikum Pengurus, akun pengurus lupa password dan butuh bantuan reset password Sangu Pecil.";
   } else {
     helpPopupTitle.innerHTML = '<i class="fa-solid fa-user-plus"></i> Belum Punya Akun';
-    helpPopupDesc.textContent = 'Belum memiliki akses akun Sangu Pecil? Silakan hubungi pengurus pesantren untuk pendaftaran atau aktivasi akun.';
+    helpPopupDesc.textContent = 'Belum memiliki akses akun Sangu Pecil? Silakan hubungi pengurus pesantren untuk pendaftaran akun.';
     pesan = activeRole === 'pengurus'
       ? "Assalamu'alaikum Pengurus, saya ingin mengajukan pembuatan akun pengurus Sangu Pecil."
       : "Assalamu'alaikum Pengurus, wali santri ingin mengajukan akses akun Sangu Pecil.";
@@ -872,13 +895,8 @@ window.closeHelpPopup = function () {
 };
 
 helpPopup.addEventListener('click', closeHelpPopup);
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !helpPopup.classList.contains('hidden')) {
-    closeHelpPopup();
-  }
-});
 
-// LOGIN WALI SANTRI -> walisantri.html
+// LOGIN WALI SANTRI -> Simpan token & cache awal (tanpa simpan PIN mentah)
 formWali.addEventListener('submit', async (e) => {
   e.preventDefault();
   hideAlert();
@@ -900,11 +918,7 @@ formWali.addEventListener('submit', async (e) => {
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'loginWali',
-        nis,
-        pin
-      })
+      body: JSON.stringify({ action: 'loginWali', nis, pin })
     });
     const json = await res.json();
 
@@ -912,14 +926,31 @@ formWali.addEventListener('submit', async (e) => {
       throw new Error((json && json.message) || 'NIS atau PIN santri tidak sesuai.');
     }
 
-    const payload = JSON.stringify({ nis, pin, remember });
+    // Bersihkan sesi pengurus agar peran tidak pernah tertukar
+    localStorage.removeItem(ADMIN_SESSION_KEY);
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+
+    const payload = JSON.stringify({
+      nis,
+      token: json.session_token,
+      remember,
+      cachedData: {
+        santri: json.santri,
+        riwayat: json.riwayat || [],
+        topup: json.topup || [],
+        kas_bulanan: json.kas_bulanan || []
+      }
+    });
+
     if (remember) {
       localStorage.setItem(WALI_SESSION_KEY, payload);
+      sessionStorage.removeItem(WALI_SESSION_KEY);
     } else {
       sessionStorage.setItem(WALI_SESSION_KEY, payload);
+      localStorage.removeItem(WALI_SESSION_KEY);
     }
 
-    window.location.href = 'walisantri.html';
+    window.location.replace('walisantri.html');
   } catch (err) {
     showAlert(err.message || 'Gagal login wali santri.');
     btn.disabled = false;
@@ -927,7 +958,7 @@ formWali.addEventListener('submit', async (e) => {
   }
 });
 
-// LOGIN PENGURUS -> admin.html
+// LOGIN PENGURUS -> Routing otomatis ADMIN ke admin.html, KASIR ke kasir.html
 formPengurus.addEventListener('submit', async (e) => {
   e.preventDefault();
   hideAlert();
@@ -949,11 +980,7 @@ formPengurus.addEventListener('submit', async (e) => {
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'loginAdmin',
-        username,
-        password
-      })
+      body: JSON.stringify({ action: 'loginAdmin', username, password })
     });
     const json = await res.json();
 
@@ -961,18 +988,28 @@ formPengurus.addEventListener('submit', async (e) => {
       throw new Error((json && json.message) || 'Username atau Password tidak sesuai.');
     }
 
+    // Bersihkan sesi wali agar peran tidak pernah tertukar
+    localStorage.removeItem(WALI_SESSION_KEY);
+    sessionStorage.removeItem(WALI_SESSION_KEY);
+
+    const userObj = json.user || { username, role: 'ADMIN' };
+    const role = String(userObj.role || 'ADMIN').toUpperCase();
+
     const payload = JSON.stringify({
-      username,
-      user: json.user || json.data || { username },
+      username: userObj.username || username,
+      user: userObj,
       remember
     });
+
     if (remember) {
       localStorage.setItem(ADMIN_SESSION_KEY, payload);
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
     } else {
       sessionStorage.setItem(ADMIN_SESSION_KEY, payload);
+      localStorage.removeItem(ADMIN_SESSION_KEY);
     }
 
-    window.location.href = 'admin.html';
+    window.location.replace(role === 'KASIR' ? 'kasir.html' : 'admin.html');
   } catch (err) {
     showAlert(err.message || 'Gagal login pengurus.');
     btn.disabled = false;
