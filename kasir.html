@@ -11,6 +11,23 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <!-- Library Scan QR Code -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script>
+    (function enforceStaffGate() {
+      const ADMIN_SESSION_KEY = 'sangu_pecil_admin_session_v1';
+      try {
+        const raw = localStorage.getItem(ADMIN_SESSION_KEY) || sessionStorage.getItem(ADMIN_SESSION_KEY);
+        const sess = JSON.parse(raw || 'null');
+        const role = String((sess && sess.user && sess.user.role) || '').toUpperCase();
+        if (!sess || !sess.username || !['ADMIN', 'KASIR'].includes(role)) {
+          window.location.replace('login.html');
+          return;
+        }
+        window.__ACTIVE_STAFF__ = sess.user || { nama_lengkap: sess.username, role };
+      } catch (_) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
   <style>
     @font-face {
       font-family: 'CutePunch';
@@ -668,7 +685,7 @@
         });
 
         sessionStorage.setItem(TRANSAKSI_SANTRI_KEY, sessionPayload);
-        localStorage.setItem(TRANSAKSI_SANTRI_KEY, sessionPayload);
+        localStorage.removeItem(TRANSAKSI_SANTRI_KEY);
 
         showAlert('Santri ditemukan! Mengalihkan ke transaksi...', 'ok');
         window.location.href = `transaksi.html?nis=${encodeURIComponent(nis)}`;
