@@ -1111,11 +1111,11 @@
       </form>
     </div>
   </div>
-
 <!-- ==================== SCRIPT UTAMA ==================== -->
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmF1tEUXWsAP6YNHXnj9mrXXZS12dzJ301GK_j3eawmDSsHnSQglh34PYY84Jajfp-/exec";
-    const SESSION_KEY = "rk_admin_session";
+    const SESSION_KEY = "sangu_pecil_admin_session_v1";
+    const LEGACY_SESSION_KEY = "rk_admin_session";
     const DEFAULT_AVATAR = "";
     const CUSTOM_RINGTONE_URL = "";
 
@@ -1153,7 +1153,7 @@
     let trxChartInstance = null;
     let kasDonutInstance = null;
 
-// --- NOTIFIKASI, RINGTONE & SUARA TTS KHUSUS PENGAJUAN SETOR TUNAI ---
+    // --- NOTIFIKASI, RINGTONE & SUARA TTS KHUSUS PENGAJUAN SETOR TUNAI ---
     let seenTopupAlertIds = new Set();
     let isFirstTopupAlertSync = true;
     let audioCtx = null;
@@ -1444,7 +1444,7 @@
       return Number(santriObj.tunggakan || 0);
     }
 
-    // --- LOGIN & SESSION ---
+    // --- LOGIN & SESSION (TERINTEGRASI DENGAN LOGIN.HTML) ---
     function openLoginModal() {
       const modal = document.getElementById("loginModal");
       modal.classList.remove("hidden");
@@ -1458,6 +1458,27 @@
       modal.classList.remove("flex");
     }
 
+    function extractSessionUser(parsed) {
+      if (!parsed || typeof parsed !== "object") return null;
+      if (parsed.user && parsed.user.username) {
+        return {
+          username: parsed.user.username,
+          nama_lengkap: parsed.user.nama_lengkap || parsed.user.username,
+          role: String(parsed.user.role || "ADMIN").toUpperCase(),
+          foto_url: parsed.user.foto_url || ""
+        };
+      }
+      if (parsed.username) {
+        return {
+          username: parsed.username,
+          nama_lengkap: parsed.nama_lengkap || parsed.username,
+          role: String(parsed.role || "ADMIN").toUpperCase(),
+          foto_url: parsed.foto_url || ""
+        };
+      }
+      return null;
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       const now = new Date();
       const lbl = document.getElementById("periodeTunggakanLabel");
@@ -1466,16 +1487,32 @@
       updateGreetingBanner();
       updateNotifStatusIcon();
 
-      const saved = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+      const saved =
+        localStorage.getItem(SESSION_KEY) ||
+        sessionStorage.getItem(SESSION_KEY) ||
+        localStorage.getItem(LEGACY_SESSION_KEY) ||
+        sessionStorage.getItem(LEGACY_SESSION_KEY);
+
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (parsed && parsed.username) {
-            enterDashboard(parsed);
+          const userObj = extractSessionUser(parsed);
+          if (userObj && userObj.username) {
+            if (userObj.role === "KASIR") {
+              window.location.replace("kasir.html");
+              return;
+            }
+            if (userObj.role === "ADMIN") {
+              saveSession(userObj, Boolean(localStorage.getItem(SESSION_KEY) || localStorage.getItem(LEGACY_SESSION_KEY)));
+              enterDashboard(userObj);
+              return;
+            }
           }
         } catch (e) {
           localStorage.removeItem(SESSION_KEY);
           sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(LEGACY_SESSION_KEY);
+          sessionStorage.removeItem(LEGACY_SESSION_KEY);
         }
       }
     });
@@ -1523,13 +1560,20 @@
         const data = await res.json();
 
         if (data.ok && data.user) {
+          const role = String(data.user.role || "ADMIN").toUpperCase();
           const sessionObj = {
             username: data.user.username,
             nama_lengkap: data.user.nama_lengkap || data.user.username,
-            role: data.user.role || "ADMIN",
+            role,
             foto_url: data.user.foto_url || ""
           };
           saveSession(sessionObj, remember);
+
+          if (role === "KASIR") {
+            showLoginAlert("Login Kasir berhasil! Mengalihkan ke Cek Santri...", "success");
+            setTimeout(() => window.location.replace("kasir.html"), 400);
+            return;
+          }
 
           showLoginAlert("Login berhasil! Membuka dashboard...", "success");
           setTimeout(() => enterDashboard(sessionObj), 450);
@@ -1550,12 +1594,23 @@
     }
 
     function saveSession(sessionObj, forceRemember = null) {
-      const payload = JSON.stringify(sessionObj);
+      const unifiedPayload = JSON.stringify({
+        username: sessionObj.username,
+        nama_lengkap: sessionObj.nama_lengkap || sessionObj.username,
+        role: sessionObj.role || "ADMIN",
+        foto_url: sessionObj.foto_url || "",
+        user: sessionObj,
+        loginAt: new Date().toISOString()
+      });
+
       if (forceRemember === true || localStorage.getItem(SESSION_KEY)) {
-        localStorage.setItem(SESSION_KEY, payload);
+        localStorage.setItem(SESSION_KEY, unifiedPayload);
+        sessionStorage.removeItem(SESSION_KEY);
       } else {
-        sessionStorage.setItem(SESSION_KEY, payload);
+        sessionStorage.setItem(SESSION_KEY, unifiedPayload);
       }
+      localStorage.removeItem(LEGACY_SESSION_KEY);
+      sessionStorage.removeItem(LEGACY_SESSION_KEY);
     }
 
     function enterDashboard(userObj) {
@@ -1600,7 +1655,9 @@
     function handleLogout() {
       localStorage.removeItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
-      location.reload();
+      localStorage.removeItem(LEGACY_SESSION_KEY);
+      sessionStorage.removeItem(LEGACY_SESSION_KEY);
+      window.location.replace("login.html");
     }
 
     // --- POP-UP PRATINJAU BUKTI PEMBAYARAN SYAHRIAH ---
@@ -1694,6 +1751,7 @@
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "updateAdminProfile",
             old_username: oldUsername,
@@ -1810,7 +1868,7 @@
       if (icon) icon.classList.add("fa-spin");
 
       try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?action=getAdminDashboard`);
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=getAdminDashboard&_t=${Date.now()}`);
         const data = await res.json();
         if (data.ok) {
           dbState.santri = data.santri || [];
@@ -1901,7 +1959,7 @@
 
       const kasJatuhTempoAll = kasAllSearch.filter(k => isTagihanJatuhTempo(k));
 
-// KPI Dashboard
+      // KPI Dashboard
       const totalSaldo = santriAllSearch.reduce((acc, s) => acc + Number(s.saldo || 0), 0);
       const totalTunggakan = santriAllSearch.reduce((acc, s) => acc + getTunggakanSantriBerjalan(s), 0);
       const volumeTrx = trxAllSearch.reduce((acc, t) => acc + Number(t.nominal || 0), 0);
@@ -1941,6 +1999,7 @@
 
       document.getElementById("kpiKasLunas").textContent = formatRp(totalKasLunas);
       document.getElementById("kpiKasProgress").innerHTML = `<i class="fa-solid fa-check-circle"></i><span>${kasLunasRows.length} tagihan lunas</span>`;
+
       // Dashboard 3-Column Lists
       document.getElementById("dashSantriList").innerHTML = santriAllSearch.slice(0, 5).map(s => {
         const infoLokasi = [getSantriKamar(s), getSantriKelas(s)].filter(Boolean).join(" • ") || "-";
@@ -2000,6 +2059,7 @@
           </div>
         `;
       }).join("") || `<p class="py-6 text-center text-slate-400">Tidak ada pengajuan.</p>`;
+
       // 1. TABLE DATA SANTRI
       document.getElementById("tableSantriBody").innerHTML = santriFiltered.map(s => {
         const tunggakanBerjalan = getTunggakanSantriBerjalan(s);
@@ -2078,7 +2138,7 @@
         `;
       }).join("") || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada pengajuan setor tunai yang cocok dengan filter.</td></tr>`;
 
- // 3B. ANTREAN KONFIRMASI SYAHRIAH DARI WALI (DI TAB BAYAR SYAHRIAH)
+      // 3B. ANTREAN KONFIRMASI SYAHRIAH DARI WALI (DI TAB BAYAR SYAHRIAH)
       const kasKonfirmasiFiltered = topupFiltered.filter(tp => isKonfirmasiSyahriahItem(tp));
       const pendingKasKonfirmasi = kasKonfirmasiFiltered.filter(tp =>
         ["MENUNGGU", "PROSES"].includes(String(tp.status || "").toUpperCase())
@@ -2330,6 +2390,7 @@
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "prosesTopup",
             id_topup,
@@ -2354,6 +2415,7 @@
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "updateKasBulanan",
             nis: String(nis).trim(),
@@ -2756,6 +2818,7 @@
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "tambahSantriBaru",
             nis: document.getElementById("mNis").value.trim(),
@@ -2807,6 +2870,7 @@
       try {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "updateKasBulanan",
             nis: document.getElementById("kNis").value.trim(),
